@@ -107,3 +107,6 @@
   .interest-comparison .comparison-row--prepare .button-outline { width: 135px; height: 44px; padding: 0; }
   .comparison-scroll-note { display: block; }
 }
+
+/* 2026-11-29 사용자 요청: 빈 상태 안내 글과 버튼 사이 여유 */
+.interest-comparison .empty-state > .button-primary { margin-top: var(--spacing-md); }

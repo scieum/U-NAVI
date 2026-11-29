@@ -9,7 +9,7 @@ import * as national from '../src/data/nationalPlacement';
 import { RESULT_COLUMNS, type ResultRow } from '../src/domain/resultReview';
 import type { CollectedIndex } from '../src/domain/collectedResults';
 import { interestId, type Interest } from '../src/domain/interests';
-import { chosenComparisonRecord, comparisonPath, comparisonRecords, comparisonSelection, comparisonStatistic, differsOrUnknown } from '../src/domain/interestComparison';
+import { chosenComparisonRecord, comparisonPath, comparisonRecords, comparisonSelection, comparisonStatistic, departmentsFor, differsOrUnknown, latestReferenceCut } from '../src/domain/interestComparison';
 
 const interest = (name = '가온대', department: string | undefined = '간호학과'): Interest => ({ id: interestId(name, '일반전형', department), university: name, program: '일반전형', department, created_at: '2026-11-20T00:00:00Z' });
 const row = (change: Partial<ResultRow> = {}): ResultRow => ({ ...Object.fromEntries(RESULT_COLUMNS.map(field => [field, ''])), university: '가온대', program: '일반전형', recruit_unit: '간호학과', result_year: '2026', round: '수시', metric: '교과등급', grade_system: '9', cut_70: '2.400', cut_50: '2.100', quota: '20', competition_rate: '5.2', admission_type: '교과', basis: '최종등록자', source_url: 'https://example.invalid/source.pdf', source_page: '12쪽', ...change }) as ResultRow;
@@ -149,4 +149,15 @@ test('샘플 모드는 시안 데모 3개(가천·강원·경북)를 바로 비�
     expect(screen.getByText(/샘플의 대학·숫자는 예시예요/)).toBeTruthy();
     expect(loader.loadCollectedIndex).not.toHaveBeenCalled();
   } finally { setSampleFlag('off'); }
+});
+
+test('캠퍼스 없이 담은 하트는 캠퍼스 행으로 학과를 고르고, 여러 캠퍼스에 같은 학과면 컷을 고르지 않아요', () => {
+  const rows = [row({ university: '강원대학교(삼척)', recruit_unit: '멀티디자인학과' }), row({ university: '강원대학교(춘천)', recruit_unit: '약학과' }),
+    row({ university: '강원대학교(춘천)' }), row({ university: '강원대학교(삼척)' })];
+  const heart = { id: 'k', university: '강원대학교', program: '일반전형', created_at: '' };
+  expect(departmentsFor(heart, rows)).toEqual(['간호학과', '멀티디자인학과', '약학과']);
+  expect(latestReferenceCut({ ...heart, department: '멀티디자인학과' }, rows)).toMatchObject({ cut: 'cut_70', value: 2.4 });
+  expect(latestReferenceCut({ ...heart, department: '간호학과' }, rows)).toMatchObject({ reason: expect.stringContaining('여러 캠퍼스') });
+  // 캠퍼스를 붙여 담으면 그 캠퍼스 행만 봐요
+  expect(departmentsFor({ ...heart, university: '강원대학교(삼척)' }, rows)).toEqual(['간호학과', '멀티디자인학과']);
 });

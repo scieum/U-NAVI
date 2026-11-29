@@ -94,3 +94,13 @@ test('캠퍼스 없이 담은 가톨릭대·경기대는 학과로 캠퍼스 규
   expect(pick('가톨릭대학교(성심)', '지역균형전형').program?.rule?.university).toBe('가톨릭대학교(성심)');
   expect(pick('강원대학교(삼척)', '학생부교과(일반전형)').program?.rule?.university).toBe('강원대학교(삼척)');
 });
+test('캠퍼스 없이 담은 강원대도 수집 입결 모집단위로 삼척·춘천 규칙을 골라요', () => {
+  const all = withReleasedRules([], rules);
+  const pick = (department?: string) => scoringProgramFor({ university: '강원대학교', program: '학생부교과(일반전형)', department }, all, 2028);
+  expect(pick('멀티디자인학과').program?.rule?.university).toBe('강원대학교(삼척)');
+  expect(pick('안경광학과').program?.rule?.university).toBe('강원대학교(삼척)');
+  expect(pick('약학과').program?.rule?.university).toBe('강원대학교(춘천)');
+  // 두 캠퍼스에 같은 이름 학과가 있으면 고르지 않아요
+  expect(pick('간호학과')).toMatchObject({ program: null, reason: '같은 전형에 환산 규칙이 여러 개라 적용 규칙 확인이 필요해요.' });
+  expect(pick().reason).toBe('학과를 고르면 해당 모집단위의 환산 규칙을 확인해요.');
+});

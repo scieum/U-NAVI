@@ -23,14 +23,38 @@ AUDIT_DIR = ROOT / 'work/_data/scoring-rules/audit'
 PUB_OPTIONAL = ('require_department', 'excluded_departments', 'previous_programs')
 
 
-def audited_release(entries, audits):
+def collected_units(university):
+    """전형계획에 모집단위 목록이 없는 캠퍼스(강원대 삼척 등)는 그 캠퍼스 이름으로 수집한 수시 입결 모집단위를 써요."""
+    index = json.loads((OUT / 'collected-results/index.json').read_text(encoding='utf-8'))
+    entry = next((e for e in index['universities'] if e['university'] == university), None)
+    if not entry:
+        return []
+    d = json.loads((OUT / 'collected-results' / entry['file']).read_text(encoding='utf-8'))
+    col, strings = d['columns'], d['strings']
+    get = lambda r, c: strings[r[col.index(c)]]
+    return sorted({get(r, 'recruit_unit').strip() for r in d['rows']
+                   if get(r, 'round') == '수시' and get(r, 'recruit_unit').strip() and '그룹' not in get(r, 'recruit_unit')})
+
+
+def link_campus(pub, plan, university, campuses):
+    """전형계획 하트는 캠퍼스 없이 저장돼요 → 그 이름을 별칭으로, 캠퍼스가 여럿이면 이 캠퍼스 모집단위로 가려요.
+    캠퍼스가 여럿인데 모집단위 목록을 못 구하면 다른 캠퍼스 하트에 붙을 수 있어 별칭을 안 붙여요."""
+    if not plan:
+        return
+    if plan['university'] != university and campuses.get(plan['university'], 0) == 1:
+        pub['university_aliases'] = [plan['university']]
+    if campuses.get(plan['university'], 0) > 1:
+        units = sorted({u[0] for g in plan['programs'] if g.get('round') == '수시' for u in g.get('units') or []}
+                       | {u for g in plan['programs'] if g.get('round') == '수시' for pl in g.get('pooled') or [] for u in pl['units']})
+        units = units or (collected_units(university) if university != plan['university'] else [])
+        if units:
+            pub['units'] = units
+            pub.setdefault('university_aliases', [plan['university']])
+
+
+def audited_release(entries, audits, plan_of, campuses):
     """2026-11-28 사용자 승인('AI 원문 대조 후 공개, 관리자 승인 전 표시'): 원문 대조·독립 검증을 거친 audit/<entry>.json 중 publish만 공개."""
     source_of = {e['entry']: e['files'][0]['source'] for e in entries}
-    plans = json.loads((OUT / 'admission-plans.json').read_text(encoding='utf-8'))['entries']
-    plan_of = {p['id']: p for p in plans}
-    campuses = {}
-    for p in plans:
-        campuses[p['university']] = campuses.get(p['university'], 0) + 1
     out = []
     for path in sorted(AUDIT_DIR.glob('*.json')):
         a = json.loads(path.read_text(encoding='utf-8'))
@@ -47,17 +71,7 @@ def audited_release(entries, audits):
                                    'pages': pub['pages'], 'scope': pub['scope'], 'applicant': pub['applicant'], 'notes': pub['notes'],
                                    'rounding': pub['rounding'], 'block_joint': pub.get('block_joint', True),
                                    **{k: pub[k] for k in PUB_OPTIONAL if pub.get(k)}}
-            # 2026-11-28 사용자 요청: 전형계획 하트는 캠퍼스 없이 저장돼요 → 그 이름을 별칭으로, 캠퍼스가 여럿이면 이 캠퍼스 모집단위로 가려요
-            plan = plan_of.get(a['entry'])
-            # 캠퍼스가 하나면 이름만 이어 주고, 여럿이면 모집단위 목록이 있을 때만(없으면 다른 캠퍼스 하트에 붙을 수 있어 별칭을 안 붙여요)
-            if plan and plan['university'] != a['university'] and campuses.get(plan['university'], 0) == 1:
-                rule['publication']['university_aliases'] = [plan['university']]
-            if plan and campuses.get(plan['university'], 0) > 1:
-                units = sorted({u[0] for g in plan['programs'] if g.get('round') == '수시' for u in g.get('units') or []}
-                               | {u for g in plan['programs'] if g.get('round') == '수시' for pl in g.get('pooled') or [] for u in pl['units']})
-                if units:
-                    rule['publication']['units'] = units
-                    rule['publication'].setdefault('university_aliases', [plan['university']])
+            link_campus(rule['publication'], plan_of.get(a['entry']), a['university'], campuses)
             out.append(rule)
             audits.append({'id': rule['id'], 'university': rule['university'], 'program': rule['program'], 'source_file': a['source_file'],
                            'source_sha256': digest, 'pages': pub['pages'], 'scope': pub['scope'], 'notes': pub['notes']})
@@ -67,6 +81,10 @@ def audited_release(entries, audits):
 def build():
     entries = json.loads((WORK / 'inputs.json').read_text(encoding='utf-8'))
     published, coverage, audits = [], [], []
+    plans = json.loads((OUT / 'admission-plans.json').read_text(encoding='utf-8'))['entries']
+    plan_of, campuses = {p['id']: p for p in plans}, {}
+    for p in plans:
+        campuses[p['university']] = campuses.get(p['university'], 0) + 1
     for entry in entries:
         draft = json.loads((WORK / 'drafts' / (entry['entry'] + '.json')).read_text(encoding='utf-8'))
         for index, item in enumerate(draft['programs']):
@@ -116,12 +134,14 @@ def build():
                 pub['notes'] = ['교과 정량 부분 80점만 계산해요. 학업역량평가 20점은 포함하지 않아요.',
                                 '중간 평균과 최종 점수 모두 소수 다섯째 자리에서 버림해요.',
                                 '반영 교과는 학생부 교과군 기준 국어·수학·영어·사회·과학이에요.']
+            if entry['entry'] == 'plan-0000003':
+                link_campus(pub, plan_of.get(entry['entry']), rule['university'], campuses)
             rule['publication'] = pub
             published.append(rule)
             audits.append({'id': rule['id'], 'university': rule['university'], 'program': rule['program'],
                            'source_file': file['path'], 'source_sha256': digest, 'pages': pub['pages'],
                            'scope': pub['scope'], 'notes': pub['notes']})
-    published += audited_release(entries, audits)
+    published += audited_release(entries, audits, plan_of, campuses)
     target = OUT / 'scoring-rules.json'
     existing = json.loads(target.read_text(encoding='utf-8'))['rules'] if target.exists() else []
     keep = [r for r in existing if not r['id'].startswith('source-audit-2028-')]

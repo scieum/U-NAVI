@@ -23,7 +23,7 @@
 .grade-input-table th[scope="row"] { position: sticky; left: 0; background: var(--color-canvas); }
 .error-note { color: var(--color-judge-risk); background: var(--color-judge-risk-bg); padding: var(--spacing-sm); }
 .dialog-backdrop { position: fixed; inset: 0; z-index: 100; background: var(--color-scrim); display: flex; align-items: center; justify-content: center; padding: var(--spacing-md); }
-.dialog { display: grid; gap: var(--spacing-md); width: 520px; max-width: 100%; max-height: 90dvh; overflow-y: auto; padding: var(--spacing-lg); background: var(--color-canvas); box-shadow: var(--shadow-overlay); }
+.dialog { display: grid; gap: var(--spacing-md); width: 520px; max-width: 100%; max-height: 90dvh; overflow-y: auto; padding: var(--spacing-lg); background: var(--color-canvas); box-shadow: var(--shadow-overlay); word-break: keep-all; overflow-wrap: break-word; } /* 2026-11-29 모바일: 낱말 중간 줄바꿈 막기 */
 .dialog-wide { width: 840px; }
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-md); }
 .dialog fieldset { border: 1px solid var(--color-hairline); padding: var(--spacing-md); min-width: 0; }

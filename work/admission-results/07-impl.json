@@ -69,11 +69,11 @@
     "390-compare": "work/_cache/impl/admission-results-390-compare.png"
   },
   "ssim": {
-    "390": 0.9675,
+    "390": 0.9642,
     "1440": 0.9855,
     "1440-collected": 0.977,
-    "390-collected": 0.9019,
+    "390-collected": 0.899,
     "1440-compare": 0.9812,
-    "390-compare": 0.9646
+    "390-compare": 0.9619
   }
 }

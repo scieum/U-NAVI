@@ -22,6 +22,10 @@ body {
   letter-spacing: 0;
   -webkit-font-smoothing: antialiased;
 }
+/* 2026-11-29 사용자 요청(모바일 전수 점검): '저장해/요'처럼 낱말 중간에서 줄이 바뀌지 않게. 긴 주소·숫자는 넘칠 때만 끊어요. */
+@media (max-width: 1023px) {
+  body { word-break: keep-all; overflow-wrap: break-word; }
+}
 
 h1,
 h2,
