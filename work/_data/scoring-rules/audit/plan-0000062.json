@@ -1,0 +1,1302 @@
+{
+  "entry": "plan-0000062",
+  "university": "경성대학교",
+  "source_file": "work/_data/admission-plans/scoring-rules-work/files/plan-0000062/document-0000062.pdf",
+  "programs": [
+    {
+      "index": 0,
+      "program": "일반계고교과",
+      "decision": "publish",
+      "reason": "원문 p.18 'Ⅵ 학교생활기록부 반영 방법'(PDF 화면)과 대조. 맞은 것: 전 전형 학년별 반영비율 1~3학년 100(가중 없음)·교과 100·수시 5학기(3학년 1학기까지), '가. 2028년 국내 고교 졸업예정자' 5등급 배점 100/96/92/88/84, 공통 '석차등급 기재 과목에 한하여 반영'·'사회 교과에는 한국사, 역사, 도덕 포함'. 약학과 행(모집단위 약학과·전형 '전체')은 '국어, 수학, 영어, 사회, 과학 교과 전과목'과 산식 '∑[(과목별 등급점수)×(과목별 이수단위)]÷∑(과목별 이수단위)'가 명시돼 엔진 기본 모델(전과목·학점 가중 평균)과 같아 공개. 수정: (1) 초안은 약학과 외 모집단위용 12과목/10과목 선택을 넣었는데, 그 행에는 이수단위 가중 산식이 없고(산식은 약학과 칸 안에만 있음) '각 3과목씩'의 선택 기준(상위 여부)과 '사회 또는 과학'을 한 교과로 고르는지 두 교과를 합쳐 고르는지가 원문에 없어 계산 불가 → tracks 약학과 하나만 두고 require_department로 약학과 외 학과는 계산하지 않음. (2) 만점: 원문은 학생부 교과 100%만 있고 전형 총점 점수가 없어, 산식 결과 그대로인 100점 척도 교과 성적(grade_max 100, 기본점수 0)으로 계산. (3) 소수점 처리 규정 없음 → display_only(화면 2자리 반올림). (4) 공동교육과정 언급 없음 → block_joint. 해석 전제: '교과 구분별 성적 산출 방법'의 산식을 반영 과목 전체의 단일 학점 가중평균으로 읽음(교과별 평균을 다시 합치는 방법·비율은 원문에 없음). 사회·과학 융합선택 등 석차등급 없는 과목은 제외.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "경성대학교",
+        "program": "일반계고교과",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "한국사",
+          "과학"
+        ],
+        "selection": {
+          "mode": "all"
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 100,
+          "2": 96,
+          "3": 92,
+          "4": 88,
+          "5": 84
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "base_score": 0,
+        "grade_max_score": 100,
+        "max_score": 100,
+        "rounding": {
+          "digits": 2,
+          "mode": "round"
+        },
+        "advanced": {
+          "tracks": [
+            {
+              "name": "약학과",
+              "units": [
+                "약학"
+              ]
+            }
+          ]
+        }
+      },
+      "publication": {
+        "pages": [
+          3,
+          4,
+          6,
+          7,
+          18
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [
+          "약학과 모집단위만 계산해요: 국어·수학·영어·사회(한국사 포함)·과학 교과의 석차등급 과목 전부를 이수학점 가중평균해요(3학년 1학기까지, 학년별 가중 없음).",
+          "등급 점수는 1~5등급 100·96·92·88·84이고, 원문 산식 결과인 100점 척도 교과 성적이에요(전형 총점 환산은 원문에 없어요).",
+          "약학과 외 모집단위의 12과목(지역인재 10과목) 선택 방식은 원문만으로 정할 수 없어 계산하지 않아요.",
+          "소수점 처리 규정은 미확인이라 화면 소수점(둘째 자리 반올림)은 표시용이에요."
+        ],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": true,
+        "excluded_departments": []
+      },
+      "cases": [
+        {
+          "label": "약학과 · 1등급 한 과목",
+          "grades": [
+            {
+              "id": "math",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            }
+          ],
+          "attendance": "none",
+          "department": "약학과",
+          "expected_total": 100,
+          "expected_max": 100,
+          "working": "1등급 100 × 4학점 ÷ 4학점 = 100"
+        },
+        {
+          "label": "약학과 · 등급 섞임 · 한국사 포함 · 석차등급 없는 과학 융합선택과 체육 제외",
+          "grades": [
+            {
+              "id": "math",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 2,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "kor",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 3,
+              "achievement": "C",
+              "is_joint": false
+            },
+            {
+              "id": "his",
+              "subject_group": "한국사",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "eng",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 5,
+              "achievement": "E",
+              "is_joint": false
+            },
+            {
+              "id": "sci",
+              "subject_group": "과학",
+              "type": "융합선택",
+              "semester": "2-1",
+              "credits": 2,
+              "rank_grade": null,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "pe",
+              "subject_group": "체육",
+              "type": "체육예술",
+              "semester": "2-2",
+              "credits": 2,
+              "rank_grade": null,
+              "achievement": "A",
+              "is_joint": false
+            }
+          ],
+          "attendance": "none",
+          "department": "약학과",
+          "expected_total": 93.14,
+          "expected_max": 100,
+          "working": "반영: 수학 2등급 96×4=384, 국어 3등급 92×4=368, 한국사(사회 교과) 1등급 100×3=300, 영어 5등급 84×3=252 → 1304 ÷ 14학점 = 93.142857… → 표시 둘째 자리 반올림 93.14. 과학 융합선택(석차등급 없음)·체육(반영 교과 아님) 제외"
+        },
+        {
+          "label": "약학과 · 진로선택도 석차등급이면 반영 · 반올림 경계",
+          "grades": [
+            {
+              "id": "kor",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 1,
+              "rank_grade": 2,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "calc",
+              "subject_group": "수학",
+              "type": "진로선택",
+              "semester": "3-1",
+              "credits": 2,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            }
+          ],
+          "attendance": "none",
+          "department": "약학과",
+          "expected_total": 98.67,
+          "expected_max": 100,
+          "working": "국어 2등급 96×1 = 96, 수학 진로선택 1등급 100×2 = 200 → 296 ÷ 3 = 98.6666… → 98.67"
+        },
+        {
+          "label": "약학과 · 모두 5등급(최저)",
+          "grades": [
+            {
+              "id": "math",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 5,
+              "achievement": "E",
+              "is_joint": false
+            },
+            {
+              "id": "sci",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 5,
+              "achievement": "E",
+              "is_joint": false
+            }
+          ],
+          "attendance": "none",
+          "department": "약학과",
+          "expected_total": 84,
+          "expected_max": 100,
+          "working": "5등급 84 × 4 + 84 × 3 = 588 ÷ 7 = 84"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "program": "지역인재",
+      "decision": "publish",
+      "reason": "원문 p.18 'Ⅵ 학교생활기록부 반영 방법'(PDF 화면)과 대조. 맞은 것: 전 전형 학년별 반영비율 1~3학년 100(가중 없음)·교과 100·수시 5학기(3학년 1학기까지), '가. 2028년 국내 고교 졸업예정자' 5등급 배점 100/96/92/88/84, 공통 '석차등급 기재 과목에 한하여 반영'·'사회 교과에는 한국사, 역사, 도덕 포함'. 약학과 행(모집단위 약학과·전형 '전체')은 '국어, 수학, 영어, 사회, 과학 교과 전과목'과 산식 '∑[(과목별 등급점수)×(과목별 이수단위)]÷∑(과목별 이수단위)'가 명시돼 엔진 기본 모델(전과목·학점 가중 평균)과 같아 공개. 수정: (1) 초안은 약학과 외 모집단위용 12과목/10과목 선택을 넣었는데, 그 행에는 이수단위 가중 산식이 없고(산식은 약학과 칸 안에만 있음) '각 3과목씩'의 선택 기준(상위 여부)과 '사회 또는 과학'을 한 교과로 고르는지 두 교과를 합쳐 고르는지가 원문에 없어 계산 불가 → tracks 약학과 하나만 두고 require_department로 약학과 외 학과는 계산하지 않음. (2) 만점: 원문은 학생부 교과 100%만 있고 전형 총점 점수가 없어, 산식 결과 그대로인 100점 척도 교과 성적(grade_max 100, 기본점수 0)으로 계산. (3) 소수점 처리 규정 없음 → display_only(화면 2자리 반올림). (4) 공동교육과정 언급 없음 → block_joint. 해석 전제: '교과 구분별 성적 산출 방법'의 산식을 반영 과목 전체의 단일 학점 가중평균으로 읽음(교과별 평균을 다시 합치는 방법·비율은 원문에 없음). 사회·과학 융합선택 등 석차등급 없는 과목은 제외.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "경성대학교",
+        "program": "지역인재",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "한국사",
+          "과학"
+        ],
+        "selection": {
+          "mode": "all"
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 100,
+          "2": 96,
+          "3": 92,
+          "4": 88,
+          "5": 84
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "base_score": 0,
+        "grade_max_score": 100,
+        "max_score": 100,
+        "rounding": {
+          "digits": 2,
+          "mode": "round"
+        },
+        "advanced": {
+          "tracks": [
+            {
+              "name": "약학과",
+              "units": [
+                "약학"
+              ]
+            }
+          ]
+        }
+      },
+      "publication": {
+        "pages": [
+          3,
+          4,
+          6,
+          7,
+          18
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [
+          "약학과 모집단위만 계산해요: 국어·수학·영어·사회(한국사 포함)·과학 교과의 석차등급 과목 전부를 이수학점 가중평균해요(3학년 1학기까지, 학년별 가중 없음).",
+          "등급 점수는 1~5등급 100·96·92·88·84이고, 원문 산식 결과인 100점 척도 교과 성적이에요(전형 총점 환산은 원문에 없어요).",
+          "약학과 외 모집단위의 12과목(지역인재 10과목) 선택 방식은 원문만으로 정할 수 없어 계산하지 않아요.",
+          "소수점 처리 규정은 미확인이라 화면 소수점(둘째 자리 반올림)은 표시용이에요."
+        ],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": true,
+        "excluded_departments": []
+      },
+      "cases": [
+        {
+          "label": "약학과 · 1등급 한 과목",
+          "grades": [
+            {
+              "id": "math",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            }
+          ],
+          "attendance": "none",
+          "department": "약학과",
+          "expected_total": 100,
+          "expected_max": 100,
+          "working": "1등급 100 × 4학점 ÷ 4학점 = 100"
+        },
+        {
+          "label": "약학과 · 등급 섞임 · 한국사 포함 · 석차등급 없는 과학 융합선택과 체육 제외",
+          "grades": [
+            {
+              "id": "math",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 2,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "kor",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 3,
+              "achievement": "C",
+              "is_joint": false
+            },
+            {
+              "id": "his",
+              "subject_group": "한국사",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "eng",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 5,
+              "achievement": "E",
+              "is_joint": false
+            },
+            {
+              "id": "sci",
+              "subject_group": "과학",
+              "type": "융합선택",
+              "semester": "2-1",
+              "credits": 2,
+              "rank_grade": null,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "pe",
+              "subject_group": "체육",
+              "type": "체육예술",
+              "semester": "2-2",
+              "credits": 2,
+              "rank_grade": null,
+              "achievement": "A",
+              "is_joint": false
+            }
+          ],
+          "attendance": "none",
+          "department": "약학과",
+          "expected_total": 93.14,
+          "expected_max": 100,
+          "working": "반영: 수학 2등급 96×4=384, 국어 3등급 92×4=368, 한국사(사회 교과) 1등급 100×3=300, 영어 5등급 84×3=252 → 1304 ÷ 14학점 = 93.142857… → 표시 둘째 자리 반올림 93.14. 과학 융합선택(석차등급 없음)·체육(반영 교과 아님) 제외"
+        },
+        {
+          "label": "약학과 · 진로선택도 석차등급이면 반영 · 반올림 경계",
+          "grades": [
+            {
+              "id": "kor",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 1,
+              "rank_grade": 2,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "calc",
+              "subject_group": "수학",
+              "type": "진로선택",
+              "semester": "3-1",
+              "credits": 2,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            }
+          ],
+          "attendance": "none",
+          "department": "약학과",
+          "expected_total": 98.67,
+          "expected_max": 100,
+          "working": "국어 2등급 96×1 = 96, 수학 진로선택 1등급 100×2 = 200 → 296 ÷ 3 = 98.6666… → 98.67"
+        },
+        {
+          "label": "약학과 · 모두 5등급(최저)",
+          "grades": [
+            {
+              "id": "math",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 5,
+              "achievement": "E",
+              "is_joint": false
+            },
+            {
+              "id": "sci",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 5,
+              "achievement": "E",
+              "is_joint": false
+            }
+          ],
+          "attendance": "none",
+          "department": "약학과",
+          "expected_total": 84,
+          "expected_max": 100,
+          "working": "5등급 84 × 4 + 84 × 3 = 588 ÷ 7 = 84"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "program": "지역인재(저소득층)",
+      "decision": "publish",
+      "reason": "원문 p.18 'Ⅵ 학교생활기록부 반영 방법'(PDF 화면)과 대조. 맞은 것: 전 전형 학년별 반영비율 1~3학년 100(가중 없음)·교과 100·수시 5학기(3학년 1학기까지), '가. 2028년 국내 고교 졸업예정자' 5등급 배점 100/96/92/88/84, 공통 '석차등급 기재 과목에 한하여 반영'·'사회 교과에는 한국사, 역사, 도덕 포함'. 약학과 행(모집단위 약학과·전형 '전체')은 '국어, 수학, 영어, 사회, 과학 교과 전과목'과 산식 '∑[(과목별 등급점수)×(과목별 이수단위)]÷∑(과목별 이수단위)'가 명시돼 엔진 기본 모델(전과목·학점 가중 평균)과 같아 공개. 수정: (1) 초안은 약학과 외 모집단위용 12과목/10과목 선택을 넣었는데, 그 행에는 이수단위 가중 산식이 없고(산식은 약학과 칸 안에만 있음) '각 3과목씩'의 선택 기준(상위 여부)과 '사회 또는 과학'을 한 교과로 고르는지 두 교과를 합쳐 고르는지가 원문에 없어 계산 불가 → tracks 약학과 하나만 두고 require_department로 약학과 외 학과는 계산하지 않음. (2) 만점: 원문은 학생부 교과 100%만 있고 전형 총점 점수가 없어, 산식 결과 그대로인 100점 척도 교과 성적(grade_max 100, 기본점수 0)으로 계산. (3) 소수점 처리 규정 없음 → display_only(화면 2자리 반올림). (4) 공동교육과정 언급 없음 → block_joint. 해석 전제: '교과 구분별 성적 산출 방법'의 산식을 반영 과목 전체의 단일 학점 가중평균으로 읽음(교과별 평균을 다시 합치는 방법·비율은 원문에 없음). 사회·과학 융합선택 등 석차등급 없는 과목은 제외.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "경성대학교",
+        "program": "지역인재(저소득층)",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "한국사",
+          "과학"
+        ],
+        "selection": {
+          "mode": "all"
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 100,
+          "2": 96,
+          "3": 92,
+          "4": 88,
+          "5": 84
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "base_score": 0,
+        "grade_max_score": 100,
+        "max_score": 100,
+        "rounding": {
+          "digits": 2,
+          "mode": "round"
+        },
+        "advanced": {
+          "tracks": [
+            {
+              "name": "약학과",
+              "units": [
+                "약학"
+              ]
+            }
+          ]
+        }
+      },
+      "publication": {
+        "pages": [
+          3,
+          4,
+          6,
+          8,
+          18
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [
+          "약학과 모집단위만 계산해요: 국어·수학·영어·사회(한국사 포함)·과학 교과의 석차등급 과목 전부를 이수학점 가중평균해요(3학년 1학기까지, 학년별 가중 없음).",
+          "등급 점수는 1~5등급 100·96·92·88·84이고, 원문 산식 결과인 100점 척도 교과 성적이에요(전형 총점 환산은 원문에 없어요).",
+          "약학과 외 모집단위의 12과목(지역인재 10과목) 선택 방식은 원문만으로 정할 수 없어 계산하지 않아요.",
+          "소수점 처리 규정은 미확인이라 화면 소수점(둘째 자리 반올림)은 표시용이에요."
+        ],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": true,
+        "excluded_departments": []
+      },
+      "cases": [
+        {
+          "label": "약학과 · 1등급 한 과목",
+          "grades": [
+            {
+              "id": "math",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            }
+          ],
+          "attendance": "none",
+          "department": "약학과",
+          "expected_total": 100,
+          "expected_max": 100,
+          "working": "1등급 100 × 4학점 ÷ 4학점 = 100"
+        },
+        {
+          "label": "약학과 · 등급 섞임 · 한국사 포함 · 석차등급 없는 과학 융합선택과 체육 제외",
+          "grades": [
+            {
+              "id": "math",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 2,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "kor",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 3,
+              "achievement": "C",
+              "is_joint": false
+            },
+            {
+              "id": "his",
+              "subject_group": "한국사",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "eng",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 5,
+              "achievement": "E",
+              "is_joint": false
+            },
+            {
+              "id": "sci",
+              "subject_group": "과학",
+              "type": "융합선택",
+              "semester": "2-1",
+              "credits": 2,
+              "rank_grade": null,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "pe",
+              "subject_group": "체육",
+              "type": "체육예술",
+              "semester": "2-2",
+              "credits": 2,
+              "rank_grade": null,
+              "achievement": "A",
+              "is_joint": false
+            }
+          ],
+          "attendance": "none",
+          "department": "약학과",
+          "expected_total": 93.14,
+          "expected_max": 100,
+          "working": "반영: 수학 2등급 96×4=384, 국어 3등급 92×4=368, 한국사(사회 교과) 1등급 100×3=300, 영어 5등급 84×3=252 → 1304 ÷ 14학점 = 93.142857… → 표시 둘째 자리 반올림 93.14. 과학 융합선택(석차등급 없음)·체육(반영 교과 아님) 제외"
+        },
+        {
+          "label": "약학과 · 진로선택도 석차등급이면 반영 · 반올림 경계",
+          "grades": [
+            {
+              "id": "kor",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 1,
+              "rank_grade": 2,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "calc",
+              "subject_group": "수학",
+              "type": "진로선택",
+              "semester": "3-1",
+              "credits": 2,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            }
+          ],
+          "attendance": "none",
+          "department": "약학과",
+          "expected_total": 98.67,
+          "expected_max": 100,
+          "working": "국어 2등급 96×1 = 96, 수학 진로선택 1등급 100×2 = 200 → 296 ÷ 3 = 98.6666… → 98.67"
+        },
+        {
+          "label": "약학과 · 모두 5등급(최저)",
+          "grades": [
+            {
+              "id": "math",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 5,
+              "achievement": "E",
+              "is_joint": false
+            },
+            {
+              "id": "sci",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 5,
+              "achievement": "E",
+              "is_joint": false
+            }
+          ],
+          "attendance": "none",
+          "department": "약학과",
+          "expected_total": 84,
+          "expected_max": 100,
+          "working": "5등급 84 × 4 + 84 × 3 = 588 ÷ 7 = 84"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "program": "특성화고교과",
+      "decision": "reject",
+      "reason": "p.6 모집인원표에 특성화고교과전형 약학과 모집이 없어, 이 전형은 p.18 '전체' 행(12과목: 국어, 수학, 영어, 사회 또는 과학 교과에서 각 3과목씩)만 적용됨. 그 행에는 이수단위 가중 산식이 없고(산식은 약학과 칸 안에만 있음), '각 3과목씩'을 어떤 기준(석차등급 상위 등)으로 고르는지, '사회 또는 과학'이 한 교과를 고르는지 두 교과에서 합쳐 3과목인지가 원문에 없음 → 반영 과목·가중 방식 불명확으로 reject. 배점(100/96/92/88/84)·5학기·석차등급 과목만·사회에 한국사 포함은 확인. 특성화고 전문교과 인정(p.18 '고교유형별 상이한 교과 구분은 대학 심의')도 원문만으로 계산 불가.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "경성대학교",
+        "program": "특성화고교과",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "한국사",
+          "과학"
+        ],
+        "selection": {
+          "mode": "top_n_per_group",
+          "n": 3
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 100,
+          "2": 96,
+          "3": 92,
+          "4": 88,
+          "5": 84
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "base_score": 0
+      },
+      "cases": []
+    },
+    {
+      "index": 4,
+      "program": "사회배려대상자",
+      "decision": "reject",
+      "reason": "p.6 모집인원표에 사회배려대상자전형 약학과 모집이 없어 p.18 '전체' 행(12과목: 국어, 수학, 영어, 사회 또는 과학 교과에서 각 3과목씩)만 적용됨. 그 행에는 이수단위 가중 산식이 없고(산식은 약학과 칸 안에만 있음), '각 3과목씩'의 선택 기준과 '사회 또는 과학'을 한 교과로 고르는지 합쳐 고르는지가 원문에 없음 → 반영 과목·가중 방식 불명확으로 reject. 배점·5학기·석차등급 과목만·사회에 한국사 포함은 확인.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "경성대학교",
+        "program": "사회배려대상자",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "한국사",
+          "과학"
+        ],
+        "selection": {
+          "mode": "top_n_per_group",
+          "n": 3
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 100,
+          "2": 96,
+          "3": 92,
+          "4": 88,
+          "5": 84
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "base_score": 0
+      },
+      "cases": []
+    },
+    {
+      "index": 5,
+      "program": "특성화고동일계",
+      "decision": "reject",
+      "reason": "특성화고동일계(정원외)는 p.6 모집인원표에 약학과 모집이 없어 p.18 '전체' 행(12과목: 국어, 수학, 영어, 사회 또는 과학 교과에서 각 3과목씩)만 적용됨. 그 행에는 이수단위 가중 산식이 없고, '각 3과목씩'의 선택 기준과 '사회 또는 과학' 선택 방식이 원문에 없음 → reject. 또한 특성화고 전문교과·교과 구분 인정은 '우리 대학교 심의'(p.18)로 정해져 원문만으로 계산 불가.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "경성대학교",
+        "program": "특성화고동일계",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "한국사",
+          "과학"
+        ],
+        "selection": {
+          "mode": "top_n_per_group",
+          "n": 3
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 100,
+          "2": 96,
+          "3": 92,
+          "4": 88,
+          "5": 84
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "base_score": 0
+      },
+      "cases": []
+    },
+    {
+      "index": 6,
+      "program": "농어촌",
+      "decision": "publish",
+      "reason": "원문 p.18 'Ⅵ 학교생활기록부 반영 방법'(PDF 화면)과 대조. 맞은 것: 전 전형 학년별 반영비율 1~3학년 100(가중 없음)·교과 100·수시 5학기(3학년 1학기까지), '가. 2028년 국내 고교 졸업예정자' 5등급 배점 100/96/92/88/84, 공통 '석차등급 기재 과목에 한하여 반영'·'사회 교과에는 한국사, 역사, 도덕 포함'. 약학과 행(모집단위 약학과·전형 '전체')은 '국어, 수학, 영어, 사회, 과학 교과 전과목'과 산식 '∑[(과목별 등급점수)×(과목별 이수단위)]÷∑(과목별 이수단위)'가 명시돼 엔진 기본 모델(전과목·학점 가중 평균)과 같아 공개. 수정: (1) 초안은 약학과 외 모집단위용 12과목/10과목 선택을 넣었는데, 그 행에는 이수단위 가중 산식이 없고(산식은 약학과 칸 안에만 있음) '각 3과목씩'의 선택 기준(상위 여부)과 '사회 또는 과학'을 한 교과로 고르는지 두 교과를 합쳐 고르는지가 원문에 없어 계산 불가 → tracks 약학과 하나만 두고 require_department로 약학과 외 학과는 계산하지 않음. (2) 만점: 원문은 학생부 교과 100%만 있고 전형 총점 점수가 없어, 산식 결과 그대로인 100점 척도 교과 성적(grade_max 100, 기본점수 0)으로 계산. (3) 소수점 처리 규정 없음 → display_only(화면 2자리 반올림). (4) 공동교육과정 언급 없음 → block_joint. 해석 전제: '교과 구분별 성적 산출 방법'의 산식을 반영 과목 전체의 단일 학점 가중평균으로 읽음(교과별 평균을 다시 합치는 방법·비율은 원문에 없음). 사회·과학 융합선택 등 석차등급 없는 과목은 제외.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "경성대학교",
+        "program": "농어촌",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "한국사",
+          "과학"
+        ],
+        "selection": {
+          "mode": "all"
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 100,
+          "2": 96,
+          "3": 92,
+          "4": 88,
+          "5": 84
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "base_score": 0,
+        "grade_max_score": 100,
+        "max_score": 100,
+        "rounding": {
+          "digits": 2,
+          "mode": "round"
+        },
+        "advanced": {
+          "tracks": [
+            {
+              "name": "약학과",
+              "units": [
+                "약학"
+              ]
+            }
+          ]
+        }
+      },
+      "publication": {
+        "pages": [
+          3,
+          4,
+          6,
+          14,
+          18
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [
+          "약학과 모집단위만 계산해요: 국어·수학·영어·사회(한국사 포함)·과학 교과의 석차등급 과목 전부를 이수학점 가중평균해요(3학년 1학기까지, 학년별 가중 없음).",
+          "등급 점수는 1~5등급 100·96·92·88·84이고, 원문 산식 결과인 100점 척도 교과 성적이에요(전형 총점 환산은 원문에 없어요).",
+          "약학과 외 모집단위의 12과목(지역인재 10과목) 선택 방식은 원문만으로 정할 수 없어 계산하지 않아요.",
+          "소수점 처리 규정은 미확인이라 화면 소수점(둘째 자리 반올림)은 표시용이에요."
+        ],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": true,
+        "excluded_departments": []
+      },
+      "cases": [
+        {
+          "label": "약학과 · 1등급 한 과목",
+          "grades": [
+            {
+              "id": "math",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            }
+          ],
+          "attendance": "none",
+          "department": "약학과",
+          "expected_total": 100,
+          "expected_max": 100,
+          "working": "1등급 100 × 4학점 ÷ 4학점 = 100"
+        },
+        {
+          "label": "약학과 · 등급 섞임 · 한국사 포함 · 석차등급 없는 과학 융합선택과 체육 제외",
+          "grades": [
+            {
+              "id": "math",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 2,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "kor",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 3,
+              "achievement": "C",
+              "is_joint": false
+            },
+            {
+              "id": "his",
+              "subject_group": "한국사",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "eng",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 5,
+              "achievement": "E",
+              "is_joint": false
+            },
+            {
+              "id": "sci",
+              "subject_group": "과학",
+              "type": "융합선택",
+              "semester": "2-1",
+              "credits": 2,
+              "rank_grade": null,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "pe",
+              "subject_group": "체육",
+              "type": "체육예술",
+              "semester": "2-2",
+              "credits": 2,
+              "rank_grade": null,
+              "achievement": "A",
+              "is_joint": false
+            }
+          ],
+          "attendance": "none",
+          "department": "약학과",
+          "expected_total": 93.14,
+          "expected_max": 100,
+          "working": "반영: 수학 2등급 96×4=384, 국어 3등급 92×4=368, 한국사(사회 교과) 1등급 100×3=300, 영어 5등급 84×3=252 → 1304 ÷ 14학점 = 93.142857… → 표시 둘째 자리 반올림 93.14. 과학 융합선택(석차등급 없음)·체육(반영 교과 아님) 제외"
+        },
+        {
+          "label": "약학과 · 진로선택도 석차등급이면 반영 · 반올림 경계",
+          "grades": [
+            {
+              "id": "kor",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 1,
+              "rank_grade": 2,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "calc",
+              "subject_group": "수학",
+              "type": "진로선택",
+              "semester": "3-1",
+              "credits": 2,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            }
+          ],
+          "attendance": "none",
+          "department": "약학과",
+          "expected_total": 98.67,
+          "expected_max": 100,
+          "working": "국어 2등급 96×1 = 96, 수학 진로선택 1등급 100×2 = 200 → 296 ÷ 3 = 98.6666… → 98.67"
+        },
+        {
+          "label": "약학과 · 모두 5등급(최저)",
+          "grades": [
+            {
+              "id": "math",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 5,
+              "achievement": "E",
+              "is_joint": false
+            },
+            {
+              "id": "sci",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 5,
+              "achievement": "E",
+              "is_joint": false
+            }
+          ],
+          "attendance": "none",
+          "department": "약학과",
+          "expected_total": 84,
+          "expected_max": 100,
+          "working": "5등급 84 × 4 + 84 × 3 = 588 ÷ 7 = 84"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "program": "저소득층",
+      "decision": "publish",
+      "reason": "원문 p.18 'Ⅵ 학교생활기록부 반영 방법'(PDF 화면)과 대조. 맞은 것: 전 전형 학년별 반영비율 1~3학년 100(가중 없음)·교과 100·수시 5학기(3학년 1학기까지), '가. 2028년 국내 고교 졸업예정자' 5등급 배점 100/96/92/88/84, 공통 '석차등급 기재 과목에 한하여 반영'·'사회 교과에는 한국사, 역사, 도덕 포함'. 약학과 행(모집단위 약학과·전형 '전체')은 '국어, 수학, 영어, 사회, 과학 교과 전과목'과 산식 '∑[(과목별 등급점수)×(과목별 이수단위)]÷∑(과목별 이수단위)'가 명시돼 엔진 기본 모델(전과목·학점 가중 평균)과 같아 공개. 수정: (1) 초안은 약학과 외 모집단위용 12과목/10과목 선택을 넣었는데, 그 행에는 이수단위 가중 산식이 없고(산식은 약학과 칸 안에만 있음) '각 3과목씩'의 선택 기준(상위 여부)과 '사회 또는 과학'을 한 교과로 고르는지 두 교과를 합쳐 고르는지가 원문에 없어 계산 불가 → tracks 약학과 하나만 두고 require_department로 약학과 외 학과는 계산하지 않음. (2) 만점: 원문은 학생부 교과 100%만 있고 전형 총점 점수가 없어, 산식 결과 그대로인 100점 척도 교과 성적(grade_max 100, 기본점수 0)으로 계산. (3) 소수점 처리 규정 없음 → display_only(화면 2자리 반올림). (4) 공동교육과정 언급 없음 → block_joint. 해석 전제: '교과 구분별 성적 산출 방법'의 산식을 반영 과목 전체의 단일 학점 가중평균으로 읽음(교과별 평균을 다시 합치는 방법·비율은 원문에 없음). 사회·과학 융합선택 등 석차등급 없는 과목은 제외.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "경성대학교",
+        "program": "저소득층",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "한국사",
+          "과학"
+        ],
+        "selection": {
+          "mode": "all"
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 100,
+          "2": 96,
+          "3": 92,
+          "4": 88,
+          "5": 84
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "base_score": 0,
+        "grade_max_score": 100,
+        "max_score": 100,
+        "rounding": {
+          "digits": 2,
+          "mode": "round"
+        },
+        "advanced": {
+          "tracks": [
+            {
+              "name": "약학과",
+              "units": [
+                "약학"
+              ]
+            }
+          ]
+        }
+      },
+      "publication": {
+        "pages": [
+          3,
+          4,
+          6,
+          15,
+          18
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [
+          "약학과 모집단위만 계산해요: 국어·수학·영어·사회(한국사 포함)·과학 교과의 석차등급 과목 전부를 이수학점 가중평균해요(3학년 1학기까지, 학년별 가중 없음).",
+          "등급 점수는 1~5등급 100·96·92·88·84이고, 원문 산식 결과인 100점 척도 교과 성적이에요(전형 총점 환산은 원문에 없어요).",
+          "약학과 외 모집단위의 12과목(지역인재 10과목) 선택 방식은 원문만으로 정할 수 없어 계산하지 않아요.",
+          "소수점 처리 규정은 미확인이라 화면 소수점(둘째 자리 반올림)은 표시용이에요."
+        ],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": true,
+        "excluded_departments": []
+      },
+      "cases": [
+        {
+          "label": "약학과 · 1등급 한 과목",
+          "grades": [
+            {
+              "id": "math",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            }
+          ],
+          "attendance": "none",
+          "department": "약학과",
+          "expected_total": 100,
+          "expected_max": 100,
+          "working": "1등급 100 × 4학점 ÷ 4학점 = 100"
+        },
+        {
+          "label": "약학과 · 등급 섞임 · 한국사 포함 · 석차등급 없는 과학 융합선택과 체육 제외",
+          "grades": [
+            {
+              "id": "math",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 2,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "kor",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 3,
+              "achievement": "C",
+              "is_joint": false
+            },
+            {
+              "id": "his",
+              "subject_group": "한국사",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "eng",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 5,
+              "achievement": "E",
+              "is_joint": false
+            },
+            {
+              "id": "sci",
+              "subject_group": "과학",
+              "type": "융합선택",
+              "semester": "2-1",
+              "credits": 2,
+              "rank_grade": null,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "pe",
+              "subject_group": "체육",
+              "type": "체육예술",
+              "semester": "2-2",
+              "credits": 2,
+              "rank_grade": null,
+              "achievement": "A",
+              "is_joint": false
+            }
+          ],
+          "attendance": "none",
+          "department": "약학과",
+          "expected_total": 93.14,
+          "expected_max": 100,
+          "working": "반영: 수학 2등급 96×4=384, 국어 3등급 92×4=368, 한국사(사회 교과) 1등급 100×3=300, 영어 5등급 84×3=252 → 1304 ÷ 14학점 = 93.142857… → 표시 둘째 자리 반올림 93.14. 과학 융합선택(석차등급 없음)·체육(반영 교과 아님) 제외"
+        },
+        {
+          "label": "약학과 · 진로선택도 석차등급이면 반영 · 반올림 경계",
+          "grades": [
+            {
+              "id": "kor",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 1,
+              "rank_grade": 2,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "calc",
+              "subject_group": "수학",
+              "type": "진로선택",
+              "semester": "3-1",
+              "credits": 2,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            }
+          ],
+          "attendance": "none",
+          "department": "약학과",
+          "expected_total": 98.67,
+          "expected_max": 100,
+          "working": "국어 2등급 96×1 = 96, 수학 진로선택 1등급 100×2 = 200 → 296 ÷ 3 = 98.6666… → 98.67"
+        },
+        {
+          "label": "약학과 · 모두 5등급(최저)",
+          "grades": [
+            {
+              "id": "math",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 5,
+              "achievement": "E",
+              "is_joint": false
+            },
+            {
+              "id": "sci",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 5,
+              "achievement": "E",
+              "is_joint": false
+            }
+          ],
+          "attendance": "none",
+          "department": "약학과",
+          "expected_total": 84,
+          "expected_max": 100,
+          "working": "5등급 84 × 4 + 84 × 3 = 588 ÷ 7 = 84"
+        }
+      ]
+    }
+  ]
+}

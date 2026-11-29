@@ -1,0 +1,600 @@
+{
+  "entry": "plan-0000157",
+  "university": "우석대학교(전주)",
+  "note": "admission-plans.json의 plan-0000157은 university '우석대학교', campus '본교'. 수집 입결 이름은 '우석대학교(전주)'·'우석대학교(진천)'이고 본교는 전주캠퍼스라 '우석대학교(전주)'로 씀.",
+  "source_file": "work/_data/admission-plans/scoring-rules-work/files/plan-0000157/document-0000157.pdf",
+  "programs": [
+    {
+      "index": 0,
+      "program": "교과면접",
+      "decision": "reject",
+      "reason": "원문 p.4·7·8·9(PDF 화면 직접 확인)과 대조. 확인된 것: 수시 반영 1-1~3-1(3학년 2학기 X), 국어·수학·영어·사회(역사/도덕 포함)·과학, 약학·한약학·한의예과 외 상위 15과목(이 세 학과는 전과목), 석차등급 없는 과목 미반영, 5등급제 석차등급 80%+성취도 20%(1~5/A~E = 100·90·80·70·60, 예: 1등급·B = 80+18 = 98), 교과 360점(90%) + 출결 40점(10%). reject 이유(점수를 바꾸는 값이 원문에 없음): (1) 과목별 100점 척도 점수를 교과 360점으로 바꾸는 식(평균×3.6인지, 기본점수가 있는지)이 없음. (2) 산출지표에 '학점(이수단위)'만 적혀 있고 이수단위 가중평균인지, 상위 15과목을 무엇(과목점수·이수단위 동점 처리)으로 고르는지 산식이 없음. (3) 출결 40점의 결석일수별 감점표·지각 환산이 없음(scope를 교과만으로 줄여도 (1)(2)가 남음). 공동교육과정 언급 없음·소수점 처리 규정 없음(z점수 절사는 2027 이전 졸업자용)은 공개를 막는 사유는 아님. 초안 joint_curriculum_policy 'include'는 원문 근거 없음, 약학·한약학·한의예과 전과목 반영과 가산점(학점 합 90·기하/미적분·과학 22학점 각 5점)도 초안 rule에 빠져 있음. 이 전형은 1단계(교과 360 + 출결 40) 후 2단계 1단계 70% + 면접 30%라 1단계 성적만 계산 대상이지만 같은 이유로 계산할 수 없음.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "우석대학교",
+        "program": "교과면접",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "한국사",
+          "과학"
+        ],
+        "selection": {
+          "mode": "top_n_total",
+          "n": 15
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 100,
+          "2": 90,
+          "3": 80,
+          "4": 70,
+          "5": 60
+        },
+        "achievement_points": {
+          "A": 100,
+          "B": 90,
+          "C": 80,
+          "D": 70,
+          "E": 60
+        },
+        "achievement_blend": {
+          "mode": "weighted",
+          "rank_ratio": 0.8
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "exclude",
+        "grade_max_score": 360,
+        "max_score": 400
+      },
+      "publication": {
+        "pages": [
+          4,
+          7,
+          8,
+          9
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": false,
+        "excluded_departments": [
+          "약학과",
+          "한약학과",
+          "한의예과"
+        ]
+      },
+      "rule_note": "rule은 초안 값 참고용(base_score·attendance_rule·rounding 미확정이라 validateScoringRule 대상 아님). 공개하지 않음.",
+      "cases": []
+    },
+    {
+      "index": 1,
+      "program": "교과 (수시)",
+      "decision": "reject",
+      "reason": "원문 p.4·7·8·9(PDF 화면 직접 확인)과 대조. 확인된 것: 수시 반영 1-1~3-1(3학년 2학기 X), 국어·수학·영어·사회(역사/도덕 포함)·과학, 약학·한약학·한의예과 외 상위 15과목(이 세 학과는 전과목), 석차등급 없는 과목 미반영, 5등급제 석차등급 80%+성취도 20%(1~5/A~E = 100·90·80·70·60, 예: 1등급·B = 80+18 = 98), 교과 360점(90%) + 출결 40점(10%). reject 이유(점수를 바꾸는 값이 원문에 없음): (1) 과목별 100점 척도 점수를 교과 360점으로 바꾸는 식(평균×3.6인지, 기본점수가 있는지)이 없음. (2) 산출지표에 '학점(이수단위)'만 적혀 있고 이수단위 가중평균인지, 상위 15과목을 무엇(과목점수·이수단위 동점 처리)으로 고르는지 산식이 없음. (3) 출결 40점의 결석일수별 감점표·지각 환산이 없음(scope를 교과만으로 줄여도 (1)(2)가 남음). 공동교육과정 언급 없음·소수점 처리 규정 없음(z점수 절사는 2027 이전 졸업자용)은 공개를 막는 사유는 아님. 초안 joint_curriculum_policy 'include'는 원문 근거 없음, 약학·한약학·한의예과 전과목 반영과 가산점(학점 합 90·기하/미적분·과학 22학점 각 5점)도 초안 rule에 빠져 있음.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "우석대학교",
+        "program": "교과 (수시)",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "한국사",
+          "과학"
+        ],
+        "selection": {
+          "mode": "top_n_total",
+          "n": 15
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 100,
+          "2": 90,
+          "3": 80,
+          "4": 70,
+          "5": 60
+        },
+        "achievement_points": {
+          "A": 100,
+          "B": 90,
+          "C": 80,
+          "D": 70,
+          "E": 60
+        },
+        "achievement_blend": {
+          "mode": "weighted",
+          "rank_ratio": 0.8
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "exclude",
+        "grade_max_score": 360,
+        "max_score": 400
+      },
+      "publication": {
+        "pages": [
+          4,
+          7,
+          8,
+          9
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": false,
+        "excluded_departments": [
+          "약학과",
+          "한약학과",
+          "한의예과"
+        ]
+      },
+      "rule_note": "rule은 초안 값 참고용(base_score·attendance_rule·rounding 미확정이라 validateScoringRule 대상 아님). 공개하지 않음.",
+      "cases": []
+    },
+    {
+      "index": 2,
+      "program": "지역인재1",
+      "decision": "reject",
+      "reason": "원문 p.4·7·8·9(PDF 화면 직접 확인)과 대조. 확인된 것: 수시 반영 1-1~3-1(3학년 2학기 X), 국어·수학·영어·사회(역사/도덕 포함)·과학, 약학·한약학·한의예과 외 상위 15과목(이 세 학과는 전과목), 석차등급 없는 과목 미반영, 5등급제 석차등급 80%+성취도 20%(1~5/A~E = 100·90·80·70·60, 예: 1등급·B = 80+18 = 98), 교과 360점(90%) + 출결 40점(10%). reject 이유(점수를 바꾸는 값이 원문에 없음): (1) 과목별 100점 척도 점수를 교과 360점으로 바꾸는 식(평균×3.6인지, 기본점수가 있는지)이 없음. (2) 산출지표에 '학점(이수단위)'만 적혀 있고 이수단위 가중평균인지, 상위 15과목을 무엇(과목점수·이수단위 동점 처리)으로 고르는지 산식이 없음. (3) 출결 40점의 결석일수별 감점표·지각 환산이 없음(scope를 교과만으로 줄여도 (1)(2)가 남음). 공동교육과정 언급 없음·소수점 처리 규정 없음(z점수 절사는 2027 이전 졸업자용)은 공개를 막는 사유는 아님. 초안 joint_curriculum_policy 'include'는 원문 근거 없음, 약학·한약학·한의예과 전과목 반영과 가산점(학점 합 90·기하/미적분·과학 22학점 각 5점)도 초안 rule에 빠져 있음.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "우석대학교",
+        "program": "지역인재1",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "한국사",
+          "과학"
+        ],
+        "selection": {
+          "mode": "top_n_total",
+          "n": 15
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 100,
+          "2": 90,
+          "3": 80,
+          "4": 70,
+          "5": 60
+        },
+        "achievement_points": {
+          "A": 100,
+          "B": 90,
+          "C": 80,
+          "D": 70,
+          "E": 60
+        },
+        "achievement_blend": {
+          "mode": "weighted",
+          "rank_ratio": 0.8
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "exclude",
+        "grade_max_score": 360,
+        "max_score": 400
+      },
+      "publication": {
+        "pages": [
+          4,
+          7,
+          8,
+          9
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": false,
+        "excluded_departments": [
+          "약학과",
+          "한약학과",
+          "한의예과"
+        ]
+      },
+      "rule_note": "rule은 초안 값 참고용(base_score·attendance_rule·rounding 미확정이라 validateScoringRule 대상 아님). 공개하지 않음.",
+      "cases": []
+    },
+    {
+      "index": 3,
+      "program": "지역인재2 (수시 · 학생부교과)",
+      "decision": "reject",
+      "reason": "원문 p.4·7·8·9(PDF 화면 직접 확인)과 대조. 확인된 것: 수시 반영 1-1~3-1(3학년 2학기 X), 국어·수학·영어·사회(역사/도덕 포함)·과학, 약학·한약학·한의예과 외 상위 15과목(이 세 학과는 전과목), 석차등급 없는 과목 미반영, 5등급제 석차등급 80%+성취도 20%(1~5/A~E = 100·90·80·70·60, 예: 1등급·B = 80+18 = 98), 교과 360점(90%) + 출결 40점(10%). reject 이유(점수를 바꾸는 값이 원문에 없음): (1) 과목별 100점 척도 점수를 교과 360점으로 바꾸는 식(평균×3.6인지, 기본점수가 있는지)이 없음. (2) 산출지표에 '학점(이수단위)'만 적혀 있고 이수단위 가중평균인지, 상위 15과목을 무엇(과목점수·이수단위 동점 처리)으로 고르는지 산식이 없음. (3) 출결 40점의 결석일수별 감점표·지각 환산이 없음(scope를 교과만으로 줄여도 (1)(2)가 남음). 공동교육과정 언급 없음·소수점 처리 규정 없음(z점수 절사는 2027 이전 졸업자용)은 공개를 막는 사유는 아님. 초안 joint_curriculum_policy 'include'는 원문 근거 없음, 약학·한약학·한의예과 전과목 반영과 가산점(학점 합 90·기하/미적분·과학 22학점 각 5점)도 초안 rule에 빠져 있음.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "우석대학교",
+        "program": "지역인재2 (수시 · 학생부교과)",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "한국사",
+          "과학"
+        ],
+        "selection": {
+          "mode": "top_n_total",
+          "n": 15
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 100,
+          "2": 90,
+          "3": 80,
+          "4": 70,
+          "5": 60
+        },
+        "achievement_points": {
+          "A": 100,
+          "B": 90,
+          "C": 80,
+          "D": 70,
+          "E": 60
+        },
+        "achievement_blend": {
+          "mode": "weighted",
+          "rank_ratio": 0.8
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "exclude",
+        "grade_max_score": 360,
+        "max_score": 400
+      },
+      "publication": {
+        "pages": [
+          4,
+          7,
+          8,
+          9
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": false,
+        "excluded_departments": [
+          "약학과",
+          "한약학과",
+          "한의예과"
+        ]
+      },
+      "rule_note": "rule은 초안 값 참고용(base_score·attendance_rule·rounding 미확정이라 validateScoringRule 대상 아님). 공개하지 않음.",
+      "cases": []
+    },
+    {
+      "index": 4,
+      "program": "지역인재(기회균형) (수시 · 학생부교과)",
+      "decision": "reject",
+      "reason": "원문 p.4·7·8·9(PDF 화면 직접 확인)과 대조. 확인된 것: 수시 반영 1-1~3-1(3학년 2학기 X), 국어·수학·영어·사회(역사/도덕 포함)·과학, 약학·한약학·한의예과 외 상위 15과목(이 세 학과는 전과목), 석차등급 없는 과목 미반영, 5등급제 석차등급 80%+성취도 20%(1~5/A~E = 100·90·80·70·60, 예: 1등급·B = 80+18 = 98), 교과 360점(90%) + 출결 40점(10%). reject 이유(점수를 바꾸는 값이 원문에 없음): (1) 과목별 100점 척도 점수를 교과 360점으로 바꾸는 식(평균×3.6인지, 기본점수가 있는지)이 없음. (2) 산출지표에 '학점(이수단위)'만 적혀 있고 이수단위 가중평균인지, 상위 15과목을 무엇(과목점수·이수단위 동점 처리)으로 고르는지 산식이 없음. (3) 출결 40점의 결석일수별 감점표·지각 환산이 없음(scope를 교과만으로 줄여도 (1)(2)가 남음). 공동교육과정 언급 없음·소수점 처리 규정 없음(z점수 절사는 2027 이전 졸업자용)은 공개를 막는 사유는 아님. 초안 joint_curriculum_policy 'include'는 원문 근거 없음, 약학·한약학·한의예과 전과목 반영과 가산점(학점 합 90·기하/미적분·과학 22학점 각 5점)도 초안 rule에 빠져 있음.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "우석대학교",
+        "program": "지역인재(기회균형) (수시 · 학생부교과)",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "한국사",
+          "과학"
+        ],
+        "selection": {
+          "mode": "top_n_total",
+          "n": 15
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 100,
+          "2": 90,
+          "3": 80,
+          "4": 70,
+          "5": 60
+        },
+        "achievement_points": {
+          "A": 100,
+          "B": 90,
+          "C": 80,
+          "D": 70,
+          "E": 60
+        },
+        "achievement_blend": {
+          "mode": "weighted",
+          "rank_ratio": 0.8
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "exclude",
+        "grade_max_score": 360,
+        "max_score": 400
+      },
+      "publication": {
+        "pages": [
+          4,
+          7,
+          8,
+          9
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": false,
+        "excluded_departments": [
+          "약학과",
+          "한약학과",
+          "한의예과"
+        ]
+      },
+      "rule_note": "rule은 초안 값 참고용(base_score·attendance_rule·rounding 미확정이라 validateScoringRule 대상 아님). 공개하지 않음.",
+      "cases": []
+    },
+    {
+      "index": 5,
+      "program": "기회균형 (수시 · 학생부교과)",
+      "decision": "reject",
+      "reason": "원문 p.4·7·8·9(PDF 화면 직접 확인)과 대조. 확인된 것: 수시 반영 1-1~3-1(3학년 2학기 X), 국어·수학·영어·사회(역사/도덕 포함)·과학, 약학·한약학·한의예과 외 상위 15과목(이 세 학과는 전과목), 석차등급 없는 과목 미반영, 5등급제 석차등급 80%+성취도 20%(1~5/A~E = 100·90·80·70·60, 예: 1등급·B = 80+18 = 98), 교과 360점(90%) + 출결 40점(10%). reject 이유(점수를 바꾸는 값이 원문에 없음): (1) 과목별 100점 척도 점수를 교과 360점으로 바꾸는 식(평균×3.6인지, 기본점수가 있는지)이 없음. (2) 산출지표에 '학점(이수단위)'만 적혀 있고 이수단위 가중평균인지, 상위 15과목을 무엇(과목점수·이수단위 동점 처리)으로 고르는지 산식이 없음. (3) 출결 40점의 결석일수별 감점표·지각 환산이 없음(scope를 교과만으로 줄여도 (1)(2)가 남음). 공동교육과정 언급 없음·소수점 처리 규정 없음(z점수 절사는 2027 이전 졸업자용)은 공개를 막는 사유는 아님. 초안 joint_curriculum_policy 'include'는 원문 근거 없음, 약학·한약학·한의예과 전과목 반영과 가산점(학점 합 90·기하/미적분·과학 22학점 각 5점)도 초안 rule에 빠져 있음.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "우석대학교",
+        "program": "기회균형 (수시 · 학생부교과)",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "한국사",
+          "과학"
+        ],
+        "selection": {
+          "mode": "top_n_total",
+          "n": 15
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 100,
+          "2": 90,
+          "3": 80,
+          "4": 70,
+          "5": 60
+        },
+        "achievement_points": {
+          "A": 100,
+          "B": 90,
+          "C": 80,
+          "D": 70,
+          "E": 60
+        },
+        "achievement_blend": {
+          "mode": "weighted",
+          "rank_ratio": 0.8
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "exclude",
+        "grade_max_score": 360,
+        "max_score": 400
+      },
+      "publication": {
+        "pages": [
+          4,
+          7,
+          8,
+          9
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": false,
+        "excluded_departments": [
+          "약학과",
+          "한약학과",
+          "한의예과"
+        ]
+      },
+      "rule_note": "rule은 초안 값 참고용(base_score·attendance_rule·rounding 미확정이라 validateScoringRule 대상 아님). 공개하지 않음.",
+      "cases": []
+    },
+    {
+      "index": 6,
+      "program": "농어촌학생 (수시 · 학생부교과)",
+      "decision": "reject",
+      "reason": "원문 p.4·7·8·9(PDF 화면 직접 확인)과 대조. 확인된 것: 수시 반영 1-1~3-1(3학년 2학기 X), 국어·수학·영어·사회(역사/도덕 포함)·과학, 약학·한약학·한의예과 외 상위 15과목(이 세 학과는 전과목), 석차등급 없는 과목 미반영, 5등급제 석차등급 80%+성취도 20%(1~5/A~E = 100·90·80·70·60, 예: 1등급·B = 80+18 = 98), 교과 360점(90%) + 출결 40점(10%). reject 이유(점수를 바꾸는 값이 원문에 없음): (1) 과목별 100점 척도 점수를 교과 360점으로 바꾸는 식(평균×3.6인지, 기본점수가 있는지)이 없음. (2) 산출지표에 '학점(이수단위)'만 적혀 있고 이수단위 가중평균인지, 상위 15과목을 무엇(과목점수·이수단위 동점 처리)으로 고르는지 산식이 없음. (3) 출결 40점의 결석일수별 감점표·지각 환산이 없음(scope를 교과만으로 줄여도 (1)(2)가 남음). 공동교육과정 언급 없음·소수점 처리 규정 없음(z점수 절사는 2027 이전 졸업자용)은 공개를 막는 사유는 아님. 초안 joint_curriculum_policy 'include'는 원문 근거 없음, 약학·한약학·한의예과 전과목 반영과 가산점(학점 합 90·기하/미적분·과학 22학점 각 5점)도 초안 rule에 빠져 있음.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "우석대학교",
+        "program": "농어촌학생 (수시 · 학생부교과)",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "한국사",
+          "과학"
+        ],
+        "selection": {
+          "mode": "top_n_total",
+          "n": 15
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 100,
+          "2": 90,
+          "3": 80,
+          "4": 70,
+          "5": 60
+        },
+        "achievement_points": {
+          "A": 100,
+          "B": 90,
+          "C": 80,
+          "D": 70,
+          "E": 60
+        },
+        "achievement_blend": {
+          "mode": "weighted",
+          "rank_ratio": 0.8
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "exclude",
+        "grade_max_score": 360,
+        "max_score": 400
+      },
+      "publication": {
+        "pages": [
+          4,
+          7,
+          8,
+          9
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": false,
+        "excluded_departments": [
+          "약학과",
+          "한약학과",
+          "한의예과"
+        ]
+      },
+      "rule_note": "rule은 초안 값 참고용(base_score·attendance_rule·rounding 미확정이라 validateScoringRule 대상 아님). 공개하지 않음.",
+      "cases": []
+    },
+    {
+      "index": 7,
+      "program": "장애인등대상자 (수시 · 학생부교과)",
+      "decision": "reject",
+      "reason": "원문 p.4·7·8·9(PDF 화면 직접 확인)과 대조. 확인된 것: 수시 반영 1-1~3-1(3학년 2학기 X), 국어·수학·영어·사회(역사/도덕 포함)·과학, 약학·한약학·한의예과 외 상위 15과목(이 세 학과는 전과목), 석차등급 없는 과목 미반영, 5등급제 석차등급 80%+성취도 20%(1~5/A~E = 100·90·80·70·60, 예: 1등급·B = 80+18 = 98), 교과 360점(90%) + 출결 40점(10%). reject 이유(점수를 바꾸는 값이 원문에 없음): (1) 과목별 100점 척도 점수를 교과 360점으로 바꾸는 식(평균×3.6인지, 기본점수가 있는지)이 없음. (2) 산출지표에 '학점(이수단위)'만 적혀 있고 이수단위 가중평균인지, 상위 15과목을 무엇(과목점수·이수단위 동점 처리)으로 고르는지 산식이 없음. (3) 출결 40점의 결석일수별 감점표·지각 환산이 없음(scope를 교과만으로 줄여도 (1)(2)가 남음). 공동교육과정 언급 없음·소수점 처리 규정 없음(z점수 절사는 2027 이전 졸업자용)은 공개를 막는 사유는 아님. 초안 joint_curriculum_policy 'include'는 원문 근거 없음, 약학·한약학·한의예과 전과목 반영과 가산점(학점 합 90·기하/미적분·과학 22학점 각 5점)도 초안 rule에 빠져 있음.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "우석대학교",
+        "program": "장애인등대상자 (수시 · 학생부교과)",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "한국사",
+          "과학"
+        ],
+        "selection": {
+          "mode": "top_n_total",
+          "n": 15
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 100,
+          "2": 90,
+          "3": 80,
+          "4": 70,
+          "5": 60
+        },
+        "achievement_points": {
+          "A": 100,
+          "B": 90,
+          "C": 80,
+          "D": 70,
+          "E": 60
+        },
+        "achievement_blend": {
+          "mode": "weighted",
+          "rank_ratio": 0.8
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "exclude",
+        "grade_max_score": 360,
+        "max_score": 400
+      },
+      "publication": {
+        "pages": [
+          4,
+          7,
+          8,
+          9
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": false,
+        "excluded_departments": [
+          "약학과",
+          "한약학과",
+          "한의예과"
+        ]
+      },
+      "rule_note": "rule은 초안 값 참고용(base_score·attendance_rule·rounding 미확정이라 validateScoringRule 대상 아님). 공개하지 않음.",
+      "cases": []
+    }
+  ]
+}

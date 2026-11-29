@@ -1,0 +1,48 @@
+{
+  "entry": "plan-0000070",
+  "university": "고려대학교(세종)",
+  "source_file": "work/_data/admission-plans/scoring-rules-work/files/plan-0000070/document-0000070.pdf",
+  "programs": [
+    {
+      "index": 0,
+      "program": "일반 (수시 · 학생부교과)",
+      "decision": "reject",
+      "reason": "원문 p.11·p.22 확인: 학생부(교과) 100%, 1-1~3-1 전 과목(학년 가중 없음), 인문·체능계·자유전공(글로벌비즈니스·공공정책·문화스포츠)은 국·수·영·사, 자연계·자유전공(과학기술)은 국·수·영·과, 석차등급 산출 과목만 반영(사회·과학 융합선택 미반영), Σ(석차등급 환산점수×이수단위)/Σ이수단위, 5등급 점수 1,000/900/700/400/0. 여기까지는 엔진(tracks + credit_weighted)으로 표현돼요. 그러나 p.22 '4. 진로선택과목 성취도 가산점': 인문·체능은 진로선택 국어·사회, 자연은 진로선택 수학·과학 과목에 성취도 A면 '석차등급 환산점수의 3%', B면 1% 가산(C·D·E 없음). 과목별 석차등급 점수에 비율로 붙는 가산이라 엔진의 어떤 필드(achievement_bonus는 성취도 점수 평균 가산, subject_weights는 가중만 바꿈)로도 같은 값이 안 나와요. 또 가산을 과목 점수에 더한 뒤 이수단위 가중 평균에 넣는지, 평균 뒤 따로 더하는지, 1,000점 상한이 있는지 원문에 없어 손계산도 확정할 수 없어요. 진로선택 A·B 과목이 있는 대부분의 학생 점수가 달라지므로 reject. 참고: 출결 미반영, 공동교육과정·소수점 처리 규정 언급 없음, 학교폭력 감점(200~20점)은 기준 미공지.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "고려대학교(세종)",
+        "program": "일반 (수시 · 학생부교과)",
+        "semesters": ["1-1", "1-2", "2-1", "2-2", "3-1"],
+        "subject_groups": ["국어", "수학", "영어", "사회", "과학"],
+        "selection": { "mode": "all" },
+        "credit_weighted": true,
+        "rank_grade_points": { "1": 1000, "2": 900, "3": 700, "4": 400, "5": 0 },
+        "achievement_blend": { "mode": "none" },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 1000,
+        "base_score": 0,
+        "max_score": 1000,
+        "rounding": { "digits": 2, "mode": "round" },
+        "advanced": {
+          "tracks": [
+            { "name": "자연계", "units": ["과학기술", "응용수리", "반도체", "신소재", "컴퓨터", "전자", "생명정보", "식품생명", "기계", "환경시스템", "모빌리티", "인공지능", "디지털헬스", "약학", "신약", "빅데이터", "스마트도시"], "subject_groups": ["국어", "수학", "영어", "과학"] },
+            { "name": "인문·체능계", "units": ["*"], "subject_groups": ["국어", "수학", "영어", "사회"] }
+          ]
+        }
+      },
+      "rule_note": "참고용 초안(공개 아님): 진로선택 성취도 가산(석차등급 환산점수의 3%/1%)을 표현할 엔진 필드와 가산 적용 위치(평균 전/후, 상한)가 확인되면 이 rule에 더해 재검토. 자연계 units는 p.23~24 모집단위표 기준 핵심어.",
+      "publication": {
+        "pages": [11, 22],
+        "scope": "grade_component",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": true,
+        "excluded_departments": []
+      },
+      "cases": []
+    }
+  ]
+}

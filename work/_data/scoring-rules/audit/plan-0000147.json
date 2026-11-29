@@ -1,0 +1,348 @@
+{
+  "entry": "plan-0000147",
+  "university": "안양대학교(안양)",
+  "source_file": "work/_data/admission-plans/scoring-rules-work/files/plan-0000147/document-0000147.pdf",
+  "programs": [
+    {
+      "index": 0,
+      "program": "교과일반전형",
+      "decision": "publish",
+      "reason": "원문 p.3·7·12·13 대조. 맞은 것: 1-1~3-1, 학년·교과 가중 없음(p.12 ①), 이수단위 가중(②, 반영점수=Σ(환산점수×이수단위)/Σ이수단위, p.13), [표3] 2028 졸업예정자 5등급 1~5=100/95/92/84/60, 계열 구분 없음(p.3). 채운 값: p.7 전형요소별 반영비율 학생부교과 100·전형총점 100이고 산출식이 100점 환산점수의 가중평균이라 grade_max_score·max_score 100, 기본점수 0, 출결사항 칸이 비어 있고 출결 반영 대상은 체육특기자·경기실적우수자뿐(p.14)이라 출결 없음. 소수점 처리 규정 없음 → display_only(6자리). 공동교육과정 언급 없음 → block_joint. 수정: university를 수집 자료 캠퍼스 이름 '안양대학교(안양)'로(이 문서에 강화캠퍼스 해양바이오·스마트시티공학과도 있으나 제2캠퍼스 항목이 따로 있음). 해석 주의: '상위 12과목'의 동점 시 선택 기준이 원문에 없어 엔진은 학점이 큰 과목을 먼저 고름. 이 전형: 국어·수학·영어·사회·과학 교과 중 석차등급이 있는 상위 12과목(p.12), '사회에 한국사는 포함함'(⑦) → subject_groups에 한국사 포함, 석차등급 없는 과목 제외.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "안양대학교(안양)",
+        "program": "교과일반전형",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "한국사",
+          "과학"
+        ],
+        "selection": {
+          "mode": "top_n_total",
+          "n": 12
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 100,
+          "2": 95,
+          "3": 92,
+          "4": 84,
+          "5": 60
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 100,
+        "base_score": 0,
+        "max_score": 100,
+        "rounding": {
+          "digits": 6,
+          "mode": "round"
+        }
+      },
+      "publication": {
+        "pages": [
+          3,
+          7,
+          12,
+          13
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [
+          "국어·수학·영어·사회(한국사 포함)·과학 교과에서 석차등급이 있는 상위 12과목을 반영해요.",
+          "과목별 환산점수(1~5등급 100·95·92·84·60)를 이수단위로 가중평균한 100점 만점이에요.",
+          "출결은 반영하지 않아요. 소수점 처리 규정은 미확인이에요."
+        ],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": false,
+        "excluded_departments": []
+      },
+      "cases": [
+        {
+          "label": "1등급 한 과목",
+          "grades": [
+            {
+              "id": "kor",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            }
+          ],
+          "attendance": "none",
+          "expected_total": 100,
+          "expected_max": 100,
+          "working": "[표3] 2028 졸업예정자 1등급=100. (100×4)/4 = 100"
+        },
+        {
+          "label": "등급 섞임 · 이수단위 가중",
+          "grades": [
+            {
+              "id": "kor",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "math",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-2",
+              "credits": 2,
+              "rank_grade": 3,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "eng",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 5,
+              "achievement": "A",
+              "is_joint": false
+            }
+          ],
+          "attendance": "none",
+          "expected_total": 84.888889,
+          "expected_max": 100,
+          "working": "1등급 100·3등급 92·5등급 60. Σ(환산점수×이수단위)/Σ이수단위 = (100×4 + 92×2 + 60×3)/(4+2+3) = 764/9 = 84.8888… (소수점 처리 규정 없음, 표시용 6자리)"
+        },
+        {
+          "label": "상위 12과목 경계 · 석차등급 없는 진로선택 제외",
+          "grades": [
+            {
+              "id": "t0",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "t1",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-2",
+              "credits": 3,
+              "rank_grade": 2,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "t2",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "t3",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 2,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "t4",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "t5",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "t6",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-2",
+              "credits": 3,
+              "rank_grade": 2,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "t7",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "t8",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 2,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "t9",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "t10",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "t11",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-2",
+              "credits": 3,
+              "rank_grade": 2,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "low",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 4,
+              "rank_grade": 5,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "career",
+              "subject_group": "과학",
+              "type": "진로선택",
+              "semester": "3-1",
+              "credits": 2,
+              "rank_grade": null,
+              "achievement": "A",
+              "is_joint": false
+            }
+          ],
+          "attendance": "none",
+          "expected_total": 95,
+          "expected_max": 100,
+          "working": "2등급(95) 3학점 12과목 + 5등급(60) 4학점 1과목 + 성취도만 있는 진로선택 1과목. 석차등급 있는 과목 중 상위 12과목 = 2등급 12과목 → (95×36)/36 = 95. 5등급 과목은 13번째라 빠지고 진로선택은 석차등급이 없어 빠짐"
+        },
+        {
+          "label": "한국사는 사회로 포함 · 정보는 반영 교과 아님",
+          "grades": [
+            {
+              "id": "hist",
+              "subject_group": "한국사",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 3,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "sci",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 1,
+              "rank_grade": 4,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "info",
+              "subject_group": "정보",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 2,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            }
+          ],
+          "attendance": "none",
+          "expected_total": 90,
+          "expected_max": 100,
+          "working": "반영 교과 국·수·영·사(한국사 포함)·과. 정보는 빠짐. (92×3 + 84×1)/(3+1) = 360/4 = 90"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "program": "농어촌학생전형",
+      "decision": "reject",
+      "reason": "정원 외 반영 과목 수가 원문 안에서 서로 달라 확정할 수 없어요. p.3 주요 변경사항(2028 칸)은 '전 교과 중 [석차등급]이 있는 상위 12과목'(2027 '전 과목'에서 변경)이라고 하지만, p.12 6.전형요소별 반영방법 표의 학생부교과(정원 외) 반영교과는 '[석차등급]이 있는 전 교과'로 '상위 12과목' 제한이 없어요(같은 표의 교과일반전형 칸은 '상위 12과목'을 명시). 상위 12과목과 전 과목 반영은 점수가 달라지므로 추측하지 않고 reject. 나머지(1-1~3-1, 이수단위 가중, [표3] 5등급 100/95/92/84/60, 출결 없음)는 원문과 맞음."
+    },
+    {
+      "index": 3,
+      "program": "기회균형전형",
+      "decision": "reject",
+      "reason": "정원 외 반영 과목 수가 원문 안에서 서로 달라 확정할 수 없어요. p.3 주요 변경사항(2028 칸)은 '전 교과 중 [석차등급]이 있는 상위 12과목'(2027 '전 과목'에서 변경)이라고 하지만, p.12 6.전형요소별 반영방법 표의 학생부교과(정원 외) 반영교과는 '[석차등급]이 있는 전 교과'로 '상위 12과목' 제한이 없어요(같은 표의 교과일반전형 칸은 '상위 12과목'을 명시). 상위 12과목과 전 과목 반영은 점수가 달라지므로 추측하지 않고 reject. 나머지(1-1~3-1, 이수단위 가중, [표3] 5등급 100/95/92/84/60, 출결 없음)는 원문과 맞음."
+    },
+    {
+      "index": 4,
+      "program": "특성화고교졸업자전형",
+      "decision": "reject",
+      "reason": "반영 방법은 정원 외 공통('전 교과 중 [석차등급]이 있는 상위 12과목', [표3])이지만, 지원자격이 기준학과 또는 전문교과 24단위 이상 이수한 특성화고 졸업(예정)자(p.10)라 석차등급이 있는 전문교과 과목이 상위 12과목에 들어가요. 앱 교과 목록·엔진은 전문교과를 담을 수 없어 보통교과만 계산하면 실제와 다른 점수가 나와요(plan-0002959·plan-0000007 특성화고 reject와 같은 판단)."
+    },
+    {
+      "index": 5,
+      "program": "특성화고교등을졸업한재직자전형",
+      "decision": "reject",
+      "reason": "지원자격이 특성화고 등을 '졸업한 자'로 산업체 근무경력 3년 이상 재직자(p.10)라 2028학년도 5등급제 졸업예정자는 지원할 수 없어요. 지원자는 모두 2028학년도 이전 졸업자라 [표3]의 9등급 환산표(100/98/96/94/90/86/84/80/60) 대상이고, 전문교과도 반영 범위에 들어가 엔진으로 정확히 계산할 수 없어요."
+    }
+  ]
+}

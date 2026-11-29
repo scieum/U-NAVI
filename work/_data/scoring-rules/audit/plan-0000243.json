@@ -13,35 +13,84 @@
         "admission_year": 2028,
         "university": "송원대학교",
         "program": "면접",
-        "semesters": ["1-1", "1-2", "2-1", "2-2", "3-1"],
-        "subject_groups": ["국어", "영어"],
-        "selection": { "mode": "top_n_per_group", "n": 2 },
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "영어"
+        ],
+        "selection": {
+          "mode": "top_n_per_group",
+          "n": 2
+        },
         "credit_weighted": false,
-        "rank_grade_points": { "1": 700, "2": 690, "3": 680, "4": 670, "5": 660 },
-        "achievement_blend": { "mode": "none" },
+        "rank_grade_points": {
+          "1": 700,
+          "2": 690,
+          "3": 680,
+          "4": 670,
+          "5": 660
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
         "no_rank_subject_policy": "exclude",
         "joint_curriculum_policy": "include",
         "grade_max_score": 700,
         "base_score": 0,
         "max_score": 700,
-        "rounding": { "digits": 0, "mode": "round" },
+        "rounding": {
+          "digits": 0,
+          "mode": "round"
+        },
         "advanced": {
-          "type_rules": [ { "types": ["진로선택"], "use": "exclude" } ],
+          "type_rules": [
+            {
+              "types": [
+                "진로선택"
+              ],
+              "use": "exclude"
+            }
+          ],
           "average_table": {
             "digits": 0,
             "mode": "floor",
             "steps": [
-              { "upto": 1, "score": 700 },
-              { "upto": 2, "score": 690 },
-              { "upto": 3, "score": 680 },
-              { "upto": 4, "score": 670 },
-              { "upto": 5, "score": 660 }
+              {
+                "upto": 1,
+                "score": 700
+              },
+              {
+                "upto": 2,
+                "score": 690
+              },
+              {
+                "upto": 3,
+                "score": 680
+              },
+              {
+                "upto": 4,
+                "score": 670
+              },
+              {
+                "upto": 5,
+                "score": 660
+              }
             ]
           }
         }
       },
       "publication": {
-        "pages": [3, 4, 6],
+        "pages": [
+          3,
+          4,
+          6
+        ],
         "scope": "grade_component",
         "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
         "notes": [
@@ -59,11 +108,56 @@
         {
           "label": "1등급 위주 + 영어 3번째 과목은 빠짐",
           "grades": [
-            { "id": "k1", "subject_group": "국어", "type": "공통", "semester": "1-1", "credits": 4, "rank_grade": 1, "achievement": "A", "is_joint": false },
-            { "id": "k2", "subject_group": "국어", "type": "일반선택", "semester": "2-1", "credits": 4, "rank_grade": 1, "achievement": "A", "is_joint": false },
-            { "id": "e1", "subject_group": "영어", "type": "공통", "semester": "1-1", "credits": 4, "rank_grade": 2, "achievement": "A", "is_joint": false },
-            { "id": "e2", "subject_group": "영어", "type": "일반선택", "semester": "2-2", "credits": 4, "rank_grade": 1, "achievement": "A", "is_joint": false },
-            { "id": "e3", "subject_group": "영어", "type": "일반선택", "semester": "3-1", "credits": 4, "rank_grade": 3, "achievement": "B", "is_joint": false }
+            {
+              "id": "k1",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "k2",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 4,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "e1",
+              "subject_group": "영어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 2,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "e2",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 4,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "e3",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 4,
+              "rank_grade": 3,
+              "achievement": "B",
+              "is_joint": false
+            }
           ],
           "attendance": "none",
           "expected_total": 700,
@@ -73,13 +167,76 @@
         {
           "label": "등급 섞임 · 절사 경계(2.75 → 2) · 수학과 진로선택 제외",
           "grades": [
-            { "id": "k1", "subject_group": "국어", "type": "공통", "semester": "1-1", "credits": 4, "rank_grade": 3, "achievement": "B", "is_joint": false },
-            { "id": "k2", "subject_group": "국어", "type": "일반선택", "semester": "2-1", "credits": 4, "rank_grade": 3, "achievement": "B", "is_joint": false },
-            { "id": "k3", "subject_group": "국어", "type": "일반선택", "semester": "2-2", "credits": 4, "rank_grade": 4, "achievement": "C", "is_joint": false },
-            { "id": "e1", "subject_group": "영어", "type": "공통", "semester": "1-2", "credits": 4, "rank_grade": 2, "achievement": "A", "is_joint": false },
-            { "id": "e2", "subject_group": "영어", "type": "일반선택", "semester": "3-1", "credits": 4, "rank_grade": 3, "achievement": "B", "is_joint": false },
-            { "id": "e3", "subject_group": "영어", "type": "진로선택", "semester": "3-1", "credits": 4, "rank_grade": null, "achievement": "A", "is_joint": false },
-            { "id": "m1", "subject_group": "수학", "type": "공통", "semester": "1-1", "credits": 4, "rank_grade": 1, "achievement": "A", "is_joint": false }
+            {
+              "id": "k1",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 3,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "k2",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 4,
+              "rank_grade": 3,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "k3",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 4,
+              "rank_grade": 4,
+              "achievement": "C",
+              "is_joint": false
+            },
+            {
+              "id": "e1",
+              "subject_group": "영어",
+              "type": "공통",
+              "semester": "1-2",
+              "credits": 4,
+              "rank_grade": 2,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "e2",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 4,
+              "rank_grade": 3,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "e3",
+              "subject_group": "영어",
+              "type": "진로선택",
+              "semester": "3-1",
+              "credits": 4,
+              "rank_grade": null,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "m1",
+              "subject_group": "수학",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            }
           ],
           "attendance": "none",
           "expected_total": 690,
@@ -89,11 +246,56 @@
         {
           "label": "석차등급이 입력된 진로선택도 제외 · 3등급",
           "grades": [
-            { "id": "k1", "subject_group": "국어", "type": "공통", "semester": "1-1", "credits": 4, "rank_grade": 3, "achievement": "B", "is_joint": false },
-            { "id": "k2", "subject_group": "국어", "type": "일반선택", "semester": "1-2", "credits": 4, "rank_grade": 3, "achievement": "B", "is_joint": false },
-            { "id": "k3", "subject_group": "국어", "type": "진로선택", "semester": "2-1", "credits": 4, "rank_grade": 1, "achievement": "A", "is_joint": false },
-            { "id": "e1", "subject_group": "영어", "type": "공통", "semester": "1-1", "credits": 4, "rank_grade": 3, "achievement": "B", "is_joint": false },
-            { "id": "e2", "subject_group": "영어", "type": "일반선택", "semester": "2-1", "credits": 4, "rank_grade": 3, "achievement": "B", "is_joint": false }
+            {
+              "id": "k1",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 3,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "k2",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-2",
+              "credits": 4,
+              "rank_grade": 3,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "k3",
+              "subject_group": "국어",
+              "type": "진로선택",
+              "semester": "2-1",
+              "credits": 4,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "e1",
+              "subject_group": "영어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 3,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "e2",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 4,
+              "rank_grade": 3,
+              "achievement": "B",
+              "is_joint": false
+            }
           ],
           "attendance": "none",
           "expected_total": 680,
@@ -103,9 +305,36 @@
         {
           "label": "하위 등급 · 국어 1과목뿐(과목수로 나눔)",
           "grades": [
-            { "id": "k1", "subject_group": "국어", "type": "공통", "semester": "1-1", "credits": 4, "rank_grade": 4, "achievement": "C", "is_joint": false },
-            { "id": "e1", "subject_group": "영어", "type": "공통", "semester": "1-1", "credits": 4, "rank_grade": 5, "achievement": "E", "is_joint": false },
-            { "id": "e2", "subject_group": "영어", "type": "일반선택", "semester": "2-1", "credits": 4, "rank_grade": 4, "achievement": "D", "is_joint": false }
+            {
+              "id": "k1",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 4,
+              "achievement": "C",
+              "is_joint": false
+            },
+            {
+              "id": "e1",
+              "subject_group": "영어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 5,
+              "achievement": "E",
+              "is_joint": false
+            },
+            {
+              "id": "e2",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 4,
+              "rank_grade": 4,
+              "achievement": "D",
+              "is_joint": false
+            }
           ],
           "attendance": "none",
           "expected_total": 670,
@@ -115,15 +344,1179 @@
         {
           "label": "모두 5등급",
           "grades": [
-            { "id": "k1", "subject_group": "국어", "type": "공통", "semester": "1-1", "credits": 4, "rank_grade": 5, "achievement": "E", "is_joint": false },
-            { "id": "k2", "subject_group": "국어", "type": "일반선택", "semester": "2-1", "credits": 4, "rank_grade": 5, "achievement": "E", "is_joint": false },
-            { "id": "e1", "subject_group": "영어", "type": "공통", "semester": "1-1", "credits": 4, "rank_grade": 5, "achievement": "E", "is_joint": false },
-            { "id": "e2", "subject_group": "영어", "type": "일반선택", "semester": "2-1", "credits": 4, "rank_grade": 5, "achievement": "E", "is_joint": false }
+            {
+              "id": "k1",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 5,
+              "achievement": "E",
+              "is_joint": false
+            },
+            {
+              "id": "k2",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 4,
+              "rank_grade": 5,
+              "achievement": "E",
+              "is_joint": false
+            },
+            {
+              "id": "e1",
+              "subject_group": "영어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 5,
+              "achievement": "E",
+              "is_joint": false
+            },
+            {
+              "id": "e2",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 4,
+              "rank_grade": 5,
+              "achievement": "E",
+              "is_joint": false
+            }
           ],
           "attendance": "none",
           "expected_total": 660,
           "expected_max": 700,
           "working": "평균 5.0 → 5등급 660"
+        }
+      ]
+    },
+    {
+      "index": 0,
+      "program": "일반 (수시 · 학생부교과)",
+      "decision": "publish",
+      "reason": "학생부우수자 전형(p.2·p.4: 학생부교과 75% + 출석 25%, 스포츠데이터분석·공연예술학과 제외 전체 모집단위). p.6 쪽 이미지 대조: 1학년~3학년 1학기·학년별 가중치 없음, 반영교과 표는 예·체능계열 국어·영어 / 인문사회·자연과학·공학계열 국어·영어·수학이 '교과군별 상위 2개 과목을 과목수로 나눈 등급'(병합 셀), 간호학과만 '국·영·수 전 학년 이수 과목 평균 등급', 활용지표 석차등급, 등급 산출 시 소수점 첫째자리 절사, 진로선택 미반영, 교과 1~5등급 750/740/735/731/720. 초안 수정: (1) 초안은 전 계열을 '국·영·수 전 과목 평균'(selection all)으로 뒀으나 그건 간호학과뿐 → tracks로 간호(전 과목)·예체능(국·영 상위 2)·인문사회/자연/공학(국·영·수 상위 2) 분리, 학과 선택 필수, 미소속 학과는 계산 안 함. (2) 초안은 과목별 점수 평균이라 fits_engine false였음 → average_table(평균등급 정수 절사 후 점수표)로 표현. (3) 진로선택을 type_rules exclude로 명시. (4) 출결 250점 제외: 결석일수 칸이 '0 / 3 / 6 / 9 / 10일 이상'뿐이라 1~2일·4~5일·7~8일이 어느 칸인지 불명확하고, 지각·조퇴·결과의 결석 환산 규정도 없어 감점표를 만들 수 없음 → 교과 750점만(grade_component). (5) 학교폭력 조치사항 등급 감점(p.10)은 학생 입력과 무관해 미적용. 공동교육과정 언급 없어 차단.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "송원대학교",
+        "program": "일반 (수시 · 학생부교과)",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "영어",
+          "수학"
+        ],
+        "selection": {
+          "mode": "top_n_per_group",
+          "n": 2
+        },
+        "credit_weighted": false,
+        "rank_grade_points": {
+          "1": 750,
+          "2": 740,
+          "3": 735,
+          "4": 731,
+          "5": 720
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 750,
+        "base_score": 0,
+        "max_score": 750,
+        "rounding": {
+          "digits": 0,
+          "mode": "round"
+        },
+        "advanced": {
+          "tracks": [
+            {
+              "name": "간호학과",
+              "units": [
+                "간호"
+              ],
+              "subject_groups": [
+                "국어",
+                "영어",
+                "수학"
+              ],
+              "buckets": [
+                {
+                  "name": "국영수 전 과목",
+                  "groups": [
+                    "국어",
+                    "영어",
+                    "수학"
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "예·체능계열",
+              "units": [
+                "미용예술",
+                "스포츠지도"
+              ],
+              "subject_groups": [
+                "국어",
+                "영어"
+              ]
+            },
+            {
+              "name": "인문사회·자연과학·공학계열",
+              "units": [
+                "철도",
+                "경찰행정",
+                "유아교육",
+                "한국어교육",
+                "사회서비스융합",
+                "치위생",
+                "보건안전관리",
+                "사회복지",
+                "건축공학",
+                "토목환경공학"
+              ],
+              "subject_groups": [
+                "국어",
+                "영어",
+                "수학"
+              ]
+            }
+          ],
+          "type_rules": [
+            {
+              "types": [
+                "진로선택"
+              ],
+              "use": "exclude"
+            }
+          ],
+          "average_table": {
+            "digits": 0,
+            "mode": "floor",
+            "steps": [
+              {
+                "upto": 1,
+                "score": 750
+              },
+              {
+                "upto": 2,
+                "score": 740
+              },
+              {
+                "upto": 3,
+                "score": 735
+              },
+              {
+                "upto": 4,
+                "score": 731
+              },
+              {
+                "upto": 5,
+                "score": 720
+              }
+            ]
+          }
+        }
+      },
+      "publication": {
+        "pages": [
+          2,
+          4,
+          6
+        ],
+        "scope": "grade_component",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [
+          "학생부 교과 750점만 계산해요. 출석 250점은 결석일수 구간이 원문에서 확정되지 않아 포함하지 않아요.",
+          "간호학과는 국어·영어·수학 전 과목, 예·체능계열(미용예술·스포츠지도)은 국어·영어 교과별 상위 2과목, 나머지 학과는 국어·영어·수학 교과별 상위 2과목의 평균등급을 내요(학점 가중 없음, 1학년~3학년 1학기).",
+          "평균등급의 소수점 아래는 버리고, 1~5등급을 750·740·735·731·720점으로 바꿔요.",
+          "진로선택 과목과 석차등급이 없는 과목은 반영하지 않아요."
+        ],
+        "rounding": "official",
+        "block_joint": true,
+        "require_department": true,
+        "excluded_departments": [
+          "공연예술",
+          "스포츠데이터분석"
+        ]
+      },
+      "cases": [
+        {
+          "label": "인문사회(경찰행정학과) 등급 섞임 — 교과별 상위 2과목",
+          "grades": [
+            {
+              "id": "k1",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "k2",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 4,
+              "rank_grade": 2,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "k3",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 4,
+              "rank_grade": 3,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "e1",
+              "subject_group": "영어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 2,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "e2",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 4,
+              "rank_grade": 2,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "m1",
+              "subject_group": "수학",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "m2",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-2",
+              "credits": 4,
+              "rank_grade": 3,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "m3",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 4,
+              "rank_grade": 4,
+              "achievement": "C",
+              "is_joint": false
+            }
+          ],
+          "attendance": "none",
+          "department": "경찰행정학과",
+          "expected_total": 750,
+          "expected_max": 750,
+          "working": "국어 상위2 1,2 / 영어 2,2 / 수학 1,3 → 합 11 ÷ 6과목 = 1.833 → 소수점 절사 1 → p.6 교과 1등급 750 (국어 3, 수학 4는 상위 2 밖)"
+        },
+        {
+          "label": "치위생학과 경계 — 3.17 절사 3, 진로선택 1등급은 빼기",
+          "grades": [
+            {
+              "id": "k1",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 3,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "k2",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 4,
+              "rank_grade": 3,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "e1",
+              "subject_group": "영어",
+              "type": "공통",
+              "semester": "1-2",
+              "credits": 4,
+              "rank_grade": 3,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "e2",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 4,
+              "rank_grade": 3,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "e3",
+              "subject_group": "영어",
+              "type": "진로선택",
+              "semester": "3-1",
+              "credits": 4,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "m1",
+              "subject_group": "수학",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 3,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "m2",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 4,
+              "rank_grade": 4,
+              "achievement": "C",
+              "is_joint": false
+            }
+          ],
+          "attendance": "none",
+          "department": "치위생학과",
+          "expected_total": 735,
+          "expected_max": 750,
+          "working": "p.6 '진로선택과목은 성적 반영하지 않음' → 영어 진로선택 1등급 제외. 국어 3,3 / 영어 3,3 / 수학 3,4 → 19 ÷ 6 = 3.167 → 절사 3 → 735 (진로선택을 넣으면 영어 1,3 → 17/6=2.83 → 2 → 740이 되어 틀림)"
+        },
+        {
+          "label": "간호학과 — 국·영·수 전 과목 평균(상위 2 아님)",
+          "grades": [
+            {
+              "id": "k1",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "k2",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-2",
+              "credits": 4,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "k3",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 4,
+              "rank_grade": 5,
+              "achievement": "E",
+              "is_joint": false
+            },
+            {
+              "id": "k4",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 4,
+              "rank_grade": 5,
+              "achievement": "E",
+              "is_joint": false
+            },
+            {
+              "id": "k5",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 4,
+              "rank_grade": 5,
+              "achievement": "E",
+              "is_joint": false
+            },
+            {
+              "id": "e1",
+              "subject_group": "영어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 2,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "e2",
+              "subject_group": "영어",
+              "type": "공통",
+              "semester": "1-2",
+              "credits": 4,
+              "rank_grade": 2,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "e3",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 4,
+              "rank_grade": 5,
+              "achievement": "E",
+              "is_joint": false
+            },
+            {
+              "id": "m1",
+              "subject_group": "수학",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 2,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "m2",
+              "subject_group": "수학",
+              "type": "공통",
+              "semester": "1-2",
+              "credits": 4,
+              "rank_grade": 2,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "m3",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 4,
+              "rank_grade": 5,
+              "achievement": "E",
+              "is_joint": false
+            }
+          ],
+          "attendance": "none",
+          "department": "간호학과",
+          "expected_total": 735,
+          "expected_max": 750,
+          "working": "간호학과는 '반영 교과군 전 학년 이수 과목 평균 등급'. 11과목 합 1+1+5+5+5+2+2+5+2+2+5 = 35 ÷ 11 = 3.18 → 절사 3 → 735 (상위 2였다면 10/6=1.67 → 750)"
+        },
+        {
+          "label": "예·체능(미용예술학과) — 수학은 반영하지 않음, 3.5 절사 3",
+          "grades": [
+            {
+              "id": "k1",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 3,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "k2",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 4,
+              "rank_grade": 3,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "e1",
+              "subject_group": "영어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 4,
+              "achievement": "C",
+              "is_joint": false
+            },
+            {
+              "id": "e2",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 4,
+              "rank_grade": 4,
+              "achievement": "C",
+              "is_joint": false
+            },
+            {
+              "id": "m1",
+              "subject_group": "수학",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "m2",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 4,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            }
+          ],
+          "attendance": "none",
+          "department": "미용예술학과",
+          "expected_total": 735,
+          "expected_max": 750,
+          "working": "예·체능계열 반영교과 국어·영어만. 국어 3,3 / 영어 4,4 → 14 ÷ 4 = 3.5 → 절사 3 → 735 (반올림이면 4 → 731, 수학을 넣으면 16/6=2.67 → 2 → 740)"
+        },
+        {
+          "label": "사회복지학과 전부 5등급",
+          "grades": [
+            {
+              "id": "k1",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 5,
+              "achievement": "E",
+              "is_joint": false
+            },
+            {
+              "id": "e1",
+              "subject_group": "영어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 5,
+              "achievement": "E",
+              "is_joint": false
+            },
+            {
+              "id": "m1",
+              "subject_group": "수학",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 5,
+              "achievement": "E",
+              "is_joint": false
+            }
+          ],
+          "attendance": "none",
+          "department": "사회복지학과",
+          "expected_total": 720,
+          "expected_max": 750,
+          "working": "평균 5.0 → 5등급 720"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "program": "만학도 (수시 · 학생부교과)",
+      "decision": "reject",
+      "reason": "지원자격이 '2028년 3월 1일 기준으로 만30세 이상인 자'(p.5)라 2028학년도 국내 고교 5등급제 졸업예정자(만 18~19세)는 지원 대상이 아님. 반영 방법 자체는 일반전형과 같지만(p.4·p.6), 실제 지원자 대부분은 9등급제·이전 교육과정 졸업자라 5등급 표를 공개하면 잘못 적용될 수 있음(다른 대학 만학도 검수와 같은 판단)."
+    },
+    {
+      "index": 3,
+      "program": "수급자차상위한부모",
+      "decision": "publish",
+      "reason": "학생부우수자 전형(p.2·p.4: 학생부교과 75% + 출석 25%, 스포츠데이터분석·공연예술학과 제외 전체 모집단위). p.6 쪽 이미지 대조: 1학년~3학년 1학기·학년별 가중치 없음, 반영교과 표는 예·체능계열 국어·영어 / 인문사회·자연과학·공학계열 국어·영어·수학이 '교과군별 상위 2개 과목을 과목수로 나눈 등급'(병합 셀), 간호학과만 '국·영·수 전 학년 이수 과목 평균 등급', 활용지표 석차등급, 등급 산출 시 소수점 첫째자리 절사, 진로선택 미반영, 교과 1~5등급 750/740/735/731/720. 초안 수정: (1) 초안은 전 계열을 '국·영·수 전 과목 평균'(selection all)으로 뒀으나 그건 간호학과뿐 → tracks로 간호(전 과목)·예체능(국·영 상위 2)·인문사회/자연/공학(국·영·수 상위 2) 분리, 학과 선택 필수, 미소속 학과는 계산 안 함. (2) 초안은 과목별 점수 평균이라 fits_engine false였음 → average_table(평균등급 정수 절사 후 점수표)로 표현. (3) 진로선택을 type_rules exclude로 명시. (4) 출결 250점 제외: 결석일수 칸이 '0 / 3 / 6 / 9 / 10일 이상'뿐이라 1~2일·4~5일·7~8일이 어느 칸인지 불명확하고, 지각·조퇴·결과의 결석 환산 규정도 없어 감점표를 만들 수 없음 → 교과 750점만(grade_component). (5) 학교폭력 조치사항 등급 감점(p.10)은 학생 입력과 무관해 미적용. 공동교육과정 언급 없어 차단.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "송원대학교",
+        "program": "수급자차상위한부모",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "영어",
+          "수학"
+        ],
+        "selection": {
+          "mode": "top_n_per_group",
+          "n": 2
+        },
+        "credit_weighted": false,
+        "rank_grade_points": {
+          "1": 750,
+          "2": 740,
+          "3": 735,
+          "4": 731,
+          "5": 720
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 750,
+        "base_score": 0,
+        "max_score": 750,
+        "rounding": {
+          "digits": 0,
+          "mode": "round"
+        },
+        "advanced": {
+          "tracks": [
+            {
+              "name": "간호학과",
+              "units": [
+                "간호"
+              ],
+              "subject_groups": [
+                "국어",
+                "영어",
+                "수학"
+              ],
+              "buckets": [
+                {
+                  "name": "국영수 전 과목",
+                  "groups": [
+                    "국어",
+                    "영어",
+                    "수학"
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "예·체능계열",
+              "units": [
+                "미용예술",
+                "스포츠지도"
+              ],
+              "subject_groups": [
+                "국어",
+                "영어"
+              ]
+            },
+            {
+              "name": "인문사회·자연과학·공학계열",
+              "units": [
+                "철도",
+                "경찰행정",
+                "유아교육",
+                "한국어교육",
+                "사회서비스융합",
+                "치위생",
+                "보건안전관리",
+                "사회복지",
+                "건축공학",
+                "토목환경공학"
+              ],
+              "subject_groups": [
+                "국어",
+                "영어",
+                "수학"
+              ]
+            }
+          ],
+          "type_rules": [
+            {
+              "types": [
+                "진로선택"
+              ],
+              "use": "exclude"
+            }
+          ],
+          "average_table": {
+            "digits": 0,
+            "mode": "floor",
+            "steps": [
+              {
+                "upto": 1,
+                "score": 750
+              },
+              {
+                "upto": 2,
+                "score": 740
+              },
+              {
+                "upto": 3,
+                "score": 735
+              },
+              {
+                "upto": 4,
+                "score": 731
+              },
+              {
+                "upto": 5,
+                "score": 720
+              }
+            ]
+          }
+        }
+      },
+      "publication": {
+        "pages": [
+          2,
+          4,
+          6
+        ],
+        "scope": "grade_component",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [
+          "학생부 교과 750점만 계산해요. 출석 250점은 결석일수 구간이 원문에서 확정되지 않아 포함하지 않아요.",
+          "간호학과는 국어·영어·수학 전 과목, 예·체능계열(미용예술·스포츠지도)은 국어·영어 교과별 상위 2과목, 나머지 학과는 국어·영어·수학 교과별 상위 2과목의 평균등급을 내요(학점 가중 없음, 1학년~3학년 1학기).",
+          "평균등급의 소수점 아래는 버리고, 1~5등급을 750·740·735·731·720점으로 바꿔요.",
+          "진로선택 과목과 석차등급이 없는 과목은 반영하지 않아요."
+        ],
+        "rounding": "official",
+        "block_joint": true,
+        "require_department": true,
+        "excluded_departments": [
+          "공연예술",
+          "스포츠데이터분석"
+        ]
+      },
+      "cases": [
+        {
+          "label": "인문사회(경찰행정학과) 등급 섞임 — 교과별 상위 2과목",
+          "grades": [
+            {
+              "id": "k1",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "k2",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 4,
+              "rank_grade": 2,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "k3",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 4,
+              "rank_grade": 3,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "e1",
+              "subject_group": "영어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 2,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "e2",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 4,
+              "rank_grade": 2,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "m1",
+              "subject_group": "수학",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "m2",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-2",
+              "credits": 4,
+              "rank_grade": 3,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "m3",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 4,
+              "rank_grade": 4,
+              "achievement": "C",
+              "is_joint": false
+            }
+          ],
+          "attendance": "none",
+          "department": "경찰행정학과",
+          "expected_total": 750,
+          "expected_max": 750,
+          "working": "국어 상위2 1,2 / 영어 2,2 / 수학 1,3 → 합 11 ÷ 6과목 = 1.833 → 소수점 절사 1 → p.6 교과 1등급 750 (국어 3, 수학 4는 상위 2 밖)"
+        },
+        {
+          "label": "치위생학과 경계 — 3.17 절사 3, 진로선택 1등급은 빼기",
+          "grades": [
+            {
+              "id": "k1",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 3,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "k2",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 4,
+              "rank_grade": 3,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "e1",
+              "subject_group": "영어",
+              "type": "공통",
+              "semester": "1-2",
+              "credits": 4,
+              "rank_grade": 3,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "e2",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 4,
+              "rank_grade": 3,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "e3",
+              "subject_group": "영어",
+              "type": "진로선택",
+              "semester": "3-1",
+              "credits": 4,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "m1",
+              "subject_group": "수학",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 3,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "m2",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 4,
+              "rank_grade": 4,
+              "achievement": "C",
+              "is_joint": false
+            }
+          ],
+          "attendance": "none",
+          "department": "치위생학과",
+          "expected_total": 735,
+          "expected_max": 750,
+          "working": "p.6 '진로선택과목은 성적 반영하지 않음' → 영어 진로선택 1등급 제외. 국어 3,3 / 영어 3,3 / 수학 3,4 → 19 ÷ 6 = 3.167 → 절사 3 → 735 (진로선택을 넣으면 영어 1,3 → 17/6=2.83 → 2 → 740이 되어 틀림)"
+        },
+        {
+          "label": "간호학과 — 국·영·수 전 과목 평균(상위 2 아님)",
+          "grades": [
+            {
+              "id": "k1",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "k2",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-2",
+              "credits": 4,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "k3",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 4,
+              "rank_grade": 5,
+              "achievement": "E",
+              "is_joint": false
+            },
+            {
+              "id": "k4",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 4,
+              "rank_grade": 5,
+              "achievement": "E",
+              "is_joint": false
+            },
+            {
+              "id": "k5",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 4,
+              "rank_grade": 5,
+              "achievement": "E",
+              "is_joint": false
+            },
+            {
+              "id": "e1",
+              "subject_group": "영어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 2,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "e2",
+              "subject_group": "영어",
+              "type": "공통",
+              "semester": "1-2",
+              "credits": 4,
+              "rank_grade": 2,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "e3",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 4,
+              "rank_grade": 5,
+              "achievement": "E",
+              "is_joint": false
+            },
+            {
+              "id": "m1",
+              "subject_group": "수학",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 2,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "m2",
+              "subject_group": "수학",
+              "type": "공통",
+              "semester": "1-2",
+              "credits": 4,
+              "rank_grade": 2,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "m3",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 4,
+              "rank_grade": 5,
+              "achievement": "E",
+              "is_joint": false
+            }
+          ],
+          "attendance": "none",
+          "department": "간호학과",
+          "expected_total": 735,
+          "expected_max": 750,
+          "working": "간호학과는 '반영 교과군 전 학년 이수 과목 평균 등급'. 11과목 합 1+1+5+5+5+2+2+5+2+2+5 = 35 ÷ 11 = 3.18 → 절사 3 → 735 (상위 2였다면 10/6=1.67 → 750)"
+        },
+        {
+          "label": "예·체능(미용예술학과) — 수학은 반영하지 않음, 3.5 절사 3",
+          "grades": [
+            {
+              "id": "k1",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 3,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "k2",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 4,
+              "rank_grade": 3,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "e1",
+              "subject_group": "영어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 4,
+              "achievement": "C",
+              "is_joint": false
+            },
+            {
+              "id": "e2",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 4,
+              "rank_grade": 4,
+              "achievement": "C",
+              "is_joint": false
+            },
+            {
+              "id": "m1",
+              "subject_group": "수학",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "m2",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 4,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            }
+          ],
+          "attendance": "none",
+          "department": "미용예술학과",
+          "expected_total": 735,
+          "expected_max": 750,
+          "working": "예·체능계열 반영교과 국어·영어만. 국어 3,3 / 영어 4,4 → 14 ÷ 4 = 3.5 → 절사 3 → 735 (반올림이면 4 → 731, 수학을 넣으면 16/6=2.67 → 2 → 740)"
+        },
+        {
+          "label": "사회복지학과 전부 5등급",
+          "grades": [
+            {
+              "id": "k1",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 5,
+              "achievement": "E",
+              "is_joint": false
+            },
+            {
+              "id": "e1",
+              "subject_group": "영어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 5,
+              "achievement": "E",
+              "is_joint": false
+            },
+            {
+              "id": "m1",
+              "subject_group": "수학",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 5,
+              "achievement": "E",
+              "is_joint": false
+            }
+          ],
+          "attendance": "none",
+          "department": "사회복지학과",
+          "expected_total": 720,
+          "expected_max": 750,
+          "working": "평균 5.0 → 5등급 720"
         }
       ]
     }

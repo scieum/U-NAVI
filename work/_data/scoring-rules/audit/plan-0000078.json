@@ -1,0 +1,47 @@
+{
+  "entry": "plan-0000078",
+  "university": "국민대학교",
+  "source_file": "work/_data/admission-plans/scoring-rules-work/files/plan-0000078/document-0000078.pdf",
+  "programs": [
+    {
+      "index": 0,
+      "program": "교과우수자(학교장추천)Ⅰ전형",
+      "decision": "reject",
+      "reason": "원문 p.15(인쇄 13쪽: 학생부교과 100%, 최고점 1,000·최저점 0, 2028년 국내 고교 졸업예정자)와 p.51~52(인쇄 49~50쪽, PDF 화면으로 확인)를 대조. 맞은 것: 1-1~3-1, 학년별 차등 없음, 비교과·출결 미반영, 이수학점 가중, 석차등급별 배점 1=100·2=97·3=90·4=70·5=0(공통·일반·진로선택 공통). reject 이유: p.51 산출식은 [공통·일반선택 과목의 Σ(학점×배점)/Σ학점 ×10 ×0.85] + [진로선택 과목의 Σ(학점×배점)/Σ학점 ×10 ×0.15] × 최고점/1,000으로, 과목 유형(공통·일반 vs 진로선택)별로 따로 이수학점 가중평균을 낸 뒤 85:15로 합침. 엔진의 group_weights·buckets는 교과(subject_group) 기준 묶음만 만들고 과목 유형 기준 묶음·비율은 없어(type_rules는 반영 방식·개수만 정함) 이 두 풀 가중합을 표현할 수 없음. 진로선택을 이수한 2028 졸업예정자 거의 모두에게 단일 가중평균과 결과가 달라지므로 공개하지 않음(진로선택 미이수 시의 단일 산식만 엔진과 맞음). 그 밖에 재검토 시 반영할 점: (1) 반영 교과가 계열별로 다름 — 인문계·자유전공(A)·미래융합전공(A) 국·영·수·사, 자연계·자유전공(B)·미래융합전공(B) 국·영·수·과, 예·체능계는 공통·일반 풀 국·영, 진로선택 풀 국·영·예술·체육(풀마다 교과도 다름) → tracks와 모집단위(p.10~11) 핵심어 필요. (2) '이수하지 않은 교과영역은 제외하고 산출', '해당 고교 교과군 편제에 따라 반영'. (3) 융합선택은 반영 대상(공통·일반·진로선택)에 없어 제외. (4) 공동교육과정 규정 없음 → block_joint. (5) 소수점 처리 규정 없음 → display_only. 초안의 'Ⅰ전형 수식은 PDF 확인 권장'은 화면으로 확인했고 ×10 ×0.85 / ×0.15, 최고점/1,000이 맞음.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "국민대학교",
+        "program": "교과우수자(학교장추천)Ⅰ전형",
+        "semesters": ["1-1", "1-2", "2-1", "2-2", "3-1"],
+        "subject_groups": ["국어", "영어", "수학", "사회", "과학"],
+        "selection": { "mode": "all" },
+        "credit_weighted": true,
+        "rank_grade_points": { "1": 100, "2": 97, "3": 90, "4": 70, "5": 0 },
+        "achievement_blend": { "mode": "none" },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 1000,
+        "base_score": 0,
+        "max_score": 1000,
+        "rounding": { "digits": 2, "mode": "round" },
+        "advanced": {
+          "type_rules": [{ "types": ["융합선택"], "use": "exclude" }]
+        }
+      },
+      "publication": {
+        "pages": [15, 51, 52],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [
+          "공통·일반선택(85%)과 진로선택(15%)을 따로 평균 내 합치는 방식이라 아직 계산하지 않아요.",
+          "소수점 처리 규정은 미확인이에요."
+        ],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": true,
+        "excluded_departments": []
+      },
+      "cases": []
+    }
+  ]
+}

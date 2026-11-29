@@ -1,0 +1,876 @@
+{
+  "entry": "plan-0000084",
+  "university": "대구대학교",
+  "note": "collected-results/index.json·admission-plans.json 모두 '대구대학교' 한 이름. 7개 교과 전형이 같은 p.20~21 수시 공통 반영 방법을 쓰므로 같은 이유로 reject(지역인재만 융합선택 상한 4과목).",
+  "source_file": "work/_data/admission-plans/scoring-rules-work/files/plan-0000084/[공개용]2028학년도_대학입학전형 시행계획(2027교육편제)_배포용.pdf",
+  "programs": [
+    {
+      "index": 0,
+      "program": "일반",
+      "decision": "reject",
+      "reason": "원문 p.20~21(PDF 텍스트, HWP 본문과 같은 문구)과 대조. 확인된 값: 1-1~3-1 학년 구분 없이, 국어·수학·영어·사회(한국사 포함)·과학 상위 12과목(예체능 10과목), 석차등급 과목만 반영하되 사회·과학 융합선택은 성취도 A~E를 1~5등급으로 환산(최대 3과목), 5등급제 점수 100/92.5/85/77.5/70, 교과 90%·출결 10%(1,000점 체계 교과 900/630·출결 100/40), 출결은 고교 3년 미인정 결석 일수 등급표(0/1~2/3~5/6~9/10~14/15~20/21~ → 10~4점). reject 이유: ①교과 성적 산출식(Σ점수×이수단위/Σ이수단위인지 단순 평균인지)이 원문에 없어요. '석차등급 동일 시 이수단위 높은 과목 우선'·외국고교/평어 항목의 '이수단위가 없을 경우 1로 반영'은 가중을 시사할 뿐 산출식이 아니라서 학점 가중 여부를 확정할 수 없음(추측 금지 규칙상 reject). ②예체능 모집단위는 상위 10과목이라 학과별 분기(tracks/require_department)가 필요한데 예체능 모집단위 목록을 이 쪽에서 확정하지 않았음. ③출결은 '미인정 결석 일수'만 쓰고 지각·조퇴·결과 환산 규정이 없어 엔진(tardy_to_absence 필수)에 정확히 옮길 수 없음. ④소수점 처리 규정 없음(display_only로 처리 가능한 항목).",
+      "rule": {
+        "admission_year": 2028,
+        "university": "대구대학교",
+        "program": "일반",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "한국사",
+          "과학"
+        ],
+        "selection": {
+          "mode": "top_n_total",
+          "n": 12
+        },
+        "rank_grade_points": {
+          "1": 100,
+          "2": 92.5,
+          "3": 85,
+          "4": 77.5,
+          "5": 70
+        },
+        "achievement_points": {
+          "A": 100,
+          "B": 92.5,
+          "C": 85,
+          "D": 77.5,
+          "E": 70
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 900,
+        "base_score": 0,
+        "attendance_rule": {
+          "years": [
+            1,
+            2,
+            3
+          ],
+          "max_score": 100,
+          "deduction_table": [
+            {
+              "absence_max": 0,
+              "points": 0
+            },
+            {
+              "absence_max": 2,
+              "points": 10
+            },
+            {
+              "absence_max": 5,
+              "points": 20
+            },
+            {
+              "absence_max": 9,
+              "points": 30
+            },
+            {
+              "absence_max": 14,
+              "points": 40
+            },
+            {
+              "absence_max": 20,
+              "points": 50
+            },
+            {
+              "absence_max": 9999,
+              "points": 60
+            }
+          ]
+        },
+        "max_score": 1000,
+        "advanced": {
+          "type_rules": [
+            {
+              "types": [
+                "융합선택"
+              ],
+              "groups": [
+                "사회",
+                "과학"
+              ],
+              "use": "achievement",
+              "limit": 3
+            }
+          ]
+        },
+        "rounding": {
+          "digits": 2,
+          "mode": "round"
+        }
+      },
+      "rule_note": "참고용 교정 초안(공개 아님): credit_weighted는 원문 산출식이 없어 비워 둠. 융합선택 사회·과학 성취도→등급 환산(A~E=100~70) 상한 3과목은 type_rules limit로 표현 가능, 출결 등급표는 1,000점 체계 ×10(감점 0/10/20/30/40/50/60). 모집요강에서 산출식·지각 환산·예체능 모집단위가 확인되면 재검토. rounding은 자리표시값(원문 규정 없음 → display_only).",
+      "publication": {
+        "pages": [
+          20,
+          21
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": true,
+        "excluded_departments": []
+      },
+      "cases": []
+    },
+    {
+      "index": 1,
+      "program": "지역인재 (학생부교과)",
+      "decision": "reject",
+      "reason": "원문 p.20~21(PDF 텍스트, HWP 본문과 같은 문구)과 대조. 확인된 값: 1-1~3-1 학년 구분 없이, 국어·수학·영어·사회(한국사 포함)·과학 상위 12과목(예체능 10과목), 석차등급 과목만 반영하되 사회·과학 융합선택은 성취도 A~E를 1~5등급으로 환산(최대 4과목), 5등급제 점수 100/92.5/85/77.5/70, 교과 90%·출결 10%(1,000점 체계 교과 900/630·출결 100/40), 출결은 고교 3년 미인정 결석 일수 등급표(0/1~2/3~5/6~9/10~14/15~20/21~ → 10~4점). reject 이유: ①교과 성적 산출식(Σ점수×이수단위/Σ이수단위인지 단순 평균인지)이 원문에 없어요. '석차등급 동일 시 이수단위 높은 과목 우선'·외국고교/평어 항목의 '이수단위가 없을 경우 1로 반영'은 가중을 시사할 뿐 산출식이 아니라서 학점 가중 여부를 확정할 수 없음(추측 금지 규칙상 reject). ②예체능 모집단위는 상위 10과목이라 학과별 분기(tracks/require_department)가 필요한데 예체능 모집단위 목록을 이 쪽에서 확정하지 않았음. ③출결은 '미인정 결석 일수'만 쓰고 지각·조퇴·결과 환산 규정이 없어 엔진(tardy_to_absence 필수)에 정확히 옮길 수 없음. ④소수점 처리 규정 없음(display_only로 처리 가능한 항목).",
+      "rule": {
+        "admission_year": 2028,
+        "university": "대구대학교",
+        "program": "지역인재 (학생부교과)",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "한국사",
+          "과학"
+        ],
+        "selection": {
+          "mode": "top_n_total",
+          "n": 12
+        },
+        "rank_grade_points": {
+          "1": 100,
+          "2": 92.5,
+          "3": 85,
+          "4": 77.5,
+          "5": 70
+        },
+        "achievement_points": {
+          "A": 100,
+          "B": 92.5,
+          "C": 85,
+          "D": 77.5,
+          "E": 70
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 900,
+        "base_score": 0,
+        "attendance_rule": {
+          "years": [
+            1,
+            2,
+            3
+          ],
+          "max_score": 100,
+          "deduction_table": [
+            {
+              "absence_max": 0,
+              "points": 0
+            },
+            {
+              "absence_max": 2,
+              "points": 10
+            },
+            {
+              "absence_max": 5,
+              "points": 20
+            },
+            {
+              "absence_max": 9,
+              "points": 30
+            },
+            {
+              "absence_max": 14,
+              "points": 40
+            },
+            {
+              "absence_max": 20,
+              "points": 50
+            },
+            {
+              "absence_max": 9999,
+              "points": 60
+            }
+          ]
+        },
+        "max_score": 1000,
+        "advanced": {
+          "type_rules": [
+            {
+              "types": [
+                "융합선택"
+              ],
+              "groups": [
+                "사회",
+                "과학"
+              ],
+              "use": "achievement",
+              "limit": 4
+            }
+          ]
+        },
+        "rounding": {
+          "digits": 2,
+          "mode": "round"
+        }
+      },
+      "rule_note": "참고용 교정 초안(공개 아님): credit_weighted는 원문 산출식이 없어 비워 둠. 융합선택 사회·과학 성취도→등급 환산(A~E=100~70) 상한 4과목은 type_rules limit로 표현 가능, 출결 등급표는 1,000점 체계 ×10(감점 0/10/20/30/40/50/60). 모집요강에서 산출식·지각 환산·예체능 모집단위가 확인되면 재검토. rounding은 자리표시값(원문 규정 없음 → display_only).",
+      "publication": {
+        "pages": [
+          20,
+          21
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": true,
+        "excluded_departments": []
+      },
+      "cases": []
+    },
+    {
+      "index": 2,
+      "program": "면접",
+      "decision": "reject",
+      "reason": "원문 p.20~21(PDF 텍스트, HWP 본문과 같은 문구)과 대조. 확인된 값: 1-1~3-1 학년 구분 없이, 국어·수학·영어·사회(한국사 포함)·과학 상위 12과목(예체능 10과목), 석차등급 과목만 반영하되 사회·과학 융합선택은 성취도 A~E를 1~5등급으로 환산(최대 3과목), 5등급제 점수 100/92.5/85/77.5/70, 교과 90%·출결 10%(1,000점 체계 교과 900/630·출결 100/40), 출결은 고교 3년 미인정 결석 일수 등급표(0/1~2/3~5/6~9/10~14/15~20/21~ → 10~4점). reject 이유: ①교과 성적 산출식(Σ점수×이수단위/Σ이수단위인지 단순 평균인지)이 원문에 없어요. '석차등급 동일 시 이수단위 높은 과목 우선'·외국고교/평어 항목의 '이수단위가 없을 경우 1로 반영'은 가중을 시사할 뿐 산출식이 아니라서 학점 가중 여부를 확정할 수 없음(추측 금지 규칙상 reject). ②예체능 모집단위는 상위 10과목이라 학과별 분기(tracks/require_department)가 필요한데 예체능 모집단위 목록을 이 쪽에서 확정하지 않았음. ③출결은 '미인정 결석 일수'만 쓰고 지각·조퇴·결과 환산 규정이 없어 엔진(tardy_to_absence 필수)에 정확히 옮길 수 없음. ④소수점 처리 규정 없음(display_only로 처리 가능한 항목). 이 전형은 1단계 학생부 100%(10배수) 후 2단계 1단계 성적 60+면접 40이라, 공개하더라도 1단계 학생부 환산만(grade_component 아님, student_record) 해당.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "대구대학교",
+        "program": "면접",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "한국사",
+          "과학"
+        ],
+        "selection": {
+          "mode": "top_n_total",
+          "n": 12
+        },
+        "rank_grade_points": {
+          "1": 100,
+          "2": 92.5,
+          "3": 85,
+          "4": 77.5,
+          "5": 70
+        },
+        "achievement_points": {
+          "A": 100,
+          "B": 92.5,
+          "C": 85,
+          "D": 77.5,
+          "E": 70
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 900,
+        "base_score": 0,
+        "attendance_rule": {
+          "years": [
+            1,
+            2,
+            3
+          ],
+          "max_score": 100,
+          "deduction_table": [
+            {
+              "absence_max": 0,
+              "points": 0
+            },
+            {
+              "absence_max": 2,
+              "points": 10
+            },
+            {
+              "absence_max": 5,
+              "points": 20
+            },
+            {
+              "absence_max": 9,
+              "points": 30
+            },
+            {
+              "absence_max": 14,
+              "points": 40
+            },
+            {
+              "absence_max": 20,
+              "points": 50
+            },
+            {
+              "absence_max": 9999,
+              "points": 60
+            }
+          ]
+        },
+        "max_score": 1000,
+        "advanced": {
+          "type_rules": [
+            {
+              "types": [
+                "융합선택"
+              ],
+              "groups": [
+                "사회",
+                "과학"
+              ],
+              "use": "achievement",
+              "limit": 3
+            }
+          ]
+        },
+        "rounding": {
+          "digits": 2,
+          "mode": "round"
+        }
+      },
+      "rule_note": "참고용 교정 초안(공개 아님): credit_weighted는 원문 산출식이 없어 비워 둠. 융합선택 사회·과학 성취도→등급 환산(A~E=100~70) 상한 3과목은 type_rules limit로 표현 가능, 출결 등급표는 1,000점 체계 ×10(감점 0/10/20/30/40/50/60). 모집요강에서 산출식·지각 환산·예체능 모집단위가 확인되면 재검토. rounding은 자리표시값(원문 규정 없음 → display_only).",
+      "publication": {
+        "pages": [
+          20,
+          21
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": true,
+        "excluded_departments": []
+      },
+      "cases": []
+    },
+    {
+      "index": 3,
+      "program": "특성화교과",
+      "decision": "reject",
+      "reason": "원문 p.20~21(PDF 텍스트, HWP 본문과 같은 문구)과 대조. 확인된 값: 1-1~3-1 학년 구분 없이, 국어·수학·영어·사회(한국사 포함)·과학 상위 12과목(예체능 10과목), 석차등급 과목만 반영하되 사회·과학 융합선택은 성취도 A~E를 1~5등급으로 환산(최대 3과목), 5등급제 점수 100/92.5/85/77.5/70, 교과 90%·출결 10%(1,000점 체계 교과 900/630·출결 100/40), 출결은 고교 3년 미인정 결석 일수 등급표(0/1~2/3~5/6~9/10~14/15~20/21~ → 10~4점). reject 이유: ①교과 성적 산출식(Σ점수×이수단위/Σ이수단위인지 단순 평균인지)이 원문에 없어요. '석차등급 동일 시 이수단위 높은 과목 우선'·외국고교/평어 항목의 '이수단위가 없을 경우 1로 반영'은 가중을 시사할 뿐 산출식이 아니라서 학점 가중 여부를 확정할 수 없음(추측 금지 규칙상 reject). ②예체능 모집단위는 상위 10과목이라 학과별 분기(tracks/require_department)가 필요한데 예체능 모집단위 목록을 이 쪽에서 확정하지 않았음. ③출결은 '미인정 결석 일수'만 쓰고 지각·조퇴·결과 환산 규정이 없어 엔진(tardy_to_absence 필수)에 정확히 옮길 수 없음. ④소수점 처리 규정 없음(display_only로 처리 가능한 항목). 특성화교과전형은 단과대학(계열)별 통합선발(자유전공학부·물리치료학과 제외)이고 특성화고 출신 대상이라 반영 교과(전문교과 여부) 재확인이 필요.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "대구대학교",
+        "program": "특성화교과",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "한국사",
+          "과학"
+        ],
+        "selection": {
+          "mode": "top_n_total",
+          "n": 12
+        },
+        "rank_grade_points": {
+          "1": 100,
+          "2": 92.5,
+          "3": 85,
+          "4": 77.5,
+          "5": 70
+        },
+        "achievement_points": {
+          "A": 100,
+          "B": 92.5,
+          "C": 85,
+          "D": 77.5,
+          "E": 70
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 900,
+        "base_score": 0,
+        "attendance_rule": {
+          "years": [
+            1,
+            2,
+            3
+          ],
+          "max_score": 100,
+          "deduction_table": [
+            {
+              "absence_max": 0,
+              "points": 0
+            },
+            {
+              "absence_max": 2,
+              "points": 10
+            },
+            {
+              "absence_max": 5,
+              "points": 20
+            },
+            {
+              "absence_max": 9,
+              "points": 30
+            },
+            {
+              "absence_max": 14,
+              "points": 40
+            },
+            {
+              "absence_max": 20,
+              "points": 50
+            },
+            {
+              "absence_max": 9999,
+              "points": 60
+            }
+          ]
+        },
+        "max_score": 1000,
+        "advanced": {
+          "type_rules": [
+            {
+              "types": [
+                "융합선택"
+              ],
+              "groups": [
+                "사회",
+                "과학"
+              ],
+              "use": "achievement",
+              "limit": 3
+            }
+          ]
+        },
+        "rounding": {
+          "digits": 2,
+          "mode": "round"
+        }
+      },
+      "rule_note": "참고용 교정 초안(공개 아님): credit_weighted는 원문 산출식이 없어 비워 둠. 융합선택 사회·과학 성취도→등급 환산(A~E=100~70) 상한 3과목은 type_rules limit로 표현 가능, 출결 등급표는 1,000점 체계 ×10(감점 0/10/20/30/40/50/60). 모집요강에서 산출식·지각 환산·예체능 모집단위가 확인되면 재검토. rounding은 자리표시값(원문 규정 없음 → display_only).",
+      "publication": {
+        "pages": [
+          20,
+          21
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": true,
+        "excluded_departments": []
+      },
+      "cases": []
+    },
+    {
+      "index": 4,
+      "program": "기회균형Ⅰ",
+      "decision": "reject",
+      "reason": "원문 p.20~21(PDF 텍스트, HWP 본문과 같은 문구)과 대조. 확인된 값: 1-1~3-1 학년 구분 없이, 국어·수학·영어·사회(한국사 포함)·과학 상위 12과목(예체능 10과목), 석차등급 과목만 반영하되 사회·과학 융합선택은 성취도 A~E를 1~5등급으로 환산(최대 3과목), 5등급제 점수 100/92.5/85/77.5/70, 교과 90%·출결 10%(1,000점 체계 교과 900/630·출결 100/40), 출결은 고교 3년 미인정 결석 일수 등급표(0/1~2/3~5/6~9/10~14/15~20/21~ → 10~4점). reject 이유: ①교과 성적 산출식(Σ점수×이수단위/Σ이수단위인지 단순 평균인지)이 원문에 없어요. '석차등급 동일 시 이수단위 높은 과목 우선'·외국고교/평어 항목의 '이수단위가 없을 경우 1로 반영'은 가중을 시사할 뿐 산출식이 아니라서 학점 가중 여부를 확정할 수 없음(추측 금지 규칙상 reject). ②예체능 모집단위는 상위 10과목이라 학과별 분기(tracks/require_department)가 필요한데 예체능 모집단위 목록을 이 쪽에서 확정하지 않았음. ③출결은 '미인정 결석 일수'만 쓰고 지각·조퇴·결과 환산 규정이 없어 엔진(tardy_to_absence 필수)에 정확히 옮길 수 없음. ④소수점 처리 규정 없음(display_only로 처리 가능한 항목).",
+      "rule": {
+        "admission_year": 2028,
+        "university": "대구대학교",
+        "program": "기회균형Ⅰ",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "한국사",
+          "과학"
+        ],
+        "selection": {
+          "mode": "top_n_total",
+          "n": 12
+        },
+        "rank_grade_points": {
+          "1": 100,
+          "2": 92.5,
+          "3": 85,
+          "4": 77.5,
+          "5": 70
+        },
+        "achievement_points": {
+          "A": 100,
+          "B": 92.5,
+          "C": 85,
+          "D": 77.5,
+          "E": 70
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 900,
+        "base_score": 0,
+        "attendance_rule": {
+          "years": [
+            1,
+            2,
+            3
+          ],
+          "max_score": 100,
+          "deduction_table": [
+            {
+              "absence_max": 0,
+              "points": 0
+            },
+            {
+              "absence_max": 2,
+              "points": 10
+            },
+            {
+              "absence_max": 5,
+              "points": 20
+            },
+            {
+              "absence_max": 9,
+              "points": 30
+            },
+            {
+              "absence_max": 14,
+              "points": 40
+            },
+            {
+              "absence_max": 20,
+              "points": 50
+            },
+            {
+              "absence_max": 9999,
+              "points": 60
+            }
+          ]
+        },
+        "max_score": 1000,
+        "advanced": {
+          "type_rules": [
+            {
+              "types": [
+                "융합선택"
+              ],
+              "groups": [
+                "사회",
+                "과학"
+              ],
+              "use": "achievement",
+              "limit": 3
+            }
+          ]
+        },
+        "rounding": {
+          "digits": 2,
+          "mode": "round"
+        }
+      },
+      "rule_note": "참고용 교정 초안(공개 아님): credit_weighted는 원문 산출식이 없어 비워 둠. 융합선택 사회·과학 성취도→등급 환산(A~E=100~70) 상한 3과목은 type_rules limit로 표현 가능, 출결 등급표는 1,000점 체계 ×10(감점 0/10/20/30/40/50/60). 모집요강에서 산출식·지각 환산·예체능 모집단위가 확인되면 재검토. rounding은 자리표시값(원문 규정 없음 → display_only).",
+      "publication": {
+        "pages": [
+          20,
+          21
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": true,
+        "excluded_departments": []
+      },
+      "cases": []
+    },
+    {
+      "index": 5,
+      "program": "농어촌학생",
+      "decision": "reject",
+      "reason": "원문 p.20~21(PDF 텍스트, HWP 본문과 같은 문구)과 대조. 확인된 값: 1-1~3-1 학년 구분 없이, 국어·수학·영어·사회(한국사 포함)·과학 상위 12과목(예체능 10과목), 석차등급 과목만 반영하되 사회·과학 융합선택은 성취도 A~E를 1~5등급으로 환산(최대 3과목), 5등급제 점수 100/92.5/85/77.5/70, 교과 90%·출결 10%(1,000점 체계 교과 900/630·출결 100/40), 출결은 고교 3년 미인정 결석 일수 등급표(0/1~2/3~5/6~9/10~14/15~20/21~ → 10~4점). reject 이유: ①교과 성적 산출식(Σ점수×이수단위/Σ이수단위인지 단순 평균인지)이 원문에 없어요. '석차등급 동일 시 이수단위 높은 과목 우선'·외국고교/평어 항목의 '이수단위가 없을 경우 1로 반영'은 가중을 시사할 뿐 산출식이 아니라서 학점 가중 여부를 확정할 수 없음(추측 금지 규칙상 reject). ②예체능 모집단위는 상위 10과목이라 학과별 분기(tracks/require_department)가 필요한데 예체능 모집단위 목록을 이 쪽에서 확정하지 않았음. ③출결은 '미인정 결석 일수'만 쓰고 지각·조퇴·결과 환산 규정이 없어 엔진(tardy_to_absence 필수)에 정확히 옮길 수 없음. ④소수점 처리 규정 없음(display_only로 처리 가능한 항목). 정원외 농어촌학생 특별전형(학생부 100).",
+      "rule": {
+        "admission_year": 2028,
+        "university": "대구대학교",
+        "program": "농어촌학생",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "한국사",
+          "과학"
+        ],
+        "selection": {
+          "mode": "top_n_total",
+          "n": 12
+        },
+        "rank_grade_points": {
+          "1": 100,
+          "2": 92.5,
+          "3": 85,
+          "4": 77.5,
+          "5": 70
+        },
+        "achievement_points": {
+          "A": 100,
+          "B": 92.5,
+          "C": 85,
+          "D": 77.5,
+          "E": 70
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 900,
+        "base_score": 0,
+        "attendance_rule": {
+          "years": [
+            1,
+            2,
+            3
+          ],
+          "max_score": 100,
+          "deduction_table": [
+            {
+              "absence_max": 0,
+              "points": 0
+            },
+            {
+              "absence_max": 2,
+              "points": 10
+            },
+            {
+              "absence_max": 5,
+              "points": 20
+            },
+            {
+              "absence_max": 9,
+              "points": 30
+            },
+            {
+              "absence_max": 14,
+              "points": 40
+            },
+            {
+              "absence_max": 20,
+              "points": 50
+            },
+            {
+              "absence_max": 9999,
+              "points": 60
+            }
+          ]
+        },
+        "max_score": 1000,
+        "advanced": {
+          "type_rules": [
+            {
+              "types": [
+                "융합선택"
+              ],
+              "groups": [
+                "사회",
+                "과학"
+              ],
+              "use": "achievement",
+              "limit": 3
+            }
+          ]
+        },
+        "rounding": {
+          "digits": 2,
+          "mode": "round"
+        }
+      },
+      "rule_note": "참고용 교정 초안(공개 아님): credit_weighted는 원문 산출식이 없어 비워 둠. 융합선택 사회·과학 성취도→등급 환산(A~E=100~70) 상한 3과목은 type_rules limit로 표현 가능, 출결 등급표는 1,000점 체계 ×10(감점 0/10/20/30/40/50/60). 모집요강에서 산출식·지각 환산·예체능 모집단위가 확인되면 재검토. rounding은 자리표시값(원문 규정 없음 → display_only).",
+      "publication": {
+        "pages": [
+          20,
+          21
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": true,
+        "excluded_departments": []
+      },
+      "cases": []
+    },
+    {
+      "index": 6,
+      "program": "기회균형Ⅱ",
+      "decision": "reject",
+      "reason": "원문 p.20~21(PDF 텍스트, HWP 본문과 같은 문구)과 대조. 확인된 값: 1-1~3-1 학년 구분 없이, 국어·수학·영어·사회(한국사 포함)·과학 상위 12과목(예체능 10과목), 석차등급 과목만 반영하되 사회·과학 융합선택은 성취도 A~E를 1~5등급으로 환산(최대 3과목), 5등급제 점수 100/92.5/85/77.5/70, 교과 90%·출결 10%(1,000점 체계 교과 900/630·출결 100/40), 출결은 고교 3년 미인정 결석 일수 등급표(0/1~2/3~5/6~9/10~14/15~20/21~ → 10~4점). reject 이유: ①교과 성적 산출식(Σ점수×이수단위/Σ이수단위인지 단순 평균인지)이 원문에 없어요. '석차등급 동일 시 이수단위 높은 과목 우선'·외국고교/평어 항목의 '이수단위가 없을 경우 1로 반영'은 가중을 시사할 뿐 산출식이 아니라서 학점 가중 여부를 확정할 수 없음(추측 금지 규칙상 reject). ②예체능 모집단위는 상위 10과목이라 학과별 분기(tracks/require_department)가 필요한데 예체능 모집단위 목록을 이 쪽에서 확정하지 않았음. ③출결은 '미인정 결석 일수'만 쓰고 지각·조퇴·결과 환산 규정이 없어 엔진(tardy_to_absence 필수)에 정확히 옮길 수 없음. ④소수점 처리 규정 없음(display_only로 처리 가능한 항목). 정원외 기회균형Ⅱ 특별전형(학생부 100).",
+      "rule": {
+        "admission_year": 2028,
+        "university": "대구대학교",
+        "program": "기회균형Ⅱ",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "한국사",
+          "과학"
+        ],
+        "selection": {
+          "mode": "top_n_total",
+          "n": 12
+        },
+        "rank_grade_points": {
+          "1": 100,
+          "2": 92.5,
+          "3": 85,
+          "4": 77.5,
+          "5": 70
+        },
+        "achievement_points": {
+          "A": 100,
+          "B": 92.5,
+          "C": 85,
+          "D": 77.5,
+          "E": 70
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 900,
+        "base_score": 0,
+        "attendance_rule": {
+          "years": [
+            1,
+            2,
+            3
+          ],
+          "max_score": 100,
+          "deduction_table": [
+            {
+              "absence_max": 0,
+              "points": 0
+            },
+            {
+              "absence_max": 2,
+              "points": 10
+            },
+            {
+              "absence_max": 5,
+              "points": 20
+            },
+            {
+              "absence_max": 9,
+              "points": 30
+            },
+            {
+              "absence_max": 14,
+              "points": 40
+            },
+            {
+              "absence_max": 20,
+              "points": 50
+            },
+            {
+              "absence_max": 9999,
+              "points": 60
+            }
+          ]
+        },
+        "max_score": 1000,
+        "advanced": {
+          "type_rules": [
+            {
+              "types": [
+                "융합선택"
+              ],
+              "groups": [
+                "사회",
+                "과학"
+              ],
+              "use": "achievement",
+              "limit": 3
+            }
+          ]
+        },
+        "rounding": {
+          "digits": 2,
+          "mode": "round"
+        }
+      },
+      "rule_note": "참고용 교정 초안(공개 아님): credit_weighted는 원문 산출식이 없어 비워 둠. 융합선택 사회·과학 성취도→등급 환산(A~E=100~70) 상한 3과목은 type_rules limit로 표현 가능, 출결 등급표는 1,000점 체계 ×10(감점 0/10/20/30/40/50/60). 모집요강에서 산출식·지각 환산·예체능 모집단위가 확인되면 재검토. rounding은 자리표시값(원문 규정 없음 → display_only).",
+      "publication": {
+        "pages": [
+          20,
+          21
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": true,
+        "excluded_departments": []
+      },
+      "cases": []
+    }
+  ]
+}

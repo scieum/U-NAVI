@@ -1,0 +1,155 @@
+{
+  "entry": "plan-0000102",
+  "university": "동덕여자대학교",
+  "source_file": "work/_data/admission-plans/scoring-rules-work/files/plan-0000102/document-0000102.pdf",
+  "note": "app/public/data/admission-plans.json plan-0000102는 university '동덕여자대학교', campus '본교'(단일 캠퍼스). 같은 폴더의 dongduk-official.pdf는 같은 시행계획의 다른 사본(초안 evidence 쪽 번호·문구가 같음)이고 판단은 document-0000102.pdf 기준.",
+  "programs": [
+    {
+      "index": 0,
+      "program": "학생부교과우수자 특별전형",
+      "decision": "publish",
+      "reason": "원문 p.15~16(모집단위·학생부교과 100%, 최고 1,000 최저 400), p.26~28(교과성적 반영방법)과 대조. 맞은 것: 1-1~3-1(2028.2 졸업예정자는 3-1까지), 학년 가중 없음, 과목 동일 비율(단위수 가중 없음), 2028 졸업(예정)자 5등급 점수표 1=100·2=95·3=86·4=70·5=40, ×10 → 1,000점(최저 400 = 40×10이라 기본점수 0). 수정: (1) 초안은 전 과목 단순 평균이었으나 원문 p.28 산식은 교과별(Σ등급점수/과목수) 평균을 낸 뒤 4개 교과 평균(×1/4) → 계열 tracks + group_weights 0.25로 교과 동일 비중. (2) 선택 교과는 사회·과학 중 '성적이 좋은 교과영역'(p.26 4)) → 국영수+사회, 국영수+과학 두 계열로 각각 계산해 높은 쪽(best_of; 다른 세 교과가 같아 선택 교과 평균이 높은 쪽을 고르는 것과 같음). 약학과는 국어·영어·수학·과학 4교과 고정 계열. (3) '도덕·역사교과는 교과명과 관계없이 사회교과로 반영' → group_alias 한국사→사회. (4) '전 과목 석차등급을 활용' → 석차등급 없는 과목(사회·과학 융합선택, 과탐실험 등)은 제외(no_rank exclude). 2022 개정 성취도 과목 별도 규정은 원문에 없음. (5) 공동교육과정 언급 없음 → block_joint. (6) 소수점 처리 규정 없음 → 2자리 표시용(display_only). 이 전형 모집단위(p.15)는 모두 4개 교과 반영 대상(3개 교과 반영은 체육·예술 실기 모집단위로 이 전형에 없음)이라 제외 학과 없음.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "동덕여자대학교",
+        "program": "학생부교과우수자 특별전형",
+        "semesters": ["1-1", "1-2", "2-1", "2-2", "3-1"],
+        "subject_groups": ["국어", "영어", "수학", "사회", "과학", "한국사"],
+        "selection": { "mode": "all" },
+        "credit_weighted": false,
+        "rank_grade_points": { "1": 100, "2": 95, "3": 86, "4": 70, "5": 40 },
+        "achievement_blend": { "mode": "none" },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 1000,
+        "base_score": 0,
+        "max_score": 1000,
+        "rounding": { "digits": 2, "mode": "round" },
+        "advanced": {
+          "group_alias": { "한국사": "사회" },
+          "tracks": [
+            {
+              "name": "약학과(국어·영어·수학·과학)",
+              "units": ["약학"],
+              "subject_groups": ["국어", "영어", "수학", "과학"],
+              "group_weights": { "국어": 0.25, "영어": 0.25, "수학": 0.25, "과학": 0.25 }
+            },
+            {
+              "name": "선택 사회(국어·영어·수학·사회)",
+              "units": ["선택교과사회"],
+              "subject_groups": ["국어", "영어", "수학", "사회"],
+              "group_weights": { "국어": 0.25, "영어": 0.25, "수학": 0.25, "사회": 0.25 }
+            },
+            {
+              "name": "선택 과학(국어·영어·수학·과학)",
+              "units": ["선택교과과학"],
+              "subject_groups": ["국어", "영어", "수학", "과학"],
+              "group_weights": { "국어": 0.25, "영어": 0.25, "수학": 0.25, "과학": 0.25 }
+            },
+            {
+              "name": "약학과 외 모집단위(사회·과학 중 우수 교과)",
+              "units": ["*"],
+              "best_of": ["선택 사회(국어·영어·수학·사회)", "선택 과학(국어·영어·수학·과학)"]
+            }
+          ]
+        }
+      },
+      "publication": {
+        "pages": [15, 16, 26, 27, 28],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [
+          "학생부교과 100%(1,000점 만점, 최저 400점)예요. 석차등급 점수(1=100·2=95·3=86·4=70·5=40)를 교과마다 과목 수로 평균 내고, 4개 교과 평균 × 10으로 계산해요. 이수단위 가중은 없어요.",
+          "국어·영어·수학은 필수, 사회(한국사·도덕 포함)·과학 중 평균이 높은 1개 교과를 반영해요. 약학과는 국어·영어·수학·과학 4개 교과예요.",
+          "1학년 1학기~3학년 1학기 석차등급이 있는 과목만 반영해요. 소수점 처리 규정은 미확인이라 소수 둘째 자리까지 표시용으로 보여줘요."
+        ],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": true,
+        "excluded_departments": []
+      },
+      "cases": [
+        {
+          "label": "경영융합학부 전 과목 1등급(최고점)",
+          "department": "경영융합학부",
+          "attendance": "clean",
+          "grades": [
+            { "id": "kor", "subject_group": "국어", "type": "공통", "semester": "1-1", "credits": 4, "rank_grade": 1, "is_joint": false },
+            { "id": "eng", "subject_group": "영어", "type": "공통", "semester": "1-1", "credits": 4, "rank_grade": 1, "is_joint": false },
+            { "id": "math", "subject_group": "수학", "type": "공통", "semester": "1-1", "credits": 4, "rank_grade": 1, "is_joint": false },
+            { "id": "soc", "subject_group": "사회", "type": "공통", "semester": "1-1", "credits": 4, "rank_grade": 1, "is_joint": false }
+          ],
+          "expected_total": 1000,
+          "expected_max": 1000,
+          "working": "국어 100, 영어 100, 수학 100, 사회 100(과학 과목 없음 → 사회 계열만 계산됨) → (100+100+100+100)/4 = 100 × 10 = 1000."
+        },
+        {
+          "label": "국사학전공 등급 섞임: 과학이 사회보다 높아 과학 반영, 학점 차이 무시, 융합선택·3-2 제외",
+          "department": "국사학전공",
+          "attendance": "none",
+          "grades": [
+            { "id": "kor1", "subject_group": "국어", "type": "공통", "semester": "1-1", "credits": 4, "rank_grade": 1, "is_joint": false },
+            { "id": "kor2", "subject_group": "국어", "type": "일반선택", "semester": "2-1", "credits": 2, "rank_grade": 2, "is_joint": false },
+            { "id": "kor3", "subject_group": "국어", "type": "일반선택", "semester": "3-2", "credits": 4, "rank_grade": 5, "is_joint": false },
+            { "id": "eng1", "subject_group": "영어", "type": "공통", "semester": "1-2", "credits": 4, "rank_grade": 3, "is_joint": false },
+            { "id": "math1", "subject_group": "수학", "type": "공통", "semester": "1-1", "credits": 4, "rank_grade": 2, "is_joint": false },
+            { "id": "math2", "subject_group": "수학", "type": "진로선택", "semester": "2-2", "credits": 4, "rank_grade": 4, "achievement": "C", "is_joint": false },
+            { "id": "soc1", "subject_group": "사회", "type": "공통", "semester": "1-1", "credits": 4, "rank_grade": 1, "is_joint": false },
+            { "id": "hist", "subject_group": "한국사", "type": "공통", "semester": "1-2", "credits": 3, "rank_grade": 3, "is_joint": false },
+            { "id": "socf", "subject_group": "사회", "type": "융합선택", "semester": "3-1", "credits": 3, "rank_grade": null, "achievement": "E", "is_joint": false },
+            { "id": "sci1", "subject_group": "과학", "type": "공통", "semester": "1-1", "credits": 4, "rank_grade": 2, "is_joint": false }
+          ],
+          "expected_total": 902.5,
+          "expected_max": 1000,
+          "working": "3-2 국어(5등급) 제외 → 국어 (100+95)/2 = 97.5(4학점·2학점이어도 동일 비율). 영어 86. 수학 (95+70)/2 = 82.5(진로선택도 석차등급 반영). 사회: 사회 1등급 100 + 한국사(사회로 반영) 3등급 86 → 93, 사회 융합선택은 석차등급 없어 제외. 과학 95 > 사회 93 → 과학 반영. (97.5+86+82.5+95)/4 = 361/4 = 90.25 × 10 = 902.5."
+        },
+        {
+          "label": "약학과 국영수과 고정(사회 1등급이어도 미반영)",
+          "department": "약학과",
+          "attendance": "none",
+          "grades": [
+            { "id": "kor", "subject_group": "국어", "type": "공통", "semester": "1-1", "credits": 4, "rank_grade": 1, "is_joint": false },
+            { "id": "eng", "subject_group": "영어", "type": "공통", "semester": "1-1", "credits": 4, "rank_grade": 2, "is_joint": false },
+            { "id": "math", "subject_group": "수학", "type": "공통", "semester": "1-1", "credits": 4, "rank_grade": 3, "is_joint": false },
+            { "id": "sci", "subject_group": "과학", "type": "공통", "semester": "1-1", "credits": 4, "rank_grade": 4, "is_joint": false },
+            { "id": "soc", "subject_group": "사회", "type": "공통", "semester": "1-1", "credits": 4, "rank_grade": 1, "is_joint": false }
+          ],
+          "expected_total": 877.5,
+          "expected_max": 1000,
+          "working": "약학과는 국어·영어·수학·과학 4교과: (100+95+86+70)/4 = 351/4 = 87.75 × 10 = 877.5. 사회 100은 반영하지 않음."
+        },
+        {
+          "label": "반올림 경계: 국어 평균 96.666…, 사회 선택",
+          "department": "아동학전공",
+          "attendance": "none",
+          "grades": [
+            { "id": "kor1", "subject_group": "국어", "type": "공통", "semester": "1-1", "credits": 4, "rank_grade": 1, "is_joint": false },
+            { "id": "kor2", "subject_group": "국어", "type": "일반선택", "semester": "2-1", "credits": 4, "rank_grade": 2, "is_joint": false },
+            { "id": "kor3", "subject_group": "국어", "type": "일반선택", "semester": "2-2", "credits": 4, "rank_grade": 2, "is_joint": false },
+            { "id": "eng", "subject_group": "영어", "type": "공통", "semester": "1-1", "credits": 4, "rank_grade": 1, "is_joint": false },
+            { "id": "math", "subject_group": "수학", "type": "공통", "semester": "1-1", "credits": 4, "rank_grade": 1, "is_joint": false },
+            { "id": "soc", "subject_group": "사회", "type": "공통", "semester": "1-1", "credits": 4, "rank_grade": 1, "is_joint": false },
+            { "id": "sci", "subject_group": "과학", "type": "공통", "semester": "1-1", "credits": 4, "rank_grade": 3, "is_joint": false }
+          ],
+          "expected_total": 991.67,
+          "expected_max": 1000,
+          "working": "국어 (100+95+95)/3 = 96.6667, 영어 100, 수학 100, 사회 100 > 과학 86 → 사회. (96.6667+300)/4 = 99.16667 × 10 = 991.6667 → 표시용 둘째 자리 반올림 991.67."
+        },
+        {
+          "label": "전 과목 5등급(최저점 400)",
+          "department": "컴퓨터학전공",
+          "attendance": "none",
+          "grades": [
+            { "id": "kor", "subject_group": "국어", "type": "공통", "semester": "1-1", "credits": 4, "rank_grade": 5, "is_joint": false },
+            { "id": "eng", "subject_group": "영어", "type": "공통", "semester": "1-1", "credits": 4, "rank_grade": 5, "is_joint": false },
+            { "id": "math", "subject_group": "수학", "type": "공통", "semester": "1-1", "credits": 4, "rank_grade": 5, "is_joint": false },
+            { "id": "sci", "subject_group": "과학", "type": "공통", "semester": "1-1", "credits": 4, "rank_grade": 5, "is_joint": false }
+          ],
+          "expected_total": 400,
+          "expected_max": 1000,
+          "working": "모든 교과 40 → 40 × 10 = 400(원문 최저점 400점과 일치)."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,313 @@
+{
+ "entry": "plan-0000029",
+ "university": "충남대학교",
+ "source_file": "work/_data/admission-plans/scoring-rules-work/files/plan-0000029/document-0000029.pdf",
+ "programs": [
+  {
+   "index": 0,
+   "program": "일반전형",
+   "decision": "reject",
+   "reason": "원문 p.28~29(인쇄 23~24쪽 '학교생활기록부 반영방법')과 대조. 확인된 값: 1-1~3-1(2028년 2월 졸업예정자), 국어·수학·영어·사회(역사/도덕 포함)·과학·기술·가정/정보·제2외국어/한문 전 과목, 과탐실험·체육·예술·교양·전문교과 미반영, 석차등급 1~5 = 50/40/30/10/0, 성취도 A~E = 50/45/35/15/0, 산출식 Σ((석차등급점수+성취도점수)×이수단위)/Σ이수단위(100점 만점) → 엔진 achievement_blend weighted 0.5 × 100과 같음. reject 이유: p.29 '사회(역사/도덕 포함)·과학 융합선택 교과 반영 방법'은 석차등급이 없는 사회·과학 융합선택 과목에 성취도 B~E별 '누적비율[(성취도 B의 학생비율 + 성취도 C의 학생비율)]' 등 성취도별 분포비율로 석차등급 환산점수(100.0~90.1→50, 90.0~66.1→40, 66.0~34.1→30, 34.0~10.1→10, 10.0~0→0)를 주고 성취도 점수를 더해 반영함. 엔진은 성취도 분포비율을 계산에 쓰지 못해 이 과목을 빼거나(exclude) 성취도 점수만으로 바꿀 수밖에 없고, 2028 5등급제 졸업예정자 대부분이 사회·과학 융합선택을 이수하므로 Σ(점수×학점)/Σ학점이 원문과 달라짐(plan-0000007과 같은 판단). 초안 대비 고칠 점(재검토 시): ①석차+성취도 합산은 weighted 0.5로 표현 가능(초안 '표현 불가'는 틀림) ②석차등급 없는 그 밖의 과목(소인수 등)은 미반영(p.28 3-4) → exclude ③소수점 처리 규정 없음 → display_only ④공동교육과정 규정 없음 → block_joint ⑤예·체능계는 교과 80 + 출결 20(p.28)인데 출결 배점표 A~F = 10/8/6/4/2/0(p.30)이라 20점과의 관계가 원문에 없음, 예·체능계 모집단위 목록도 이 쪽에 없음 ⑥의예·수의예·약학은 교과 100 + 정성평가 100(총 200), 국어·영어·기술교육과 2단계는 교과 100 + 면접 100(p.7) → 교과 부분만(grade_component) 별도 처리 필요.",
+   "rule": {
+    "admission_year": 2028,
+    "university": "충남대학교",
+    "program": "일반전형",
+    "semesters": [
+     "1-1",
+     "1-2",
+     "2-1",
+     "2-2",
+     "3-1"
+    ],
+    "subject_groups": [
+     "국어",
+     "수학",
+     "영어",
+     "사회",
+     "한국사",
+     "과학",
+     "기술·가정",
+     "정보",
+     "제2외국어",
+     "한문"
+    ],
+    "selection": {
+     "mode": "all"
+    },
+    "credit_weighted": true,
+    "rank_grade_points": {
+     "1": 50,
+     "2": 40,
+     "3": 30,
+     "4": 10,
+     "5": 0
+    },
+    "achievement_points": {
+     "A": 50,
+     "B": 45,
+     "C": 35,
+     "D": 15,
+     "E": 0
+    },
+    "achievement_blend": {
+     "mode": "weighted",
+     "rank_ratio": 0.5
+    },
+    "no_rank_subject_policy": "exclude",
+    "joint_curriculum_policy": "include",
+    "grade_max_score": 100,
+    "base_score": 0,
+    "max_score": 100,
+    "rounding": {
+     "digits": 2,
+     "mode": "round"
+    }
+   },
+   "publication": {
+    "pages": [
+     7,
+     28,
+     29,
+     30
+    ],
+    "scope": "student_record",
+    "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+    "notes": [],
+    "rounding": "display_only",
+    "block_joint": true,
+    "require_department": false,
+    "excluded_departments": []
+   },
+   "cases": []
+  },
+  {
+   "index": 1,
+   "program": "지역인재 (수시 · 학생부교과)",
+   "decision": "reject",
+   "reason": "원문 p.28~29(인쇄 23~24쪽 '학교생활기록부 반영방법')과 대조. 확인된 값: 1-1~3-1(2028년 2월 졸업예정자), 국어·수학·영어·사회(역사/도덕 포함)·과학·기술·가정/정보·제2외국어/한문 전 과목, 과탐실험·체육·예술·교양·전문교과 미반영, 석차등급 1~5 = 50/40/30/10/0, 성취도 A~E = 50/45/35/15/0, 산출식 Σ((석차등급점수+성취도점수)×이수단위)/Σ이수단위(100점 만점) → 엔진 achievement_blend weighted 0.5 × 100과 같음. reject 이유: p.29 '사회(역사/도덕 포함)·과학 융합선택 교과 반영 방법'은 석차등급이 없는 사회·과학 융합선택 과목에 성취도 B~E별 '누적비율[(성취도 B의 학생비율 + 성취도 C의 학생비율)]' 등 성취도별 분포비율로 석차등급 환산점수(100.0~90.1→50, 90.0~66.1→40, 66.0~34.1→30, 34.0~10.1→10, 10.0~0→0)를 주고 성취도 점수를 더해 반영함. 엔진은 성취도 분포비율을 계산에 쓰지 못해 이 과목을 빼거나(exclude) 성취도 점수만으로 바꿀 수밖에 없고, 2028 5등급제 졸업예정자 대부분이 사회·과학 융합선택을 이수하므로 Σ(점수×학점)/Σ학점이 원문과 달라짐(plan-0000007과 같은 판단). 초안 대비 고칠 점(재검토 시): ①석차+성취도 합산은 weighted 0.5로 표현 가능(초안 '표현 불가'는 틀림) ②석차등급 없는 그 밖의 과목(소인수 등)은 미반영(p.28 3-4) → exclude ③소수점 처리 규정 없음 → display_only ④공동교육과정 규정 없음 → block_joint ⑤예·체능계 교과 80 + 출결 20과 출결표 10점 만점의 관계 불명(p.28·30) ⑥의예·수의예·약학 정성평가, 국어·영어·기술교육과 2단계 면접(p.8)은 교과 밖.",
+   "rule": {
+    "admission_year": 2028,
+    "university": "충남대학교",
+    "program": "지역인재 (수시 · 학생부교과)",
+    "semesters": [
+     "1-1",
+     "1-2",
+     "2-1",
+     "2-2",
+     "3-1"
+    ],
+    "subject_groups": [
+     "국어",
+     "수학",
+     "영어",
+     "사회",
+     "한국사",
+     "과학",
+     "기술·가정",
+     "정보",
+     "제2외국어",
+     "한문"
+    ],
+    "selection": {
+     "mode": "all"
+    },
+    "credit_weighted": true,
+    "rank_grade_points": {
+     "1": 50,
+     "2": 40,
+     "3": 30,
+     "4": 10,
+     "5": 0
+    },
+    "achievement_points": {
+     "A": 50,
+     "B": 45,
+     "C": 35,
+     "D": 15,
+     "E": 0
+    },
+    "achievement_blend": {
+     "mode": "weighted",
+     "rank_ratio": 0.5
+    },
+    "no_rank_subject_policy": "exclude",
+    "joint_curriculum_policy": "include",
+    "grade_max_score": 100,
+    "base_score": 0,
+    "max_score": 100,
+    "rounding": {
+     "digits": 2,
+     "mode": "round"
+    }
+   },
+   "publication": {
+    "pages": [
+     8,
+     28,
+     29,
+     30
+    ],
+    "scope": "student_record",
+    "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+    "notes": [],
+    "rounding": "display_only",
+    "block_joint": true,
+    "require_department": false,
+    "excluded_departments": []
+   },
+   "cases": []
+  },
+  {
+   "index": 2,
+   "program": "기회균형Ⅰ",
+   "decision": "reject",
+   "reason": "원문 p.28~29(인쇄 23~24쪽 '학교생활기록부 반영방법')과 대조. 확인된 값: 1-1~3-1(2028년 2월 졸업예정자), 국어·수학·영어·사회(역사/도덕 포함)·과학·기술·가정/정보·제2외국어/한문 전 과목, 과탐실험·체육·예술·교양·전문교과 미반영, 석차등급 1~5 = 50/40/30/10/0, 성취도 A~E = 50/45/35/15/0, 산출식 Σ((석차등급점수+성취도점수)×이수단위)/Σ이수단위(100점 만점) → 엔진 achievement_blend weighted 0.5 × 100과 같음. reject 이유: p.29 '사회(역사/도덕 포함)·과학 융합선택 교과 반영 방법'은 석차등급이 없는 사회·과학 융합선택 과목에 성취도 B~E별 '누적비율[(성취도 B의 학생비율 + 성취도 C의 학생비율)]' 등 성취도별 분포비율로 석차등급 환산점수(100.0~90.1→50, 90.0~66.1→40, 66.0~34.1→30, 34.0~10.1→10, 10.0~0→0)를 주고 성취도 점수를 더해 반영함. 엔진은 성취도 분포비율을 계산에 쓰지 못해 이 과목을 빼거나(exclude) 성취도 점수만으로 바꿀 수밖에 없고, 2028 5등급제 졸업예정자 대부분이 사회·과학 융합선택을 이수하므로 Σ(점수×학점)/Σ학점이 원문과 달라짐(plan-0000007과 같은 판단). 초안 대비 고칠 점(재검토 시): ①석차+성취도 합산은 weighted 0.5로 표현 가능(초안 '표현 불가'는 틀림) ②석차등급 없는 그 밖의 과목(소인수 등)은 미반영(p.28 3-4) → exclude ③소수점 처리 규정 없음 → display_only ④공동교육과정 규정 없음 → block_joint ⑤교과 100점 일괄(p.10, 수능최저 미적용). 예·체능계 출결 반영(p.28)과 출결표 10점 만점의 관계 불명(p.30).",
+   "rule": {
+    "admission_year": 2028,
+    "university": "충남대학교",
+    "program": "기회균형Ⅰ",
+    "semesters": [
+     "1-1",
+     "1-2",
+     "2-1",
+     "2-2",
+     "3-1"
+    ],
+    "subject_groups": [
+     "국어",
+     "수학",
+     "영어",
+     "사회",
+     "한국사",
+     "과학",
+     "기술·가정",
+     "정보",
+     "제2외국어",
+     "한문"
+    ],
+    "selection": {
+     "mode": "all"
+    },
+    "credit_weighted": true,
+    "rank_grade_points": {
+     "1": 50,
+     "2": 40,
+     "3": 30,
+     "4": 10,
+     "5": 0
+    },
+    "achievement_points": {
+     "A": 50,
+     "B": 45,
+     "C": 35,
+     "D": 15,
+     "E": 0
+    },
+    "achievement_blend": {
+     "mode": "weighted",
+     "rank_ratio": 0.5
+    },
+    "no_rank_subject_policy": "exclude",
+    "joint_curriculum_policy": "include",
+    "grade_max_score": 100,
+    "base_score": 0,
+    "max_score": 100,
+    "rounding": {
+     "digits": 2,
+     "mode": "round"
+    }
+   },
+   "publication": {
+    "pages": [
+     10,
+     28,
+     29
+    ],
+    "scope": "student_record",
+    "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+    "notes": [],
+    "rounding": "display_only",
+    "block_joint": true,
+    "require_department": false,
+    "excluded_departments": []
+   },
+   "cases": []
+  },
+  {
+   "index": 3,
+   "program": "지역저소득",
+   "decision": "reject",
+   "reason": "원문 p.28~29(인쇄 23~24쪽 '학교생활기록부 반영방법')과 대조. 확인된 값: 1-1~3-1(2028년 2월 졸업예정자), 국어·수학·영어·사회(역사/도덕 포함)·과학·기술·가정/정보·제2외국어/한문 전 과목, 과탐실험·체육·예술·교양·전문교과 미반영, 석차등급 1~5 = 50/40/30/10/0, 성취도 A~E = 50/45/35/15/0, 산출식 Σ((석차등급점수+성취도점수)×이수단위)/Σ이수단위(100점 만점) → 엔진 achievement_blend weighted 0.5 × 100과 같음. reject 이유: p.29 '사회(역사/도덕 포함)·과학 융합선택 교과 반영 방법'은 석차등급이 없는 사회·과학 융합선택 과목에 성취도 B~E별 '누적비율[(성취도 B의 학생비율 + 성취도 C의 학생비율)]' 등 성취도별 분포비율로 석차등급 환산점수(100.0~90.1→50, 90.0~66.1→40, 66.0~34.1→30, 34.0~10.1→10, 10.0~0→0)를 주고 성취도 점수를 더해 반영함. 엔진은 성취도 분포비율을 계산에 쓰지 못해 이 과목을 빼거나(exclude) 성취도 점수만으로 바꿀 수밖에 없고, 2028 5등급제 졸업예정자 대부분이 사회·과학 융합선택을 이수하므로 Σ(점수×학점)/Σ학점이 원문과 달라짐(plan-0000007과 같은 판단). 초안 대비 고칠 점(재검토 시): ①석차+성취도 합산은 weighted 0.5로 표현 가능(초안 '표현 불가'는 틀림) ②석차등급 없는 그 밖의 과목(소인수 등)은 미반영(p.28 3-4) → exclude ③소수점 처리 규정 없음 → display_only ④공동교육과정 규정 없음 → block_joint ⑤원문 명칭 '학생부교과 지역인재 저소득층학생', 교과 100점 일괄(p.9). 예·체능계 출결 반영(p.28)과 출결표 10점 만점의 관계 불명(p.30).",
+   "rule": {
+    "admission_year": 2028,
+    "university": "충남대학교",
+    "program": "지역저소득",
+    "semesters": [
+     "1-1",
+     "1-2",
+     "2-1",
+     "2-2",
+     "3-1"
+    ],
+    "subject_groups": [
+     "국어",
+     "수학",
+     "영어",
+     "사회",
+     "한국사",
+     "과학",
+     "기술·가정",
+     "정보",
+     "제2외국어",
+     "한문"
+    ],
+    "selection": {
+     "mode": "all"
+    },
+    "credit_weighted": true,
+    "rank_grade_points": {
+     "1": 50,
+     "2": 40,
+     "3": 30,
+     "4": 10,
+     "5": 0
+    },
+    "achievement_points": {
+     "A": 50,
+     "B": 45,
+     "C": 35,
+     "D": 15,
+     "E": 0
+    },
+    "achievement_blend": {
+     "mode": "weighted",
+     "rank_ratio": 0.5
+    },
+    "no_rank_subject_policy": "exclude",
+    "joint_curriculum_policy": "include",
+    "grade_max_score": 100,
+    "base_score": 0,
+    "max_score": 100,
+    "rounding": {
+     "digits": 2,
+     "mode": "round"
+    }
+   },
+   "publication": {
+    "pages": [
+     9,
+     28,
+     29
+    ],
+    "scope": "student_record",
+    "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+    "notes": [],
+    "rounding": "display_only",
+    "block_joint": true,
+    "require_department": false,
+    "excluded_departments": []
+   },
+   "cases": []
+  }
+ ]
+}

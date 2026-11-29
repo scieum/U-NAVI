@@ -1,0 +1,1335 @@
+{
+  "entry": "plan-0000161",
+  "university": "을지대학교",
+  "note": "plan-0000161은 '을지대학교' 본교 하나로, 같은 PDF가 대전·성남·의정부 캠퍼스 전형을 함께 다루고 교과 산출 방법이 공통이라 캠퍼스 이름을 붙이지 않음(수집 자료는 을지대학교(대전)·(성남)·(의정부)로 나뉨).",
+  "source_file": "work/_data/admission-plans/scoring-rules-work/files/plan-0000161/document-0000161.pdf",
+  "programs": [
+    {
+      "index": 0,
+      "program": "지역의료인재(일반형) (수시 · 학생부교과)",
+      "decision": "publish",
+      "reason": "원문 p.19~21(수시모집 공통사항)과 대조. 맞은 것: 반영 기간 졸업예정자 1-1~3-1·학년별 차등 없음(p.19), 반영 교과 국어·영어·수학·사회(한국사 포함)·과학 학생이수 전 과목·석차등급 표기 과목만(p.19, 이 전형이 '학생부교과, 논술' 표에 체크됨), 2028년 2월 졸업(예정)자 산식 과목등급점수=등급점수×단위수, 전 학년 등급점수=Σ(과목등급점수)÷Σ(단위수)(p.20), 5등급 점수표 1~5=100·96·90·70·10(p.20, 9등급표 아님), '교과 성적 산출은 계산완료 후 소수점 이하 셋째자리에서 반올림'(p.20) → 최종 2자리 round, official. 수정: (1) 초안이 빈 칸으로 둔 grade_max_score/max_score: 원문은 전형 총점 배점을 주지 않지만 '전 학년 등급점수'를 100점 등급점수표의 학점 가중평균으로 정의하므로 그 100점 척도 값만 계산(scope grade_component). 전형 총점 환산·면접·서류는 포함하지 않음. (2) 초안 note가 '엔진 미지원'이라 둔 p.21 바. '반영교과 총 이수단위 80단위 미만이면 등급점수표에 0.90을 곱하여 적용' → 평균은 선형이라 결과 ×0.9와 같으므로 advanced.credits.tiers(<80 ×0.9)로 표현. 해석: '반영교과'는 p.19 '석차등급이 표기된 과목만 반영'에 따라 석차등급 있는 반영 교과 과목의 학점 합(count ranked), 2028 졸업예정자의 학점을 단위로 읽음(모집요강 확인 필요). (3) 공동교육과정 언급 없음 → block_joint. 학교생활기록부가 없는 자의 기본점수(p.21 마.)는 국내 5등급제 졸업예정자에게 해당 없어 넣지 않음. 이 전형 고유: p.17 1단계 학생부(교과) 100%(4배수), 2단계 1단계 성적 70%+서류 5%+인성면접 25%, 의과대학 수능최저. 지역 지원자격은 계산하지 않음.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "을지대학교",
+        "program": "지역의료인재(일반형) (수시 · 학생부교과)",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "한국사",
+          "과학"
+        ],
+        "selection": {
+          "mode": "all"
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 100,
+          "2": 96,
+          "3": 90,
+          "4": 70,
+          "5": 10
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 100,
+        "base_score": 0,
+        "max_score": 100,
+        "rounding": {
+          "digits": 2,
+          "mode": "round"
+        },
+        "advanced": {
+          "credits": {
+            "tiers": [
+              {
+                "min": 0,
+                "factor": 0.9
+              },
+              {
+                "min": 80,
+                "factor": 1
+              }
+            ],
+            "count": "ranked"
+          }
+        }
+      },
+      "publication": {
+        "pages": [
+          17,
+          19,
+          20,
+          21
+        ],
+        "scope": "grade_component",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [
+          "1단계 학생부(교과) 100%의 등급점수(100점 만점)만 계산해요. 2단계 서류·인성면접은 포함하지 않아요.",
+          "국어·수학·영어·사회(한국사 포함)·과학의 석차등급 과목을 100·96·90·70·10점으로 바꿔 학점 가중평균해요(3학년 1학기까지, 학년 차등 없음).",
+          "석차등급 있는 반영 과목 학점 합이 80 미만이면 ×0.9를 적용해요(원문 '80단위 미만'을 학점으로 읽음).",
+          "소수점 셋째 자리에서 반올림해요."
+        ],
+        "rounding": "official",
+        "block_joint": true,
+        "require_department": false,
+        "excluded_departments": []
+      },
+      "cases": [
+        {
+          "label": "전 과목 1등급 · 석차등급 학점 정확히 80(감산 없음 경계)",
+          "grades": [
+            {
+              "type": "공통",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "kor",
+              "subject_group": "국어",
+              "semester": "1-1",
+              "credits": 20,
+              "rank_grade": 1
+            },
+            {
+              "type": "공통",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "math",
+              "subject_group": "수학",
+              "semester": "1-2",
+              "credits": 20,
+              "rank_grade": 1
+            },
+            {
+              "type": "일반선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "eng",
+              "subject_group": "영어",
+              "semester": "2-1",
+              "credits": 20,
+              "rank_grade": 1
+            },
+            {
+              "type": "일반선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "sci",
+              "subject_group": "과학",
+              "semester": "2-2",
+              "credits": 20,
+              "rank_grade": 1
+            }
+          ],
+          "attendance": "none",
+          "expected_total": 100,
+          "expected_max": 100,
+          "working": "1등급 100점 × (20+20+20+20) ÷ 80 = 100.00; 석차등급 학점 합 80(80 미만 아님) → ×1 → 100"
+        },
+        {
+          "label": "1·2·3등급 섞임 · 90학점 · 반올림",
+          "grades": [
+            {
+              "type": "공통",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "kor1",
+              "subject_group": "국어",
+              "semester": "1-1",
+              "credits": 30,
+              "rank_grade": 1
+            },
+            {
+              "type": "일반선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "kor2",
+              "subject_group": "국어",
+              "semester": "2-1",
+              "credits": 10,
+              "rank_grade": 1
+            },
+            {
+              "type": "일반선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "eng",
+              "subject_group": "영어",
+              "semester": "2-1",
+              "credits": 30,
+              "rank_grade": 2
+            },
+            {
+              "type": "일반선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "sci",
+              "subject_group": "과학",
+              "semester": "3-1",
+              "credits": 20,
+              "rank_grade": 3
+            }
+          ],
+          "attendance": "none",
+          "expected_total": 96.44,
+          "expected_max": 100,
+          "working": "(100×30 + 100×10 + 96×30 + 90×20) ÷ 90 = (3000+1000+2880+1800)/90 = 8680/90 = 96.4444… → 셋째 자리 반올림 96.44; 학점 90 ≥ 80 → ×1"
+        },
+        {
+          "label": "학점 7(80 미만) · ×0.9 · 반올림 올림",
+          "grades": [
+            {
+              "type": "공통",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "kor",
+              "subject_group": "국어",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1
+            },
+            {
+              "type": "일반선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "math",
+              "subject_group": "수학",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 4
+            }
+          ],
+          "attendance": "none",
+          "expected_total": 78.43,
+          "expected_max": 100,
+          "working": "등급점수표 ×0.90 → 1등급 90, 4등급 63; (90×4 + 63×3) ÷ 7 = (360+189)/7 = 549/7 = 78.428571… → 78.43"
+        },
+        {
+          "label": "사회 융합선택(석차등급 없음) 제외 · 석차등급 학점 76이라 ×0.9",
+          "grades": [
+            {
+              "type": "공통",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "his1",
+              "subject_group": "한국사",
+              "semester": "1-1",
+              "credits": 30,
+              "rank_grade": 2
+            },
+            {
+              "type": "공통",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "his2",
+              "subject_group": "한국사",
+              "semester": "1-2",
+              "credits": 30,
+              "rank_grade": 2
+            },
+            {
+              "type": "일반선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "his3",
+              "subject_group": "한국사",
+              "semester": "2-1",
+              "credits": 12,
+              "rank_grade": 2
+            },
+            {
+              "type": "일반선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "sci",
+              "subject_group": "과학",
+              "semester": "2-1",
+              "credits": 4,
+              "rank_grade": 5
+            },
+            {
+              "type": "융합선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "soc",
+              "subject_group": "사회",
+              "semester": "2-2",
+              "credits": 4,
+              "rank_grade": null
+            }
+          ],
+          "attendance": "none",
+          "expected_total": 82.33,
+          "expected_max": 100,
+          "working": "사회 융합선택은 석차등급 없어 제외·학점 합에도 빠짐 → 석차등급 학점 30+30+12+4=76 < 80 → 점수표 ×0.9(2등급 86.4, 5등급 9); (86.4×72 + 9×4) ÷ 76 = (6220.8+36)/76 = 6256.8/76 = 82.326315… → 82.33"
+        },
+        {
+          "label": "3-2·체육 과목은 반영 안 함",
+          "grades": [
+            {
+              "type": "일반선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "kor",
+              "subject_group": "국어",
+              "semester": "3-1",
+              "credits": 30,
+              "rank_grade": 3
+            },
+            {
+              "type": "일반선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "math",
+              "subject_group": "수학",
+              "semester": "2-2",
+              "credits": 30,
+              "rank_grade": 3
+            },
+            {
+              "type": "일반선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "eng",
+              "subject_group": "영어",
+              "semester": "2-1",
+              "credits": 20,
+              "rank_grade": 3
+            },
+            {
+              "type": "일반선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "math32",
+              "subject_group": "수학",
+              "semester": "3-2",
+              "credits": 30,
+              "rank_grade": 5
+            },
+            {
+              "type": "체육예술",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "pe",
+              "subject_group": "체육",
+              "semester": "1-1",
+              "credits": 10,
+              "rank_grade": null
+            }
+          ],
+          "attendance": "none",
+          "expected_total": 90,
+          "expected_max": 100,
+          "working": "졸업예정자는 3-1까지(3-2 수학 제외) · 체육은 반영 교과 아님 → 3등급 90 × (30+30+20) ÷ 80 = 90.00; 학점 80 → ×1"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "program": "학교장추천",
+      "decision": "publish",
+      "reason": "원문 p.19~21(수시모집 공통사항)과 대조. 맞은 것: 반영 기간 졸업예정자 1-1~3-1·학년별 차등 없음(p.19), 반영 교과 국어·영어·수학·사회(한국사 포함)·과학 학생이수 전 과목·석차등급 표기 과목만(p.19, 이 전형이 '학생부교과, 논술' 표에 체크됨), 2028년 2월 졸업(예정)자 산식 과목등급점수=등급점수×단위수, 전 학년 등급점수=Σ(과목등급점수)÷Σ(단위수)(p.20), 5등급 점수표 1~5=100·96·90·70·10(p.20, 9등급표 아님), '교과 성적 산출은 계산완료 후 소수점 이하 셋째자리에서 반올림'(p.20) → 최종 2자리 round, official. 수정: (1) 초안이 빈 칸으로 둔 grade_max_score/max_score: 원문은 전형 총점 배점을 주지 않지만 '전 학년 등급점수'를 100점 등급점수표의 학점 가중평균으로 정의하므로 그 100점 척도 값만 계산(scope grade_component). 전형 총점 환산·면접·서류는 포함하지 않음. (2) 초안 note가 '엔진 미지원'이라 둔 p.21 바. '반영교과 총 이수단위 80단위 미만이면 등급점수표에 0.90을 곱하여 적용' → 평균은 선형이라 결과 ×0.9와 같으므로 advanced.credits.tiers(<80 ×0.9)로 표현. 해석: '반영교과'는 p.19 '석차등급이 표기된 과목만 반영'에 따라 석차등급 있는 반영 교과 과목의 학점 합(count ranked), 2028 졸업예정자의 학점을 단위로 읽음(모집요강 확인 필요). (3) 공동교육과정 언급 없음 → block_joint. 학교생활기록부가 없는 자의 기본점수(p.21 마.)는 국내 5등급제 졸업예정자에게 해당 없어 넣지 않음. 이 전형 고유: p.14 의과대학 학생부(교과) 70%+인성면접 30%, 간호대학·보건과학대학·전체 학부 학생부(교과) 100%, 교과 등급점수 산출은 공통이라 학과 구분 없이 같은 규칙. 2027 '지역균형(학교장추천)'에서 이름 변경.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "을지대학교",
+        "program": "학교장추천",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "한국사",
+          "과학"
+        ],
+        "selection": {
+          "mode": "all"
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 100,
+          "2": 96,
+          "3": 90,
+          "4": 70,
+          "5": 10
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 100,
+        "base_score": 0,
+        "max_score": 100,
+        "rounding": {
+          "digits": 2,
+          "mode": "round"
+        },
+        "advanced": {
+          "credits": {
+            "tiers": [
+              {
+                "min": 0,
+                "factor": 0.9
+              },
+              {
+                "min": 80,
+                "factor": 1
+              }
+            ],
+            "count": "ranked"
+          }
+        }
+      },
+      "publication": {
+        "pages": [
+          14,
+          19,
+          20,
+          21
+        ],
+        "scope": "grade_component",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [
+          "학생부(교과) 등급점수(100점 만점)만 계산해요. 의과대학의 인성면접 30%는 포함하지 않아요.",
+          "국어·수학·영어·사회(한국사 포함)·과학의 석차등급 과목을 100·96·90·70·10점으로 바꿔 학점 가중평균해요(3학년 1학기까지, 학년 차등 없음).",
+          "석차등급 있는 반영 과목 학점 합이 80 미만이면 ×0.9를 적용해요(원문 '80단위 미만'을 학점으로 읽음).",
+          "소수점 셋째 자리에서 반올림해요."
+        ],
+        "rounding": "official",
+        "block_joint": true,
+        "require_department": false,
+        "excluded_departments": [],
+        "previous_programs": [
+          "지역균형(학교장추천)"
+        ]
+      },
+      "cases": [
+        {
+          "label": "전 과목 1등급 · 석차등급 학점 정확히 80(감산 없음 경계)",
+          "grades": [
+            {
+              "type": "공통",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "kor",
+              "subject_group": "국어",
+              "semester": "1-1",
+              "credits": 20,
+              "rank_grade": 1
+            },
+            {
+              "type": "공통",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "math",
+              "subject_group": "수학",
+              "semester": "1-2",
+              "credits": 20,
+              "rank_grade": 1
+            },
+            {
+              "type": "일반선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "eng",
+              "subject_group": "영어",
+              "semester": "2-1",
+              "credits": 20,
+              "rank_grade": 1
+            },
+            {
+              "type": "일반선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "sci",
+              "subject_group": "과학",
+              "semester": "2-2",
+              "credits": 20,
+              "rank_grade": 1
+            }
+          ],
+          "attendance": "none",
+          "expected_total": 100,
+          "expected_max": 100,
+          "working": "1등급 100점 × (20+20+20+20) ÷ 80 = 100.00; 석차등급 학점 합 80(80 미만 아님) → ×1 → 100"
+        },
+        {
+          "label": "1·2·3등급 섞임 · 90학점 · 반올림",
+          "grades": [
+            {
+              "type": "공통",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "kor1",
+              "subject_group": "국어",
+              "semester": "1-1",
+              "credits": 30,
+              "rank_grade": 1
+            },
+            {
+              "type": "일반선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "kor2",
+              "subject_group": "국어",
+              "semester": "2-1",
+              "credits": 10,
+              "rank_grade": 1
+            },
+            {
+              "type": "일반선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "eng",
+              "subject_group": "영어",
+              "semester": "2-1",
+              "credits": 30,
+              "rank_grade": 2
+            },
+            {
+              "type": "일반선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "sci",
+              "subject_group": "과학",
+              "semester": "3-1",
+              "credits": 20,
+              "rank_grade": 3
+            }
+          ],
+          "attendance": "none",
+          "expected_total": 96.44,
+          "expected_max": 100,
+          "working": "(100×30 + 100×10 + 96×30 + 90×20) ÷ 90 = (3000+1000+2880+1800)/90 = 8680/90 = 96.4444… → 셋째 자리 반올림 96.44; 학점 90 ≥ 80 → ×1"
+        },
+        {
+          "label": "학점 7(80 미만) · ×0.9 · 반올림 올림",
+          "grades": [
+            {
+              "type": "공통",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "kor",
+              "subject_group": "국어",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1
+            },
+            {
+              "type": "일반선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "math",
+              "subject_group": "수학",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 4
+            }
+          ],
+          "attendance": "none",
+          "expected_total": 78.43,
+          "expected_max": 100,
+          "working": "등급점수표 ×0.90 → 1등급 90, 4등급 63; (90×4 + 63×3) ÷ 7 = (360+189)/7 = 549/7 = 78.428571… → 78.43"
+        },
+        {
+          "label": "사회 융합선택(석차등급 없음) 제외 · 석차등급 학점 76이라 ×0.9",
+          "grades": [
+            {
+              "type": "공통",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "his1",
+              "subject_group": "한국사",
+              "semester": "1-1",
+              "credits": 30,
+              "rank_grade": 2
+            },
+            {
+              "type": "공통",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "his2",
+              "subject_group": "한국사",
+              "semester": "1-2",
+              "credits": 30,
+              "rank_grade": 2
+            },
+            {
+              "type": "일반선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "his3",
+              "subject_group": "한국사",
+              "semester": "2-1",
+              "credits": 12,
+              "rank_grade": 2
+            },
+            {
+              "type": "일반선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "sci",
+              "subject_group": "과학",
+              "semester": "2-1",
+              "credits": 4,
+              "rank_grade": 5
+            },
+            {
+              "type": "융합선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "soc",
+              "subject_group": "사회",
+              "semester": "2-2",
+              "credits": 4,
+              "rank_grade": null
+            }
+          ],
+          "attendance": "none",
+          "expected_total": 82.33,
+          "expected_max": 100,
+          "working": "사회 융합선택은 석차등급 없어 제외·학점 합에도 빠짐 → 석차등급 학점 30+30+12+4=76 < 80 → 점수표 ×0.9(2등급 86.4, 5등급 9); (86.4×72 + 9×4) ÷ 76 = (6220.8+36)/76 = 6256.8/76 = 82.326315… → 82.33"
+        },
+        {
+          "label": "3-2·체육 과목은 반영 안 함",
+          "grades": [
+            {
+              "type": "일반선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "kor",
+              "subject_group": "국어",
+              "semester": "3-1",
+              "credits": 30,
+              "rank_grade": 3
+            },
+            {
+              "type": "일반선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "math",
+              "subject_group": "수학",
+              "semester": "2-2",
+              "credits": 30,
+              "rank_grade": 3
+            },
+            {
+              "type": "일반선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "eng",
+              "subject_group": "영어",
+              "semester": "2-1",
+              "credits": 20,
+              "rank_grade": 3
+            },
+            {
+              "type": "일반선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "math32",
+              "subject_group": "수학",
+              "semester": "3-2",
+              "credits": 30,
+              "rank_grade": 5
+            },
+            {
+              "type": "체육예술",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "pe",
+              "subject_group": "체육",
+              "semester": "1-1",
+              "credits": 10,
+              "rank_grade": null
+            }
+          ],
+          "attendance": "none",
+          "expected_total": 90,
+          "expected_max": 100,
+          "working": "졸업예정자는 3-1까지(3-2 수학 제외) · 체육은 반영 교과 아님 → 3등급 90 × (30+30+20) ÷ 80 = 90.00; 학점 80 → ×1"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "program": "기회균형(정원외)",
+      "decision": "publish",
+      "reason": "원문 p.19~21(수시모집 공통사항)과 대조. 맞은 것: 반영 기간 졸업예정자 1-1~3-1·학년별 차등 없음(p.19), 반영 교과 국어·영어·수학·사회(한국사 포함)·과학 학생이수 전 과목·석차등급 표기 과목만(p.19, 이 전형이 '학생부교과, 논술' 표에 체크됨), 2028년 2월 졸업(예정)자 산식 과목등급점수=등급점수×단위수, 전 학년 등급점수=Σ(과목등급점수)÷Σ(단위수)(p.20), 5등급 점수표 1~5=100·96·90·70·10(p.20, 9등급표 아님), '교과 성적 산출은 계산완료 후 소수점 이하 셋째자리에서 반올림'(p.20) → 최종 2자리 round, official. 수정: (1) 초안이 빈 칸으로 둔 grade_max_score/max_score: 원문은 전형 총점 배점을 주지 않지만 '전 학년 등급점수'를 100점 등급점수표의 학점 가중평균으로 정의하므로 그 100점 척도 값만 계산(scope grade_component). 전형 총점 환산·면접·서류는 포함하지 않음. (2) 초안 note가 '엔진 미지원'이라 둔 p.21 바. '반영교과 총 이수단위 80단위 미만이면 등급점수표에 0.90을 곱하여 적용' → 평균은 선형이라 결과 ×0.9와 같으므로 advanced.credits.tiers(<80 ×0.9)로 표현. 해석: '반영교과'는 p.19 '석차등급이 표기된 과목만 반영'에 따라 석차등급 있는 반영 교과 과목의 학점 합(count ranked), 2028 졸업예정자의 학점을 단위로 읽음(모집요강 확인 필요). (3) 공동교육과정 언급 없음 → block_joint. 학교생활기록부가 없는 자의 기본점수(p.21 마.)는 국내 5등급제 졸업예정자에게 해당 없어 넣지 않음. 이 전형 고유: p.15 의과대학 학생부(교과) 70%+인성면접 30%, 간호·보건과학·전체 학부 학생부(교과) 100%, 정원외. 지원자격(수급자·차상위 등)은 계산하지 않음.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "을지대학교",
+        "program": "기회균형(정원외)",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "한국사",
+          "과학"
+        ],
+        "selection": {
+          "mode": "all"
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 100,
+          "2": 96,
+          "3": 90,
+          "4": 70,
+          "5": 10
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 100,
+        "base_score": 0,
+        "max_score": 100,
+        "rounding": {
+          "digits": 2,
+          "mode": "round"
+        },
+        "advanced": {
+          "credits": {
+            "tiers": [
+              {
+                "min": 0,
+                "factor": 0.9
+              },
+              {
+                "min": 80,
+                "factor": 1
+              }
+            ],
+            "count": "ranked"
+          }
+        }
+      },
+      "publication": {
+        "pages": [
+          15,
+          19,
+          20,
+          21
+        ],
+        "scope": "grade_component",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [
+          "학생부(교과) 등급점수(100점 만점)만 계산해요. 의과대학의 인성면접 30%는 포함하지 않아요.",
+          "국어·수학·영어·사회(한국사 포함)·과학의 석차등급 과목을 100·96·90·70·10점으로 바꿔 학점 가중평균해요(3학년 1학기까지, 학년 차등 없음).",
+          "석차등급 있는 반영 과목 학점 합이 80 미만이면 ×0.9를 적용해요(원문 '80단위 미만'을 학점으로 읽음).",
+          "소수점 셋째 자리에서 반올림해요."
+        ],
+        "rounding": "official",
+        "block_joint": true,
+        "require_department": false,
+        "excluded_departments": []
+      },
+      "cases": [
+        {
+          "label": "전 과목 1등급 · 석차등급 학점 정확히 80(감산 없음 경계)",
+          "grades": [
+            {
+              "type": "공통",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "kor",
+              "subject_group": "국어",
+              "semester": "1-1",
+              "credits": 20,
+              "rank_grade": 1
+            },
+            {
+              "type": "공통",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "math",
+              "subject_group": "수학",
+              "semester": "1-2",
+              "credits": 20,
+              "rank_grade": 1
+            },
+            {
+              "type": "일반선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "eng",
+              "subject_group": "영어",
+              "semester": "2-1",
+              "credits": 20,
+              "rank_grade": 1
+            },
+            {
+              "type": "일반선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "sci",
+              "subject_group": "과학",
+              "semester": "2-2",
+              "credits": 20,
+              "rank_grade": 1
+            }
+          ],
+          "attendance": "none",
+          "expected_total": 100,
+          "expected_max": 100,
+          "working": "1등급 100점 × (20+20+20+20) ÷ 80 = 100.00; 석차등급 학점 합 80(80 미만 아님) → ×1 → 100"
+        },
+        {
+          "label": "1·2·3등급 섞임 · 90학점 · 반올림",
+          "grades": [
+            {
+              "type": "공통",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "kor1",
+              "subject_group": "국어",
+              "semester": "1-1",
+              "credits": 30,
+              "rank_grade": 1
+            },
+            {
+              "type": "일반선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "kor2",
+              "subject_group": "국어",
+              "semester": "2-1",
+              "credits": 10,
+              "rank_grade": 1
+            },
+            {
+              "type": "일반선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "eng",
+              "subject_group": "영어",
+              "semester": "2-1",
+              "credits": 30,
+              "rank_grade": 2
+            },
+            {
+              "type": "일반선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "sci",
+              "subject_group": "과학",
+              "semester": "3-1",
+              "credits": 20,
+              "rank_grade": 3
+            }
+          ],
+          "attendance": "none",
+          "expected_total": 96.44,
+          "expected_max": 100,
+          "working": "(100×30 + 100×10 + 96×30 + 90×20) ÷ 90 = (3000+1000+2880+1800)/90 = 8680/90 = 96.4444… → 셋째 자리 반올림 96.44; 학점 90 ≥ 80 → ×1"
+        },
+        {
+          "label": "학점 7(80 미만) · ×0.9 · 반올림 올림",
+          "grades": [
+            {
+              "type": "공통",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "kor",
+              "subject_group": "국어",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1
+            },
+            {
+              "type": "일반선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "math",
+              "subject_group": "수학",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 4
+            }
+          ],
+          "attendance": "none",
+          "expected_total": 78.43,
+          "expected_max": 100,
+          "working": "등급점수표 ×0.90 → 1등급 90, 4등급 63; (90×4 + 63×3) ÷ 7 = (360+189)/7 = 549/7 = 78.428571… → 78.43"
+        },
+        {
+          "label": "사회 융합선택(석차등급 없음) 제외 · 석차등급 학점 76이라 ×0.9",
+          "grades": [
+            {
+              "type": "공통",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "his1",
+              "subject_group": "한국사",
+              "semester": "1-1",
+              "credits": 30,
+              "rank_grade": 2
+            },
+            {
+              "type": "공통",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "his2",
+              "subject_group": "한국사",
+              "semester": "1-2",
+              "credits": 30,
+              "rank_grade": 2
+            },
+            {
+              "type": "일반선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "his3",
+              "subject_group": "한국사",
+              "semester": "2-1",
+              "credits": 12,
+              "rank_grade": 2
+            },
+            {
+              "type": "일반선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "sci",
+              "subject_group": "과학",
+              "semester": "2-1",
+              "credits": 4,
+              "rank_grade": 5
+            },
+            {
+              "type": "융합선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "soc",
+              "subject_group": "사회",
+              "semester": "2-2",
+              "credits": 4,
+              "rank_grade": null
+            }
+          ],
+          "attendance": "none",
+          "expected_total": 82.33,
+          "expected_max": 100,
+          "working": "사회 융합선택은 석차등급 없어 제외·학점 합에도 빠짐 → 석차등급 학점 30+30+12+4=76 < 80 → 점수표 ×0.9(2등급 86.4, 5등급 9); (86.4×72 + 9×4) ÷ 76 = (6220.8+36)/76 = 6256.8/76 = 82.326315… → 82.33"
+        },
+        {
+          "label": "3-2·체육 과목은 반영 안 함",
+          "grades": [
+            {
+              "type": "일반선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "kor",
+              "subject_group": "국어",
+              "semester": "3-1",
+              "credits": 30,
+              "rank_grade": 3
+            },
+            {
+              "type": "일반선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "math",
+              "subject_group": "수학",
+              "semester": "2-2",
+              "credits": 30,
+              "rank_grade": 3
+            },
+            {
+              "type": "일반선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "eng",
+              "subject_group": "영어",
+              "semester": "2-1",
+              "credits": 20,
+              "rank_grade": 3
+            },
+            {
+              "type": "일반선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "math32",
+              "subject_group": "수학",
+              "semester": "3-2",
+              "credits": 30,
+              "rank_grade": 5
+            },
+            {
+              "type": "체육예술",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "pe",
+              "subject_group": "체육",
+              "semester": "1-1",
+              "credits": 10,
+              "rank_grade": null
+            }
+          ],
+          "attendance": "none",
+          "expected_total": 90,
+          "expected_max": 100,
+          "working": "졸업예정자는 3-1까지(3-2 수학 제외) · 체육은 반영 교과 아님 → 3등급 90 × (30+30+20) ÷ 80 = 90.00; 학점 80 → ×1"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "program": "농어촌학생(정원외)",
+      "decision": "publish",
+      "reason": "원문 p.19~21(수시모집 공통사항)과 대조. 맞은 것: 반영 기간 졸업예정자 1-1~3-1·학년별 차등 없음(p.19), 반영 교과 국어·영어·수학·사회(한국사 포함)·과학 학생이수 전 과목·석차등급 표기 과목만(p.19, 이 전형이 '학생부교과, 논술' 표에 체크됨), 2028년 2월 졸업(예정)자 산식 과목등급점수=등급점수×단위수, 전 학년 등급점수=Σ(과목등급점수)÷Σ(단위수)(p.20), 5등급 점수표 1~5=100·96·90·70·10(p.20, 9등급표 아님), '교과 성적 산출은 계산완료 후 소수점 이하 셋째자리에서 반올림'(p.20) → 최종 2자리 round, official. 수정: (1) 초안이 빈 칸으로 둔 grade_max_score/max_score: 원문은 전형 총점 배점을 주지 않지만 '전 학년 등급점수'를 100점 등급점수표의 학점 가중평균으로 정의하므로 그 100점 척도 값만 계산(scope grade_component). 전형 총점 환산·면접·서류는 포함하지 않음. (2) 초안 note가 '엔진 미지원'이라 둔 p.21 바. '반영교과 총 이수단위 80단위 미만이면 등급점수표에 0.90을 곱하여 적용' → 평균은 선형이라 결과 ×0.9와 같으므로 advanced.credits.tiers(<80 ×0.9)로 표현. 해석: '반영교과'는 p.19 '석차등급이 표기된 과목만 반영'에 따라 석차등급 있는 반영 교과 과목의 학점 합(count ranked), 2028 졸업예정자의 학점을 단위로 읽음(모집요강 확인 필요). (3) 공동교육과정 언급 없음 → block_joint. 학교생활기록부가 없는 자의 기본점수(p.21 마.)는 국내 5등급제 졸업예정자에게 해당 없어 넣지 않음. 이 전형 고유: p.16 의과대학 학생부(교과) 70%+인성면접 30%, 간호·보건과학·전체 학부 학생부(교과) 100%, 정원외. 농어촌 지원자격은 계산하지 않음.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "을지대학교",
+        "program": "농어촌학생(정원외)",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "한국사",
+          "과학"
+        ],
+        "selection": {
+          "mode": "all"
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 100,
+          "2": 96,
+          "3": 90,
+          "4": 70,
+          "5": 10
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 100,
+        "base_score": 0,
+        "max_score": 100,
+        "rounding": {
+          "digits": 2,
+          "mode": "round"
+        },
+        "advanced": {
+          "credits": {
+            "tiers": [
+              {
+                "min": 0,
+                "factor": 0.9
+              },
+              {
+                "min": 80,
+                "factor": 1
+              }
+            ],
+            "count": "ranked"
+          }
+        }
+      },
+      "publication": {
+        "pages": [
+          16,
+          19,
+          20,
+          21
+        ],
+        "scope": "grade_component",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [
+          "학생부(교과) 등급점수(100점 만점)만 계산해요. 의과대학의 인성면접 30%는 포함하지 않아요.",
+          "국어·수학·영어·사회(한국사 포함)·과학의 석차등급 과목을 100·96·90·70·10점으로 바꿔 학점 가중평균해요(3학년 1학기까지, 학년 차등 없음).",
+          "석차등급 있는 반영 과목 학점 합이 80 미만이면 ×0.9를 적용해요(원문 '80단위 미만'을 학점으로 읽음).",
+          "소수점 셋째 자리에서 반올림해요."
+        ],
+        "rounding": "official",
+        "block_joint": true,
+        "require_department": false,
+        "excluded_departments": []
+      },
+      "cases": [
+        {
+          "label": "전 과목 1등급 · 석차등급 학점 정확히 80(감산 없음 경계)",
+          "grades": [
+            {
+              "type": "공통",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "kor",
+              "subject_group": "국어",
+              "semester": "1-1",
+              "credits": 20,
+              "rank_grade": 1
+            },
+            {
+              "type": "공통",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "math",
+              "subject_group": "수학",
+              "semester": "1-2",
+              "credits": 20,
+              "rank_grade": 1
+            },
+            {
+              "type": "일반선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "eng",
+              "subject_group": "영어",
+              "semester": "2-1",
+              "credits": 20,
+              "rank_grade": 1
+            },
+            {
+              "type": "일반선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "sci",
+              "subject_group": "과학",
+              "semester": "2-2",
+              "credits": 20,
+              "rank_grade": 1
+            }
+          ],
+          "attendance": "none",
+          "expected_total": 100,
+          "expected_max": 100,
+          "working": "1등급 100점 × (20+20+20+20) ÷ 80 = 100.00; 석차등급 학점 합 80(80 미만 아님) → ×1 → 100"
+        },
+        {
+          "label": "1·2·3등급 섞임 · 90학점 · 반올림",
+          "grades": [
+            {
+              "type": "공통",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "kor1",
+              "subject_group": "국어",
+              "semester": "1-1",
+              "credits": 30,
+              "rank_grade": 1
+            },
+            {
+              "type": "일반선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "kor2",
+              "subject_group": "국어",
+              "semester": "2-1",
+              "credits": 10,
+              "rank_grade": 1
+            },
+            {
+              "type": "일반선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "eng",
+              "subject_group": "영어",
+              "semester": "2-1",
+              "credits": 30,
+              "rank_grade": 2
+            },
+            {
+              "type": "일반선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "sci",
+              "subject_group": "과학",
+              "semester": "3-1",
+              "credits": 20,
+              "rank_grade": 3
+            }
+          ],
+          "attendance": "none",
+          "expected_total": 96.44,
+          "expected_max": 100,
+          "working": "(100×30 + 100×10 + 96×30 + 90×20) ÷ 90 = (3000+1000+2880+1800)/90 = 8680/90 = 96.4444… → 셋째 자리 반올림 96.44; 학점 90 ≥ 80 → ×1"
+        },
+        {
+          "label": "학점 7(80 미만) · ×0.9 · 반올림 올림",
+          "grades": [
+            {
+              "type": "공통",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "kor",
+              "subject_group": "국어",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1
+            },
+            {
+              "type": "일반선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "math",
+              "subject_group": "수학",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 4
+            }
+          ],
+          "attendance": "none",
+          "expected_total": 78.43,
+          "expected_max": 100,
+          "working": "등급점수표 ×0.90 → 1등급 90, 4등급 63; (90×4 + 63×3) ÷ 7 = (360+189)/7 = 549/7 = 78.428571… → 78.43"
+        },
+        {
+          "label": "사회 융합선택(석차등급 없음) 제외 · 석차등급 학점 76이라 ×0.9",
+          "grades": [
+            {
+              "type": "공통",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "his1",
+              "subject_group": "한국사",
+              "semester": "1-1",
+              "credits": 30,
+              "rank_grade": 2
+            },
+            {
+              "type": "공통",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "his2",
+              "subject_group": "한국사",
+              "semester": "1-2",
+              "credits": 30,
+              "rank_grade": 2
+            },
+            {
+              "type": "일반선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "his3",
+              "subject_group": "한국사",
+              "semester": "2-1",
+              "credits": 12,
+              "rank_grade": 2
+            },
+            {
+              "type": "일반선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "sci",
+              "subject_group": "과학",
+              "semester": "2-1",
+              "credits": 4,
+              "rank_grade": 5
+            },
+            {
+              "type": "융합선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "soc",
+              "subject_group": "사회",
+              "semester": "2-2",
+              "credits": 4,
+              "rank_grade": null
+            }
+          ],
+          "attendance": "none",
+          "expected_total": 82.33,
+          "expected_max": 100,
+          "working": "사회 융합선택은 석차등급 없어 제외·학점 합에도 빠짐 → 석차등급 학점 30+30+12+4=76 < 80 → 점수표 ×0.9(2등급 86.4, 5등급 9); (86.4×72 + 9×4) ÷ 76 = (6220.8+36)/76 = 6256.8/76 = 82.326315… → 82.33"
+        },
+        {
+          "label": "3-2·체육 과목은 반영 안 함",
+          "grades": [
+            {
+              "type": "일반선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "kor",
+              "subject_group": "국어",
+              "semester": "3-1",
+              "credits": 30,
+              "rank_grade": 3
+            },
+            {
+              "type": "일반선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "math",
+              "subject_group": "수학",
+              "semester": "2-2",
+              "credits": 30,
+              "rank_grade": 3
+            },
+            {
+              "type": "일반선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "eng",
+              "subject_group": "영어",
+              "semester": "2-1",
+              "credits": 20,
+              "rank_grade": 3
+            },
+            {
+              "type": "일반선택",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "math32",
+              "subject_group": "수학",
+              "semester": "3-2",
+              "credits": 30,
+              "rank_grade": 5
+            },
+            {
+              "type": "체육예술",
+              "is_joint": false,
+              "achievement": "A",
+              "id": "pe",
+              "subject_group": "체육",
+              "semester": "1-1",
+              "credits": 10,
+              "rank_grade": null
+            }
+          ],
+          "attendance": "none",
+          "expected_total": 90,
+          "expected_max": 100,
+          "working": "졸업예정자는 3-1까지(3-2 수학 제외) · 체육은 반영 교과 아님 → 3등급 90 × (30+30+20) ÷ 80 = 90.00; 학점 80 → ×1"
+        }
+      ]
+    }
+  ]
+}

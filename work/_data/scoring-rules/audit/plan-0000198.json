@@ -1,0 +1,277 @@
+{
+  "entry": "plan-0000198",
+  "university": "한림대학교",
+  "source_file": "work/_data/admission-plans/scoring-rules-work/files/plan-0000198/hallym-plan-20260602.pdf",
+  "programs": [
+    {
+      "index": 0,
+      "program": "학생부교과(교과우수자전형)",
+      "decision": "reject",
+      "reason": "원문 p.21 가.모집단위별 반영교과 '4개 교과(국어, 수학, 영어, 사회 또는 과학) 중 상위 3개 교과 (해당 이수 전체 과목) 평균 반영': '사회 또는 과학'이 한 교과 자리라 사회·과학을 둘 다 고를 수 없는데, 그 자리를 사회·과학 중 어느 쪽으로 채우는지(높은 쪽인지, 학생 선택인지, 합산인지) 원문에 없음. 엔진 top_groups 3을 국·수·영·사·과 5교과에 걸면 사회·과학이 함께 상위 3에 드는 학생 점수가 원문과 달라지고, tracks.best_of(국수영사/국수영과)로 나누면 성취도·이수학점 가산점의 반영교과(국·수·영·사·과 전부)가 계열 교과로 줄어 가산점이 틀어짐. (검증 정정: 일반학과 3개 교과 반영비율은 p.8 '상위 3개 교과 평균 반영(동일 비율)'로 확인됨 — p.21 공식 Σ[(교과별 학점가중 평균)×반영비율]에 각 1/3. 다만 상위 3개 교과를 고를 '사회 또는 과학' 자리 문제가 남아 계산 불가.) p.13 총점 1,000점(교과 900+출결 100)에 가산점 100점이 별도라 총점 상한(1,000 또는 1,100)도 원문에 없음. 점수를 바꾸는 값이 불명확해 reject. 원문으로 확인된 값: 5개 학기(1-1~3-1), 교과성적 1,125−225×평균석차등급(900~0점, 과목별 1~5등급=900/675/450/225/0의 학점가중 평균과 동일), 융합선택은 5등급 산출 과목만, 출결 100점(미인정, 지각·조퇴·결과 3회=결석 1회, 0~2일 100 … 31일 이상 0), 성취도 가산 A60 B40 C30 D15 E0 학점가중 평균, 이수학점 가산 90↑40·70~89 20·50~69 10. 간호학과는 수학40·국어20·영어20·사회 또는 과학20%로 별도(같은 '사회 또는 과학' 문제).",
+      "rule": {
+        "admission_year": 2028,
+        "university": "한림대학교",
+        "program": "학생부교과(교과우수자전형)",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "과학"
+        ],
+        "selection": {
+          "mode": "all"
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 900,
+          "2": 675,
+          "3": 450,
+          "4": 225,
+          "5": 0
+        },
+        "achievement_points": {
+          "A": 60,
+          "B": 40,
+          "C": 30,
+          "D": 15,
+          "E": 0
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 900,
+        "base_score": 0,
+        "attendance_rule": {
+          "years": [
+            1,
+            2,
+            3
+          ],
+          "tardy_to_absence": 3,
+          "max_score": 100,
+          "deduction_table": [
+            {
+              "absence_max": 2,
+              "points": 0
+            },
+            {
+              "absence_max": 5,
+              "points": 12.5
+            },
+            {
+              "absence_max": 8,
+              "points": 25
+            },
+            {
+              "absence_max": 12,
+              "points": 37.5
+            },
+            {
+              "absence_max": 16,
+              "points": 50
+            },
+            {
+              "absence_max": 20,
+              "points": 62.5
+            },
+            {
+              "absence_max": 25,
+              "points": 75
+            },
+            {
+              "absence_max": 30,
+              "points": 87.5
+            },
+            {
+              "absence_max": 9999,
+              "points": 100
+            }
+          ]
+        },
+        "max_score": 1000,
+        "advanced": {
+          "group_alias": {
+            "한국사": "사회"
+          },
+          "achievement_bonus": {
+            "points": {
+              "A": 60,
+              "B": 40,
+              "C": 30,
+              "D": 15,
+              "E": 0
+            },
+            "max": 60
+          },
+          "credits": {
+            "bonus_tiers": [
+              {
+                "min": 50,
+                "points": 10
+              },
+              {
+                "min": 70,
+                "points": 20
+              },
+              {
+                "min": 90,
+                "points": 40
+              }
+            ],
+            "cap": 1000
+          }
+        },
+        "rounding": {
+          "digits": 2,
+          "mode": "round"
+        }
+      },
+      "rule_note": "초안에서 고친 점(공개 아님): 원문 '사회(역사/도덕 포함)'에 따라 한국사를 별도 교과가 아니라 사회로 읽도록 group_alias {한국사:사회} 추가·subject_groups에서 한국사 제거(top_groups를 쓸 때 한국사가 독립 교과로 잡히는 것 방지), rounding 필드 채움(소수점 처리 규정 원문에 없음 → 공개 시 display_only), 공동교육과정 언급 없음 → 공개 시 block_joint true 필요. 상위 3개 교과 선택·간호학과 비율은 여전히 비어 있음."
+    },
+    {
+      "index": 1,
+      "program": "학생부교과(지역인재전형)",
+      "decision": "reject",
+      "reason": "원문 p.21 가.모집단위별 반영교과 '4개 교과(국어, 수학, 영어, 사회 또는 과학) 중 상위 3개 교과 (해당 이수 전체 과목) 평균 반영': '사회 또는 과학'이 한 교과 자리라 사회·과학을 둘 다 고를 수 없는데, 그 자리를 사회·과학 중 어느 쪽으로 채우는지(높은 쪽인지, 학생 선택인지, 합산인지) 원문에 없음. 엔진 top_groups 3을 국·수·영·사·과 5교과에 걸면 사회·과학이 함께 상위 3에 드는 학생 점수가 원문과 달라지고, tracks.best_of(국수영사/국수영과)로 나누면 성취도·이수학점 가산점의 반영교과(국·수·영·사·과 전부)가 계열 교과로 줄어 가산점이 틀어짐. (검증 정정: 일반학과 3개 교과 반영비율은 p.8 '상위 3개 교과 평균 반영(동일 비율)'로 확인됨 — p.21 공식 Σ[(교과별 학점가중 평균)×반영비율]에 각 1/3. 다만 상위 3개 교과를 고를 '사회 또는 과학' 자리 문제가 남아 계산 불가.) p.13 총점 1,000점(교과 900+출결 100)에 가산점 100점이 별도라 총점 상한(1,000 또는 1,100)도 원문에 없음. 점수를 바꾸는 값이 불명확해 reject. 원문으로 확인된 값: 5개 학기(1-1~3-1), 교과성적 1,125−225×평균석차등급(900~0점, 과목별 1~5등급=900/675/450/225/0의 학점가중 평균과 동일), 융합선택은 5등급 산출 과목만, 출결 100점(미인정, 지각·조퇴·결과 3회=결석 1회, 0~2일 100 … 31일 이상 0), 성취도 가산 A60 B40 C30 D15 E0 학점가중 평균, 이수학점 가산 90↑40·70~89 20·50~69 10. 간호학과는 수학40·국어20·영어20·사회 또는 과학20%로 별도(같은 '사회 또는 과학' 문제).",
+      "rule": {
+        "admission_year": 2028,
+        "university": "한림대학교",
+        "program": "학생부교과(지역인재전형)",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "과학"
+        ],
+        "selection": {
+          "mode": "all"
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 900,
+          "2": 675,
+          "3": 450,
+          "4": 225,
+          "5": 0
+        },
+        "achievement_points": {
+          "A": 60,
+          "B": 40,
+          "C": 30,
+          "D": 15,
+          "E": 0
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 900,
+        "base_score": 0,
+        "attendance_rule": {
+          "years": [
+            1,
+            2,
+            3
+          ],
+          "tardy_to_absence": 3,
+          "max_score": 100,
+          "deduction_table": [
+            {
+              "absence_max": 2,
+              "points": 0
+            },
+            {
+              "absence_max": 5,
+              "points": 12.5
+            },
+            {
+              "absence_max": 8,
+              "points": 25
+            },
+            {
+              "absence_max": 12,
+              "points": 37.5
+            },
+            {
+              "absence_max": 16,
+              "points": 50
+            },
+            {
+              "absence_max": 20,
+              "points": 62.5
+            },
+            {
+              "absence_max": 25,
+              "points": 75
+            },
+            {
+              "absence_max": 30,
+              "points": 87.5
+            },
+            {
+              "absence_max": 9999,
+              "points": 100
+            }
+          ]
+        },
+        "max_score": 1000,
+        "advanced": {
+          "group_alias": {
+            "한국사": "사회"
+          },
+          "achievement_bonus": {
+            "points": {
+              "A": 60,
+              "B": 40,
+              "C": 30,
+              "D": 15,
+              "E": 0
+            },
+            "max": 60
+          },
+          "credits": {
+            "bonus_tiers": [
+              {
+                "min": 50,
+                "points": 10
+              },
+              {
+                "min": 70,
+                "points": 20
+              },
+              {
+                "min": 90,
+                "points": 40
+              }
+            ],
+            "cap": 1000
+          }
+        },
+        "rounding": {
+          "digits": 2,
+          "mode": "round"
+        }
+      },
+      "rule_note": "초안에서 고친 점(공개 아님): 원문 '사회(역사/도덕 포함)'에 따라 한국사를 별도 교과가 아니라 사회로 읽도록 group_alias {한국사:사회} 추가·subject_groups에서 한국사 제거(top_groups를 쓸 때 한국사가 독립 교과로 잡히는 것 방지), rounding 필드 채움(소수점 처리 규정 원문에 없음 → 공개 시 display_only), 공동교육과정 언급 없음 → 공개 시 block_joint true 필요. 상위 3개 교과 선택·간호학과 비율은 여전히 비어 있음."
+    }
+  ]
+}

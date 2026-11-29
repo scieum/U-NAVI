@@ -1,0 +1,259 @@
+{
+  "entry": "plan-0000150",
+  "university": "연세대학교(미래)",
+  "source_file": "work/_data/admission-plans/scoring-rules-work/files/plan-0000150/document-0000150.pdf",
+  "programs": [
+    {
+      "index": 0,
+      "program": "교과우수자(추천형)",
+      "decision": "reject",
+      "reason": "원문의 '*성취도 \"A\" 비율이 40%를 넘으면 A를 B로 반영함 / *성취도 \"A+B\" 비율이 70%를 넘으면 B를 C로 반영함' 규정은 과목별 성취도 분포비율에 따라 성취도 점수(97→90, 90→76)를 바꾸는데, 엔진(scoring.ts)은 achievement_distribution을 읽지 않아 이 하향을 표현할 수 없음. 5등급제에서는 A 비율 40% 초과 과목이 흔해 점수가 실제로 달라짐. 또 반영 학기가 원문에 명시되지 않음(semesters 불명). 그 밖의 값(국·수·영·사·과 전과목, 등급 100/95/80/50/10, 성취도 97/90/76/40/10, 등급 75%+성취도 25%, 이수학점 가중, 교과×0.9+출결 10, 출결 10/9.8/9/8/7/5, 미인정 2회=결석 1회)은 초안과 원문이 일치하나 점수를 바꾸는 하향 규정 때문에 reject.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "연세대학교(미래)",
+        "program": "교과우수자(추천형)",
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "과학"
+        ],
+        "selection": {
+          "mode": "all"
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 100,
+          "2": 95,
+          "3": 80,
+          "4": 50,
+          "5": 10
+        },
+        "achievement_points": {
+          "A": 97,
+          "B": 90,
+          "C": 76,
+          "D": 40,
+          "E": 10
+        },
+        "achievement_blend": {
+          "mode": "weighted",
+          "rank_ratio": 0.75
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 90,
+        "base_score": 0,
+        "attendance_rule": {
+          "tardy_to_absence": 2,
+          "max_score": 10,
+          "deduction_table": [
+            {
+              "absence_max": 0,
+              "points": 0
+            },
+            {
+              "absence_max": 2,
+              "points": 0.2
+            },
+            {
+              "absence_max": 5,
+              "points": 1
+            },
+            {
+              "absence_max": 8,
+              "points": 2
+            },
+            {
+              "absence_max": 10,
+              "points": 3
+            },
+            {
+              "absence_max": 9999,
+              "points": 5
+            }
+          ]
+        },
+        "max_score": 100
+      },
+      "publication": {
+        "pages": [
+          10
+        ],
+        "scope": "grade_component",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": false,
+        "excluded_departments": []
+      },
+      "cases": []
+    },
+    {
+      "index": 1,
+      "program": "교과우수자(일반형)",
+      "decision": "reject",
+      "reason": "원문의 '*성취도 \"A\" 비율이 40%를 넘으면 A를 B로 반영함 / *성취도 \"A+B\" 비율이 70%를 넘으면 B를 C로 반영함' 규정은 과목별 성취도 분포비율에 따라 성취도 점수(97→90, 90→76)를 바꾸는데, 엔진(scoring.ts)은 achievement_distribution을 읽지 않아 이 하향을 표현할 수 없음. 5등급제에서는 A 비율 40% 초과 과목이 흔해 점수가 실제로 달라짐. 또 반영 학기가 원문에 명시되지 않음(semesters 불명). 모집유형별 반영교과(인문 국수영사 상위16 / 자연 국수영과 상위16 / 통합 높은 유형 / 의예 국수영과 전과목·교과×0.8+면접)는 advanced.tracks·best_of로 표현 가능하지만, 하향 규정과 반영 학기 불명 때문에 reject. 9등급제 이수자 표(p.12)는 5등급제에 옮기지 않음.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "연세대학교(미래)",
+        "program": "교과우수자(일반형)",
+        "selection": {
+          "mode": "top_n_total",
+          "n": 16
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 100,
+          "2": 95,
+          "3": 80,
+          "4": 50,
+          "5": 10
+        },
+        "achievement_points": {
+          "A": 97,
+          "B": 90,
+          "C": 76,
+          "D": 40,
+          "E": 10
+        },
+        "achievement_blend": {
+          "mode": "weighted",
+          "rank_ratio": 0.75
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 90,
+        "base_score": 0,
+        "attendance_rule": {
+          "tardy_to_absence": 2,
+          "max_score": 10,
+          "deduction_table": [
+            {
+              "absence_max": 0,
+              "points": 0
+            },
+            {
+              "absence_max": 2,
+              "points": 0.2
+            },
+            {
+              "absence_max": 5,
+              "points": 1
+            },
+            {
+              "absence_max": 8,
+              "points": 2
+            },
+            {
+              "absence_max": 10,
+              "points": 3
+            },
+            {
+              "absence_max": 9999,
+              "points": 5
+            }
+          ]
+        },
+        "max_score": 100
+      },
+      "publication": {
+        "pages": [
+          11
+        ],
+        "scope": "grade_component",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": true,
+        "excluded_departments": []
+      },
+      "cases": []
+    },
+    {
+      "index": 2,
+      "program": "기회균형",
+      "decision": "reject",
+      "reason": "원문의 '*성취도 \"A\" 비율이 40%를 넘으면 A를 B로 반영함 / *성취도 \"A+B\" 비율이 70%를 넘으면 B를 C로 반영함' 규정은 과목별 성취도 분포비율에 따라 성취도 점수(97→90, 90→76)를 바꾸는데, 엔진(scoring.ts)은 achievement_distribution을 읽지 않아 이 하향을 표현할 수 없음. 5등급제에서는 A 비율 40% 초과 과목이 흔해 점수가 실제로 달라짐. 또 반영 학기가 원문에 명시되지 않음(semesters 불명). 교과우수자(일반형)과 같은 2022개정 이수자 방법(모집유형별 상위 16과목 등)이라 같은 이유로 reject.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "연세대학교(미래)",
+        "program": "기회균형",
+        "selection": {
+          "mode": "top_n_total",
+          "n": 16
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 100,
+          "2": 95,
+          "3": 80,
+          "4": 50,
+          "5": 10
+        },
+        "achievement_points": {
+          "A": 97,
+          "B": 90,
+          "C": 76,
+          "D": 40,
+          "E": 10
+        },
+        "achievement_blend": {
+          "mode": "weighted",
+          "rank_ratio": 0.75
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 90,
+        "base_score": 0,
+        "attendance_rule": {
+          "tardy_to_absence": 2,
+          "max_score": 10,
+          "deduction_table": [
+            {
+              "absence_max": 0,
+              "points": 0
+            },
+            {
+              "absence_max": 2,
+              "points": 0.2
+            },
+            {
+              "absence_max": 5,
+              "points": 1
+            },
+            {
+              "absence_max": 8,
+              "points": 2
+            },
+            {
+              "absence_max": 10,
+              "points": 3
+            },
+            {
+              "absence_max": 9999,
+              "points": 5
+            }
+          ]
+        },
+        "max_score": 100
+      },
+      "publication": {
+        "pages": [
+          14
+        ],
+        "scope": "grade_component",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": true,
+        "excluded_departments": []
+      },
+      "cases": []
+    }
+  ]
+}

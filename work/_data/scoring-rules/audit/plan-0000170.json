@@ -1,0 +1,83 @@
+{
+  "entry": "plan-0000170",
+  "university": "장로회신학대학교",
+  "source_file": "work/_data/admission-plans/scoring-rules-work/files/plan-0000170/document-0000170.pdf",
+  "programs": [
+    {
+      "index": 0,
+      "program": "학생부우수자",
+      "decision": "reject",
+      "reason": "원문 p.7~8에서 확인되는 값: 교과 640점 만점(석차등급 80% + 성취도 20%), 반영 교과 국어·수학·영어·사회(역사/도덕 포함)·과학의 공통·일반·진로·융합선택, 학년별 반영비율 '전학년 공통 100%'(p.2 변경사항: 2027 1학년20/2학년40/3학년40 → 2028 전학년 공통), 5등급 석차등급 반영점수 512/460.8/409.6/358.4/307.2, 성취도 반영점수 128/115.2/102.4/89.6/76.8, 출결·수능최저 미반영. 그러나 과목 점수를 모으는 방식(단순 평균인지 이수단위 가중 평균인지)이 원문에 없고, 반영 학기(3학년 1학기까지인지)도 명시되지 않으며, 석차등급이 없는 진로·융합선택 과목을 '인정'한다고만 하고 그 과목의 석차등급 80% 몫을 어떻게 채우는지(성취도 환산 여부) 규정이 없음. '반영교과 내에 반영할 과목이 없을 경우 내부 규정에 의해 처리'도 공개되지 않은 규정. 이수단위 가중 여부·반영 학기·석차등급 없는 과목 처리 모두 점수를 바꾸는 값이라 추측 금지 원칙에 따라 reject. 초안 점수표 값 자체는 원문과 일치함.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "장로회신학대학교",
+        "program": "학생부우수자",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "한국사",
+          "과학"
+        ],
+        "selection": {
+          "mode": "all"
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 512,
+          "2": 460.8,
+          "3": 409.6,
+          "4": 358.4,
+          "5": 307.2
+        },
+        "achievement_points": {
+          "A": 128,
+          "B": 115.2,
+          "C": 102.4,
+          "D": 89.6,
+          "E": 76.8
+        },
+        "achievement_blend": {
+          "mode": "weighted",
+          "rank_ratio": 0.8
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "exclude",
+        "grade_max_score": 640,
+        "base_score": 0,
+        "max_score": 640,
+        "rounding": {
+          "digits": 2,
+          "mode": "round"
+        }
+      },
+      "rule_note": "reject 항목이라 공개하지 않음. semesters·credit_weighted·no_rank_subject_policy·rounding은 원문에 없어 자리만 채운 값(검증 안 됨). 초안의 achievement_blend weighted 0.8은 512+128=640 구조와 맞지만, 원문 점수표가 이미 80%/20% 몫으로 나뉜 '반영점수'라 과목 점수 = 석차 반영점수 + 성취도 반영점수 합산으로 보는 해석이 필요함.",
+      "publication": {
+        "pages": [
+          2,
+          7,
+          8
+        ],
+        "scope": "grade_component",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [
+          "교과 640점(석차등급 80% + 성취도 20%)과 면접 160점을 합쳐 800점이에요.",
+          "과목 점수를 모으는 방식(이수단위 가중 여부)과 반영 학기가 원문에 없어 계산하지 않아요."
+        ],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": false,
+        "excluded_departments": []
+      },
+      "cases": []
+    }
+  ]
+}

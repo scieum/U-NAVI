@@ -1,0 +1,1387 @@
+{
+  "entry": "plan-0000010",
+  "university": "국립금오공과대학교",
+  "source_file": "work/_data/admission-plans/scoring-rules-work/files/plan-0000010/document-0000010.pdf",
+  "programs": [
+    {
+      "index": 0,
+      "program": "학생부교과",
+      "decision": "publish",
+      "reason": "원문 p.9(전형요소 학생부교과 100점, '학교생활기록부 반영 : 21p 참조')·p.22(쪽 이미지로 표 확인)·p.25와 대조. 맞은 것: 1-1~3-1, 공학계열·자율전공학부 국어·수학·영어·과학 교과별 상위 4과목(4과목 미만이면 이수 전 과목 = 엔진 상위 N 그대로), 석차등급 표시 과목만 반영, 사회·과학 융합선택 미반영, Σ(등급점수×학점×가중)/Σ(학점×가중), 교과 가중치 국어 100%·수학·영어·과학 110%(학년 가중 '전학년 100%'), 5등급 점수 100/96/92/84/50, 100점 만점(최저 50, p.25), 최종 소수점 넷째 자리 반올림(digits 3, official). 수정: (1) 인문사회계열(국어 110%·수학·영어 110%·사회(한국사) 100%)의 모집단위가 원문에 명시되어 있지 않아(모집단위 표에 계열 칸 없음, 경영학과만 공학·자율전공이 아닌 모집단위) 인문사회 규칙은 만들지 않고 require_department + excluded_departments ['경영학과']로 공학 규칙이 경영학과에 계산되지 않게 함. 공학 모집단위는 이름이 모두 '공학부·공학과'이고 p.37 외국인 전형 표에서 계열 '공학'으로 적힘. (2) 공동교육과정 언급이 없어 block_joint. 2027년 졸업자 9등급 변환·진로선택 미반영 조항은 국내 5등급제 졸업예정자에게 해당 없음. 학교폭력 조치 감점(p.26)은 계산하지 않음.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "국립금오공과대학교",
+        "program": "학생부교과",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "과학"
+        ],
+        "selection": {
+          "mode": "top_n_per_group",
+          "n": 4
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 100,
+          "2": 96,
+          "3": 92,
+          "4": 84,
+          "5": 50
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 100,
+        "base_score": 0,
+        "max_score": 100,
+        "rounding": {
+          "digits": 3,
+          "mode": "round"
+        },
+        "advanced": {
+          "subject_weights": {
+            "수학": 1.1,
+            "영어": 1.1,
+            "과학": 1.1
+          },
+          "type_rules": [
+            {
+              "types": [
+                "융합선택"
+              ],
+              "groups": [
+                "사회",
+                "과학"
+              ],
+              "use": "exclude"
+            }
+          ]
+        }
+      },
+      "publication": {
+        "pages": [
+          3,
+          9,
+          22,
+          25
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [
+          "공학계열·자율전공학부 모집단위의 학생부교과 100점을 계산해요.",
+          "국어·수학·영어·과학 교과별 석차등급 상위 4과목을 쓰고, 수학·영어·과학은 110% 가중해요.",
+          "사회·과학 융합선택과 석차등급 없는 과목은 빼고, 최종 점수는 소수 넷째 자리에서 반올림해요.",
+          "경영학과는 계열이 원문에 적혀 있지 않아 계산하지 않고, 학교폭력 조치 감점도 포함하지 않아요."
+        ],
+        "rounding": "official",
+        "block_joint": true,
+        "require_department": true,
+        "excluded_departments": [
+          "경영학과"
+        ]
+      },
+      "cases": [
+        {
+          "label": "등급 섞임 · 수학·영어·과학 110% 가중",
+          "attendance": "none",
+          "department": "컴퓨터공학부",
+          "grades": [
+            {
+              "subject_group": "국어",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 2
+            },
+            {
+              "subject_group": "수학",
+              "semester": "1-2",
+              "credits": 4,
+              "rank_grade": 3
+            },
+            {
+              "subject_group": "영어",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 1
+            },
+            {
+              "subject_group": "과학",
+              "semester": "2-2",
+              "credits": 2,
+              "rank_grade": 5
+            }
+          ],
+          "expected_total": 88.403,
+          "expected_max": 100,
+          "working": "p.22 등급점수 2=96·3=92·1=100·5=50. 분자 96×4×1.0 + 92×4×1.1 + 100×3×1.1 + 50×2×1.1 = 384 + 404.8 + 330 + 110 = 1228.8, 분모 4 + 4.4 + 3.3 + 2.2 = 13.9 → 88.40287… → 소수 넷째 자리 반올림 88.403"
+        },
+        {
+          "label": "교과별 상위 4과목 · 5번째 과목·3-2·사회 제외",
+          "attendance": "none",
+          "department": "기계공학부",
+          "grades": [
+            {
+              "subject_group": "수학",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1
+            },
+            {
+              "subject_group": "수학",
+              "semester": "1-2",
+              "credits": 4,
+              "rank_grade": 1
+            },
+            {
+              "subject_group": "수학",
+              "semester": "2-1",
+              "credits": 4,
+              "rank_grade": 2
+            },
+            {
+              "subject_group": "수학",
+              "semester": "2-2",
+              "credits": 4,
+              "rank_grade": 3
+            },
+            {
+              "subject_group": "수학",
+              "semester": "3-1",
+              "credits": 4,
+              "rank_grade": 5
+            },
+            {
+              "subject_group": "국어",
+              "semester": "3-2",
+              "credits": 2,
+              "rank_grade": 4
+            },
+            {
+              "subject_group": "사회",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 5
+            }
+          ],
+          "expected_total": 97,
+          "expected_max": 100,
+          "working": "수학 상위 4과목 1·1·2·3등급 = 100·100·96·92(5등급 과목 제외), 모두 4학점×1.1 같은 가중 → 388÷4 = 97. 3학년 2학기 국어와 공학계열 미반영 교과 사회는 빠짐 → 97.000"
+        },
+        {
+          "label": "반올림 경계 · 사회·과학 융합선택 미반영",
+          "attendance": "none",
+          "department": "자율전공학부",
+          "grades": [
+            {
+              "subject_group": "국어",
+              "semester": "1-1",
+              "credits": 2,
+              "rank_grade": 2
+            },
+            {
+              "subject_group": "영어",
+              "semester": "1-2",
+              "credits": 1,
+              "rank_grade": 3
+            },
+            {
+              "subject_group": "과학",
+              "type": "융합선택",
+              "semester": "2-1",
+              "credits": 2,
+              "rank_grade": null,
+              "achievement": "A"
+            }
+          ],
+          "expected_total": 94.581,
+          "expected_max": 100,
+          "working": "과학 융합선택은 석차등급이 없고 원문 '사회, 과학교과의 융합선택과목 미반영'으로 제외. 분자 96×2×1.0 + 92×1×1.1 = 192 + 101.2 = 293.2, 분모 2 + 1.1 = 3.1 → 94.58064… → 넷째 자리 6에서 올림 94.581"
+        },
+        {
+          "label": "전 과목 5등급 · 최저점",
+          "attendance": "none",
+          "department": "전자공학부",
+          "grades": [
+            {
+              "subject_group": "국어",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 5
+            },
+            {
+              "subject_group": "과학",
+              "type": "진로선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 5
+            }
+          ],
+          "expected_total": 50,
+          "expected_max": 100,
+          "working": "5등급 = 50점(p.25 최저점 50과 일치). 가중과 관계없이 평균 50 → 50.000"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "program": "지역인재",
+      "decision": "publish",
+      "reason": "원문 p.10(전형요소 학생부교과 100점, '학교생활기록부 반영 : 21p 참조')·p.22(쪽 이미지로 표 확인)·p.25와 대조. 맞은 것: 1-1~3-1, 공학계열·자율전공학부 국어·수학·영어·과학 교과별 상위 4과목(4과목 미만이면 이수 전 과목 = 엔진 상위 N 그대로), 석차등급 표시 과목만 반영, 사회·과학 융합선택 미반영, Σ(등급점수×학점×가중)/Σ(학점×가중), 교과 가중치 국어 100%·수학·영어·과학 110%(학년 가중 '전학년 100%'), 5등급 점수 100/96/92/84/50, 100점 만점(최저 50, p.25), 최종 소수점 넷째 자리 반올림(digits 3, official). 수정: (1) 인문사회계열(국어 110%·수학·영어 110%·사회(한국사) 100%)의 모집단위가 원문에 명시되어 있지 않아(모집단위 표에 계열 칸 없음, 경영학과만 공학·자율전공이 아닌 모집단위) 인문사회 규칙은 만들지 않고 require_department + excluded_departments ['경영학과']로 공학 규칙이 경영학과에 계산되지 않게 함. 공학 모집단위는 이름이 모두 '공학부·공학과'이고 p.37 외국인 전형 표에서 계열 '공학'으로 적힘. (2) 공동교육과정 언급이 없어 block_joint. 2027년 졸업자 9등급 변환·진로선택 미반영 조항은 국내 5등급제 졸업예정자에게 해당 없음. 학교폭력 조치 감점(p.26)은 계산하지 않음.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "국립금오공과대학교",
+        "program": "지역인재",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "과학"
+        ],
+        "selection": {
+          "mode": "top_n_per_group",
+          "n": 4
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 100,
+          "2": 96,
+          "3": 92,
+          "4": 84,
+          "5": 50
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 100,
+        "base_score": 0,
+        "max_score": 100,
+        "rounding": {
+          "digits": 3,
+          "mode": "round"
+        },
+        "advanced": {
+          "subject_weights": {
+            "수학": 1.1,
+            "영어": 1.1,
+            "과학": 1.1
+          },
+          "type_rules": [
+            {
+              "types": [
+                "융합선택"
+              ],
+              "groups": [
+                "사회",
+                "과학"
+              ],
+              "use": "exclude"
+            }
+          ]
+        }
+      },
+      "publication": {
+        "pages": [
+          3,
+          10,
+          22,
+          25
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [
+          "공학계열·자율전공학부 모집단위의 학생부교과 100점을 계산해요.",
+          "국어·수학·영어·과학 교과별 석차등급 상위 4과목을 쓰고, 수학·영어·과학은 110% 가중해요.",
+          "사회·과학 융합선택과 석차등급 없는 과목은 빼고, 최종 점수는 소수 넷째 자리에서 반올림해요.",
+          "경영학과는 계열이 원문에 적혀 있지 않아 계산하지 않고, 학교폭력 조치 감점도 포함하지 않아요."
+        ],
+        "rounding": "official",
+        "block_joint": true,
+        "require_department": true,
+        "excluded_departments": [
+          "경영학과"
+        ]
+      },
+      "cases": [
+        {
+          "label": "등급 섞임 · 수학·영어·과학 110% 가중",
+          "attendance": "none",
+          "department": "컴퓨터공학부",
+          "grades": [
+            {
+              "subject_group": "국어",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 2
+            },
+            {
+              "subject_group": "수학",
+              "semester": "1-2",
+              "credits": 4,
+              "rank_grade": 3
+            },
+            {
+              "subject_group": "영어",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 1
+            },
+            {
+              "subject_group": "과학",
+              "semester": "2-2",
+              "credits": 2,
+              "rank_grade": 5
+            }
+          ],
+          "expected_total": 88.403,
+          "expected_max": 100,
+          "working": "p.22 등급점수 2=96·3=92·1=100·5=50. 분자 96×4×1.0 + 92×4×1.1 + 100×3×1.1 + 50×2×1.1 = 384 + 404.8 + 330 + 110 = 1228.8, 분모 4 + 4.4 + 3.3 + 2.2 = 13.9 → 88.40287… → 소수 넷째 자리 반올림 88.403"
+        },
+        {
+          "label": "교과별 상위 4과목 · 5번째 과목·3-2·사회 제외",
+          "attendance": "none",
+          "department": "기계공학부",
+          "grades": [
+            {
+              "subject_group": "수학",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1
+            },
+            {
+              "subject_group": "수학",
+              "semester": "1-2",
+              "credits": 4,
+              "rank_grade": 1
+            },
+            {
+              "subject_group": "수학",
+              "semester": "2-1",
+              "credits": 4,
+              "rank_grade": 2
+            },
+            {
+              "subject_group": "수학",
+              "semester": "2-2",
+              "credits": 4,
+              "rank_grade": 3
+            },
+            {
+              "subject_group": "수학",
+              "semester": "3-1",
+              "credits": 4,
+              "rank_grade": 5
+            },
+            {
+              "subject_group": "국어",
+              "semester": "3-2",
+              "credits": 2,
+              "rank_grade": 4
+            },
+            {
+              "subject_group": "사회",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 5
+            }
+          ],
+          "expected_total": 97,
+          "expected_max": 100,
+          "working": "수학 상위 4과목 1·1·2·3등급 = 100·100·96·92(5등급 과목 제외), 모두 4학점×1.1 같은 가중 → 388÷4 = 97. 3학년 2학기 국어와 공학계열 미반영 교과 사회는 빠짐 → 97.000"
+        },
+        {
+          "label": "반올림 경계 · 사회·과학 융합선택 미반영",
+          "attendance": "none",
+          "department": "자율전공학부",
+          "grades": [
+            {
+              "subject_group": "국어",
+              "semester": "1-1",
+              "credits": 2,
+              "rank_grade": 2
+            },
+            {
+              "subject_group": "영어",
+              "semester": "1-2",
+              "credits": 1,
+              "rank_grade": 3
+            },
+            {
+              "subject_group": "과학",
+              "type": "융합선택",
+              "semester": "2-1",
+              "credits": 2,
+              "rank_grade": null,
+              "achievement": "A"
+            }
+          ],
+          "expected_total": 94.581,
+          "expected_max": 100,
+          "working": "과학 융합선택은 석차등급이 없고 원문 '사회, 과학교과의 융합선택과목 미반영'으로 제외. 분자 96×2×1.0 + 92×1×1.1 = 192 + 101.2 = 293.2, 분모 2 + 1.1 = 3.1 → 94.58064… → 넷째 자리 6에서 올림 94.581"
+        },
+        {
+          "label": "전 과목 5등급 · 최저점",
+          "attendance": "none",
+          "department": "전자공학부",
+          "grades": [
+            {
+              "subject_group": "국어",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 5
+            },
+            {
+              "subject_group": "과학",
+              "type": "진로선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 5
+            }
+          ],
+          "expected_total": 50,
+          "expected_max": 100,
+          "working": "5등급 = 50점(p.25 최저점 50과 일치). 가중과 관계없이 평균 50 → 50.000"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "program": "고른기회",
+      "decision": "publish",
+      "reason": "원문 p.11(전형요소 학생부교과 100점, '학교생활기록부 반영 : 21p 참조')·p.22(쪽 이미지로 표 확인)·p.25와 대조. 맞은 것: 1-1~3-1, 공학계열·자율전공학부 국어·수학·영어·과학 교과별 상위 4과목(4과목 미만이면 이수 전 과목 = 엔진 상위 N 그대로), 석차등급 표시 과목만 반영, 사회·과학 융합선택 미반영, Σ(등급점수×학점×가중)/Σ(학점×가중), 교과 가중치 국어 100%·수학·영어·과학 110%(학년 가중 '전학년 100%'), 5등급 점수 100/96/92/84/50, 100점 만점(최저 50, p.25), 최종 소수점 넷째 자리 반올림(digits 3, official). 수정: (1) 인문사회계열(국어 110%·수학·영어 110%·사회(한국사) 100%)의 모집단위가 원문에 명시되어 있지 않아(모집단위 표에 계열 칸 없음, 경영학과만 공학·자율전공이 아닌 모집단위) 인문사회 규칙은 만들지 않고 require_department + excluded_departments ['경영학과']로 공학 규칙이 경영학과에 계산되지 않게 함. 공학 모집단위는 이름이 모두 '공학부·공학과'이고 p.37 외국인 전형 표에서 계열 '공학'으로 적힘. (2) 공동교육과정 언급이 없어 block_joint. 2027년 졸업자 9등급 변환·진로선택 미반영 조항은 국내 5등급제 졸업예정자에게 해당 없음. 학교폭력 조치 감점(p.26)은 계산하지 않음.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "국립금오공과대학교",
+        "program": "고른기회",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "과학"
+        ],
+        "selection": {
+          "mode": "top_n_per_group",
+          "n": 4
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 100,
+          "2": 96,
+          "3": 92,
+          "4": 84,
+          "5": 50
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 100,
+        "base_score": 0,
+        "max_score": 100,
+        "rounding": {
+          "digits": 3,
+          "mode": "round"
+        },
+        "advanced": {
+          "subject_weights": {
+            "수학": 1.1,
+            "영어": 1.1,
+            "과학": 1.1
+          },
+          "type_rules": [
+            {
+              "types": [
+                "융합선택"
+              ],
+              "groups": [
+                "사회",
+                "과학"
+              ],
+              "use": "exclude"
+            }
+          ]
+        }
+      },
+      "publication": {
+        "pages": [
+          3,
+          11,
+          22,
+          25
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [
+          "공학계열·자율전공학부 모집단위의 학생부교과 100점을 계산해요.",
+          "국어·수학·영어·과학 교과별 석차등급 상위 4과목을 쓰고, 수학·영어·과학은 110% 가중해요.",
+          "사회·과학 융합선택과 석차등급 없는 과목은 빼고, 최종 점수는 소수 넷째 자리에서 반올림해요.",
+          "경영학과는 계열이 원문에 적혀 있지 않아 계산하지 않고, 학교폭력 조치 감점도 포함하지 않아요."
+        ],
+        "rounding": "official",
+        "block_joint": true,
+        "require_department": true,
+        "excluded_departments": [
+          "경영학과"
+        ]
+      },
+      "cases": [
+        {
+          "label": "등급 섞임 · 수학·영어·과학 110% 가중",
+          "attendance": "none",
+          "department": "컴퓨터공학부",
+          "grades": [
+            {
+              "subject_group": "국어",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 2
+            },
+            {
+              "subject_group": "수학",
+              "semester": "1-2",
+              "credits": 4,
+              "rank_grade": 3
+            },
+            {
+              "subject_group": "영어",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 1
+            },
+            {
+              "subject_group": "과학",
+              "semester": "2-2",
+              "credits": 2,
+              "rank_grade": 5
+            }
+          ],
+          "expected_total": 88.403,
+          "expected_max": 100,
+          "working": "p.22 등급점수 2=96·3=92·1=100·5=50. 분자 96×4×1.0 + 92×4×1.1 + 100×3×1.1 + 50×2×1.1 = 384 + 404.8 + 330 + 110 = 1228.8, 분모 4 + 4.4 + 3.3 + 2.2 = 13.9 → 88.40287… → 소수 넷째 자리 반올림 88.403"
+        },
+        {
+          "label": "교과별 상위 4과목 · 5번째 과목·3-2·사회 제외",
+          "attendance": "none",
+          "department": "기계공학부",
+          "grades": [
+            {
+              "subject_group": "수학",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1
+            },
+            {
+              "subject_group": "수학",
+              "semester": "1-2",
+              "credits": 4,
+              "rank_grade": 1
+            },
+            {
+              "subject_group": "수학",
+              "semester": "2-1",
+              "credits": 4,
+              "rank_grade": 2
+            },
+            {
+              "subject_group": "수학",
+              "semester": "2-2",
+              "credits": 4,
+              "rank_grade": 3
+            },
+            {
+              "subject_group": "수학",
+              "semester": "3-1",
+              "credits": 4,
+              "rank_grade": 5
+            },
+            {
+              "subject_group": "국어",
+              "semester": "3-2",
+              "credits": 2,
+              "rank_grade": 4
+            },
+            {
+              "subject_group": "사회",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 5
+            }
+          ],
+          "expected_total": 97,
+          "expected_max": 100,
+          "working": "수학 상위 4과목 1·1·2·3등급 = 100·100·96·92(5등급 과목 제외), 모두 4학점×1.1 같은 가중 → 388÷4 = 97. 3학년 2학기 국어와 공학계열 미반영 교과 사회는 빠짐 → 97.000"
+        },
+        {
+          "label": "반올림 경계 · 사회·과학 융합선택 미반영",
+          "attendance": "none",
+          "department": "자율전공학부",
+          "grades": [
+            {
+              "subject_group": "국어",
+              "semester": "1-1",
+              "credits": 2,
+              "rank_grade": 2
+            },
+            {
+              "subject_group": "영어",
+              "semester": "1-2",
+              "credits": 1,
+              "rank_grade": 3
+            },
+            {
+              "subject_group": "과학",
+              "type": "융합선택",
+              "semester": "2-1",
+              "credits": 2,
+              "rank_grade": null,
+              "achievement": "A"
+            }
+          ],
+          "expected_total": 94.581,
+          "expected_max": 100,
+          "working": "과학 융합선택은 석차등급이 없고 원문 '사회, 과학교과의 융합선택과목 미반영'으로 제외. 분자 96×2×1.0 + 92×1×1.1 = 192 + 101.2 = 293.2, 분모 2 + 1.1 = 3.1 → 94.58064… → 넷째 자리 6에서 올림 94.581"
+        },
+        {
+          "label": "전 과목 5등급 · 최저점",
+          "attendance": "none",
+          "department": "전자공학부",
+          "grades": [
+            {
+              "subject_group": "국어",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 5
+            },
+            {
+              "subject_group": "과학",
+              "type": "진로선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 5
+            }
+          ],
+          "expected_total": 50,
+          "expected_max": 100,
+          "working": "5등급 = 50점(p.25 최저점 50과 일치). 가중과 관계없이 평균 50 → 50.000"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "program": "특수교육대상자",
+      "decision": "publish",
+      "reason": "원문 p.12(전형요소 학생부교과 100점, '학교생활기록부 반영 : 21p 참조')·p.22(쪽 이미지로 표 확인)·p.25와 대조. 맞은 것: 1-1~3-1, 공학계열·자율전공학부 국어·수학·영어·과학 교과별 상위 4과목(4과목 미만이면 이수 전 과목 = 엔진 상위 N 그대로), 석차등급 표시 과목만 반영, 사회·과학 융합선택 미반영, Σ(등급점수×학점×가중)/Σ(학점×가중), 교과 가중치 국어 100%·수학·영어·과학 110%(학년 가중 '전학년 100%'), 5등급 점수 100/96/92/84/50, 100점 만점(최저 50, p.25), 최종 소수점 넷째 자리 반올림(digits 3, official). 수정: (1) 인문사회계열(국어 110%·수학·영어 110%·사회(한국사) 100%)의 모집단위가 원문에 명시되어 있지 않아(모집단위 표에 계열 칸 없음, 경영학과만 공학·자율전공이 아닌 모집단위) 인문사회 규칙은 만들지 않고 require_department + excluded_departments ['경영학과']로 공학 규칙이 경영학과에 계산되지 않게 함. 공학 모집단위는 이름이 모두 '공학부·공학과'이고 p.37 외국인 전형 표에서 계열 '공학'으로 적힘. (2) 공동교육과정 언급이 없어 block_joint. 2027년 졸업자 9등급 변환·진로선택 미반영 조항은 국내 5등급제 졸업예정자에게 해당 없음. 학교폭력 조치 감점(p.26)은 계산하지 않음.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "국립금오공과대학교",
+        "program": "특수교육대상자",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "과학"
+        ],
+        "selection": {
+          "mode": "top_n_per_group",
+          "n": 4
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 100,
+          "2": 96,
+          "3": 92,
+          "4": 84,
+          "5": 50
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 100,
+        "base_score": 0,
+        "max_score": 100,
+        "rounding": {
+          "digits": 3,
+          "mode": "round"
+        },
+        "advanced": {
+          "subject_weights": {
+            "수학": 1.1,
+            "영어": 1.1,
+            "과학": 1.1
+          },
+          "type_rules": [
+            {
+              "types": [
+                "융합선택"
+              ],
+              "groups": [
+                "사회",
+                "과학"
+              ],
+              "use": "exclude"
+            }
+          ]
+        }
+      },
+      "publication": {
+        "pages": [
+          3,
+          12,
+          22,
+          25
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [
+          "공학계열·자율전공학부 모집단위의 학생부교과 100점을 계산해요.",
+          "국어·수학·영어·과학 교과별 석차등급 상위 4과목을 쓰고, 수학·영어·과학은 110% 가중해요.",
+          "사회·과학 융합선택과 석차등급 없는 과목은 빼고, 최종 점수는 소수 넷째 자리에서 반올림해요.",
+          "경영학과는 계열이 원문에 적혀 있지 않아 계산하지 않고, 학교폭력 조치 감점도 포함하지 않아요."
+        ],
+        "rounding": "official",
+        "block_joint": true,
+        "require_department": true,
+        "excluded_departments": [
+          "경영학과"
+        ]
+      },
+      "cases": [
+        {
+          "label": "등급 섞임 · 수학·영어·과학 110% 가중",
+          "attendance": "none",
+          "department": "컴퓨터공학부",
+          "grades": [
+            {
+              "subject_group": "국어",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 2
+            },
+            {
+              "subject_group": "수학",
+              "semester": "1-2",
+              "credits": 4,
+              "rank_grade": 3
+            },
+            {
+              "subject_group": "영어",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 1
+            },
+            {
+              "subject_group": "과학",
+              "semester": "2-2",
+              "credits": 2,
+              "rank_grade": 5
+            }
+          ],
+          "expected_total": 88.403,
+          "expected_max": 100,
+          "working": "p.22 등급점수 2=96·3=92·1=100·5=50. 분자 96×4×1.0 + 92×4×1.1 + 100×3×1.1 + 50×2×1.1 = 384 + 404.8 + 330 + 110 = 1228.8, 분모 4 + 4.4 + 3.3 + 2.2 = 13.9 → 88.40287… → 소수 넷째 자리 반올림 88.403"
+        },
+        {
+          "label": "교과별 상위 4과목 · 5번째 과목·3-2·사회 제외",
+          "attendance": "none",
+          "department": "기계공학부",
+          "grades": [
+            {
+              "subject_group": "수학",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1
+            },
+            {
+              "subject_group": "수학",
+              "semester": "1-2",
+              "credits": 4,
+              "rank_grade": 1
+            },
+            {
+              "subject_group": "수학",
+              "semester": "2-1",
+              "credits": 4,
+              "rank_grade": 2
+            },
+            {
+              "subject_group": "수학",
+              "semester": "2-2",
+              "credits": 4,
+              "rank_grade": 3
+            },
+            {
+              "subject_group": "수학",
+              "semester": "3-1",
+              "credits": 4,
+              "rank_grade": 5
+            },
+            {
+              "subject_group": "국어",
+              "semester": "3-2",
+              "credits": 2,
+              "rank_grade": 4
+            },
+            {
+              "subject_group": "사회",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 5
+            }
+          ],
+          "expected_total": 97,
+          "expected_max": 100,
+          "working": "수학 상위 4과목 1·1·2·3등급 = 100·100·96·92(5등급 과목 제외), 모두 4학점×1.1 같은 가중 → 388÷4 = 97. 3학년 2학기 국어와 공학계열 미반영 교과 사회는 빠짐 → 97.000"
+        },
+        {
+          "label": "반올림 경계 · 사회·과학 융합선택 미반영",
+          "attendance": "none",
+          "department": "자율전공학부",
+          "grades": [
+            {
+              "subject_group": "국어",
+              "semester": "1-1",
+              "credits": 2,
+              "rank_grade": 2
+            },
+            {
+              "subject_group": "영어",
+              "semester": "1-2",
+              "credits": 1,
+              "rank_grade": 3
+            },
+            {
+              "subject_group": "과학",
+              "type": "융합선택",
+              "semester": "2-1",
+              "credits": 2,
+              "rank_grade": null,
+              "achievement": "A"
+            }
+          ],
+          "expected_total": 94.581,
+          "expected_max": 100,
+          "working": "과학 융합선택은 석차등급이 없고 원문 '사회, 과학교과의 융합선택과목 미반영'으로 제외. 분자 96×2×1.0 + 92×1×1.1 = 192 + 101.2 = 293.2, 분모 2 + 1.1 = 3.1 → 94.58064… → 넷째 자리 6에서 올림 94.581"
+        },
+        {
+          "label": "전 과목 5등급 · 최저점",
+          "attendance": "none",
+          "department": "전자공학부",
+          "grades": [
+            {
+              "subject_group": "국어",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 5
+            },
+            {
+              "subject_group": "과학",
+              "type": "진로선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 5
+            }
+          ],
+          "expected_total": 50,
+          "expected_max": 100,
+          "working": "5등급 = 50점(p.25 최저점 50과 일치). 가중과 관계없이 평균 50 → 50.000"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "program": "특성화고교출신자",
+      "decision": "publish",
+      "reason": "원문 p.13(전형요소 학생부교과 100점, '학교생활기록부 반영 : 21p 참조')·p.22(쪽 이미지로 표 확인)·p.25와 대조. 맞은 것: 1-1~3-1, 공학계열·자율전공학부 국어·수학·영어·과학 교과별 상위 4과목(4과목 미만이면 이수 전 과목 = 엔진 상위 N 그대로), 석차등급 표시 과목만 반영, 사회·과학 융합선택 미반영, Σ(등급점수×학점×가중)/Σ(학점×가중), 교과 가중치 국어 100%·수학·영어·과학 110%(학년 가중 '전학년 100%'), 5등급 점수 100/96/92/84/50, 100점 만점(최저 50, p.25), 최종 소수점 넷째 자리 반올림(digits 3, official). 수정: (1) 인문사회계열(국어 110%·수학·영어 110%·사회(한국사) 100%)의 모집단위가 원문에 명시되어 있지 않아(모집단위 표에 계열 칸 없음, 경영학과만 공학·자율전공이 아닌 모집단위) 인문사회 규칙은 만들지 않고 require_department + excluded_departments ['경영학과']로 공학 규칙이 경영학과에 계산되지 않게 함. 공학 모집단위는 이름이 모두 '공학부·공학과'이고 p.37 외국인 전형 표에서 계열 '공학'으로 적힘. (2) 공동교육과정 언급이 없어 block_joint. 2027년 졸업자 9등급 변환·진로선택 미반영 조항은 국내 5등급제 졸업예정자에게 해당 없음. 학교폭력 조치 감점(p.26)은 계산하지 않음.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "국립금오공과대학교",
+        "program": "특성화고교출신자",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "과학"
+        ],
+        "selection": {
+          "mode": "top_n_per_group",
+          "n": 4
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 100,
+          "2": 96,
+          "3": 92,
+          "4": 84,
+          "5": 50
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 100,
+        "base_score": 0,
+        "max_score": 100,
+        "rounding": {
+          "digits": 3,
+          "mode": "round"
+        },
+        "advanced": {
+          "subject_weights": {
+            "수학": 1.1,
+            "영어": 1.1,
+            "과학": 1.1
+          },
+          "type_rules": [
+            {
+              "types": [
+                "융합선택"
+              ],
+              "groups": [
+                "사회",
+                "과학"
+              ],
+              "use": "exclude"
+            }
+          ]
+        }
+      },
+      "publication": {
+        "pages": [
+          3,
+          13,
+          22,
+          25
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [
+          "공학계열·자율전공학부 모집단위의 학생부교과 100점을 계산해요.",
+          "국어·수학·영어·과학 교과별 석차등급 상위 4과목을 쓰고, 수학·영어·과학은 110% 가중해요.",
+          "사회·과학 융합선택과 석차등급 없는 과목은 빼고, 최종 점수는 소수 넷째 자리에서 반올림해요.",
+          "경영학과는 계열이 원문에 적혀 있지 않아 계산하지 않고, 학교폭력 조치 감점도 포함하지 않아요."
+        ],
+        "rounding": "official",
+        "block_joint": true,
+        "require_department": true,
+        "excluded_departments": [
+          "경영학과"
+        ]
+      },
+      "cases": [
+        {
+          "label": "등급 섞임 · 수학·영어·과학 110% 가중",
+          "attendance": "none",
+          "department": "컴퓨터공학부",
+          "grades": [
+            {
+              "subject_group": "국어",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 2
+            },
+            {
+              "subject_group": "수학",
+              "semester": "1-2",
+              "credits": 4,
+              "rank_grade": 3
+            },
+            {
+              "subject_group": "영어",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 1
+            },
+            {
+              "subject_group": "과학",
+              "semester": "2-2",
+              "credits": 2,
+              "rank_grade": 5
+            }
+          ],
+          "expected_total": 88.403,
+          "expected_max": 100,
+          "working": "p.22 등급점수 2=96·3=92·1=100·5=50. 분자 96×4×1.0 + 92×4×1.1 + 100×3×1.1 + 50×2×1.1 = 384 + 404.8 + 330 + 110 = 1228.8, 분모 4 + 4.4 + 3.3 + 2.2 = 13.9 → 88.40287… → 소수 넷째 자리 반올림 88.403"
+        },
+        {
+          "label": "교과별 상위 4과목 · 5번째 과목·3-2·사회 제외",
+          "attendance": "none",
+          "department": "기계공학부",
+          "grades": [
+            {
+              "subject_group": "수학",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1
+            },
+            {
+              "subject_group": "수학",
+              "semester": "1-2",
+              "credits": 4,
+              "rank_grade": 1
+            },
+            {
+              "subject_group": "수학",
+              "semester": "2-1",
+              "credits": 4,
+              "rank_grade": 2
+            },
+            {
+              "subject_group": "수학",
+              "semester": "2-2",
+              "credits": 4,
+              "rank_grade": 3
+            },
+            {
+              "subject_group": "수학",
+              "semester": "3-1",
+              "credits": 4,
+              "rank_grade": 5
+            },
+            {
+              "subject_group": "국어",
+              "semester": "3-2",
+              "credits": 2,
+              "rank_grade": 4
+            },
+            {
+              "subject_group": "사회",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 5
+            }
+          ],
+          "expected_total": 97,
+          "expected_max": 100,
+          "working": "수학 상위 4과목 1·1·2·3등급 = 100·100·96·92(5등급 과목 제외), 모두 4학점×1.1 같은 가중 → 388÷4 = 97. 3학년 2학기 국어와 공학계열 미반영 교과 사회는 빠짐 → 97.000"
+        },
+        {
+          "label": "반올림 경계 · 사회·과학 융합선택 미반영",
+          "attendance": "none",
+          "department": "자율전공학부",
+          "grades": [
+            {
+              "subject_group": "국어",
+              "semester": "1-1",
+              "credits": 2,
+              "rank_grade": 2
+            },
+            {
+              "subject_group": "영어",
+              "semester": "1-2",
+              "credits": 1,
+              "rank_grade": 3
+            },
+            {
+              "subject_group": "과학",
+              "type": "융합선택",
+              "semester": "2-1",
+              "credits": 2,
+              "rank_grade": null,
+              "achievement": "A"
+            }
+          ],
+          "expected_total": 94.581,
+          "expected_max": 100,
+          "working": "과학 융합선택은 석차등급이 없고 원문 '사회, 과학교과의 융합선택과목 미반영'으로 제외. 분자 96×2×1.0 + 92×1×1.1 = 192 + 101.2 = 293.2, 분모 2 + 1.1 = 3.1 → 94.58064… → 넷째 자리 6에서 올림 94.581"
+        },
+        {
+          "label": "전 과목 5등급 · 최저점",
+          "attendance": "none",
+          "department": "전자공학부",
+          "grades": [
+            {
+              "subject_group": "국어",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 5
+            },
+            {
+              "subject_group": "과학",
+              "type": "진로선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 5
+            }
+          ],
+          "expected_total": 50,
+          "expected_max": 100,
+          "working": "5등급 = 50점(p.25 최저점 50과 일치). 가중과 관계없이 평균 50 → 50.000"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "program": "농어촌학생",
+      "decision": "publish",
+      "reason": "원문 p.14(전형요소 학생부교과 100점, '학교생활기록부 반영 : 21p 참조')·p.22(쪽 이미지로 표 확인)·p.25와 대조. 맞은 것: 1-1~3-1, 공학계열·자율전공학부 국어·수학·영어·과학 교과별 상위 4과목(4과목 미만이면 이수 전 과목 = 엔진 상위 N 그대로), 석차등급 표시 과목만 반영, 사회·과학 융합선택 미반영, Σ(등급점수×학점×가중)/Σ(학점×가중), 교과 가중치 국어 100%·수학·영어·과학 110%(학년 가중 '전학년 100%'), 5등급 점수 100/96/92/84/50, 100점 만점(최저 50, p.25), 최종 소수점 넷째 자리 반올림(digits 3, official). 수정: (1) 인문사회계열(국어 110%·수학·영어 110%·사회(한국사) 100%)의 모집단위가 원문에 명시되어 있지 않아(모집단위 표에 계열 칸 없음, 경영학과만 공학·자율전공이 아닌 모집단위) 인문사회 규칙은 만들지 않고 require_department + excluded_departments ['경영학과']로 공학 규칙이 경영학과에 계산되지 않게 함. 공학 모집단위는 이름이 모두 '공학부·공학과'이고 p.37 외국인 전형 표에서 계열 '공학'으로 적힘. (2) 공동교육과정 언급이 없어 block_joint. 2027년 졸업자 9등급 변환·진로선택 미반영 조항은 국내 5등급제 졸업예정자에게 해당 없음. 학교폭력 조치 감점(p.26)은 계산하지 않음.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "국립금오공과대학교",
+        "program": "농어촌학생",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "과학"
+        ],
+        "selection": {
+          "mode": "top_n_per_group",
+          "n": 4
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 100,
+          "2": 96,
+          "3": 92,
+          "4": 84,
+          "5": 50
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 100,
+        "base_score": 0,
+        "max_score": 100,
+        "rounding": {
+          "digits": 3,
+          "mode": "round"
+        },
+        "advanced": {
+          "subject_weights": {
+            "수학": 1.1,
+            "영어": 1.1,
+            "과학": 1.1
+          },
+          "type_rules": [
+            {
+              "types": [
+                "융합선택"
+              ],
+              "groups": [
+                "사회",
+                "과학"
+              ],
+              "use": "exclude"
+            }
+          ]
+        }
+      },
+      "publication": {
+        "pages": [
+          3,
+          14,
+          22,
+          25
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [
+          "공학계열·자율전공학부 모집단위의 학생부교과 100점을 계산해요.",
+          "국어·수학·영어·과학 교과별 석차등급 상위 4과목을 쓰고, 수학·영어·과학은 110% 가중해요.",
+          "사회·과학 융합선택과 석차등급 없는 과목은 빼고, 최종 점수는 소수 넷째 자리에서 반올림해요.",
+          "경영학과는 계열이 원문에 적혀 있지 않아 계산하지 않고, 학교폭력 조치 감점도 포함하지 않아요."
+        ],
+        "rounding": "official",
+        "block_joint": true,
+        "require_department": true,
+        "excluded_departments": [
+          "경영학과"
+        ]
+      },
+      "cases": [
+        {
+          "label": "등급 섞임 · 수학·영어·과학 110% 가중",
+          "attendance": "none",
+          "department": "컴퓨터공학부",
+          "grades": [
+            {
+              "subject_group": "국어",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 2
+            },
+            {
+              "subject_group": "수학",
+              "semester": "1-2",
+              "credits": 4,
+              "rank_grade": 3
+            },
+            {
+              "subject_group": "영어",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 1
+            },
+            {
+              "subject_group": "과학",
+              "semester": "2-2",
+              "credits": 2,
+              "rank_grade": 5
+            }
+          ],
+          "expected_total": 88.403,
+          "expected_max": 100,
+          "working": "p.22 등급점수 2=96·3=92·1=100·5=50. 분자 96×4×1.0 + 92×4×1.1 + 100×3×1.1 + 50×2×1.1 = 384 + 404.8 + 330 + 110 = 1228.8, 분모 4 + 4.4 + 3.3 + 2.2 = 13.9 → 88.40287… → 소수 넷째 자리 반올림 88.403"
+        },
+        {
+          "label": "교과별 상위 4과목 · 5번째 과목·3-2·사회 제외",
+          "attendance": "none",
+          "department": "기계공학부",
+          "grades": [
+            {
+              "subject_group": "수학",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1
+            },
+            {
+              "subject_group": "수학",
+              "semester": "1-2",
+              "credits": 4,
+              "rank_grade": 1
+            },
+            {
+              "subject_group": "수학",
+              "semester": "2-1",
+              "credits": 4,
+              "rank_grade": 2
+            },
+            {
+              "subject_group": "수학",
+              "semester": "2-2",
+              "credits": 4,
+              "rank_grade": 3
+            },
+            {
+              "subject_group": "수학",
+              "semester": "3-1",
+              "credits": 4,
+              "rank_grade": 5
+            },
+            {
+              "subject_group": "국어",
+              "semester": "3-2",
+              "credits": 2,
+              "rank_grade": 4
+            },
+            {
+              "subject_group": "사회",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 5
+            }
+          ],
+          "expected_total": 97,
+          "expected_max": 100,
+          "working": "수학 상위 4과목 1·1·2·3등급 = 100·100·96·92(5등급 과목 제외), 모두 4학점×1.1 같은 가중 → 388÷4 = 97. 3학년 2학기 국어와 공학계열 미반영 교과 사회는 빠짐 → 97.000"
+        },
+        {
+          "label": "반올림 경계 · 사회·과학 융합선택 미반영",
+          "attendance": "none",
+          "department": "자율전공학부",
+          "grades": [
+            {
+              "subject_group": "국어",
+              "semester": "1-1",
+              "credits": 2,
+              "rank_grade": 2
+            },
+            {
+              "subject_group": "영어",
+              "semester": "1-2",
+              "credits": 1,
+              "rank_grade": 3
+            },
+            {
+              "subject_group": "과학",
+              "type": "융합선택",
+              "semester": "2-1",
+              "credits": 2,
+              "rank_grade": null,
+              "achievement": "A"
+            }
+          ],
+          "expected_total": 94.581,
+          "expected_max": 100,
+          "working": "과학 융합선택은 석차등급이 없고 원문 '사회, 과학교과의 융합선택과목 미반영'으로 제외. 분자 96×2×1.0 + 92×1×1.1 = 192 + 101.2 = 293.2, 분모 2 + 1.1 = 3.1 → 94.58064… → 넷째 자리 6에서 올림 94.581"
+        },
+        {
+          "label": "전 과목 5등급 · 최저점",
+          "attendance": "none",
+          "department": "전자공학부",
+          "grades": [
+            {
+              "subject_group": "국어",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 5
+            },
+            {
+              "subject_group": "과학",
+              "type": "진로선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 5
+            }
+          ],
+          "expected_total": 50,
+          "expected_max": 100,
+          "working": "5등급 = 50점(p.25 최저점 50과 일치). 가중과 관계없이 평균 50 → 50.000"
+        }
+      ]
+    }
+  ]
+}

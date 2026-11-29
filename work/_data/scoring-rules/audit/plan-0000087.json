@@ -1,0 +1,135 @@
+{
+ "entry": "plan-0000087",
+ "university": "대구예술대학교",
+ "source_file": "work/_data/admission-plans/scoring-rules-work/files/plan-0000087/document-0000087.pdf",
+ "programs": [
+  {
+   "index": 0,
+   "program": "일반",
+   "decision": "reject",
+   "reason": "국제학부 6개 학과 일반전형 모집인원 1명. 원문 p.11 '수시: 1학년1학기~3학년1학기 학생이 이수한 전 과목, 점수산출 활용지표 석차등급, 2028년 2월 졸업예정자 5등급제'와 p.12(100점)·p.13(500점) 등급별 환산표(1~5등급 100/90/80/70/60, 학생부 없는 자 50)만 있음. 점수를 바꾸는 값이 원문에 없음: ① 과목별 점수를 평균하는지, 과목 등급을 먼저 평균한 뒤 표에 대응하는지 불명(9등급 표는 '1 ≦ 등급 < 2' 구간이라 평균등급→구간 방식으로 읽히는데, 5등급 표는 정수 등급만 있어 평균등급 1.5 같은 값의 점수가 정의되지 않음) ② 이수단위(학점) 가중 여부 명시 없음 ③ 성취도만 있는 과목(진로선택 등) 처리 명시 없음 ④ 학생부 100% 전형의 만점이 100점 표인지 500점 표인지 불명(비율은 같음). 추측 금지 규칙에 따라 reject. 참고: 반영 학기 3-1까지, 전 교과, 출결 미반영(언급 없음), 학교폭력 감점(총점 2~10점)은 원문 확인.",
+   "rule": {
+    "admission_year": 2028,
+    "university": "대구예술대학교",
+    "program": "일반",
+    "semesters": [
+     "1-1",
+     "1-2",
+     "2-1",
+     "2-2",
+     "3-1"
+    ],
+    "subject_groups": [
+     "국어",
+     "수학",
+     "영어",
+     "사회",
+     "과학",
+     "한국사",
+     "기술·가정",
+     "제2외국어",
+     "한문",
+     "정보",
+     "교양",
+     "체육",
+     "예술"
+    ],
+    "selection": {
+     "mode": "all"
+    },
+    "rank_grade_points": {
+     "1": 100,
+     "2": 90,
+     "3": 80,
+     "4": 70,
+     "5": 60
+    },
+    "achievement_blend": {
+     "mode": "none"
+    },
+    "joint_curriculum_policy": "include"
+   },
+   "rule_note": "초안 rule 그대로 둠(미검증). credit_weighted·no_rank_subject_policy·max_score는 원문 근거가 없어 채우지 않음.",
+   "publication": {
+    "pages": [
+     4,
+     11,
+     12,
+     13
+    ],
+    "scope": "student_record",
+    "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+    "notes": [],
+    "rounding": "display_only",
+    "block_joint": true,
+    "require_department": false,
+    "excluded_departments": []
+   },
+   "cases": []
+  },
+  {
+   "index": 1,
+   "program": "장애인등대상자",
+   "decision": "reject",
+   "reason": "정원외, 애니웹툰학부·공연융합예술학과 무용전공 각 1명. 원문 p.11 '수시: 1학년1학기~3학년1학기 학생이 이수한 전 과목, 점수산출 활용지표 석차등급, 2028년 2월 졸업예정자 5등급제'와 p.12(100점)·p.13(500점) 등급별 환산표(1~5등급 100/90/80/70/60, 학생부 없는 자 50)만 있음. 점수를 바꾸는 값이 원문에 없음: ① 과목별 점수를 평균하는지, 과목 등급을 먼저 평균한 뒤 표에 대응하는지 불명(9등급 표는 '1 ≦ 등급 < 2' 구간이라 평균등급→구간 방식으로 읽히는데, 5등급 표는 정수 등급만 있어 평균등급 1.5 같은 값의 점수가 정의되지 않음) ② 이수단위(학점) 가중 여부 명시 없음 ③ 성취도만 있는 과목(진로선택 등) 처리 명시 없음 ④ 학생부 100% 전형의 만점이 100점 표인지 500점 표인지 불명(비율은 같음). 추측 금지 규칙에 따라 reject. 참고: 반영 학기 3-1까지, 전 교과, 출결 미반영(언급 없음), 학교폭력 감점(총점 2~10점)은 원문 확인.",
+   "rule": {
+    "admission_year": 2028,
+    "university": "대구예술대학교",
+    "program": "장애인등대상자",
+    "semesters": [
+     "1-1",
+     "1-2",
+     "2-1",
+     "2-2",
+     "3-1"
+    ],
+    "subject_groups": [
+     "국어",
+     "수학",
+     "영어",
+     "사회",
+     "과학",
+     "한국사",
+     "기술·가정",
+     "제2외국어",
+     "한문",
+     "정보",
+     "교양",
+     "체육",
+     "예술"
+    ],
+    "selection": {
+     "mode": "all"
+    },
+    "rank_grade_points": {
+     "1": 100,
+     "2": 90,
+     "3": 80,
+     "4": 70,
+     "5": 60
+    },
+    "achievement_blend": {
+     "mode": "none"
+    },
+    "joint_curriculum_policy": "include"
+   },
+   "rule_note": "초안 rule 그대로 둠(미검증). credit_weighted·no_rank_subject_policy·max_score는 원문 근거가 없어 채우지 않음.",
+   "publication": {
+    "pages": [
+     7,
+     11,
+     12,
+     13
+    ],
+    "scope": "student_record",
+    "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+    "notes": [],
+    "rounding": "display_only",
+    "block_joint": true,
+    "require_department": false,
+    "excluded_departments": []
+   },
+   "cases": []
+  }
+ ]
+}

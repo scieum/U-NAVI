@@ -1,0 +1,71 @@
+{
+  "entry": "plan-0000063",
+  "university": "가천대학교",
+  "source_file": "work/_data/admission-plans/scoring-rules-work/files/plan-0000063/gachon-plan-20261019.pdf",
+  "programs": [
+    {
+      "index": 0,
+      "program": "학생부우수자 전형",
+      "decision": "reject",
+      "reason": "원문 p.6(쪽 이미지 확인)과 대조. 맞은 것: 1-1~3-1(졸업예정자·졸업자 모두 3학년 1학기까지), 교과 100%·비교과 없음, 이수단위 적용 평균, 석차등급 산출 과목만, 5등급제 배점 1=100·2=99·3=98·4=80·5=30(9등급표는 쓰지 않음). reject 이유: (1) 인문·자연계열(모집 대부분)은 '반영교과 전체과목에서 국어·수학·영어 중 5개 과목을 미반영하고, 사회·과학 중 5개 과목을 미반영'하는 방식인데, 엔진의 묶음(buckets)·선택은 '상위 N과목 고르기'만 되고 '학생마다 다른 과목 수에서 5개 빼기'는 표현할 수 없음. (2) 원문은 어떤 5개를 빼는지(성적 낮은 과목인지, 이수단위를 어떻게 고려하는지) 적지 않아 기준을 추측해야 함. (3) 의예·한의예·약학(국수영과 전 과목)·예체능(국영 전 과목)은 표현은 되지만 예체능계열 모집단위 목록이 이 쪽에 없고, 이 계열만 공개하면 인문·자연 학과 학생에게 계산 불가 사유가 잘못 보임. (4) 공동교육과정·소수점 처리 규정은 원문에 없음(공개했다면 block_joint·display_only). 모집요강에서 미반영 5과목 기준이 나오고 엔진에 '하위 N과목 제외'가 생기면 다시 검수.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "가천대학교",
+        "program": "학생부우수자 전형",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "과학"
+        ],
+        "selection": {
+          "mode": "all"
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 100,
+          "2": 99,
+          "3": 98,
+          "4": 80,
+          "5": 30
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 100,
+        "base_score": 0,
+        "max_score": 100,
+        "rounding": {
+          "digits": 2,
+          "mode": "round"
+        }
+      },
+      "rule_note": "참고용(공개 안 함). 인문·자연계열의 '국수영 5과목·사과 5과목 미반영'은 이 rule로 표현되지 않아 selection all은 원문과 다름. 만점 100은 배점표 평균(100점 척도)을 그대로 둔 것.",
+      "publication": {
+        "pages": [
+          3,
+          6,
+          9
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": true,
+        "excluded_departments": []
+      },
+      "cases": []
+    }
+  ]
+}

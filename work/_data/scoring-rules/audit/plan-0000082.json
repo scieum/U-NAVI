@@ -1,0 +1,43 @@
+{
+  "entry": "plan-0000082",
+  "university": "단국대학교",
+  "source_file": "work/_data/admission-plans/scoring-rules-work/files/plan-0000082/[단국대] 2028학년도 대학입학전형시행계획(재외국민 포함)_배포용_20260430.pdf",
+  "programs": [
+    {
+      "index": 0,
+      "program": "지역균형선발",
+      "decision": "reject",
+      "reason": "원문 p.20(전형방법 '교과 95% + 학생부 비교과(출결) 5%', 체육교육과는 교과 65%+출결 5%+실기 30%), p.33(반영교과·석차등급 및 성취도 환산점수표), p.34(출결 '미인정출결 일수에 따른 차등 배점')과 대조. 점수를 바꾸는 값 세 가지가 원문에 없어 reject: (1) 이수단위(학점) 가중 여부 — p.33은 '학년별, 교과별 가중치 없음'·'반영교과 내 학생이수 전과목 반영'만 적고 과목 점수를 학점으로 가중하는지 단순 평균하는지 말하지 않음(추측 금지). (2) 교과·총점 만점 — 95%/5% 비율만 있고 점수(예: 1,000점 중 몇 점)·환산식이 없음(비율만으로 만점을 정하지 않음). (3) 출결 감점표 — '차등 배점'만 있고 일수별 점수·지각 등 환산 기준이 없음. 원문과 일치 확인한 값: 3-1까지 5개 학기, 국어·영어·수학·사회·과학(한국사는 사회에 포함), 5등급제 석차등급 1=100·2=98·3=93·4=60·5=0, 성취도(5등급제) A=100·B=98·C=93·D=60·E=10(보통교과만), 석차등급·성취도가 모두 있으면 석차등급만, 사회/과학 융합선택은 총 상위 3과목만. 초안에서 고칠 점(모집요강으로 재검토 시): ①사회/과학 융합선택 상위 3과목 제한은 advanced.type_rules {types:[융합선택], groups:[사회,과학], use:'rank', limit:3}로 표현 가능(초안 fits_engine false는 과함; use는 'max'가 아니라 'rank' — 원문 '석차등급과 성취도가 모두 기재된 경우 석차등급 반영'이라 높은 값 선택은 틀림, 'rank'는 석차등급 없을 때만 성취도로 환산) ②한국사는 group_alias 한국사→사회로 ③체육교육과(실기 30%, 교과 65%)는 excluded_departments ④공동교육과정 언급 없음 → block_joint ⑤소수점 규정 없음 → display_only. 체육특기자 표(100/90/80/70/60)는 이 전형과 무관.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "단국대학교",
+        "program": "지역균형선발",
+        "semesters": ["1-1", "1-2", "2-1", "2-2", "3-1"],
+        "subject_groups": ["국어", "영어", "수학", "사회", "과학"],
+        "selection": { "mode": "all" },
+        "rank_grade_points": { "1": 100, "2": 98, "3": 93, "4": 60, "5": 0 },
+        "achievement_points": { "A": 100, "B": 98, "C": 93, "D": 60, "E": 10 },
+        "achievement_blend": { "mode": "none" },
+        "no_rank_subject_policy": "achievement_convert",
+        "joint_curriculum_policy": "include",
+        "base_score": 0,
+        "advanced": {
+          "group_alias": { "한국사": "사회" },
+          "type_rules": [ { "types": ["융합선택"], "groups": ["사회", "과학"], "use": "rank", "limit": 3 } ]
+        }
+      },
+      "rule_note": "credit_weighted·grade_max_score·attendance_rule·max_score·rounding은 원문에 없어 비워 둠(이 rule은 validateScoringRule을 통과하지 않으며 공개하지 않음). 보통교과 외 과목의 성취도 미반영은 원문 '성취도는 보통교과에 한하여 반영'이라 재검토 시 과목 유형 확인 필요.",
+      "publication": {
+        "pages": [20, 33, 34],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": true,
+        "excluded_departments": ["체육교육과"]
+      },
+      "cases": []
+    }
+  ]
+}

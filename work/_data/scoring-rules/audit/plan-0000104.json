@@ -1,0 +1,487 @@
+{
+ "entry": "plan-0000104",
+ "university": "동신대학교",
+ "source_file": "work/_data/admission-plans/scoring-rules-work/files/plan-0000104/document-0000104.pdf",
+ "programs": [
+  {
+   "index": 0,
+   "program": "일반 (수시 · 학생부교과)",
+   "decision": "reject",
+   "reason": "원문 p.3·4·7(쪽 이미지로 확인)과 대조: 1-1~3-1 학년 비율 없이 100%, 국어·수학·영어·사회·과학 전 과목, 석차등급·이수단위 없는 과목 미반영, 환산점수 = Σ(석차등급 점수×이수단위)/Σ이수단위, 5등급 점수 100/90/75/60/50, 성적 = 환산점수×10×교과 반영비율 — 초안의 이 값들은 원문과 일치해요. 그러나 p.6(인쇄 쪽) '가산점 부여 – 반영교과 이수단위 가산점: 이수과목의 이수단위 총합에 따라 가산점 부여(1,000점 만점 초과 가능)'라고만 쓰고 이수단위 구간·가산 점수표가 이 문서에 없어요. 반영교과 이수단위에 따라 교과 점수 자체가 달라지는 값이라 교과 정량 부분(grade_component)만 계산해도 맞는 점수를 낼 수 없어요(추측 금지). 또 출결 200점(최저 100)은 배점만 있고 감점표·반영 학년·지각 환산이 없어요. 점수를 바꾸는 값이 원문에 없으므로 reject. 참고: p.3 변경사항 표 반영교과엔 한국사가 있으나 p.7 반영방법 표·본문엔 없어 한국사 포함 여부도 모집요강 확인 필요. 공동교육과정·소수점 처리 규정 언급 없음. 학교폭력 감점(50~10점)은 학생 입력과 무관.",
+   "rule": {
+    "admission_year": 2028,
+    "university": "동신대학교",
+    "program": "일반 (수시 · 학생부교과)",
+    "semesters": [
+     "1-1",
+     "1-2",
+     "2-1",
+     "2-2",
+     "3-1"
+    ],
+    "subject_groups": [
+     "국어",
+     "수학",
+     "영어",
+     "사회",
+     "과학"
+    ],
+    "selection": {
+     "mode": "all"
+    },
+    "credit_weighted": true,
+    "rank_grade_points": {
+     "1": 100,
+     "2": 90,
+     "3": 75,
+     "4": 60,
+     "5": 50
+    },
+    "achievement_blend": {
+     "mode": "none"
+    },
+    "no_rank_subject_policy": "exclude",
+    "joint_curriculum_policy": "include",
+    "base_score": 0,
+    "grade_max_score": 800,
+    "max_score": 1000
+   },
+   "rule_note": "참고용 초안(공개 아님): 2028 모집요강에서 이수단위 가산점 구간표와 출결 감점표가 나오면 credits.bonus_tiers(count 'ranked' 여부 확인)·attendance_rule을 채워 재검토.",
+   "publication": {
+    "pages": [
+     3,
+     4,
+     7
+    ],
+    "scope": "grade_component",
+    "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+    "notes": [],
+    "rounding": "display_only",
+    "block_joint": true,
+    "require_department": false,
+    "excluded_departments": []
+   },
+   "cases": []
+  },
+  {
+   "index": 1,
+   "program": "면접",
+   "decision": "reject",
+   "reason": "원문 p.3·4·7(쪽 이미지로 확인)과 대조: 1-1~3-1 학년 비율 없이 100%, 국어·수학·영어·사회·과학 전 과목, 석차등급·이수단위 없는 과목 미반영, 환산점수 = Σ(석차등급 점수×이수단위)/Σ이수단위, 5등급 점수 100/90/75/60/50, 성적 = 환산점수×10×교과 반영비율 — 초안의 이 값들은 원문과 일치해요. 그러나 p.6(인쇄 쪽) '가산점 부여 – 반영교과 이수단위 가산점: 이수과목의 이수단위 총합에 따라 가산점 부여(1,000점 만점 초과 가능)'라고만 쓰고 이수단위 구간·가산 점수표가 이 문서에 없어요. 반영교과 이수단위에 따라 교과 점수 자체가 달라지는 값이라 교과 정량 부분(grade_component)만 계산해도 맞는 점수를 낼 수 없어요(추측 금지). 또 출결 140점(최저 70)은 배점만 있고 감점표·반영 학년·지각 환산이 없어요. 점수를 바꾸는 값이 원문에 없으므로 reject. 참고: p.3 변경사항 표 반영교과엔 한국사가 있으나 p.7 반영방법 표·본문엔 없어 한국사 포함 여부도 모집요강 확인 필요. 공동교육과정·소수점 처리 규정 언급 없음. 학교폭력 감점(50~10점)은 학생 입력과 무관. 면접전형은 교과 560 + 출결 140 + 면접 300(p.4).",
+   "rule": {
+    "admission_year": 2028,
+    "university": "동신대학교",
+    "program": "면접",
+    "semesters": [
+     "1-1",
+     "1-2",
+     "2-1",
+     "2-2",
+     "3-1"
+    ],
+    "subject_groups": [
+     "국어",
+     "수학",
+     "영어",
+     "사회",
+     "과학"
+    ],
+    "selection": {
+     "mode": "all"
+    },
+    "credit_weighted": true,
+    "rank_grade_points": {
+     "1": 100,
+     "2": 90,
+     "3": 75,
+     "4": 60,
+     "5": 50
+    },
+    "achievement_blend": {
+     "mode": "none"
+    },
+    "no_rank_subject_policy": "exclude",
+    "joint_curriculum_policy": "include",
+    "base_score": 0,
+    "grade_max_score": 560,
+    "max_score": 700
+   },
+   "rule_note": "참고용 초안(공개 아님): 2028 모집요강에서 이수단위 가산점 구간표와 출결 감점표가 나오면 credits.bonus_tiers(count 'ranked' 여부 확인)·attendance_rule을 채워 재검토.",
+   "publication": {
+    "pages": [
+     3,
+     4,
+     7
+    ],
+    "scope": "grade_component",
+    "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+    "notes": [],
+    "rounding": "display_only",
+    "block_joint": true,
+    "require_department": false,
+    "excluded_departments": []
+   },
+   "cases": []
+  },
+  {
+   "index": 2,
+   "program": "지역학생1",
+   "decision": "reject",
+   "reason": "원문 p.3·4·7(쪽 이미지로 확인)과 대조: 1-1~3-1 학년 비율 없이 100%, 국어·수학·영어·사회·과학 전 과목, 석차등급·이수단위 없는 과목 미반영, 환산점수 = Σ(석차등급 점수×이수단위)/Σ이수단위, 5등급 점수 100/90/75/60/50, 성적 = 환산점수×10×교과 반영비율 — 초안의 이 값들은 원문과 일치해요. 그러나 p.6(인쇄 쪽) '가산점 부여 – 반영교과 이수단위 가산점: 이수과목의 이수단위 총합에 따라 가산점 부여(1,000점 만점 초과 가능)'라고만 쓰고 이수단위 구간·가산 점수표가 이 문서에 없어요. 반영교과 이수단위에 따라 교과 점수 자체가 달라지는 값이라 교과 정량 부분(grade_component)만 계산해도 맞는 점수를 낼 수 없어요(추측 금지). 또 출결 200점(최저 100)은 배점만 있고 감점표·반영 학년·지각 환산이 없어요. 점수를 바꾸는 값이 원문에 없으므로 reject. 참고: p.3 변경사항 표 반영교과엔 한국사가 있으나 p.7 반영방법 표·본문엔 없어 한국사 포함 여부도 모집요강 확인 필요. 공동교육과정·소수점 처리 규정 언급 없음. 학교폭력 감점(50~10점)은 학생 입력과 무관.",
+   "rule": {
+    "admission_year": 2028,
+    "university": "동신대학교",
+    "program": "지역학생1",
+    "semesters": [
+     "1-1",
+     "1-2",
+     "2-1",
+     "2-2",
+     "3-1"
+    ],
+    "subject_groups": [
+     "국어",
+     "수학",
+     "영어",
+     "사회",
+     "과학"
+    ],
+    "selection": {
+     "mode": "all"
+    },
+    "credit_weighted": true,
+    "rank_grade_points": {
+     "1": 100,
+     "2": 90,
+     "3": 75,
+     "4": 60,
+     "5": 50
+    },
+    "achievement_blend": {
+     "mode": "none"
+    },
+    "no_rank_subject_policy": "exclude",
+    "joint_curriculum_policy": "include",
+    "base_score": 0,
+    "grade_max_score": 800,
+    "max_score": 1000
+   },
+   "rule_note": "참고용 초안(공개 아님): 2028 모집요강에서 이수단위 가산점 구간표와 출결 감점표가 나오면 credits.bonus_tiers(count 'ranked' 여부 확인)·attendance_rule을 채워 재검토.",
+   "publication": {
+    "pages": [
+     3,
+     4,
+     7
+    ],
+    "scope": "grade_component",
+    "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+    "notes": [],
+    "rounding": "display_only",
+    "block_joint": true,
+    "require_department": false,
+    "excluded_departments": []
+   },
+   "cases": []
+  },
+  {
+   "index": 3,
+   "program": "지역학생2",
+   "decision": "reject",
+   "reason": "원문 p.3·4·7(쪽 이미지로 확인)과 대조: 1-1~3-1 학년 비율 없이 100%, 국어·수학·영어·사회·과학 전 과목, 석차등급·이수단위 없는 과목 미반영, 환산점수 = Σ(석차등급 점수×이수단위)/Σ이수단위, 5등급 점수 100/90/75/60/50, 성적 = 환산점수×10×교과 반영비율 — 초안의 이 값들은 원문과 일치해요. 그러나 p.6(인쇄 쪽) '가산점 부여 – 반영교과 이수단위 가산점: 이수과목의 이수단위 총합에 따라 가산점 부여(1,000점 만점 초과 가능)'라고만 쓰고 이수단위 구간·가산 점수표가 이 문서에 없어요. 반영교과 이수단위에 따라 교과 점수 자체가 달라지는 값이라 교과 정량 부분(grade_component)만 계산해도 맞는 점수를 낼 수 없어요(추측 금지). 또 출결 200점(최저 100)은 배점만 있고 감점표·반영 학년·지각 환산이 없어요. 점수를 바꾸는 값이 원문에 없으므로 reject. 참고: p.3 변경사항 표 반영교과엔 한국사가 있으나 p.7 반영방법 표·본문엔 없어 한국사 포함 여부도 모집요강 확인 필요. 공동교육과정·소수점 처리 규정 언급 없음. 학교폭력 감점(50~10점)은 학생 입력과 무관.",
+   "rule": {
+    "admission_year": 2028,
+    "university": "동신대학교",
+    "program": "지역학생2",
+    "semesters": [
+     "1-1",
+     "1-2",
+     "2-1",
+     "2-2",
+     "3-1"
+    ],
+    "subject_groups": [
+     "국어",
+     "수학",
+     "영어",
+     "사회",
+     "과학"
+    ],
+    "selection": {
+     "mode": "all"
+    },
+    "credit_weighted": true,
+    "rank_grade_points": {
+     "1": 100,
+     "2": 90,
+     "3": 75,
+     "4": 60,
+     "5": 50
+    },
+    "achievement_blend": {
+     "mode": "none"
+    },
+    "no_rank_subject_policy": "exclude",
+    "joint_curriculum_policy": "include",
+    "base_score": 0,
+    "grade_max_score": 800,
+    "max_score": 1000
+   },
+   "rule_note": "참고용 초안(공개 아님): 2028 모집요강에서 이수단위 가산점 구간표와 출결 감점표가 나오면 credits.bonus_tiers(count 'ranked' 여부 확인)·attendance_rule을 채워 재검토.",
+   "publication": {
+    "pages": [
+     3,
+     4,
+     7
+    ],
+    "scope": "grade_component",
+    "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+    "notes": [],
+    "rounding": "display_only",
+    "block_joint": true,
+    "require_department": false,
+    "excluded_departments": []
+   },
+   "cases": []
+  },
+  {
+   "index": 4,
+   "program": "지역학생기회균형",
+   "decision": "reject",
+   "reason": "원문 p.3·4·7(쪽 이미지로 확인)과 대조: 1-1~3-1 학년 비율 없이 100%, 국어·수학·영어·사회·과학 전 과목, 석차등급·이수단위 없는 과목 미반영, 환산점수 = Σ(석차등급 점수×이수단위)/Σ이수단위, 5등급 점수 100/90/75/60/50, 성적 = 환산점수×10×교과 반영비율 — 초안의 이 값들은 원문과 일치해요. 그러나 p.6(인쇄 쪽) '가산점 부여 – 반영교과 이수단위 가산점: 이수과목의 이수단위 총합에 따라 가산점 부여(1,000점 만점 초과 가능)'라고만 쓰고 이수단위 구간·가산 점수표가 이 문서에 없어요. 반영교과 이수단위에 따라 교과 점수 자체가 달라지는 값이라 교과 정량 부분(grade_component)만 계산해도 맞는 점수를 낼 수 없어요(추측 금지). 또 출결 200점(최저 100)은 배점만 있고 감점표·반영 학년·지각 환산이 없어요. 점수를 바꾸는 값이 원문에 없으므로 reject. 참고: p.3 변경사항 표 반영교과엔 한국사가 있으나 p.7 반영방법 표·본문엔 없어 한국사 포함 여부도 모집요강 확인 필요. 공동교육과정·소수점 처리 규정 언급 없음. 학교폭력 감점(50~10점)은 학생 입력과 무관.",
+   "rule": {
+    "admission_year": 2028,
+    "university": "동신대학교",
+    "program": "지역학생기회균형",
+    "semesters": [
+     "1-1",
+     "1-2",
+     "2-1",
+     "2-2",
+     "3-1"
+    ],
+    "subject_groups": [
+     "국어",
+     "수학",
+     "영어",
+     "사회",
+     "과학"
+    ],
+    "selection": {
+     "mode": "all"
+    },
+    "credit_weighted": true,
+    "rank_grade_points": {
+     "1": 100,
+     "2": 90,
+     "3": 75,
+     "4": 60,
+     "5": 50
+    },
+    "achievement_blend": {
+     "mode": "none"
+    },
+    "no_rank_subject_policy": "exclude",
+    "joint_curriculum_policy": "include",
+    "base_score": 0,
+    "grade_max_score": 800,
+    "max_score": 1000
+   },
+   "rule_note": "참고용 초안(공개 아님): 2028 모집요강에서 이수단위 가산점 구간표와 출결 감점표가 나오면 credits.bonus_tiers(count 'ranked' 여부 확인)·attendance_rule을 채워 재검토.",
+   "publication": {
+    "pages": [
+     3,
+     4,
+     7
+    ],
+    "scope": "grade_component",
+    "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+    "notes": [],
+    "rounding": "display_only",
+    "block_joint": true,
+    "require_department": false,
+    "excluded_departments": []
+   },
+   "cases": []
+  },
+  {
+   "index": 5,
+   "program": "농어촌학생",
+   "decision": "reject",
+   "reason": "원문 p.3·4·7(쪽 이미지로 확인)과 대조: 1-1~3-1 학년 비율 없이 100%, 국어·수학·영어·사회·과학 전 과목, 석차등급·이수단위 없는 과목 미반영, 환산점수 = Σ(석차등급 점수×이수단위)/Σ이수단위, 5등급 점수 100/90/75/60/50, 성적 = 환산점수×10×교과 반영비율 — 초안의 이 값들은 원문과 일치해요. 그러나 p.6(인쇄 쪽) '가산점 부여 – 반영교과 이수단위 가산점: 이수과목의 이수단위 총합에 따라 가산점 부여(1,000점 만점 초과 가능)'라고만 쓰고 이수단위 구간·가산 점수표가 이 문서에 없어요. 반영교과 이수단위에 따라 교과 점수 자체가 달라지는 값이라 교과 정량 부분(grade_component)만 계산해도 맞는 점수를 낼 수 없어요(추측 금지). 또 출결 200점(최저 100)은 배점만 있고 감점표·반영 학년·지각 환산이 없어요. 점수를 바꾸는 값이 원문에 없으므로 reject. 참고: p.3 변경사항 표 반영교과엔 한국사가 있으나 p.7 반영방법 표·본문엔 없어 한국사 포함 여부도 모집요강 확인 필요. 공동교육과정·소수점 처리 규정 언급 없음. 학교폭력 감점(50~10점)은 학생 입력과 무관.",
+   "rule": {
+    "admission_year": 2028,
+    "university": "동신대학교",
+    "program": "농어촌학생",
+    "semesters": [
+     "1-1",
+     "1-2",
+     "2-1",
+     "2-2",
+     "3-1"
+    ],
+    "subject_groups": [
+     "국어",
+     "수학",
+     "영어",
+     "사회",
+     "과학"
+    ],
+    "selection": {
+     "mode": "all"
+    },
+    "credit_weighted": true,
+    "rank_grade_points": {
+     "1": 100,
+     "2": 90,
+     "3": 75,
+     "4": 60,
+     "5": 50
+    },
+    "achievement_blend": {
+     "mode": "none"
+    },
+    "no_rank_subject_policy": "exclude",
+    "joint_curriculum_policy": "include",
+    "base_score": 0,
+    "grade_max_score": 800,
+    "max_score": 1000
+   },
+   "rule_note": "참고용 초안(공개 아님): 2028 모집요강에서 이수단위 가산점 구간표와 출결 감점표가 나오면 credits.bonus_tiers(count 'ranked' 여부 확인)·attendance_rule을 채워 재검토.",
+   "publication": {
+    "pages": [
+     3,
+     4,
+     7
+    ],
+    "scope": "grade_component",
+    "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+    "notes": [],
+    "rounding": "display_only",
+    "block_joint": true,
+    "require_department": false,
+    "excluded_departments": []
+   },
+   "cases": []
+  },
+  {
+   "index": 6,
+   "program": "수급자및차상위계층",
+   "decision": "reject",
+   "reason": "원문 p.3·4·7(쪽 이미지로 확인)과 대조: 1-1~3-1 학년 비율 없이 100%, 국어·수학·영어·사회·과학 전 과목, 석차등급·이수단위 없는 과목 미반영, 환산점수 = Σ(석차등급 점수×이수단위)/Σ이수단위, 5등급 점수 100/90/75/60/50, 성적 = 환산점수×10×교과 반영비율 — 초안의 이 값들은 원문과 일치해요. 그러나 p.6(인쇄 쪽) '가산점 부여 – 반영교과 이수단위 가산점: 이수과목의 이수단위 총합에 따라 가산점 부여(1,000점 만점 초과 가능)'라고만 쓰고 이수단위 구간·가산 점수표가 이 문서에 없어요. 반영교과 이수단위에 따라 교과 점수 자체가 달라지는 값이라 교과 정량 부분(grade_component)만 계산해도 맞는 점수를 낼 수 없어요(추측 금지). 또 출결 200점(최저 100)은 배점만 있고 감점표·반영 학년·지각 환산이 없어요. 점수를 바꾸는 값이 원문에 없으므로 reject. 참고: p.3 변경사항 표 반영교과엔 한국사가 있으나 p.7 반영방법 표·본문엔 없어 한국사 포함 여부도 모집요강 확인 필요. 공동교육과정·소수점 처리 규정 언급 없음. 학교폭력 감점(50~10점)은 학생 입력과 무관.",
+   "rule": {
+    "admission_year": 2028,
+    "university": "동신대학교",
+    "program": "수급자및차상위계층",
+    "semesters": [
+     "1-1",
+     "1-2",
+     "2-1",
+     "2-2",
+     "3-1"
+    ],
+    "subject_groups": [
+     "국어",
+     "수학",
+     "영어",
+     "사회",
+     "과학"
+    ],
+    "selection": {
+     "mode": "all"
+    },
+    "credit_weighted": true,
+    "rank_grade_points": {
+     "1": 100,
+     "2": 90,
+     "3": 75,
+     "4": 60,
+     "5": 50
+    },
+    "achievement_blend": {
+     "mode": "none"
+    },
+    "no_rank_subject_policy": "exclude",
+    "joint_curriculum_policy": "include",
+    "base_score": 0,
+    "grade_max_score": 800,
+    "max_score": 1000
+   },
+   "rule_note": "참고용 초안(공개 아님): 2028 모집요강에서 이수단위 가산점 구간표와 출결 감점표가 나오면 credits.bonus_tiers(count 'ranked' 여부 확인)·attendance_rule을 채워 재검토.",
+   "publication": {
+    "pages": [
+     3,
+     4,
+     7
+    ],
+    "scope": "grade_component",
+    "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+    "notes": [],
+    "rounding": "display_only",
+    "block_joint": true,
+    "require_department": false,
+    "excluded_departments": []
+   },
+   "cases": []
+  },
+  {
+   "index": 7,
+   "program": "특성화고교졸업자",
+   "decision": "reject",
+   "reason": "원문 p.3·4·7(쪽 이미지로 확인)과 대조: 1-1~3-1 학년 비율 없이 100%, 국어·수학·영어·사회·과학 전 과목, 석차등급·이수단위 없는 과목 미반영, 환산점수 = Σ(석차등급 점수×이수단위)/Σ이수단위, 5등급 점수 100/90/75/60/50, 성적 = 환산점수×10×교과 반영비율 — 초안의 이 값들은 원문과 일치해요. 그러나 p.6(인쇄 쪽) '가산점 부여 – 반영교과 이수단위 가산점: 이수과목의 이수단위 총합에 따라 가산점 부여(1,000점 만점 초과 가능)'라고만 쓰고 이수단위 구간·가산 점수표가 이 문서에 없어요. 반영교과 이수단위에 따라 교과 점수 자체가 달라지는 값이라 교과 정량 부분(grade_component)만 계산해도 맞는 점수를 낼 수 없어요(추측 금지). 또 출결 200점(최저 100)은 배점만 있고 감점표·반영 학년·지각 환산이 없어요. 점수를 바꾸는 값이 원문에 없으므로 reject. 참고: p.3 변경사항 표 반영교과엔 한국사가 있으나 p.7 반영방법 표·본문엔 없어 한국사 포함 여부도 모집요강 확인 필요. 공동교육과정·소수점 처리 규정 언급 없음. 학교폭력 감점(50~10점)은 학생 입력과 무관. 특성화고 졸업자 대상이라 일반고 5등급제 졸업예정자에게 해당하지 않을 수 있음(지원자격 p.9).",
+   "rule": {
+    "admission_year": 2028,
+    "university": "동신대학교",
+    "program": "특성화고교졸업자",
+    "semesters": [
+     "1-1",
+     "1-2",
+     "2-1",
+     "2-2",
+     "3-1"
+    ],
+    "subject_groups": [
+     "국어",
+     "수학",
+     "영어",
+     "사회",
+     "과학"
+    ],
+    "selection": {
+     "mode": "all"
+    },
+    "credit_weighted": true,
+    "rank_grade_points": {
+     "1": 100,
+     "2": 90,
+     "3": 75,
+     "4": 60,
+     "5": 50
+    },
+    "achievement_blend": {
+     "mode": "none"
+    },
+    "no_rank_subject_policy": "exclude",
+    "joint_curriculum_policy": "include",
+    "base_score": 0,
+    "grade_max_score": 800,
+    "max_score": 1000
+   },
+   "rule_note": "참고용 초안(공개 아님): 2028 모집요강에서 이수단위 가산점 구간표와 출결 감점표가 나오면 credits.bonus_tiers(count 'ranked' 여부 확인)·attendance_rule을 채워 재검토.",
+   "publication": {
+    "pages": [
+     3,
+     4,
+     7
+    ],
+    "scope": "grade_component",
+    "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+    "notes": [],
+    "rounding": "display_only",
+    "block_joint": true,
+    "require_department": false,
+    "excluded_departments": []
+   },
+   "cases": []
+  }
+ ]
+}

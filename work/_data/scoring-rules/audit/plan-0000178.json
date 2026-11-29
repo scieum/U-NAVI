@@ -1,0 +1,2878 @@
+{
+  "entry": "plan-0000178",
+  "university": "백석대학교",
+  "source_file": "work/_data/admission-plans/scoring-rules-work/files/plan-0000178/document-0000178.pdf",
+  "programs": [
+    {
+      "index": 0,
+      "program": "일반전형",
+      "decision": "publish",
+      "reason": "원문 p.7(전형요소)·p.8(5등급제 반영방법 표·산식)·p.9(출결 산출표)를 쪽 이미지로 대조. 맞은 것: 1-1~3-1, 국어·영어·수학·사회(역사/도덕 포함)·과학 중 석차등급 있는 상위 15과목, 학점 가중, 산식 [{10 − Σ(학점×석차등급)/총학점}×60] + 360 + 출결 100 = 1,000점. 이 산식은 등급점수 900·840·780·720·660의 학점 가중평균(교과 900점)과 같음. 채운 빈 값/수정: (1) 출결: 초안은 감점표가 없다고 했으나 p.9 '결석일수별 비교과(출결)성적 산출표'(0일 100 / 1~3일 85 / 4~8일 70 / 9~15일 55 / 16일 이상 40)가 있음 → 출결 100점·감점표 추가. 질병결석·지각·조퇴는 결석일수에 산입하지 않으므로 미인정 결석만 세고 tardy_to_absence 9999(사실상 미반영). 졸업예정자는 5학기 출결 → 1~3학년 기록(3학년은 1학기까지). (2) '반영과목이 15개 미만일 경우 부족한 과목은 학점 1, 등급 5' → advanced.buckets n 15 + fill {5등급, 1학점}(초안은 채움 없이 top_n_total이라 과목이 적으면 점수가 높게 나옴). (3) 사회(역사/도덕 포함)이므로 한국사 반영(초안과 같음). (4) 공동교육과정 언급 없음 → block_joint. (5) 5등급제 소수점 처리 규정 없음 → rounding display_only. 계산하지 않는 것: 보통교과 15개 미만 시 전문교과 최대 2과목 추가(일반고 졸업예정자에게 드묾), 학교폭력 조치 감점(p.9), 9등급제·검정고시·2004년 이전 졸업자 방법(해당 없음). 이 전형: 실기위주 일반전형 모집단위(사범학부 특수체육교육과·디자인영상·스포츠과학·문화예술학부)는 이 전형(학생부 100%) 대상이 아니라 excluded_departments로 막고 학과 선택 필수. p.7 표에서 항공서비스 학생부 60 + 면접 40 행은 지역인재(일반·기초) 소속이라 일반전형은 항공서비스 포함 실기위주 외 전 모집단위가 학생부 100%(검증에서 notes 수정).",
+      "rule": {
+        "admission_year": 2028,
+        "university": "백석대학교",
+        "program": "일반전형",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "한국사",
+          "과학"
+        ],
+        "selection": {
+          "mode": "top_n_total",
+          "n": 15
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 900,
+          "2": 840,
+          "3": 780,
+          "4": 720,
+          "5": 660
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 900,
+        "base_score": 0,
+        "attendance_rule": {
+          "years": [
+            1,
+            2,
+            3
+          ],
+          "tardy_to_absence": 9999,
+          "max_score": 100,
+          "deduction_table": [
+            {
+              "absence_max": 0,
+              "points": 0
+            },
+            {
+              "absence_max": 3,
+              "points": 15
+            },
+            {
+              "absence_max": 8,
+              "points": 30
+            },
+            {
+              "absence_max": 15,
+              "points": 45
+            },
+            {
+              "absence_max": 9999,
+              "points": 60
+            }
+          ]
+        },
+        "max_score": 1000,
+        "rounding": {
+          "digits": 6,
+          "mode": "round"
+        },
+        "advanced": {
+          "buckets": [
+            {
+              "name": "상위 15과목",
+              "groups": [
+                "국어",
+                "수학",
+                "영어",
+                "사회",
+                "한국사",
+                "과학"
+              ],
+              "n": 15,
+              "fill": {
+                "grade": 5,
+                "credits": 1
+              }
+            }
+          ]
+        }
+      },
+      "publication": {
+        "pages": [
+          7,
+          8,
+          9
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [
+          "실기위주 유형을 뺀 전 모집단위(학생부 100%)의 학생부 1,000점(교과 900 + 출결 100)을 계산해요. 실기위주 모집단위는 계산하지 않아요.",
+          "국어·수학·영어·사회(한국사 포함)·과학에서 석차등급 있는 상위 15과목을 학점 가중으로 평균해요(1등급 900 ~ 5등급 660). 15과목보다 적으면 모자란 과목을 5등급·1학점으로 채워요.",
+          "출결은 미인정 결석일수로 100·85·70·55·40점이에요(질병결석·지각·조퇴는 세지 않아요).",
+          "학교폭력 조치 감점, 전문교과 추가 반영은 계산하지 않아요. 소수점 처리 규정은 미확인이라 화면 표시용으로 반올림해요."
+        ],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": true,
+        "excluded_departments": [
+          "특수체육교육",
+          "디자인영상",
+          "스포츠과학",
+          "문화예술",
+          "실용음악"
+        ]
+      },
+      "cases": [
+        {
+          "label": "1과목만 있어 14과목을 5등급·1학점으로 채움(소수 경계)",
+          "grades": [
+            {
+              "id": "kor1",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1,
+              "is_joint": false
+            }
+          ],
+          "attendance": "clean",
+          "expected_total": 813.333333,
+          "expected_max": 1000,
+          "working": "국어 1등급 4학점 + 부족 14과목 5등급 1학점: Σ(학점×등급) = 4×1 + 14×5 = 74, 총 학점 18, 평균 74/18 = 4.111111 → {10 − 4.111111}×60 + 360 = 713.333333, 출결 결석 0일 100 → 813.333333 (등급점수표로 (900×4 + 660×14)/18 = 713.333333 같음)",
+          "department": "사범학부(유아교육과)"
+        },
+        {
+          "label": "1등급 15과목 · 5등급·체육·융합선택·3-2 제외",
+          "grades": [
+            {
+              "id": "s0",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s1",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-2",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s2",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s3",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s4",
+              "subject_group": "한국사",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s5",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s6",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-2",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s7",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s8",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s9",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s10",
+              "subject_group": "한국사",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s11",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "1-2",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s12",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s13",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s14",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "extra5",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 4,
+              "rank_grade": 5,
+              "is_joint": false
+            },
+            {
+              "id": "pe",
+              "subject_group": "체육",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 2,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "fus",
+              "subject_group": "과학",
+              "type": "융합선택",
+              "semester": "2-2",
+              "credits": 2,
+              "rank_grade": null,
+              "is_joint": false,
+              "achievement": "A"
+            },
+            {
+              "id": "sem32",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "3-2",
+              "credits": 4,
+              "rank_grade": 5,
+              "is_joint": false
+            }
+          ],
+          "attendance": "clean",
+          "expected_total": 1000,
+          "expected_max": 1000,
+          "working": "반영 교과 석차등급 1등급 15과목(각 3학점)이 상위 15과목, 16번째 수학 5등급·체육(반영 교과 아님)·과학 융합선택(석차등급 없음)·3-2 과목은 빠짐 → 평균 1 → (10−1)×60+360 = 900, 출결 100 → 1000",
+          "department": "사범학부(유아교육과)"
+        },
+        {
+          "label": "2·3등급 섞임, 한국사 포함, 4등급 16번째 과목 제외",
+          "grades": [
+            {
+              "id": "a0",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a1",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-2",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a2",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a3",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a4",
+              "subject_group": "한국사",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a5",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a6",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-2",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a7",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a8",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a9",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "b0",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "1-2",
+              "credits": 2,
+              "rank_grade": 3,
+              "is_joint": false
+            },
+            {
+              "id": "b1",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 2,
+              "rank_grade": 3,
+              "is_joint": false
+            },
+            {
+              "id": "b2",
+              "subject_group": "한국사",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 2,
+              "rank_grade": 3,
+              "is_joint": false
+            },
+            {
+              "id": "b3",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 2,
+              "rank_grade": 3,
+              "is_joint": false
+            },
+            {
+              "id": "b4",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 2,
+              "rank_grade": 3,
+              "is_joint": false
+            },
+            {
+              "id": "low",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 4,
+              "rank_grade": 4,
+              "is_joint": false
+            }
+          ],
+          "attendance": "clean",
+          "expected_total": 925,
+          "expected_max": 1000,
+          "working": "2등급 3학점 10과목 + 3등급 2학점 5과목(한국사 포함)이 상위 15과목, 영어 4등급은 16번째라 제외. Σ(학점×등급) = 10×3×2 + 5×2×3 = 90, 총 학점 40, 평균 2.25 → (10−2.25)×60 + 360 = 825, 출결 100 → 925",
+          "department": "사범학부(유아교육과)"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "program": "사회기여자및배려대상자",
+      "decision": "publish",
+      "reason": "원문 p.7(전형요소)·p.8(5등급제 반영방법 표·산식)·p.9(출결 산출표)를 쪽 이미지로 대조. 맞은 것: 1-1~3-1, 국어·영어·수학·사회(역사/도덕 포함)·과학 중 석차등급 있는 상위 15과목, 학점 가중, 산식 [{10 − Σ(학점×석차등급)/총학점}×60] + 360 + 출결 100 = 1,000점. 이 산식은 등급점수 900·840·780·720·660의 학점 가중평균(교과 900점)과 같음. 채운 빈 값/수정: (1) 출결: 초안은 감점표가 없다고 했으나 p.9 '결석일수별 비교과(출결)성적 산출표'(0일 100 / 1~3일 85 / 4~8일 70 / 9~15일 55 / 16일 이상 40)가 있음 → 출결 100점·감점표 추가. 질병결석·지각·조퇴는 결석일수에 산입하지 않으므로 미인정 결석만 세고 tardy_to_absence 9999(사실상 미반영). 졸업예정자는 5학기 출결 → 1~3학년 기록(3학년은 1학기까지). (2) '반영과목이 15개 미만일 경우 부족한 과목은 학점 1, 등급 5' → advanced.buckets n 15 + fill {5등급, 1학점}(초안은 채움 없이 top_n_total이라 과목이 적으면 점수가 높게 나옴). (3) 사회(역사/도덕 포함)이므로 한국사 반영(초안과 같음). (4) 공동교육과정 언급 없음 → block_joint. (5) 5등급제 소수점 처리 규정 없음 → rounding display_only. 계산하지 않는 것: 보통교과 15개 미만 시 전문교과 최대 2과목 추가(일반고 졸업예정자에게 드묾), 학교폭력 조치 감점(p.9), 9등급제·검정고시·2004년 이전 졸업자 방법(해당 없음). 이 전형: p.7 '사회기여자 및 배려대상자 • 학생부 100'으로 모집단위 구분이 없어 학과 선택 없이 계산.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "백석대학교",
+        "program": "사회기여자및배려대상자",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "한국사",
+          "과학"
+        ],
+        "selection": {
+          "mode": "top_n_total",
+          "n": 15
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 900,
+          "2": 840,
+          "3": 780,
+          "4": 720,
+          "5": 660
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 900,
+        "base_score": 0,
+        "attendance_rule": {
+          "years": [
+            1,
+            2,
+            3
+          ],
+          "tardy_to_absence": 9999,
+          "max_score": 100,
+          "deduction_table": [
+            {
+              "absence_max": 0,
+              "points": 0
+            },
+            {
+              "absence_max": 3,
+              "points": 15
+            },
+            {
+              "absence_max": 8,
+              "points": 30
+            },
+            {
+              "absence_max": 15,
+              "points": 45
+            },
+            {
+              "absence_max": 9999,
+              "points": 60
+            }
+          ]
+        },
+        "max_score": 1000,
+        "rounding": {
+          "digits": 6,
+          "mode": "round"
+        },
+        "advanced": {
+          "buckets": [
+            {
+              "name": "상위 15과목",
+              "groups": [
+                "국어",
+                "수학",
+                "영어",
+                "사회",
+                "한국사",
+                "과학"
+              ],
+              "n": 15,
+              "fill": {
+                "grade": 5,
+                "credits": 1
+              }
+            }
+          ]
+        }
+      },
+      "publication": {
+        "pages": [
+          7,
+          8,
+          9
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [
+          "학생부 100% 전형의 학생부 1,000점(교과 900 + 출결 100)을 계산해요.",
+          "국어·수학·영어·사회(한국사 포함)·과학에서 석차등급 있는 상위 15과목을 학점 가중으로 평균해요(1등급 900 ~ 5등급 660). 15과목보다 적으면 모자란 과목을 5등급·1학점으로 채워요.",
+          "출결은 미인정 결석일수로 100·85·70·55·40점이에요(질병결석·지각·조퇴는 세지 않아요).",
+          "학교폭력 조치 감점, 전문교과 추가 반영은 계산하지 않아요. 소수점 처리 규정은 미확인이라 화면 표시용으로 반올림해요."
+        ],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": false,
+        "excluded_departments": []
+      },
+      "cases": [
+        {
+          "label": "1과목만 있어 14과목을 5등급·1학점으로 채움(소수 경계)",
+          "grades": [
+            {
+              "id": "kor1",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1,
+              "is_joint": false
+            }
+          ],
+          "attendance": "clean",
+          "expected_total": 813.333333,
+          "expected_max": 1000,
+          "working": "국어 1등급 4학점 + 부족 14과목 5등급 1학점: Σ(학점×등급) = 4×1 + 14×5 = 74, 총 학점 18, 평균 74/18 = 4.111111 → {10 − 4.111111}×60 + 360 = 713.333333, 출결 결석 0일 100 → 813.333333 (등급점수표로 (900×4 + 660×14)/18 = 713.333333 같음)"
+        },
+        {
+          "label": "1등급 15과목 · 5등급·체육·융합선택·3-2 제외",
+          "grades": [
+            {
+              "id": "s0",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s1",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-2",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s2",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s3",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s4",
+              "subject_group": "한국사",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s5",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s6",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-2",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s7",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s8",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s9",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s10",
+              "subject_group": "한국사",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s11",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "1-2",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s12",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s13",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s14",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "extra5",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 4,
+              "rank_grade": 5,
+              "is_joint": false
+            },
+            {
+              "id": "pe",
+              "subject_group": "체육",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 2,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "fus",
+              "subject_group": "과학",
+              "type": "융합선택",
+              "semester": "2-2",
+              "credits": 2,
+              "rank_grade": null,
+              "is_joint": false,
+              "achievement": "A"
+            },
+            {
+              "id": "sem32",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "3-2",
+              "credits": 4,
+              "rank_grade": 5,
+              "is_joint": false
+            }
+          ],
+          "attendance": "clean",
+          "expected_total": 1000,
+          "expected_max": 1000,
+          "working": "반영 교과 석차등급 1등급 15과목(각 3학점)이 상위 15과목, 16번째 수학 5등급·체육(반영 교과 아님)·과학 융합선택(석차등급 없음)·3-2 과목은 빠짐 → 평균 1 → (10−1)×60+360 = 900, 출결 100 → 1000"
+        },
+        {
+          "label": "2·3등급 섞임, 한국사 포함, 4등급 16번째 과목 제외",
+          "grades": [
+            {
+              "id": "a0",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a1",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-2",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a2",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a3",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a4",
+              "subject_group": "한국사",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a5",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a6",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-2",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a7",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a8",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a9",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "b0",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "1-2",
+              "credits": 2,
+              "rank_grade": 3,
+              "is_joint": false
+            },
+            {
+              "id": "b1",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 2,
+              "rank_grade": 3,
+              "is_joint": false
+            },
+            {
+              "id": "b2",
+              "subject_group": "한국사",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 2,
+              "rank_grade": 3,
+              "is_joint": false
+            },
+            {
+              "id": "b3",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 2,
+              "rank_grade": 3,
+              "is_joint": false
+            },
+            {
+              "id": "b4",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 2,
+              "rank_grade": 3,
+              "is_joint": false
+            },
+            {
+              "id": "low",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 4,
+              "rank_grade": 4,
+              "is_joint": false
+            }
+          ],
+          "attendance": "clean",
+          "expected_total": 925,
+          "expected_max": 1000,
+          "working": "2등급 3학점 10과목 + 3등급 2학점 5과목(한국사 포함)이 상위 15과목, 영어 4등급은 16번째라 제외. Σ(학점×등급) = 10×3×2 + 5×2×3 = 90, 총 학점 40, 평균 2.25 → (10−2.25)×60 + 360 = 825, 출결 100 → 925"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "program": "지역인재(일반)",
+      "decision": "publish",
+      "reason": "원문 p.7(전형요소)·p.8(5등급제 반영방법 표·산식)·p.9(출결 산출표)를 쪽 이미지로 대조. 맞은 것: 1-1~3-1, 국어·영어·수학·사회(역사/도덕 포함)·과학 중 석차등급 있는 상위 15과목, 학점 가중, 산식 [{10 − Σ(학점×석차등급)/총학점}×60] + 360 + 출결 100 = 1,000점. 이 산식은 등급점수 900·840·780·720·660의 학점 가중평균(교과 900점)과 같음. 채운 빈 값/수정: (1) 출결: 초안은 감점표가 없다고 했으나 p.9 '결석일수별 비교과(출결)성적 산출표'(0일 100 / 1~3일 85 / 4~8일 70 / 9~15일 55 / 16일 이상 40)가 있음 → 출결 100점·감점표 추가. 질병결석·지각·조퇴는 결석일수에 산입하지 않으므로 미인정 결석만 세고 tardy_to_absence 9999(사실상 미반영). 졸업예정자는 5학기 출결 → 1~3학년 기록(3학년은 1학기까지). (2) '반영과목이 15개 미만일 경우 부족한 과목은 학점 1, 등급 5' → advanced.buckets n 15 + fill {5등급, 1학점}(초안은 채움 없이 top_n_total이라 과목이 적으면 점수가 높게 나옴). (3) 사회(역사/도덕 포함)이므로 한국사 반영(초안과 같음). (4) 공동교육과정 언급 없음 → block_joint. (5) 5등급제 소수점 처리 규정 없음 → rounding display_only. 계산하지 않는 것: 보통교과 15개 미만 시 전문교과 최대 2과목 추가(일반고 졸업예정자에게 드묾), 학교폭력 조치 감점(p.9), 9등급제·검정고시·2004년 이전 졸업자 방법(해당 없음). 이 전형: p.7 '지역인재(일반),지역인재(기초) 전 모집단위 • 학생부 100 ※ 실기위주 유형을 제외한 전 모집단위'. 지역인재 실기위주 모집단위(특수체육교육과·디자인영상·스포츠과학·문화예술학부)는 excluded_departments로 막고 학과 선택 필수. 검증 보완: p.7 표의 항공서비스 전공(학생부 60 + 면접 40) 행은 이 전형 소속이라 notes에 명시(학생부 1,000점만 계산).",
+      "rule": {
+        "admission_year": 2028,
+        "university": "백석대학교",
+        "program": "지역인재(일반)",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "한국사",
+          "과학"
+        ],
+        "selection": {
+          "mode": "top_n_total",
+          "n": 15
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 900,
+          "2": 840,
+          "3": 780,
+          "4": 720,
+          "5": 660
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 900,
+        "base_score": 0,
+        "attendance_rule": {
+          "years": [
+            1,
+            2,
+            3
+          ],
+          "tardy_to_absence": 9999,
+          "max_score": 100,
+          "deduction_table": [
+            {
+              "absence_max": 0,
+              "points": 0
+            },
+            {
+              "absence_max": 3,
+              "points": 15
+            },
+            {
+              "absence_max": 8,
+              "points": 30
+            },
+            {
+              "absence_max": 15,
+              "points": 45
+            },
+            {
+              "absence_max": 9999,
+              "points": 60
+            }
+          ]
+        },
+        "max_score": 1000,
+        "rounding": {
+          "digits": 6,
+          "mode": "round"
+        },
+        "advanced": {
+          "buckets": [
+            {
+              "name": "상위 15과목",
+              "groups": [
+                "국어",
+                "수학",
+                "영어",
+                "사회",
+                "한국사",
+                "과학"
+              ],
+              "n": 15,
+              "fill": {
+                "grade": 5,
+                "credits": 1
+              }
+            }
+          ]
+        }
+      },
+      "publication": {
+        "pages": [
+          7,
+          8,
+          9
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [
+          "학생부 100% 모집단위의 학생부 1,000점(교과 900 + 출결 100)을 계산해요. 실기위주 모집단위는 계산하지 않아요. 항공서비스 전공은 학생부 60% + 면접 40%라 학생부 1,000점만 계산하고 면접은 넣지 않았어요.",
+          "국어·수학·영어·사회(한국사 포함)·과학에서 석차등급 있는 상위 15과목을 학점 가중으로 평균해요(1등급 900 ~ 5등급 660). 15과목보다 적으면 모자란 과목을 5등급·1학점으로 채워요.",
+          "출결은 미인정 결석일수로 100·85·70·55·40점이에요(질병결석·지각·조퇴는 세지 않아요).",
+          "학교폭력 조치 감점, 전문교과 추가 반영은 계산하지 않아요. 소수점 처리 규정은 미확인이라 화면 표시용으로 반올림해요."
+        ],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": true,
+        "excluded_departments": [
+          "특수체육교육",
+          "디자인영상",
+          "스포츠과학",
+          "문화예술",
+          "실용음악"
+        ]
+      },
+      "cases": [
+        {
+          "label": "1과목만 있어 14과목을 5등급·1학점으로 채움(소수 경계)",
+          "grades": [
+            {
+              "id": "kor1",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1,
+              "is_joint": false
+            }
+          ],
+          "attendance": "clean",
+          "expected_total": 813.333333,
+          "expected_max": 1000,
+          "working": "국어 1등급 4학점 + 부족 14과목 5등급 1학점: Σ(학점×등급) = 4×1 + 14×5 = 74, 총 학점 18, 평균 74/18 = 4.111111 → {10 − 4.111111}×60 + 360 = 713.333333, 출결 결석 0일 100 → 813.333333 (등급점수표로 (900×4 + 660×14)/18 = 713.333333 같음)",
+          "department": "사범학부(유아교육과)"
+        },
+        {
+          "label": "1등급 15과목 · 5등급·체육·융합선택·3-2 제외",
+          "grades": [
+            {
+              "id": "s0",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s1",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-2",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s2",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s3",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s4",
+              "subject_group": "한국사",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s5",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s6",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-2",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s7",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s8",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s9",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s10",
+              "subject_group": "한국사",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s11",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "1-2",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s12",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s13",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s14",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "extra5",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 4,
+              "rank_grade": 5,
+              "is_joint": false
+            },
+            {
+              "id": "pe",
+              "subject_group": "체육",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 2,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "fus",
+              "subject_group": "과학",
+              "type": "융합선택",
+              "semester": "2-2",
+              "credits": 2,
+              "rank_grade": null,
+              "is_joint": false,
+              "achievement": "A"
+            },
+            {
+              "id": "sem32",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "3-2",
+              "credits": 4,
+              "rank_grade": 5,
+              "is_joint": false
+            }
+          ],
+          "attendance": "clean",
+          "expected_total": 1000,
+          "expected_max": 1000,
+          "working": "반영 교과 석차등급 1등급 15과목(각 3학점)이 상위 15과목, 16번째 수학 5등급·체육(반영 교과 아님)·과학 융합선택(석차등급 없음)·3-2 과목은 빠짐 → 평균 1 → (10−1)×60+360 = 900, 출결 100 → 1000",
+          "department": "사범학부(유아교육과)"
+        },
+        {
+          "label": "2·3등급 섞임, 한국사 포함, 4등급 16번째 과목 제외",
+          "grades": [
+            {
+              "id": "a0",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a1",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-2",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a2",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a3",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a4",
+              "subject_group": "한국사",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a5",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a6",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-2",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a7",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a8",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a9",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "b0",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "1-2",
+              "credits": 2,
+              "rank_grade": 3,
+              "is_joint": false
+            },
+            {
+              "id": "b1",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 2,
+              "rank_grade": 3,
+              "is_joint": false
+            },
+            {
+              "id": "b2",
+              "subject_group": "한국사",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 2,
+              "rank_grade": 3,
+              "is_joint": false
+            },
+            {
+              "id": "b3",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 2,
+              "rank_grade": 3,
+              "is_joint": false
+            },
+            {
+              "id": "b4",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 2,
+              "rank_grade": 3,
+              "is_joint": false
+            },
+            {
+              "id": "low",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 4,
+              "rank_grade": 4,
+              "is_joint": false
+            }
+          ],
+          "attendance": "clean",
+          "expected_total": 925,
+          "expected_max": 1000,
+          "working": "2등급 3학점 10과목 + 3등급 2학점 5과목(한국사 포함)이 상위 15과목, 영어 4등급은 16번째라 제외. Σ(학점×등급) = 10×3×2 + 5×2×3 = 90, 총 학점 40, 평균 2.25 → (10−2.25)×60 + 360 = 825, 출결 100 → 925",
+          "department": "사범학부(유아교육과)"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "program": "백석인재",
+      "decision": "publish",
+      "reason": "원문 p.7(전형요소)·p.8(5등급제 반영방법 표·산식)·p.9(출결 산출표)를 쪽 이미지로 대조. 맞은 것: 1-1~3-1, 국어·영어·수학·사회(역사/도덕 포함)·과학 중 석차등급 있는 상위 15과목, 학점 가중, 산식 [{10 − Σ(학점×석차등급)/총학점}×60] + 360 + 출결 100 = 1,000점. 이 산식은 등급점수 900·840·780·720·660의 학점 가중평균(교과 900점)과 같음. 채운 빈 값/수정: (1) 출결: 초안은 감점표가 없다고 했으나 p.9 '결석일수별 비교과(출결)성적 산출표'(0일 100 / 1~3일 85 / 4~8일 70 / 9~15일 55 / 16일 이상 40)가 있음 → 출결 100점·감점표 추가. 질병결석·지각·조퇴는 결석일수에 산입하지 않으므로 미인정 결석만 세고 tardy_to_absence 9999(사실상 미반영). 졸업예정자는 5학기 출결 → 1~3학년 기록(3학년은 1학기까지). (2) '반영과목이 15개 미만일 경우 부족한 과목은 학점 1, 등급 5' → advanced.buckets n 15 + fill {5등급, 1학점}(초안은 채움 없이 top_n_total이라 과목이 적으면 점수가 높게 나옴). (3) 사회(역사/도덕 포함)이므로 한국사 반영(초안과 같음). (4) 공동교육과정 언급 없음 → block_joint. (5) 5등급제 소수점 처리 규정 없음 → rounding display_only. 계산하지 않는 것: 보통교과 15개 미만 시 전문교과 최대 2과목 추가(일반고 졸업예정자에게 드묾), 학교폭력 조치 감점(p.9), 9등급제·검정고시·2004년 이전 졸업자 방법(해당 없음). 이 전형: p.7 '백석인재 • 학생부 60(60) + 면접 40(40)'. p.8 반영방법은 '모든전형(특성화고교·특성화고졸재직자 제외)' 공통 1,000점 산식이라 학생부 1,000점만 계산(scope student_record). 학생부 점수를 전형 총점 60%로 옮기는 방식과 면접은 계산하지 않음.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "백석대학교",
+        "program": "백석인재",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "한국사",
+          "과학"
+        ],
+        "selection": {
+          "mode": "top_n_total",
+          "n": 15
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 900,
+          "2": 840,
+          "3": 780,
+          "4": 720,
+          "5": 660
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 900,
+        "base_score": 0,
+        "attendance_rule": {
+          "years": [
+            1,
+            2,
+            3
+          ],
+          "tardy_to_absence": 9999,
+          "max_score": 100,
+          "deduction_table": [
+            {
+              "absence_max": 0,
+              "points": 0
+            },
+            {
+              "absence_max": 3,
+              "points": 15
+            },
+            {
+              "absence_max": 8,
+              "points": 30
+            },
+            {
+              "absence_max": 15,
+              "points": 45
+            },
+            {
+              "absence_max": 9999,
+              "points": 60
+            }
+          ]
+        },
+        "max_score": 1000,
+        "rounding": {
+          "digits": 6,
+          "mode": "round"
+        },
+        "advanced": {
+          "buckets": [
+            {
+              "name": "상위 15과목",
+              "groups": [
+                "국어",
+                "수학",
+                "영어",
+                "사회",
+                "한국사",
+                "과학"
+              ],
+              "n": 15,
+              "fill": {
+                "grade": 5,
+                "credits": 1
+              }
+            }
+          ]
+        }
+      },
+      "publication": {
+        "pages": [
+          7,
+          8,
+          9
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [
+          "학생부 1,000점(교과 900 + 출결 100)만 계산해요. 이 전형은 학생부 60% + 면접 40%이고, 면접과 60% 반영 환산은 넣지 않았어요.",
+          "국어·수학·영어·사회(한국사 포함)·과학에서 석차등급 있는 상위 15과목을 학점 가중으로 평균해요(1등급 900 ~ 5등급 660). 15과목보다 적으면 모자란 과목을 5등급·1학점으로 채워요.",
+          "출결은 미인정 결석일수로 100·85·70·55·40점이에요(질병결석·지각·조퇴는 세지 않아요).",
+          "학교폭력 조치 감점, 전문교과 추가 반영은 계산하지 않아요. 소수점 처리 규정은 미확인이라 화면 표시용으로 반올림해요."
+        ],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": false,
+        "excluded_departments": []
+      },
+      "cases": [
+        {
+          "label": "1과목만 있어 14과목을 5등급·1학점으로 채움(소수 경계)",
+          "grades": [
+            {
+              "id": "kor1",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1,
+              "is_joint": false
+            }
+          ],
+          "attendance": "clean",
+          "expected_total": 813.333333,
+          "expected_max": 1000,
+          "working": "국어 1등급 4학점 + 부족 14과목 5등급 1학점: Σ(학점×등급) = 4×1 + 14×5 = 74, 총 학점 18, 평균 74/18 = 4.111111 → {10 − 4.111111}×60 + 360 = 713.333333, 출결 결석 0일 100 → 813.333333 (등급점수표로 (900×4 + 660×14)/18 = 713.333333 같음)"
+        },
+        {
+          "label": "1등급 15과목 · 5등급·체육·융합선택·3-2 제외",
+          "grades": [
+            {
+              "id": "s0",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s1",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-2",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s2",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s3",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s4",
+              "subject_group": "한국사",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s5",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s6",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-2",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s7",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s8",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s9",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s10",
+              "subject_group": "한국사",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s11",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "1-2",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s12",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s13",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s14",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "extra5",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 4,
+              "rank_grade": 5,
+              "is_joint": false
+            },
+            {
+              "id": "pe",
+              "subject_group": "체육",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 2,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "fus",
+              "subject_group": "과학",
+              "type": "융합선택",
+              "semester": "2-2",
+              "credits": 2,
+              "rank_grade": null,
+              "is_joint": false,
+              "achievement": "A"
+            },
+            {
+              "id": "sem32",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "3-2",
+              "credits": 4,
+              "rank_grade": 5,
+              "is_joint": false
+            }
+          ],
+          "attendance": "clean",
+          "expected_total": 1000,
+          "expected_max": 1000,
+          "working": "반영 교과 석차등급 1등급 15과목(각 3학점)이 상위 15과목, 16번째 수학 5등급·체육(반영 교과 아님)·과학 융합선택(석차등급 없음)·3-2 과목은 빠짐 → 평균 1 → (10−1)×60+360 = 900, 출결 100 → 1000"
+        },
+        {
+          "label": "2·3등급 섞임, 한국사 포함, 4등급 16번째 과목 제외",
+          "grades": [
+            {
+              "id": "a0",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a1",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-2",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a2",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a3",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a4",
+              "subject_group": "한국사",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a5",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a6",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-2",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a7",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a8",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a9",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "b0",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "1-2",
+              "credits": 2,
+              "rank_grade": 3,
+              "is_joint": false
+            },
+            {
+              "id": "b1",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 2,
+              "rank_grade": 3,
+              "is_joint": false
+            },
+            {
+              "id": "b2",
+              "subject_group": "한국사",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 2,
+              "rank_grade": 3,
+              "is_joint": false
+            },
+            {
+              "id": "b3",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 2,
+              "rank_grade": 3,
+              "is_joint": false
+            },
+            {
+              "id": "b4",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 2,
+              "rank_grade": 3,
+              "is_joint": false
+            },
+            {
+              "id": "low",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 4,
+              "rank_grade": 4,
+              "is_joint": false
+            }
+          ],
+          "attendance": "clean",
+          "expected_total": 925,
+          "expected_max": 1000,
+          "working": "2등급 3학점 10과목 + 3등급 2학점 5과목(한국사 포함)이 상위 15과목, 영어 4등급은 16번째라 제외. Σ(학점×등급) = 10×3×2 + 5×2×3 = 90, 총 학점 40, 평균 2.25 → (10−2.25)×60 + 360 = 825, 출결 100 → 925"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "program": "지역인재(기초)",
+      "decision": "publish",
+      "reason": "원문 p.7(전형요소)·p.8(5등급제 반영방법 표·산식)·p.9(출결 산출표)를 쪽 이미지로 대조. 맞은 것: 1-1~3-1, 국어·영어·수학·사회(역사/도덕 포함)·과학 중 석차등급 있는 상위 15과목, 학점 가중, 산식 [{10 − Σ(학점×석차등급)/총학점}×60] + 360 + 출결 100 = 1,000점. 이 산식은 등급점수 900·840·780·720·660의 학점 가중평균(교과 900점)과 같음. 채운 빈 값/수정: (1) 출결: 초안은 감점표가 없다고 했으나 p.9 '결석일수별 비교과(출결)성적 산출표'(0일 100 / 1~3일 85 / 4~8일 70 / 9~15일 55 / 16일 이상 40)가 있음 → 출결 100점·감점표 추가. 질병결석·지각·조퇴는 결석일수에 산입하지 않으므로 미인정 결석만 세고 tardy_to_absence 9999(사실상 미반영). 졸업예정자는 5학기 출결 → 1~3학년 기록(3학년은 1학기까지). (2) '반영과목이 15개 미만일 경우 부족한 과목은 학점 1, 등급 5' → advanced.buckets n 15 + fill {5등급, 1학점}(초안은 채움 없이 top_n_total이라 과목이 적으면 점수가 높게 나옴). (3) 사회(역사/도덕 포함)이므로 한국사 반영(초안과 같음). (4) 공동교육과정 언급 없음 → block_joint. (5) 5등급제 소수점 처리 규정 없음 → rounding display_only. 계산하지 않는 것: 보통교과 15개 미만 시 전문교과 최대 2과목 추가(일반고 졸업예정자에게 드묾), 학교폭력 조치 감점(p.9), 9등급제·검정고시·2004년 이전 졸업자 방법(해당 없음). 이 전형: p.7 '지역인재(일반),지역인재(기초) 전 모집단위 • 학생부 100 ※ 실기위주 유형을 제외한 전 모집단위'. 실기위주 모집단위는 excluded_departments로 막고 학과 선택 필수. 검증 보완: p.7 표의 항공서비스 전공(학생부 60 + 면접 40) 행은 이 전형 소속이라 notes에 명시(학생부 1,000점만 계산).",
+      "rule": {
+        "admission_year": 2028,
+        "university": "백석대학교",
+        "program": "지역인재(기초)",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "한국사",
+          "과학"
+        ],
+        "selection": {
+          "mode": "top_n_total",
+          "n": 15
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 900,
+          "2": 840,
+          "3": 780,
+          "4": 720,
+          "5": 660
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 900,
+        "base_score": 0,
+        "attendance_rule": {
+          "years": [
+            1,
+            2,
+            3
+          ],
+          "tardy_to_absence": 9999,
+          "max_score": 100,
+          "deduction_table": [
+            {
+              "absence_max": 0,
+              "points": 0
+            },
+            {
+              "absence_max": 3,
+              "points": 15
+            },
+            {
+              "absence_max": 8,
+              "points": 30
+            },
+            {
+              "absence_max": 15,
+              "points": 45
+            },
+            {
+              "absence_max": 9999,
+              "points": 60
+            }
+          ]
+        },
+        "max_score": 1000,
+        "rounding": {
+          "digits": 6,
+          "mode": "round"
+        },
+        "advanced": {
+          "buckets": [
+            {
+              "name": "상위 15과목",
+              "groups": [
+                "국어",
+                "수학",
+                "영어",
+                "사회",
+                "한국사",
+                "과학"
+              ],
+              "n": 15,
+              "fill": {
+                "grade": 5,
+                "credits": 1
+              }
+            }
+          ]
+        }
+      },
+      "publication": {
+        "pages": [
+          7,
+          8,
+          9
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [
+          "학생부 100% 모집단위의 학생부 1,000점(교과 900 + 출결 100)을 계산해요. 실기위주 모집단위는 계산하지 않아요. 항공서비스 전공은 학생부 60% + 면접 40%라 학생부 1,000점만 계산하고 면접은 넣지 않았어요.",
+          "국어·수학·영어·사회(한국사 포함)·과학에서 석차등급 있는 상위 15과목을 학점 가중으로 평균해요(1등급 900 ~ 5등급 660). 15과목보다 적으면 모자란 과목을 5등급·1학점으로 채워요.",
+          "출결은 미인정 결석일수로 100·85·70·55·40점이에요(질병결석·지각·조퇴는 세지 않아요).",
+          "학교폭력 조치 감점, 전문교과 추가 반영은 계산하지 않아요. 소수점 처리 규정은 미확인이라 화면 표시용으로 반올림해요."
+        ],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": true,
+        "excluded_departments": [
+          "특수체육교육",
+          "디자인영상",
+          "스포츠과학",
+          "문화예술",
+          "실용음악"
+        ]
+      },
+      "cases": [
+        {
+          "label": "1과목만 있어 14과목을 5등급·1학점으로 채움(소수 경계)",
+          "grades": [
+            {
+              "id": "kor1",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1,
+              "is_joint": false
+            }
+          ],
+          "attendance": "clean",
+          "expected_total": 813.333333,
+          "expected_max": 1000,
+          "working": "국어 1등급 4학점 + 부족 14과목 5등급 1학점: Σ(학점×등급) = 4×1 + 14×5 = 74, 총 학점 18, 평균 74/18 = 4.111111 → {10 − 4.111111}×60 + 360 = 713.333333, 출결 결석 0일 100 → 813.333333 (등급점수표로 (900×4 + 660×14)/18 = 713.333333 같음)",
+          "department": "사범학부(유아교육과)"
+        },
+        {
+          "label": "1등급 15과목 · 5등급·체육·융합선택·3-2 제외",
+          "grades": [
+            {
+              "id": "s0",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s1",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-2",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s2",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s3",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s4",
+              "subject_group": "한국사",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s5",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s6",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-2",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s7",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s8",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s9",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s10",
+              "subject_group": "한국사",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s11",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "1-2",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s12",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s13",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s14",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "extra5",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 4,
+              "rank_grade": 5,
+              "is_joint": false
+            },
+            {
+              "id": "pe",
+              "subject_group": "체육",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 2,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "fus",
+              "subject_group": "과학",
+              "type": "융합선택",
+              "semester": "2-2",
+              "credits": 2,
+              "rank_grade": null,
+              "is_joint": false,
+              "achievement": "A"
+            },
+            {
+              "id": "sem32",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "3-2",
+              "credits": 4,
+              "rank_grade": 5,
+              "is_joint": false
+            }
+          ],
+          "attendance": "clean",
+          "expected_total": 1000,
+          "expected_max": 1000,
+          "working": "반영 교과 석차등급 1등급 15과목(각 3학점)이 상위 15과목, 16번째 수학 5등급·체육(반영 교과 아님)·과학 융합선택(석차등급 없음)·3-2 과목은 빠짐 → 평균 1 → (10−1)×60+360 = 900, 출결 100 → 1000",
+          "department": "사범학부(유아교육과)"
+        },
+        {
+          "label": "2·3등급 섞임, 한국사 포함, 4등급 16번째 과목 제외",
+          "grades": [
+            {
+              "id": "a0",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a1",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-2",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a2",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a3",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a4",
+              "subject_group": "한국사",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a5",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a6",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-2",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a7",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a8",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a9",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "b0",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "1-2",
+              "credits": 2,
+              "rank_grade": 3,
+              "is_joint": false
+            },
+            {
+              "id": "b1",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 2,
+              "rank_grade": 3,
+              "is_joint": false
+            },
+            {
+              "id": "b2",
+              "subject_group": "한국사",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 2,
+              "rank_grade": 3,
+              "is_joint": false
+            },
+            {
+              "id": "b3",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 2,
+              "rank_grade": 3,
+              "is_joint": false
+            },
+            {
+              "id": "b4",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 2,
+              "rank_grade": 3,
+              "is_joint": false
+            },
+            {
+              "id": "low",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 4,
+              "rank_grade": 4,
+              "is_joint": false
+            }
+          ],
+          "attendance": "clean",
+          "expected_total": 925,
+          "expected_max": 1000,
+          "working": "2등급 3학점 10과목 + 3등급 2학점 5과목(한국사 포함)이 상위 15과목, 영어 4등급은 16번째라 제외. Σ(학점×등급) = 10×3×2 + 5×2×3 = 90, 총 학점 40, 평균 2.25 → (10−2.25)×60 + 360 = 825, 출결 100 → 925",
+          "department": "사범학부(유아교육과)"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "program": "서해5도민",
+      "decision": "publish",
+      "reason": "원문 p.7(전형요소)·p.8(5등급제 반영방법 표·산식)·p.9(출결 산출표)를 쪽 이미지로 대조. 맞은 것: 1-1~3-1, 국어·영어·수학·사회(역사/도덕 포함)·과학 중 석차등급 있는 상위 15과목, 학점 가중, 산식 [{10 − Σ(학점×석차등급)/총학점}×60] + 360 + 출결 100 = 1,000점. 이 산식은 등급점수 900·840·780·720·660의 학점 가중평균(교과 900점)과 같음. 채운 빈 값/수정: (1) 출결: 초안은 감점표가 없다고 했으나 p.9 '결석일수별 비교과(출결)성적 산출표'(0일 100 / 1~3일 85 / 4~8일 70 / 9~15일 55 / 16일 이상 40)가 있음 → 출결 100점·감점표 추가. 질병결석·지각·조퇴는 결석일수에 산입하지 않으므로 미인정 결석만 세고 tardy_to_absence 9999(사실상 미반영). 졸업예정자는 5학기 출결 → 1~3학년 기록(3학년은 1학기까지). (2) '반영과목이 15개 미만일 경우 부족한 과목은 학점 1, 등급 5' → advanced.buckets n 15 + fill {5등급, 1학점}(초안은 채움 없이 top_n_total이라 과목이 적으면 점수가 높게 나옴). (3) 사회(역사/도덕 포함)이므로 한국사 반영(초안과 같음). (4) 공동교육과정 언급 없음 → block_joint. (5) 5등급제 소수점 처리 규정 없음 → rounding display_only. 계산하지 않는 것: 보통교과 15개 미만 시 전문교과 최대 2과목 추가(일반고 졸업예정자에게 드묾), 학교폭력 조치 감점(p.9), 9등급제·검정고시·2004년 이전 졸업자 방법(해당 없음). 이 전형: p.7 '서해 5도민 전 모집단위 • 학생부 100, 항공서비스 전공 • 학생부 60(60) + 면접 40(40)'. 모든 모집단위가 같은 학생부 산식이라 학과 선택 없이 학생부 1,000점 계산.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "백석대학교",
+        "program": "서해5도민",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "한국사",
+          "과학"
+        ],
+        "selection": {
+          "mode": "top_n_total",
+          "n": 15
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 900,
+          "2": 840,
+          "3": 780,
+          "4": 720,
+          "5": 660
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 900,
+        "base_score": 0,
+        "attendance_rule": {
+          "years": [
+            1,
+            2,
+            3
+          ],
+          "tardy_to_absence": 9999,
+          "max_score": 100,
+          "deduction_table": [
+            {
+              "absence_max": 0,
+              "points": 0
+            },
+            {
+              "absence_max": 3,
+              "points": 15
+            },
+            {
+              "absence_max": 8,
+              "points": 30
+            },
+            {
+              "absence_max": 15,
+              "points": 45
+            },
+            {
+              "absence_max": 9999,
+              "points": 60
+            }
+          ]
+        },
+        "max_score": 1000,
+        "rounding": {
+          "digits": 6,
+          "mode": "round"
+        },
+        "advanced": {
+          "buckets": [
+            {
+              "name": "상위 15과목",
+              "groups": [
+                "국어",
+                "수학",
+                "영어",
+                "사회",
+                "한국사",
+                "과학"
+              ],
+              "n": 15,
+              "fill": {
+                "grade": 5,
+                "credits": 1
+              }
+            }
+          ]
+        }
+      },
+      "publication": {
+        "pages": [
+          7,
+          8,
+          9
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [
+          "학생부 1,000점(교과 900 + 출결 100)을 계산해요. 항공서비스 전공은 면접 40%가 따로 있어요.",
+          "국어·수학·영어·사회(한국사 포함)·과학에서 석차등급 있는 상위 15과목을 학점 가중으로 평균해요(1등급 900 ~ 5등급 660). 15과목보다 적으면 모자란 과목을 5등급·1학점으로 채워요.",
+          "출결은 미인정 결석일수로 100·85·70·55·40점이에요(질병결석·지각·조퇴는 세지 않아요).",
+          "학교폭력 조치 감점, 전문교과 추가 반영은 계산하지 않아요. 소수점 처리 규정은 미확인이라 화면 표시용으로 반올림해요."
+        ],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": false,
+        "excluded_departments": []
+      },
+      "cases": [
+        {
+          "label": "1과목만 있어 14과목을 5등급·1학점으로 채움(소수 경계)",
+          "grades": [
+            {
+              "id": "kor1",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1,
+              "is_joint": false
+            }
+          ],
+          "attendance": "clean",
+          "expected_total": 813.333333,
+          "expected_max": 1000,
+          "working": "국어 1등급 4학점 + 부족 14과목 5등급 1학점: Σ(학점×등급) = 4×1 + 14×5 = 74, 총 학점 18, 평균 74/18 = 4.111111 → {10 − 4.111111}×60 + 360 = 713.333333, 출결 결석 0일 100 → 813.333333 (등급점수표로 (900×4 + 660×14)/18 = 713.333333 같음)"
+        },
+        {
+          "label": "1등급 15과목 · 5등급·체육·융합선택·3-2 제외",
+          "grades": [
+            {
+              "id": "s0",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s1",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-2",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s2",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s3",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s4",
+              "subject_group": "한국사",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s5",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s6",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-2",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s7",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s8",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s9",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s10",
+              "subject_group": "한국사",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s11",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "1-2",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s12",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s13",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "s14",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "extra5",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 4,
+              "rank_grade": 5,
+              "is_joint": false
+            },
+            {
+              "id": "pe",
+              "subject_group": "체육",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 2,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "fus",
+              "subject_group": "과학",
+              "type": "융합선택",
+              "semester": "2-2",
+              "credits": 2,
+              "rank_grade": null,
+              "is_joint": false,
+              "achievement": "A"
+            },
+            {
+              "id": "sem32",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "3-2",
+              "credits": 4,
+              "rank_grade": 5,
+              "is_joint": false
+            }
+          ],
+          "attendance": "clean",
+          "expected_total": 1000,
+          "expected_max": 1000,
+          "working": "반영 교과 석차등급 1등급 15과목(각 3학점)이 상위 15과목, 16번째 수학 5등급·체육(반영 교과 아님)·과학 융합선택(석차등급 없음)·3-2 과목은 빠짐 → 평균 1 → (10−1)×60+360 = 900, 출결 100 → 1000"
+        },
+        {
+          "label": "2·3등급 섞임, 한국사 포함, 4등급 16번째 과목 제외",
+          "grades": [
+            {
+              "id": "a0",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a1",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-2",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a2",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a3",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a4",
+              "subject_group": "한국사",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a5",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a6",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-2",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a7",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a8",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "a9",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "b0",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "1-2",
+              "credits": 2,
+              "rank_grade": 3,
+              "is_joint": false
+            },
+            {
+              "id": "b1",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 2,
+              "rank_grade": 3,
+              "is_joint": false
+            },
+            {
+              "id": "b2",
+              "subject_group": "한국사",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 2,
+              "rank_grade": 3,
+              "is_joint": false
+            },
+            {
+              "id": "b3",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 2,
+              "rank_grade": 3,
+              "is_joint": false
+            },
+            {
+              "id": "b4",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 2,
+              "rank_grade": 3,
+              "is_joint": false
+            },
+            {
+              "id": "low",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "3-1",
+              "credits": 4,
+              "rank_grade": 4,
+              "is_joint": false
+            }
+          ],
+          "attendance": "clean",
+          "expected_total": 925,
+          "expected_max": 1000,
+          "working": "2등급 3학점 10과목 + 3등급 2학점 5과목(한국사 포함)이 상위 15과목, 영어 4등급은 16번째라 제외. Σ(학점×등급) = 10×3×2 + 5×2×3 = 90, 총 학점 40, 평균 2.25 → (10−2.25)×60 + 360 = 825, 출결 100 → 925"
+        }
+      ]
+    }
+  ]
+}

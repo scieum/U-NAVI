@@ -17,12 +17,10 @@ const audited = readdirSync(AUDIT).filter(f => f.endsWith('.json')).flatMap(f =>
   const a = JSON.parse(readFileSync(AUDIT + f, 'utf8')) as { entry: string; programs: { index: number; decision: string; cases: AuditCase[] }[] };
   return a.programs.filter(p => p.decision === 'publish').map(p => ({ id: `source-audit-2028-${a.entry}-${p.index}`, cases: p.cases }));
 });
-const codex = rules.filter(r => r.publication?.checked_by.startsWith('Codex'));
 test('배포 파일은 원문 대조한 규칙만 담고 모두 형식 검사를 통과한다', () => {
-  expect(codex).toHaveLength(12);
-  expect(rules).toHaveLength(12 + audited.length);
+  expect(rules).toHaveLength(audited.length);
   expect(rules).toHaveLength(release.rules.length);
-  expect(rules.every(r => /^(Codex|Claude)/.test(r.publication?.checked_by ?? '') && r.publication!.source_sha256.length === 64)).toBe(true);
+  expect(rules.every(r => /^Claude/.test(r.publication?.checked_by ?? '') && r.publication!.source_sha256.length === 64)).toBe(true);
 });
 for (const { id, cases } of audited) describe(`원문 손계산 ${id}`, () => {
   const rule = rules.find(r => r.id === id)!;
@@ -33,44 +31,6 @@ for (const { id, cases } of audited) describe(`원문 손계산 ${id}`, () => {
     expect(result.status).toBe('ready');
     if (result.status === 'ready') { expect(result.value.total).toBeCloseTo(c.expected_total, 4); expect(result.value.max).toBe(c.expected_max); }
   });
-});
-for (const rule of codex) describe(`${rule.university} ${rule.program}`, () => {
-  // Expected values are calculated independently from the source tables, not obtained from this engine.
-  const kangwon = rule.university.includes('강원'), kongju = rule.university.includes('공주');
-  test.each([
-    [1, 'A', kangwon ? 1000 : kongju ? 1000 : 80],
-    [5, 'E', kangwon ? 500 : kongju ? 600 : 0],
-    [2, 'B', kangwon ? 951 : kongju ? 900 : 78.4],
-  ] as const)('원문 점수표 %s등급·%s → %s', (rank_grade, achievement, expected) => {
-    expect(scoreUniversity([subject({ rank_grade, achievement })], attendance, rule, '화학과'))
-      .toMatchObject({ status: 'ready', value: { total: expected } });
-  });
-  test('공동교육과정의 미확인 반영 방법을 임의로 채우지 않는다', () => {
-    expect(scoreUniversity([subject({ is_joint: true, rank_grade: null })], attendance, rule, '화학과').status).toBe('not_ready');
-  });
-});
-test('강원 춘천: 두 점수의 학점 가중평균 합, 출결 없는 교과 부분만 계산', () => {
-  const rule = codex.find(r => r.university.includes('강원'))!;
-  expect(scoreUniversity([subject({ rank_grade: 1, credits: 1 }), subject({ id: 'eng', subject_group: '영어', rank_grade: 3, achievement: 'B', credits: 3 })], [], rule, '약학과'))
-    .toMatchObject({ status: 'ready', value: { total: 933.25, max: 1000 } });
-  expect(rule.attendance_rule).toBeUndefined();
-  expect(rule.publication?.scope).toBe('grade_component');
-  const arts = scoreUniversity([subject({ rank_grade: 5 }), subject({ id: 'eng', subject_group: '영어', rank_grade: 2, achievement: 'B' })], [], rule, '음악학과');
-  expect(arts).toMatchObject({ status: 'ready', value: { total: 951, selected_ids: ['eng'] } });
-});
-test('공주: 국내 5등급제는 90학점 미만 감산 없음; 융합선택 성취도와 중간 반올림', () => {
-  const rule = codex.find(r => r.university.includes('공주'))!;
-  expect(scoreUniversity([subject({ rank_grade: 1, credits: 1 }), subject({ id: 'sci', subject_group: '과학', type: '융합선택', rank_grade: null, achievement: 'B', credits: 2 })], attendance, rule, '화학과'))
-    .toMatchObject({ status: 'ready', value: { total: 933.5 } });
-  expect(scoreUniversity([subject()], [], rule, '화학과').status).toBe('not_ready');
-  expect(scoreUniversity([subject()], attendance, rule, '체육교육과').status).toBe('not_ready');
-  const absence = attendance.map(a => ({ ...a, absence: { ...a.absence, unexcused: a.year === 1 ? 4 : 0 } }));
-  expect(scoreUniversity([subject()], absence, rule, '화학과')).toMatchObject({ status: 'ready', value: { total: 897 } });
-});
-test('부산: 중간 평균도 4자리 버림한 뒤 80점 척도와 최종 버림 적용', () => {
-  const rule = codex.find(r => r.university.includes('부산'))!;
-  expect(scoreUniversity([subject({ rank_grade: 1, credits: 1 }), subject({ id: 'eng', rank_grade: 3, credits: 2 })], [], rule))
-    .toMatchObject({ status: 'ready', value: { total: 77.3332, max: 80 } });
 });
 test('강원 전형 변경은 원문에 명시된 이전 이름만 연결하고 다른 캠퍼스는 차단', () => {
   const all = withReleasedRules([], rules);
@@ -87,9 +47,9 @@ test('캠퍼스 없이 담은 가톨릭대·경기대는 학과로 캠퍼스 규
   expect(pick('경기대학교', '학교장추천전형', '미디어영상학과').program?.rule?.university).toBe('경기대학교(서울)');
   expect(pick('경기대학교', '학교장추천전형', '국어국문학과').program?.rule?.university).toBe('경기대학교');
   expect(pick('경기대', '교과성적우수자전형', '관광개발경영학과').program?.rule?.university).toBe('경기대학교(서울)');
-  // 학과 없이 담으면 캠퍼스를 정하지 않고 학과를 고르게 해요. 다른 캠퍼스 학과면 연결하지 않아요.
+  // 학과 없이 담으면 캠퍼스를 정하지 않고 학과를 고르게 해요. 수원 학과는 서울 규칙이 아니라 수원 규칙(2차 공개)으로 가요.
   expect(pick('가톨릭대학교', '지역균형전형')).toMatchObject({ program: null, reason: '학과를 고르면 해당 모집단위의 환산 규칙을 확인해요.' });
-  expect(pick('경기대학교', '교과성적우수자전형', '국어국문학과').program).toBeNull();
+  expect(pick('경기대학교', '교과성적우수자전형', '국어국문학과').program?.rule?.university).toBe('경기대학교');
   // 캠퍼스 이름이 붙은 수집 자료 이름은 그대로 연결돼요.
   expect(pick('가톨릭대학교(성심)', '지역균형전형').program?.rule?.university).toBe('가톨릭대학교(성심)');
   expect(pick('강원대학교(삼척)', '학생부교과(일반전형)').program?.rule?.university).toBe('강원대학교(삼척)');

@@ -1,0 +1,85 @@
+{
+  "entry": "plan-0000247",
+  "university": "한국공학대학교",
+  "source_file": "work/_data/admission-plans/scoring-rules-work/files/plan-0000247/document-0000247.pdf",
+  "programs": [
+    {
+      "index": 0,
+      "program": "교과우수자",
+      "decision": "reject",
+      "reason": "원문(시행계획 p.6~7, p.14)에는 반영 교과(공학계열 국·수·영·과, 경영학부 국·수·영 + 사회 또는 과학 중 합산 이수단위 많은 교과), 교과별 석차등급 상위 4과목, 5등급 환산점수표(1=100·2=96·3=92·4=85·5=20), 학년별·교과별 가중치 없음, 한국사는 공학계열 과학·경영학부 사회 또는 과학 중 이수단위 많은 교과에 포함, 융합선택 과학·사회 미반영, 학생부 교과 100%(500점)만 있음. 점수를 바꾸는 값이 없음: (1) 반영 학기 명시 없음, (2) 상위 4과목 평균이 이수단위 가중인지 단순 평균인지 명시 없음('가중치 없음'은 학년·교과 비율 얘기), (3) 100점 환산점수를 500점으로 바꾸는 산식·기본점수 없음. 또 경영학부의 '사회 또는 과학 중 합산 이수단위 많은 교과' 선택은 엔진으로 표현 불가. 추측 없이 계산할 수 없어 reject(모집요강 공개 후 재검토).",
+      "rule": {
+        "admission_year": 2028,
+        "university": "한국공학대학교",
+        "program": "교과우수자",
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "과학",
+          "한국사"
+        ],
+        "selection": {
+          "mode": "top_n_per_group",
+          "n": 4
+        },
+        "rank_grade_points": {
+          "1": 100,
+          "2": 96,
+          "3": 92,
+          "4": 85,
+          "5": 20
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 500,
+        "max_score": 500
+      },
+      "publication": null,
+      "cases": [],
+      "rule_note": "초안 rule 그대로(빈 값 채우지 않음). 채울 근거 없음: semesters, credit_weighted, base_score/500점 환산 산식."
+    },
+    {
+      "index": 1,
+      "program": "지역균형",
+      "decision": "reject",
+      "reason": "원문(시행계획 p.6~7, p.14)에는 반영 교과(공학계열 국·수·영·과, 경영학부 국·수·영 + 사회 또는 과학 중 합산 이수단위 많은 교과), 교과별 석차등급 상위 4과목, 5등급 환산점수표(1=100·2=96·3=92·4=85·5=20), 학년별·교과별 가중치 없음, 한국사는 공학계열 과학·경영학부 사회 또는 과학 중 이수단위 많은 교과에 포함, 융합선택 과학·사회 미반영, 학생부 교과 100%(500점)만 있음. 점수를 바꾸는 값이 없음: (1) 반영 학기 명시 없음, (2) 상위 4과목 평균이 이수단위 가중인지 단순 평균인지 명시 없음('가중치 없음'은 학년·교과 비율 얘기), (3) 100점 환산점수를 500점으로 바꾸는 산식·기본점수 없음. 또 경영학부의 '사회 또는 과학 중 합산 이수단위 많은 교과' 선택은 엔진으로 표현 불가. 추측 없이 계산할 수 없어 reject(모집요강 공개 후 재검토).",
+      "rule": {
+        "admission_year": 2028,
+        "university": "한국공학대학교",
+        "program": "지역균형",
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "과학",
+          "한국사"
+        ],
+        "selection": {
+          "mode": "top_n_per_group",
+          "n": 4
+        },
+        "rank_grade_points": {
+          "1": 100,
+          "2": 96,
+          "3": 92,
+          "4": 85,
+          "5": 20
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 500,
+        "max_score": 500
+      },
+      "publication": null,
+      "cases": [],
+      "rule_note": "초안 rule 그대로(빈 값 채우지 않음). 채울 근거 없음: semesters, credit_weighted, base_score/500점 환산 산식."
+    }
+  ]
+}

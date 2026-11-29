@@ -5,6 +5,844 @@
   "note": "app/public/data/admission-plans.json·susi-results/index.json 모두 '계명대학교'(캠퍼스 구분 없음)로 씀.",
   "programs": [
     {
+      "index": 0,
+      "program": "일반 (수시 · 학생부교과)",
+      "decision": "publish",
+      "reason": "p.9 일괄합산 학생부 100%(의예과만 2단계 면접). p.32 표(PDF 쪽 이미지로 확인) '학생부교과(지역전형 제외)' 행: 인문사회계열(+패션마케팅·실버스포츠복지·스포츠마케팅학과) 국·수·영·사 중 상위 3개 교과 전 과목, 자연공학계열(의예·약학 제외) 국·수·영·과 중 상위 3개 교과 전 과목, 예체능 국·영 전 과목. 석차등급, 학년별 비율 없음, 교과 80 + 출결 20. 재학생 5등급 대비점수 80/70/60/50/0, 이수학점 가중 평균, 출결 20−결석−(지각·조퇴·결과 3회당 1). 계열 구분은 p.33 계열 구분표(단과대학)와 p.4~6 모집단위 표의 학과를 옮겨 tracks units로 표현(자율전공부는 '인문사회계열'/'자연공학계열'). 상위 3개 교과는 advanced top_groups(교과별 대비점수 학점 가중 평균 순), 한국사→사회는 group_alias. 의예과·약학부는 한국사를 따로 반영해 group_alias와 함께 쓸 수 없어 excluded_departments로 빼고 계산하지 않음. 고친 것: 초안의 인문사회 단일 교과·selection all(상위 3개 교과 미반영)·한국사 별도 교과를 계열별 tracks·top_groups·한국사→사회로 바꿈, rounding 표시용, block_joint.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "계명대학교",
+        "program": "일반 (수시 · 학생부교과)",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "과학"
+        ],
+        "selection": {
+          "mode": "all"
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 80,
+          "2": 70,
+          "3": 60,
+          "4": 50,
+          "5": 0
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 80,
+        "base_score": 0,
+        "attendance_rule": {
+          "years": [
+            1,
+            2,
+            3
+          ],
+          "tardy_to_absence": 3,
+          "max_score": 20,
+          "deduction_table": [
+            {
+              "absence_max": 0,
+              "points": 0
+            },
+            {
+              "absence_max": 1,
+              "points": 1
+            },
+            {
+              "absence_max": 2,
+              "points": 2
+            },
+            {
+              "absence_max": 3,
+              "points": 3
+            },
+            {
+              "absence_max": 4,
+              "points": 4
+            },
+            {
+              "absence_max": 5,
+              "points": 5
+            },
+            {
+              "absence_max": 6,
+              "points": 6
+            },
+            {
+              "absence_max": 7,
+              "points": 7
+            },
+            {
+              "absence_max": 8,
+              "points": 8
+            },
+            {
+              "absence_max": 9,
+              "points": 9
+            },
+            {
+              "absence_max": 10,
+              "points": 10
+            },
+            {
+              "absence_max": 11,
+              "points": 11
+            },
+            {
+              "absence_max": 12,
+              "points": 12
+            },
+            {
+              "absence_max": 13,
+              "points": 13
+            },
+            {
+              "absence_max": 14,
+              "points": 14
+            },
+            {
+              "absence_max": 15,
+              "points": 15
+            },
+            {
+              "absence_max": 16,
+              "points": 16
+            },
+            {
+              "absence_max": 17,
+              "points": 17
+            },
+            {
+              "absence_max": 18,
+              "points": 18
+            },
+            {
+              "absence_max": 19,
+              "points": 19
+            },
+            {
+              "absence_max": 999,
+              "points": 20
+            }
+          ]
+        },
+        "max_score": 100,
+        "rounding": {
+          "digits": 6,
+          "mode": "round"
+        },
+        "advanced": {
+          "group_alias": {
+            "한국사": "사회"
+          },
+          "tracks": [
+            {
+              "name": "인문사회계열",
+              "units": [
+                "인문사회계열",
+                "국어국문학과",
+                "한국어교육과",
+                "영어영문학과",
+                "독일유럽학과",
+                "중국어중국학과",
+                "일본어일본학과",
+                "러시아중앙아시아학과",
+                "스페인어중남미학과",
+                "사학과",
+                "기독교학과",
+                "철학과",
+                "문예창작학과",
+                "교육학과",
+                "한문교육과",
+                "유아교육과",
+                "영어교육과",
+                "국어교육과",
+                "경영학과",
+                "관광경영학과",
+                "경영정보학과",
+                "경영빅데이터학과",
+                "회계세무학과",
+                "융합비즈니스학과",
+                "경제금융학과",
+                "국제통상학과",
+                "행정학과",
+                "정치외교학과",
+                "언론영상학과",
+                "광고홍보학과",
+                "사회학과",
+                "심리학과",
+                "문헌정보학과",
+                "사회복지학과",
+                "법학과",
+                "경찰행정학과",
+                "KeimyungAdamsCollege",
+                "Keimyung Adams College",
+                "국제경영학과",
+                "국제관계학과",
+                "패션마케팅학과",
+                "실버스포츠복지학과",
+                "스포츠마케팅학과"
+              ],
+              "subject_groups": [
+                "국어",
+                "수학",
+                "영어",
+                "사회"
+              ],
+              "top_groups": 3
+            },
+            {
+              "name": "자연공학계열",
+              "units": [
+                "자연공학계열",
+                "수학과",
+                "통계학과",
+                "화학과",
+                "생명과학과",
+                "공중보건학과",
+                "식품가공학과",
+                "식품영양학과",
+                "토목공학과",
+                "건축학과",
+                "건축공학과",
+                "전자공학과",
+                "전기공학과",
+                "컴퓨터공학과",
+                "게임소프트웨어학과",
+                "디지펜게임공학과",
+                "교통공학과",
+                "도시계획학과",
+                "생태조경학과",
+                "기계공학과",
+                "자동차공학과",
+                "화학공학과",
+                "신소재공학과",
+                "로봇공학과",
+                "산업공학과",
+                "의용공학과",
+                "환경공학과",
+                "간호학과",
+                "혁신신약학과"
+              ],
+              "subject_groups": [
+                "국어",
+                "수학",
+                "영어",
+                "과학"
+              ],
+              "top_groups": 3
+            },
+            {
+              "name": "예체능계열",
+              "units": [
+                "관현악과",
+                "성악과",
+                "피아노과",
+                "연극뮤지컬과",
+                "무용학과",
+                "실용음악음향과",
+                "회화과",
+                "공예디자인과",
+                "산업디자인과",
+                "패션디자인과",
+                "리빙디자인과",
+                "사진영상미디어과",
+                "영상애니메이션과",
+                "시각디자인과",
+                "웹툰과",
+                "체육학과",
+                "사회체육학과",
+                "태권도학과"
+              ],
+              "subject_groups": [
+                "국어",
+                "영어"
+              ]
+            }
+          ]
+        }
+      },
+      "publication": {
+        "pages": [
+          9,
+          32,
+          33
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [
+          "의예과·약학부를 뺀 모집단위의 교과 80점과 출결 20점을 계산해요. 인문사회계열(패션마케팅·실버스포츠복지·스포츠마케팅학과 포함)은 국어·수학·영어·사회, 자연공학계열은 국어·수학·영어·과학 중 상위 3개 교과의 전 과목, 예체능계열은 국어·영어 전 과목이에요.",
+          "상위 3개 교과는 교과별 대비점수(1등급 80·2등급 70·3등급 60·4등급 50·5등급 0)의 학점 가중 평균이 높은 순으로 골라요. 한국사는 사회 교과로 반영하고, 석차등급이 없는 과목은 빼요.",
+          "출결은 미인정 결석 1일당 1점, 지각·조퇴·결과 합 3회당 1점을 20점에서 빼요(0점 아래로는 안 내려가요). 학교폭력 조치사항 감점은 포함하지 않아요.",
+          "원문에 소수점 처리 규정이 없어 화면 소수점은 표시용이에요(소수점 처리 규정은 미확인)."
+        ],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": true,
+        "excluded_departments": [
+          "의예과",
+          "약학부"
+        ]
+      },
+      "cases": [
+        {
+          "label": "인문사회 등급 섞임 · 한국사는 사회로 · 과학 제외",
+          "department": "경영학과",
+          "attendance": "clean",
+          "grades": [
+            {
+              "id": "kor",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 2
+            },
+            {
+              "id": "math",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 4
+            },
+            {
+              "id": "eng",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1
+            },
+            {
+              "id": "soc",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 3
+            },
+            {
+              "id": "hist",
+              "subject_group": "한국사",
+              "type": "공통",
+              "semester": "1-2",
+              "credits": 3,
+              "rank_grade": 2
+            },
+            {
+              "id": "sci",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 2,
+              "rank_grade": 1
+            }
+          ],
+          "expected_total": 90.714286,
+          "expected_max": 100,
+          "working": "p.32 대비점수 1=80,2=70,3=60,4=50,5=0. 한국사→사회: 사회 평균 (60×3+70×3)/6=65. 교과 평균 영어80·국어70·사회65·수학50 → 상위 3 영·국·사. (80×4+70×4+60×3+70×3)/(4+4+6)=990/14=70.7142857 + 출결 20 = 90.7142857 → 90.714286"
+        },
+        {
+          "label": "자연공학 상위 3개 교과 · 과탐실험·사회 제외",
+          "department": "컴퓨터공학과교직",
+          "attendance": "clean",
+          "grades": [
+            {
+              "id": "kor",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 3
+            },
+            {
+              "id": "math",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1
+            },
+            {
+              "id": "eng",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 2
+            },
+            {
+              "id": "sci1",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 2,
+              "rank_grade": 5
+            },
+            {
+              "id": "sci2",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 2,
+              "rank_grade": 1
+            },
+            {
+              "id": "lab",
+              "subject_group": "과학",
+              "type": "과탐실험",
+              "semester": "1-1",
+              "credits": 1,
+              "rank_grade": null,
+              "achievement": "A"
+            },
+            {
+              "id": "soc",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 1
+            }
+          ],
+          "expected_total": 90,
+          "expected_max": 100,
+          "working": "과탐실험 석차등급 없음 → 제외. 사회는 자연공학 반영교과 아님. 과학 평균 (0×2+80×2)/4=40. 수학80·영어70·국어60·과학40 → 상위 3 수·영·국. (80×4+70×4+60×4)/12=840/12=70 + 출결 20 = 90"
+        },
+        {
+          "label": "인문사회 5등급 0점 교과 탈락 · 진로선택 성취도만 있는 과목 제외",
+          "department": "실버스포츠복지학과",
+          "attendance": "clean",
+          "grades": [
+            {
+              "id": "kor",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 2,
+              "rank_grade": 1
+            },
+            {
+              "id": "math",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 2
+            },
+            {
+              "id": "eng",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 4
+            },
+            {
+              "id": "soc",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 1,
+              "rank_grade": 5
+            },
+            {
+              "id": "career",
+              "subject_group": "국어",
+              "type": "진로선택",
+              "semester": "3-1",
+              "credits": 2,
+              "rank_grade": null,
+              "achievement": "A"
+            }
+          ],
+          "expected_total": 85.555556,
+          "expected_max": 100,
+          "working": "실버스포츠복지학과는 p.32·p.33상 인문사회계열 행. 진로선택(석차등급 없음) 제외. 국어80·수학70·영어50·사회0 → 상위 3 국·수·영. (80×2+70×4+50×3)/9=590/9=65.5555556 + 20 = 85.5555556 → 85.555556"
+        },
+        {
+          "label": "예체능 국어·영어 전 과목(수학 제외)",
+          "department": "시각디자인과♣",
+          "attendance": "clean",
+          "grades": [
+            {
+              "id": "kor",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 2
+            },
+            {
+              "id": "eng",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 5
+            },
+            {
+              "id": "math",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1
+            }
+          ],
+          "expected_total": 60,
+          "expected_max": 100,
+          "working": "예체능계열은 국어·영어 전 과목. (70×4+0×3)/7=280/7=40 + 출결 20 = 60"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "program": "지역 (학생부교과)",
+      "decision": "publish",
+      "reason": "p.10 일괄합산 학생부 100%(의예과·약학부만 2단계 면접). p.32 표(PDF 쪽 이미지 확인) '학생부교과(지역전형) / 의예과, 약학부 제외 전 모집단위' 행: 국·수·영·사·과 중 상위 3개 교과 전 과목, 석차등급, 교과 80 + 출결 20, 대비점수 80/70/60/50/0, 이수학점 가중 평균, 출결 20점 감점식. 상위 3개 교과는 top_groups 3, 한국사→사회는 group_alias. 의예과·약학부는 한국사를 따로 반영하는 다른 행이라 excluded_departments로 빼고 계산하지 않음. 고친 것: 초안 selection all(상위 3개 교과 미반영)과 한국사 별도 교과를 top_groups 3·한국사→사회로 바꿈, rounding 표시용, block_joint.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "계명대학교",
+        "program": "지역 (학생부교과)",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "과학"
+        ],
+        "selection": {
+          "mode": "all"
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 80,
+          "2": 70,
+          "3": 60,
+          "4": 50,
+          "5": 0
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 80,
+        "base_score": 0,
+        "attendance_rule": {
+          "years": [
+            1,
+            2,
+            3
+          ],
+          "tardy_to_absence": 3,
+          "max_score": 20,
+          "deduction_table": [
+            {
+              "absence_max": 0,
+              "points": 0
+            },
+            {
+              "absence_max": 1,
+              "points": 1
+            },
+            {
+              "absence_max": 2,
+              "points": 2
+            },
+            {
+              "absence_max": 3,
+              "points": 3
+            },
+            {
+              "absence_max": 4,
+              "points": 4
+            },
+            {
+              "absence_max": 5,
+              "points": 5
+            },
+            {
+              "absence_max": 6,
+              "points": 6
+            },
+            {
+              "absence_max": 7,
+              "points": 7
+            },
+            {
+              "absence_max": 8,
+              "points": 8
+            },
+            {
+              "absence_max": 9,
+              "points": 9
+            },
+            {
+              "absence_max": 10,
+              "points": 10
+            },
+            {
+              "absence_max": 11,
+              "points": 11
+            },
+            {
+              "absence_max": 12,
+              "points": 12
+            },
+            {
+              "absence_max": 13,
+              "points": 13
+            },
+            {
+              "absence_max": 14,
+              "points": 14
+            },
+            {
+              "absence_max": 15,
+              "points": 15
+            },
+            {
+              "absence_max": 16,
+              "points": 16
+            },
+            {
+              "absence_max": 17,
+              "points": 17
+            },
+            {
+              "absence_max": 18,
+              "points": 18
+            },
+            {
+              "absence_max": 19,
+              "points": 19
+            },
+            {
+              "absence_max": 999,
+              "points": 20
+            }
+          ]
+        },
+        "max_score": 100,
+        "rounding": {
+          "digits": 6,
+          "mode": "round"
+        },
+        "advanced": {
+          "group_alias": {
+            "한국사": "사회"
+          },
+          "top_groups": 3
+        }
+      },
+      "publication": {
+        "pages": [
+          10,
+          32
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [
+          "의예과·약학부를 뺀 모집단위의 교과 80점과 출결 20점을 계산해요. 국어·수학·영어·사회·과학 중 상위 3개 교과의 전 과목을 반영해요.",
+          "상위 3개 교과는 교과별 대비점수(1등급 80·2등급 70·3등급 60·4등급 50·5등급 0)의 학점 가중 평균이 높은 순으로 골라요. 한국사는 사회 교과로 반영하고, 석차등급이 없는 과목은 빼요.",
+          "출결은 미인정 결석 1일당 1점, 지각·조퇴·결과 합 3회당 1점을 20점에서 빼요(0점 아래로는 안 내려가요). 학교폭력 조치사항 감점은 포함하지 않아요.",
+          "원문에 소수점 처리 규정이 없어 화면 소수점은 표시용이에요(소수점 처리 규정은 미확인)."
+        ],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": true,
+        "excluded_departments": [
+          "의예과",
+          "약학부"
+        ]
+      },
+      "cases": [
+        {
+          "label": "다섯 교과 중 상위 3개(사회·과학·국어)",
+          "department": "간호학과교직",
+          "attendance": "clean",
+          "grades": [
+            {
+              "id": "kor",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 2
+            },
+            {
+              "id": "math",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 3
+            },
+            {
+              "id": "eng",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 4
+            },
+            {
+              "id": "soc",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 1
+            },
+            {
+              "id": "sci1",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 1
+            },
+            {
+              "id": "sci2",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 2
+            }
+          ],
+          "expected_total": 94.615385,
+          "expected_max": 100,
+          "working": "교과 평균 사회80·과학(80×3+70×3)/6=75·국어70·수학60·영어50 → 상위 3 사·과·국. (80×3+80×3+70×3+70×4)/(3+6+4)=970/13=74.6153846 + 20 = 94.6153846 → 94.615385"
+        },
+        {
+          "label": "한국사가 사회 교과 평균을 올려 상위 3에 듦 · 과학 5등급 탈락",
+          "department": "경영학과",
+          "attendance": "clean",
+          "grades": [
+            {
+              "id": "kor",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1
+            },
+            {
+              "id": "math",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1
+            },
+            {
+              "id": "eng",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 3
+            },
+            {
+              "id": "soc",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 2,
+              "rank_grade": 4
+            },
+            {
+              "id": "hist",
+              "subject_group": "한국사",
+              "type": "공통",
+              "semester": "1-2",
+              "credits": 4,
+              "rank_grade": 1
+            },
+            {
+              "id": "sci",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 2,
+              "rank_grade": 5
+            }
+          ],
+          "expected_total": 95.714286,
+          "expected_max": 100,
+          "working": "한국사→사회: 사회 평균 (50×2+80×4)/6=70. 국80·수80·사70·영60·과0 → 상위 3 국·수·사. (80×4+80×4+50×2+80×4)/14=1060/14=75.7142857 + 20 = 95.7142857 → 95.714286"
+        },
+        {
+          "label": "사회 과목 없음 → 이수한 3개 교과만 · 진로선택 제외",
+          "department": "기계공학과",
+          "attendance": "clean",
+          "grades": [
+            {
+              "id": "kor",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 2,
+              "rank_grade": 4
+            },
+            {
+              "id": "math",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 5
+            },
+            {
+              "id": "eng",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1
+            },
+            {
+              "id": "career",
+              "subject_group": "과학",
+              "type": "진로선택",
+              "semester": "3-1",
+              "credits": 2,
+              "rank_grade": null,
+              "achievement": "A"
+            }
+          ],
+          "expected_total": 62,
+          "expected_max": 100,
+          "working": "과학 진로선택은 석차등급 없음 → 제외, 사회 과목 없음 → 국·수·영 3개 교과. (50×2+0×4+80×4)/10=420/10=42 + 20 = 62"
+        }
+      ]
+    },
+    {
       "index": 2,
       "program": "지역의사광역",
       "decision": "publish",
@@ -310,6 +1148,1297 @@
       ]
     },
     {
+      "index": 3,
+      "program": "지역기회균형",
+      "decision": "publish",
+      "reason": "p.12 간호학과 4·약학부 1 일괄합산 학생부 100%, 의예과 2 1단계 학생부 100%. p.32 '학생부교과전형 / 의예과, 약학부' 행(모든 교과전형): 국·수·영·과 전 과목 + 한국사1·2, 대비점수 80/70/60/50/0, 이수학점 가중 평균, 교과 80 + 출결 20 — 지역의사광역(index 2)과 같은 값. 간호학과는 '지역기회균형'이 표의 '학생부교과(지역전형)' 행(국·수·영·사·과 상위 3)인지 '(지역전형 제외)' 자연공학 행(국·수·영·과 상위 3)인지 원문으로 확정할 수 없어 excluded_departments로 빼고 계산하지 않음. 고친 것: 간호학과 제외·학과 선택 필수, rounding 표시용, block_joint. 의예과는 1단계 학생부 100점만이며 2단계 면접 20%는 포함하지 않음.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "계명대학교",
+        "program": "지역기회균형",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "과학",
+          "한국사"
+        ],
+        "selection": {
+          "mode": "all"
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 80,
+          "2": 70,
+          "3": 60,
+          "4": 50,
+          "5": 0
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 80,
+        "base_score": 0,
+        "attendance_rule": {
+          "years": [
+            1,
+            2,
+            3
+          ],
+          "tardy_to_absence": 3,
+          "max_score": 20,
+          "deduction_table": [
+            {
+              "absence_max": 0,
+              "points": 0
+            },
+            {
+              "absence_max": 1,
+              "points": 1
+            },
+            {
+              "absence_max": 2,
+              "points": 2
+            },
+            {
+              "absence_max": 3,
+              "points": 3
+            },
+            {
+              "absence_max": 4,
+              "points": 4
+            },
+            {
+              "absence_max": 5,
+              "points": 5
+            },
+            {
+              "absence_max": 6,
+              "points": 6
+            },
+            {
+              "absence_max": 7,
+              "points": 7
+            },
+            {
+              "absence_max": 8,
+              "points": 8
+            },
+            {
+              "absence_max": 9,
+              "points": 9
+            },
+            {
+              "absence_max": 10,
+              "points": 10
+            },
+            {
+              "absence_max": 11,
+              "points": 11
+            },
+            {
+              "absence_max": 12,
+              "points": 12
+            },
+            {
+              "absence_max": 13,
+              "points": 13
+            },
+            {
+              "absence_max": 14,
+              "points": 14
+            },
+            {
+              "absence_max": 15,
+              "points": 15
+            },
+            {
+              "absence_max": 16,
+              "points": 16
+            },
+            {
+              "absence_max": 17,
+              "points": 17
+            },
+            {
+              "absence_max": 18,
+              "points": 18
+            },
+            {
+              "absence_max": 19,
+              "points": 19
+            },
+            {
+              "absence_max": 999,
+              "points": 20
+            }
+          ]
+        },
+        "max_score": 100,
+        "rounding": {
+          "digits": 6,
+          "mode": "round"
+        }
+      },
+      "publication": {
+        "pages": [
+          12,
+          32
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [
+          "의예과·약학부의 교과 80점과 출결 20점을 계산해요. 국어·수학·영어·과학 교과 전 과목과 한국사 과목의 석차등급을 학점 가중 평균해요.",
+          "석차등급이 없는 과목(과학탐구실험, 사회·과학 융합선택 등)은 빼고, 사회 교과는 반영하지 않아요. 한국사1·2는 교과를 '한국사'로 입력해야 반영돼요.",
+          "출결은 미인정 결석 1일당 1점, 지각·조퇴·결과 합 3회당 1점을 20점에서 빼요(0점 아래로는 안 내려가요). 학교폭력 조치사항 감점은 포함하지 않아요.",
+          "간호학과는 반영 교과 행이 원문에서 분명하지 않아 계산하지 않아요. 원문에 소수점 처리 규정이 없어 화면 소수점은 표시용이에요(소수점 처리 규정은 미확인)."
+        ],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": true,
+        "excluded_departments": [
+          "간호학과"
+        ]
+      },
+      "cases": [
+        {
+          "label": "등급 섞임(사회 과목은 제외)",
+          "grades": [
+            {
+              "id": "math",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1
+            },
+            {
+              "id": "kor",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 2
+            },
+            {
+              "id": "eng",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 3
+            },
+            {
+              "id": "hist",
+              "subject_group": "한국사",
+              "type": "공통",
+              "semester": "1-2",
+              "credits": 3,
+              "rank_grade": 2
+            },
+            {
+              "id": "soc",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 1
+            }
+          ],
+          "attendance": "clean",
+          "expected_total": 90.714286,
+          "expected_max": 100,
+          "working": "p.32 대비점수표 1=80,2=70,3=60,4=50,5=0. 사회는 의예과·약학부 반영교과 아님 → 제외. (80×4+70×4+60×3+70×3)/(4+4+3+3)=990/14=70.7142857 + 출결 20(결석 0) = 90.7142857 → 표시 6자리 90.714286",
+          "department": "의예과"
+        },
+        {
+          "label": "5등급 0점 경계 + 석차등급 없는 과탐실험 제외",
+          "grades": [
+            {
+              "id": "math",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1
+            },
+            {
+              "id": "sci",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 2,
+              "rank_grade": 5
+            },
+            {
+              "id": "lab",
+              "subject_group": "과학",
+              "type": "과탐실험",
+              "semester": "1-1",
+              "credits": 1,
+              "rank_grade": null,
+              "achievement": "A"
+            }
+          ],
+          "attendance": "clean",
+          "expected_total": 73.333333,
+          "expected_max": 100,
+          "working": "5등급 대비점수 0. 과탐실험은 석차등급 산출 불가 → 반영 안 함. (80×4+0×2)/6=53.3333333 + 출결 20 = 73.3333333 → 73.333333",
+          "department": "약학부(6년제)"
+        },
+        {
+          "label": "4등급 한국사 1학점 + 사회·과학 융합선택 제외",
+          "grades": [
+            {
+              "id": "math",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 2
+            },
+            {
+              "id": "hist",
+              "subject_group": "한국사",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 1,
+              "rank_grade": 4
+            },
+            {
+              "id": "fus",
+              "subject_group": "과학",
+              "type": "융합선택",
+              "semester": "3-1",
+              "credits": 2,
+              "rank_grade": null,
+              "achievement": "B"
+            }
+          ],
+          "attendance": "clean",
+          "expected_total": 86,
+          "expected_max": 100,
+          "working": "사회·과학 융합선택은 석차등급 없음 → 제외. (70×4+50×1)/(4+1)=330/5=66 + 출결 20 = 86",
+          "department": "의예과"
+        },
+        {
+          "label": "전 과목 1등급 만점",
+          "grades": [
+            {
+              "id": "math",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1
+            },
+            {
+              "id": "eng",
+              "subject_group": "영어",
+              "type": "진로선택",
+              "semester": "3-1",
+              "credits": 4,
+              "rank_grade": 1
+            }
+          ],
+          "attendance": "clean",
+          "expected_total": 100,
+          "expected_max": 100,
+          "working": "80×8/8=80 + 출결 20 = 100",
+          "department": "약학부(6년제)"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "program": "면접",
+      "decision": "publish",
+      "reason": "p.13 1단계 학생부 100%(20배수), 2단계 1단계 80% + 면접 20% — 계산하는 것은 1단계 학생부 100점이며 면접은 포함하지 않음. p.32 표(PDF 쪽 이미지로 확인) '학생부교과(지역전형 제외)' 행: 인문사회계열(+패션마케팅·실버스포츠복지·스포츠마케팅학과) 국·수·영·사 중 상위 3개 교과 전 과목, 자연공학계열(의예·약학 제외) 국·수·영·과 중 상위 3개 교과 전 과목, 예체능 국·영 전 과목. 석차등급, 학년별 비율 없음, 교과 80 + 출결 20. 재학생 5등급 대비점수 80/70/60/50/0, 이수학점 가중 평균, 출결 20−결석−(지각·조퇴·결과 3회당 1). 계열 구분은 p.33 계열 구분표(단과대학)와 p.4~6 모집단위 표의 학과를 옮겨 tracks units로 표현(자율전공부는 '인문사회계열'/'자연공학계열'). 상위 3개 교과는 advanced top_groups(교과별 대비점수 학점 가중 평균 순), 한국사→사회는 group_alias. 의예과·약학부는 한국사를 따로 반영해 group_alias와 함께 쓸 수 없어 excluded_departments로 빼고 계산하지 않음. 고친 것: 초안의 인문사회 단일 교과·selection all(상위 3개 교과 미반영)·한국사 별도 교과를 계열별 tracks·top_groups·한국사→사회로 바꿈, rounding 표시용, block_joint.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "계명대학교",
+        "program": "면접",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "과학"
+        ],
+        "selection": {
+          "mode": "all"
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 80,
+          "2": 70,
+          "3": 60,
+          "4": 50,
+          "5": 0
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 80,
+        "base_score": 0,
+        "attendance_rule": {
+          "years": [
+            1,
+            2,
+            3
+          ],
+          "tardy_to_absence": 3,
+          "max_score": 20,
+          "deduction_table": [
+            {
+              "absence_max": 0,
+              "points": 0
+            },
+            {
+              "absence_max": 1,
+              "points": 1
+            },
+            {
+              "absence_max": 2,
+              "points": 2
+            },
+            {
+              "absence_max": 3,
+              "points": 3
+            },
+            {
+              "absence_max": 4,
+              "points": 4
+            },
+            {
+              "absence_max": 5,
+              "points": 5
+            },
+            {
+              "absence_max": 6,
+              "points": 6
+            },
+            {
+              "absence_max": 7,
+              "points": 7
+            },
+            {
+              "absence_max": 8,
+              "points": 8
+            },
+            {
+              "absence_max": 9,
+              "points": 9
+            },
+            {
+              "absence_max": 10,
+              "points": 10
+            },
+            {
+              "absence_max": 11,
+              "points": 11
+            },
+            {
+              "absence_max": 12,
+              "points": 12
+            },
+            {
+              "absence_max": 13,
+              "points": 13
+            },
+            {
+              "absence_max": 14,
+              "points": 14
+            },
+            {
+              "absence_max": 15,
+              "points": 15
+            },
+            {
+              "absence_max": 16,
+              "points": 16
+            },
+            {
+              "absence_max": 17,
+              "points": 17
+            },
+            {
+              "absence_max": 18,
+              "points": 18
+            },
+            {
+              "absence_max": 19,
+              "points": 19
+            },
+            {
+              "absence_max": 999,
+              "points": 20
+            }
+          ]
+        },
+        "max_score": 100,
+        "rounding": {
+          "digits": 6,
+          "mode": "round"
+        },
+        "advanced": {
+          "group_alias": {
+            "한국사": "사회"
+          },
+          "tracks": [
+            {
+              "name": "인문사회계열",
+              "units": [
+                "인문사회계열",
+                "국어국문학과",
+                "한국어교육과",
+                "영어영문학과",
+                "독일유럽학과",
+                "중국어중국학과",
+                "일본어일본학과",
+                "러시아중앙아시아학과",
+                "스페인어중남미학과",
+                "사학과",
+                "기독교학과",
+                "철학과",
+                "문예창작학과",
+                "교육학과",
+                "한문교육과",
+                "유아교육과",
+                "영어교육과",
+                "국어교육과",
+                "경영학과",
+                "관광경영학과",
+                "경영정보학과",
+                "경영빅데이터학과",
+                "회계세무학과",
+                "융합비즈니스학과",
+                "경제금융학과",
+                "국제통상학과",
+                "행정학과",
+                "정치외교학과",
+                "언론영상학과",
+                "광고홍보학과",
+                "사회학과",
+                "심리학과",
+                "문헌정보학과",
+                "사회복지학과",
+                "법학과",
+                "경찰행정학과",
+                "KeimyungAdamsCollege",
+                "Keimyung Adams College",
+                "국제경영학과",
+                "국제관계학과",
+                "패션마케팅학과",
+                "실버스포츠복지학과",
+                "스포츠마케팅학과"
+              ],
+              "subject_groups": [
+                "국어",
+                "수학",
+                "영어",
+                "사회"
+              ],
+              "top_groups": 3
+            },
+            {
+              "name": "자연공학계열",
+              "units": [
+                "자연공학계열",
+                "수학과",
+                "통계학과",
+                "화학과",
+                "생명과학과",
+                "공중보건학과",
+                "식품가공학과",
+                "식품영양학과",
+                "토목공학과",
+                "건축학과",
+                "건축공학과",
+                "전자공학과",
+                "전기공학과",
+                "컴퓨터공학과",
+                "게임소프트웨어학과",
+                "디지펜게임공학과",
+                "교통공학과",
+                "도시계획학과",
+                "생태조경학과",
+                "기계공학과",
+                "자동차공학과",
+                "화학공학과",
+                "신소재공학과",
+                "로봇공학과",
+                "산업공학과",
+                "의용공학과",
+                "환경공학과",
+                "간호학과",
+                "혁신신약학과"
+              ],
+              "subject_groups": [
+                "국어",
+                "수학",
+                "영어",
+                "과학"
+              ],
+              "top_groups": 3
+            },
+            {
+              "name": "예체능계열",
+              "units": [
+                "관현악과",
+                "성악과",
+                "피아노과",
+                "연극뮤지컬과",
+                "무용학과",
+                "실용음악음향과",
+                "회화과",
+                "공예디자인과",
+                "산업디자인과",
+                "패션디자인과",
+                "리빙디자인과",
+                "사진영상미디어과",
+                "영상애니메이션과",
+                "시각디자인과",
+                "웹툰과",
+                "체육학과",
+                "사회체육학과",
+                "태권도학과"
+              ],
+              "subject_groups": [
+                "국어",
+                "영어"
+              ]
+            }
+          ]
+        }
+      },
+      "publication": {
+        "pages": [
+          13,
+          32,
+          33
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [
+          "의예과·약학부를 뺀 모집단위의 교과 80점과 출결 20점을 계산해요. 인문사회계열(패션마케팅·실버스포츠복지·스포츠마케팅학과 포함)은 국어·수학·영어·사회, 자연공학계열은 국어·수학·영어·과학 중 상위 3개 교과의 전 과목, 예체능계열은 국어·영어 전 과목이에요.",
+          "1단계 학생부 성적만 계산해요. 2단계 면접 20%는 포함하지 않아요.",
+          "상위 3개 교과는 교과별 대비점수(1등급 80·2등급 70·3등급 60·4등급 50·5등급 0)의 학점 가중 평균이 높은 순으로 골라요. 한국사는 사회 교과로 반영하고, 석차등급이 없는 과목은 빼요.",
+          "출결은 미인정 결석 1일당 1점, 지각·조퇴·결과 합 3회당 1점을 20점에서 빼요(0점 아래로는 안 내려가요). 학교폭력 조치사항 감점은 포함하지 않아요. 원문에 소수점 처리 규정이 없어 화면 소수점은 표시용이에요(소수점 처리 규정은 미확인)."
+        ],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": true,
+        "excluded_departments": [
+          "의예과",
+          "약학부"
+        ]
+      },
+      "cases": [
+        {
+          "label": "인문사회 등급 섞임 · 한국사는 사회로 · 과학 제외",
+          "department": "문예창작학과",
+          "attendance": "clean",
+          "grades": [
+            {
+              "id": "kor",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 2
+            },
+            {
+              "id": "math",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 4
+            },
+            {
+              "id": "eng",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1
+            },
+            {
+              "id": "soc",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 3
+            },
+            {
+              "id": "hist",
+              "subject_group": "한국사",
+              "type": "공통",
+              "semester": "1-2",
+              "credits": 3,
+              "rank_grade": 2
+            },
+            {
+              "id": "sci",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 2,
+              "rank_grade": 1
+            }
+          ],
+          "expected_total": 90.714286,
+          "expected_max": 100,
+          "working": "p.32 대비점수 1=80,2=70,3=60,4=50,5=0. 한국사→사회: 사회 평균 (60×3+70×3)/6=65. 교과 평균 영어80·국어70·사회65·수학50 → 상위 3 영·국·사. (80×4+70×4+60×3+70×3)/(4+4+6)=990/14=70.7142857 + 출결 20 = 90.7142857 → 90.714286"
+        },
+        {
+          "label": "자연공학 상위 3개 교과 · 과탐실험·사회 제외",
+          "department": "컴퓨터공학과교직",
+          "attendance": "clean",
+          "grades": [
+            {
+              "id": "kor",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 3
+            },
+            {
+              "id": "math",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1
+            },
+            {
+              "id": "eng",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 2
+            },
+            {
+              "id": "sci1",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 2,
+              "rank_grade": 5
+            },
+            {
+              "id": "sci2",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 2,
+              "rank_grade": 1
+            },
+            {
+              "id": "lab",
+              "subject_group": "과학",
+              "type": "과탐실험",
+              "semester": "1-1",
+              "credits": 1,
+              "rank_grade": null,
+              "achievement": "A"
+            },
+            {
+              "id": "soc",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 1
+            }
+          ],
+          "expected_total": 90,
+          "expected_max": 100,
+          "working": "과탐실험 석차등급 없음 → 제외. 사회는 자연공학 반영교과 아님. 과학 평균 (0×2+80×2)/4=40. 수학80·영어70·국어60·과학40 → 상위 3 수·영·국. (80×4+70×4+60×4)/12=840/12=70 + 출결 20 = 90"
+        },
+        {
+          "label": "인문사회 5등급 0점 교과 탈락 · 진로선택 성취도만 있는 과목 제외",
+          "department": "실버스포츠복지학과",
+          "attendance": "clean",
+          "grades": [
+            {
+              "id": "kor",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 2,
+              "rank_grade": 1
+            },
+            {
+              "id": "math",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 2
+            },
+            {
+              "id": "eng",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 4
+            },
+            {
+              "id": "soc",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 1,
+              "rank_grade": 5
+            },
+            {
+              "id": "career",
+              "subject_group": "국어",
+              "type": "진로선택",
+              "semester": "3-1",
+              "credits": 2,
+              "rank_grade": null,
+              "achievement": "A"
+            }
+          ],
+          "expected_total": 85.555556,
+          "expected_max": 100,
+          "working": "실버스포츠복지학과는 p.32·p.33상 인문사회계열 행. 진로선택(석차등급 없음) 제외. 국어80·수학70·영어50·사회0 → 상위 3 국·수·영. (80×2+70×4+50×3)/9=590/9=65.5555556 + 20 = 85.5555556 → 85.555556"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "program": "기회균형 (수시 · 학생부교과 · 정원내)",
+      "decision": "publish",
+      "reason": "p.14 학생부 100%(pp.32~33). p.4~6 모집단위 목록에 의예과·약학부 없음(그래도 excluded_departments로 막음). p.32 표(PDF 쪽 이미지로 확인) '학생부교과(지역전형 제외)' 행: 인문사회계열(+패션마케팅·실버스포츠복지·스포츠마케팅학과) 국·수·영·사 중 상위 3개 교과 전 과목, 자연공학계열(의예·약학 제외) 국·수·영·과 중 상위 3개 교과 전 과목, 예체능 국·영 전 과목. 석차등급, 학년별 비율 없음, 교과 80 + 출결 20. 재학생 5등급 대비점수 80/70/60/50/0, 이수학점 가중 평균, 출결 20−결석−(지각·조퇴·결과 3회당 1). 계열 구분은 p.33 계열 구분표(단과대학)와 p.4~6 모집단위 표의 학과를 옮겨 tracks units로 표현(자율전공부는 '인문사회계열'/'자연공학계열'). 상위 3개 교과는 advanced top_groups(교과별 대비점수 학점 가중 평균 순), 한국사→사회는 group_alias. 의예과·약학부는 한국사를 따로 반영해 group_alias와 함께 쓸 수 없어 excluded_departments로 빼고 계산하지 않음. 고친 것: 초안의 인문사회 단일 교과·selection all(상위 3개 교과 미반영)·한국사 별도 교과를 계열별 tracks·top_groups·한국사→사회로 바꿈, rounding 표시용, block_joint.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "계명대학교",
+        "program": "기회균형 (수시 · 학생부교과 · 정원내)",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "과학"
+        ],
+        "selection": {
+          "mode": "all"
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 80,
+          "2": 70,
+          "3": 60,
+          "4": 50,
+          "5": 0
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 80,
+        "base_score": 0,
+        "attendance_rule": {
+          "years": [
+            1,
+            2,
+            3
+          ],
+          "tardy_to_absence": 3,
+          "max_score": 20,
+          "deduction_table": [
+            {
+              "absence_max": 0,
+              "points": 0
+            },
+            {
+              "absence_max": 1,
+              "points": 1
+            },
+            {
+              "absence_max": 2,
+              "points": 2
+            },
+            {
+              "absence_max": 3,
+              "points": 3
+            },
+            {
+              "absence_max": 4,
+              "points": 4
+            },
+            {
+              "absence_max": 5,
+              "points": 5
+            },
+            {
+              "absence_max": 6,
+              "points": 6
+            },
+            {
+              "absence_max": 7,
+              "points": 7
+            },
+            {
+              "absence_max": 8,
+              "points": 8
+            },
+            {
+              "absence_max": 9,
+              "points": 9
+            },
+            {
+              "absence_max": 10,
+              "points": 10
+            },
+            {
+              "absence_max": 11,
+              "points": 11
+            },
+            {
+              "absence_max": 12,
+              "points": 12
+            },
+            {
+              "absence_max": 13,
+              "points": 13
+            },
+            {
+              "absence_max": 14,
+              "points": 14
+            },
+            {
+              "absence_max": 15,
+              "points": 15
+            },
+            {
+              "absence_max": 16,
+              "points": 16
+            },
+            {
+              "absence_max": 17,
+              "points": 17
+            },
+            {
+              "absence_max": 18,
+              "points": 18
+            },
+            {
+              "absence_max": 19,
+              "points": 19
+            },
+            {
+              "absence_max": 999,
+              "points": 20
+            }
+          ]
+        },
+        "max_score": 100,
+        "rounding": {
+          "digits": 6,
+          "mode": "round"
+        },
+        "advanced": {
+          "group_alias": {
+            "한국사": "사회"
+          },
+          "tracks": [
+            {
+              "name": "인문사회계열",
+              "units": [
+                "인문사회계열",
+                "국어국문학과",
+                "한국어교육과",
+                "영어영문학과",
+                "독일유럽학과",
+                "중국어중국학과",
+                "일본어일본학과",
+                "러시아중앙아시아학과",
+                "스페인어중남미학과",
+                "사학과",
+                "기독교학과",
+                "철학과",
+                "문예창작학과",
+                "교육학과",
+                "한문교육과",
+                "유아교육과",
+                "영어교육과",
+                "국어교육과",
+                "경영학과",
+                "관광경영학과",
+                "경영정보학과",
+                "경영빅데이터학과",
+                "회계세무학과",
+                "융합비즈니스학과",
+                "경제금융학과",
+                "국제통상학과",
+                "행정학과",
+                "정치외교학과",
+                "언론영상학과",
+                "광고홍보학과",
+                "사회학과",
+                "심리학과",
+                "문헌정보학과",
+                "사회복지학과",
+                "법학과",
+                "경찰행정학과",
+                "KeimyungAdamsCollege",
+                "Keimyung Adams College",
+                "국제경영학과",
+                "국제관계학과",
+                "패션마케팅학과",
+                "실버스포츠복지학과",
+                "스포츠마케팅학과"
+              ],
+              "subject_groups": [
+                "국어",
+                "수학",
+                "영어",
+                "사회"
+              ],
+              "top_groups": 3
+            },
+            {
+              "name": "자연공학계열",
+              "units": [
+                "자연공학계열",
+                "수학과",
+                "통계학과",
+                "화학과",
+                "생명과학과",
+                "공중보건학과",
+                "식품가공학과",
+                "식품영양학과",
+                "토목공학과",
+                "건축학과",
+                "건축공학과",
+                "전자공학과",
+                "전기공학과",
+                "컴퓨터공학과",
+                "게임소프트웨어학과",
+                "디지펜게임공학과",
+                "교통공학과",
+                "도시계획학과",
+                "생태조경학과",
+                "기계공학과",
+                "자동차공학과",
+                "화학공학과",
+                "신소재공학과",
+                "로봇공학과",
+                "산업공학과",
+                "의용공학과",
+                "환경공학과",
+                "간호학과",
+                "혁신신약학과"
+              ],
+              "subject_groups": [
+                "국어",
+                "수학",
+                "영어",
+                "과학"
+              ],
+              "top_groups": 3
+            },
+            {
+              "name": "예체능계열",
+              "units": [
+                "관현악과",
+                "성악과",
+                "피아노과",
+                "연극뮤지컬과",
+                "무용학과",
+                "실용음악음향과",
+                "회화과",
+                "공예디자인과",
+                "산업디자인과",
+                "패션디자인과",
+                "리빙디자인과",
+                "사진영상미디어과",
+                "영상애니메이션과",
+                "시각디자인과",
+                "웹툰과",
+                "체육학과",
+                "사회체육학과",
+                "태권도학과"
+              ],
+              "subject_groups": [
+                "국어",
+                "영어"
+              ]
+            }
+          ]
+        }
+      },
+      "publication": {
+        "pages": [
+          14,
+          32,
+          33
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [
+          "의예과·약학부를 뺀 모집단위의 교과 80점과 출결 20점을 계산해요. 인문사회계열(패션마케팅·실버스포츠복지·스포츠마케팅학과 포함)은 국어·수학·영어·사회, 자연공학계열은 국어·수학·영어·과학 중 상위 3개 교과의 전 과목, 예체능계열은 국어·영어 전 과목이에요.",
+          "상위 3개 교과는 교과별 대비점수(1등급 80·2등급 70·3등급 60·4등급 50·5등급 0)의 학점 가중 평균이 높은 순으로 골라요. 한국사는 사회 교과로 반영하고, 석차등급이 없는 과목은 빼요.",
+          "출결은 미인정 결석 1일당 1점, 지각·조퇴·결과 합 3회당 1점을 20점에서 빼요(0점 아래로는 안 내려가요). 학교폭력 조치사항 감점은 포함하지 않아요.",
+          "원문에 소수점 처리 규정이 없어 화면 소수점은 표시용이에요(소수점 처리 규정은 미확인)."
+        ],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": true,
+        "excluded_departments": [
+          "의예과",
+          "약학부"
+        ]
+      },
+      "cases": [
+        {
+          "label": "인문사회 등급 섞임 · 한국사는 사회로 · 과학 제외",
+          "department": "사회복지학과",
+          "attendance": "clean",
+          "grades": [
+            {
+              "id": "kor",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 2
+            },
+            {
+              "id": "math",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 4
+            },
+            {
+              "id": "eng",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1
+            },
+            {
+              "id": "soc",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 3
+            },
+            {
+              "id": "hist",
+              "subject_group": "한국사",
+              "type": "공통",
+              "semester": "1-2",
+              "credits": 3,
+              "rank_grade": 2
+            },
+            {
+              "id": "sci",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 2,
+              "rank_grade": 1
+            }
+          ],
+          "expected_total": 90.714286,
+          "expected_max": 100,
+          "working": "p.32 대비점수 1=80,2=70,3=60,4=50,5=0. 한국사→사회: 사회 평균 (60×3+70×3)/6=65. 교과 평균 영어80·국어70·사회65·수학50 → 상위 3 영·국·사. (80×4+70×4+60×3+70×3)/(4+4+6)=990/14=70.7142857 + 출결 20 = 90.7142857 → 90.714286"
+        },
+        {
+          "label": "자연공학 상위 3개 교과 · 과탐실험·사회 제외",
+          "department": "식품영양학과교직",
+          "attendance": "clean",
+          "grades": [
+            {
+              "id": "kor",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 3
+            },
+            {
+              "id": "math",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1
+            },
+            {
+              "id": "eng",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 2
+            },
+            {
+              "id": "sci1",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 2,
+              "rank_grade": 5
+            },
+            {
+              "id": "sci2",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 2,
+              "rank_grade": 1
+            },
+            {
+              "id": "lab",
+              "subject_group": "과학",
+              "type": "과탐실험",
+              "semester": "1-1",
+              "credits": 1,
+              "rank_grade": null,
+              "achievement": "A"
+            },
+            {
+              "id": "soc",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 1
+            }
+          ],
+          "expected_total": 90,
+          "expected_max": 100,
+          "working": "과탐실험 석차등급 없음 → 제외. 사회는 자연공학 반영교과 아님. 과학 평균 (0×2+80×2)/4=40. 수학80·영어70·국어60·과학40 → 상위 3 수·영·국. (80×4+70×4+60×4)/12=840/12=70 + 출결 20 = 90"
+        },
+        {
+          "label": "인문사회 5등급 0점 교과 탈락 · 진로선택 성취도만 있는 과목 제외",
+          "department": "스포츠마케팅학과",
+          "attendance": "clean",
+          "grades": [
+            {
+              "id": "kor",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 2,
+              "rank_grade": 1
+            },
+            {
+              "id": "math",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 2
+            },
+            {
+              "id": "eng",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 4
+            },
+            {
+              "id": "soc",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 1,
+              "rank_grade": 5
+            },
+            {
+              "id": "career",
+              "subject_group": "국어",
+              "type": "진로선택",
+              "semester": "3-1",
+              "credits": 2,
+              "rank_grade": null,
+              "achievement": "A"
+            }
+          ],
+          "expected_total": 85.555556,
+          "expected_max": 100,
+          "working": "스포츠마케팅학과는 p.32·p.33상 인문사회계열 행. 진로선택(석차등급 없음) 제외. 국어80·수학70·영어50·사회0 → 상위 3 국·수·영. (80×2+70×4+50×3)/9=590/9=65.5555556 + 20 = 85.5555556 → 85.555556"
+        },
+        {
+          "label": "예체능 국어·영어 전 과목(수학 제외)",
+          "department": "웹툰과",
+          "attendance": "clean",
+          "grades": [
+            {
+              "id": "kor",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 2
+            },
+            {
+              "id": "eng",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 5
+            },
+            {
+              "id": "math",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1
+            }
+          ],
+          "expected_total": 60,
+          "expected_max": 100,
+          "working": "예체능계열은 국어·영어 전 과목. (70×4+0×3)/7=280/7=40 + 출결 20 = 60"
+        }
+      ]
+    },
+    {
       "index": 6,
       "program": "약학기회균형",
       "decision": "publish",
@@ -611,6 +2740,479 @@
           "expected_total": 100,
           "expected_max": 100,
           "working": "80×8/8=80 + 출결 20 = 100"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "program": "특성화고교",
+      "decision": "publish",
+      "reason": "p.21 학생부 100%(pp.32~33). 모집단위는 인문사회·자연공학계열과 패션마케팅학과(인문사회 행). 반영교과는 학생부에 표기된 국·영·수·사·과를 준용(p.32 ※)이라 전문교과는 반영교과가 아님. p.32 표(PDF 쪽 이미지로 확인) '학생부교과(지역전형 제외)' 행: 인문사회계열(+패션마케팅·실버스포츠복지·스포츠마케팅학과) 국·수·영·사 중 상위 3개 교과 전 과목, 자연공학계열(의예·약학 제외) 국·수·영·과 중 상위 3개 교과 전 과목, 예체능 국·영 전 과목. 석차등급, 학년별 비율 없음, 교과 80 + 출결 20. 재학생 5등급 대비점수 80/70/60/50/0, 이수학점 가중 평균, 출결 20−결석−(지각·조퇴·결과 3회당 1). 계열 구분은 p.33 계열 구분표(단과대학)와 p.4~6 모집단위 표의 학과를 옮겨 tracks units로 표현(자율전공부는 '인문사회계열'/'자연공학계열'). 상위 3개 교과는 advanced top_groups(교과별 대비점수 학점 가중 평균 순), 한국사→사회는 group_alias. 의예과·약학부는 한국사를 따로 반영해 group_alias와 함께 쓸 수 없어 excluded_departments로 빼고 계산하지 않음. 고친 것: 초안의 인문사회 단일 교과·selection all(상위 3개 교과 미반영)·한국사 별도 교과를 계열별 tracks·top_groups·한국사→사회로 바꿈, rounding 표시용, block_joint.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "계명대학교",
+        "program": "특성화고교",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "과학"
+        ],
+        "selection": {
+          "mode": "all"
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 80,
+          "2": 70,
+          "3": 60,
+          "4": 50,
+          "5": 0
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 80,
+        "base_score": 0,
+        "attendance_rule": {
+          "years": [
+            1,
+            2,
+            3
+          ],
+          "tardy_to_absence": 3,
+          "max_score": 20,
+          "deduction_table": [
+            {
+              "absence_max": 0,
+              "points": 0
+            },
+            {
+              "absence_max": 1,
+              "points": 1
+            },
+            {
+              "absence_max": 2,
+              "points": 2
+            },
+            {
+              "absence_max": 3,
+              "points": 3
+            },
+            {
+              "absence_max": 4,
+              "points": 4
+            },
+            {
+              "absence_max": 5,
+              "points": 5
+            },
+            {
+              "absence_max": 6,
+              "points": 6
+            },
+            {
+              "absence_max": 7,
+              "points": 7
+            },
+            {
+              "absence_max": 8,
+              "points": 8
+            },
+            {
+              "absence_max": 9,
+              "points": 9
+            },
+            {
+              "absence_max": 10,
+              "points": 10
+            },
+            {
+              "absence_max": 11,
+              "points": 11
+            },
+            {
+              "absence_max": 12,
+              "points": 12
+            },
+            {
+              "absence_max": 13,
+              "points": 13
+            },
+            {
+              "absence_max": 14,
+              "points": 14
+            },
+            {
+              "absence_max": 15,
+              "points": 15
+            },
+            {
+              "absence_max": 16,
+              "points": 16
+            },
+            {
+              "absence_max": 17,
+              "points": 17
+            },
+            {
+              "absence_max": 18,
+              "points": 18
+            },
+            {
+              "absence_max": 19,
+              "points": 19
+            },
+            {
+              "absence_max": 999,
+              "points": 20
+            }
+          ]
+        },
+        "max_score": 100,
+        "rounding": {
+          "digits": 6,
+          "mode": "round"
+        },
+        "advanced": {
+          "group_alias": {
+            "한국사": "사회"
+          },
+          "tracks": [
+            {
+              "name": "인문사회계열",
+              "units": [
+                "인문사회계열",
+                "국어국문학과",
+                "한국어교육과",
+                "영어영문학과",
+                "독일유럽학과",
+                "중국어중국학과",
+                "일본어일본학과",
+                "러시아중앙아시아학과",
+                "스페인어중남미학과",
+                "사학과",
+                "기독교학과",
+                "철학과",
+                "문예창작학과",
+                "교육학과",
+                "한문교육과",
+                "유아교육과",
+                "영어교육과",
+                "국어교육과",
+                "경영학과",
+                "관광경영학과",
+                "경영정보학과",
+                "경영빅데이터학과",
+                "회계세무학과",
+                "융합비즈니스학과",
+                "경제금융학과",
+                "국제통상학과",
+                "행정학과",
+                "정치외교학과",
+                "언론영상학과",
+                "광고홍보학과",
+                "사회학과",
+                "심리학과",
+                "문헌정보학과",
+                "사회복지학과",
+                "법학과",
+                "경찰행정학과",
+                "KeimyungAdamsCollege",
+                "Keimyung Adams College",
+                "국제경영학과",
+                "국제관계학과",
+                "패션마케팅학과",
+                "실버스포츠복지학과",
+                "스포츠마케팅학과"
+              ],
+              "subject_groups": [
+                "국어",
+                "수학",
+                "영어",
+                "사회"
+              ],
+              "top_groups": 3
+            },
+            {
+              "name": "자연공학계열",
+              "units": [
+                "자연공학계열",
+                "수학과",
+                "통계학과",
+                "화학과",
+                "생명과학과",
+                "공중보건학과",
+                "식품가공학과",
+                "식품영양학과",
+                "토목공학과",
+                "건축학과",
+                "건축공학과",
+                "전자공학과",
+                "전기공학과",
+                "컴퓨터공학과",
+                "게임소프트웨어학과",
+                "디지펜게임공학과",
+                "교통공학과",
+                "도시계획학과",
+                "생태조경학과",
+                "기계공학과",
+                "자동차공학과",
+                "화학공학과",
+                "신소재공학과",
+                "로봇공학과",
+                "산업공학과",
+                "의용공학과",
+                "환경공학과",
+                "간호학과",
+                "혁신신약학과"
+              ],
+              "subject_groups": [
+                "국어",
+                "수학",
+                "영어",
+                "과학"
+              ],
+              "top_groups": 3
+            },
+            {
+              "name": "예체능계열",
+              "units": [
+                "관현악과",
+                "성악과",
+                "피아노과",
+                "연극뮤지컬과",
+                "무용학과",
+                "실용음악음향과",
+                "회화과",
+                "공예디자인과",
+                "산업디자인과",
+                "패션디자인과",
+                "리빙디자인과",
+                "사진영상미디어과",
+                "영상애니메이션과",
+                "시각디자인과",
+                "웹툰과",
+                "체육학과",
+                "사회체육학과",
+                "태권도학과"
+              ],
+              "subject_groups": [
+                "국어",
+                "영어"
+              ]
+            }
+          ]
+        }
+      },
+      "publication": {
+        "pages": [
+          21,
+          32,
+          33
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [
+          "의예과·약학부를 뺀 모집단위의 교과 80점과 출결 20점을 계산해요. 인문사회계열(패션마케팅·실버스포츠복지·스포츠마케팅학과 포함)은 국어·수학·영어·사회, 자연공학계열은 국어·수학·영어·과학 중 상위 3개 교과의 전 과목, 예체능계열은 국어·영어 전 과목이에요.",
+          "상위 3개 교과는 교과별 대비점수(1등급 80·2등급 70·3등급 60·4등급 50·5등급 0)의 학점 가중 평균이 높은 순으로 골라요. 한국사는 사회 교과로 반영하고, 석차등급이 없는 과목은 빼요.",
+          "출결은 미인정 결석 1일당 1점, 지각·조퇴·결과 합 3회당 1점을 20점에서 빼요(0점 아래로는 안 내려가요). 학교폭력 조치사항 감점은 포함하지 않아요.",
+          "전문교과 과목은 반영 교과(국어·수학·영어·사회·과학)가 아니면 빼요. 원문에 소수점 처리 규정이 없어 화면 소수점은 표시용이에요(소수점 처리 규정은 미확인)."
+        ],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": true,
+        "excluded_departments": [
+          "의예과",
+          "약학부"
+        ]
+      },
+      "cases": [
+        {
+          "label": "인문사회 등급 섞임 · 한국사는 사회로 · 과학 제외",
+          "department": "회계세무학과",
+          "attendance": "clean",
+          "grades": [
+            {
+              "id": "kor",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 2
+            },
+            {
+              "id": "math",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 4
+            },
+            {
+              "id": "eng",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1
+            },
+            {
+              "id": "soc",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 3
+            },
+            {
+              "id": "hist",
+              "subject_group": "한국사",
+              "type": "공통",
+              "semester": "1-2",
+              "credits": 3,
+              "rank_grade": 2
+            },
+            {
+              "id": "sci",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 2,
+              "rank_grade": 1
+            }
+          ],
+          "expected_total": 90.714286,
+          "expected_max": 100,
+          "working": "p.32 대비점수 1=80,2=70,3=60,4=50,5=0. 한국사→사회: 사회 평균 (60×3+70×3)/6=65. 교과 평균 영어80·국어70·사회65·수학50 → 상위 3 영·국·사. (80×4+70×4+60×3+70×3)/(4+4+6)=990/14=70.7142857 + 출결 20 = 90.7142857 → 90.714286"
+        },
+        {
+          "label": "자연공학 상위 3개 교과 · 과탐실험·사회 제외",
+          "department": "전기공학과",
+          "attendance": "clean",
+          "grades": [
+            {
+              "id": "kor",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 3
+            },
+            {
+              "id": "math",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1
+            },
+            {
+              "id": "eng",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 2
+            },
+            {
+              "id": "sci1",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 2,
+              "rank_grade": 5
+            },
+            {
+              "id": "sci2",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 2,
+              "rank_grade": 1
+            },
+            {
+              "id": "lab",
+              "subject_group": "과학",
+              "type": "과탐실험",
+              "semester": "1-1",
+              "credits": 1,
+              "rank_grade": null,
+              "achievement": "A"
+            },
+            {
+              "id": "soc",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 1
+            }
+          ],
+          "expected_total": 90,
+          "expected_max": 100,
+          "working": "과탐실험 석차등급 없음 → 제외. 사회는 자연공학 반영교과 아님. 과학 평균 (0×2+80×2)/4=40. 수학80·영어70·국어60·과학40 → 상위 3 수·영·국. (80×4+70×4+60×4)/12=840/12=70 + 출결 20 = 90"
+        },
+        {
+          "label": "인문사회 5등급 0점 교과 탈락 · 진로선택 성취도만 있는 과목 제외",
+          "department": "패션마케팅학과",
+          "attendance": "clean",
+          "grades": [
+            {
+              "id": "kor",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 2,
+              "rank_grade": 1
+            },
+            {
+              "id": "math",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 2
+            },
+            {
+              "id": "eng",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 4
+            },
+            {
+              "id": "soc",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 1,
+              "rank_grade": 5
+            },
+            {
+              "id": "career",
+              "subject_group": "국어",
+              "type": "진로선택",
+              "semester": "3-1",
+              "credits": 2,
+              "rank_grade": null,
+              "achievement": "A"
+            }
+          ],
+          "expected_total": 85.555556,
+          "expected_max": 100,
+          "working": "패션마케팅학과는 p.32·p.33상 인문사회계열 행. 진로선택(석차등급 없음) 제외. 국어80·수학70·영어50·사회0 → 상위 3 국·수·영. (80×2+70×4+50×3)/9=590/9=65.5555556 + 20 = 85.5555556 → 85.555556"
         }
       ]
     }

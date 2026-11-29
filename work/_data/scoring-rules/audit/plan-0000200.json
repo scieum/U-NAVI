@@ -1,0 +1,302 @@
+{
+  "entry": "plan-0000200",
+  "university": "한성대학교",
+  "source_file": "work/_data/admission-plans/scoring-rules-work/files/plan-0000200/document-0000200.pdf",
+  "programs": [
+    {
+      "index": 0,
+      "program": "교과우수",
+      "decision": "reject",
+      "reason": "원문 p.8(전형요소)·p.10(반영 교과·방법)·p.11(등급별 환산 점수)을 텍스트와 PDF 화면으로 대조. 맞은 것: 1-1~3-1, 학년별 가중치 없음, 교과 100%(1,000점), 5등급제 1=1000·2=960·3=900·4=750·5=600(2028년 2월 졸업예정자 표), 공통·일반선택은 석차등급, 진로선택은 등급과 성취도(A~E→1~5등급 변환) 중 상위, 융합선택 미반영, 한국사·역사·도덕은 사회 교과, 비교과(출결) 없음. reject 이유: 과목별 환산점수를 교과 점수로 합치는 산식(이수학점 가중 평균인지 단순 평균인지)이 이 문서 어디에도 없음(p.10~11 표·주석, 전 쪽 '단위·학점·가중·산출' 검색 확인. '이수학점'은 상상력인재학부 교과 선택·지원자격에만 나옴). credit_weighted는 점수를 바꾸는 값이라 추측 금지 → reject. 소수점 처리·공동교육과정 규정도 없음(공개 시 display_only·block_joint 대상). 초안 수정점(재검토 시): ①반영 교과가 모집단위별로 다름 — 인문계(크리에이티브인문·미래융합사회과학·AI패션·문학문화콘텐츠) 국·영·수·사 / IT공과대학·AI응용·융합보안·미래모빌리티·AI기계로봇 국·영·수·과 / 상상력인재학부 국·영·수 + 사회·과학 중 이수학점 합이 큰 1개 교과(엔진 tracks로 앞 둘은 표현 가능, 상상력인재학부의 '이수학점 합 큰 교과' 선택은 엔진에 없어 제외 필요) → require_department. ②초안 achievement_blend max는 공통·일반선택까지 성취도를 섞음 → blend none + type_rules [진로선택 max, 융합선택 exclude]가 맞음.",
+      "rule": {
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "영어",
+          "수학",
+          "사회"
+        ],
+        "selection": {
+          "mode": "all"
+        },
+        "rank_grade_points": {
+          "1": 1000,
+          "2": 960,
+          "3": 900,
+          "4": 750,
+          "5": 600
+        },
+        "achievement_points": {
+          "A": 1000,
+          "B": 960,
+          "C": 900,
+          "D": 750,
+          "E": 600
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 1000,
+        "base_score": 0,
+        "max_score": 1000,
+        "university": "한성대학교",
+        "program": "교과우수",
+        "admission_year": 2028,
+        "advanced": {
+          "type_rules": [
+            {
+              "types": [
+                "진로선택"
+              ],
+              "use": "max"
+            },
+            {
+              "types": [
+                "융합선택"
+              ],
+              "use": "exclude"
+            }
+          ],
+          "group_alias": {
+            "한국사": "사회"
+          }
+        },
+        "credit_weighted": null,
+        "rounding": null
+      },
+      "rule_note": "참고용 교정 초안. credit_weighted·rounding은 원문에 없어 null(공개 불가). 교과우수 subject_groups는 인문계 기준.",
+      "publication": null,
+      "cases": []
+    },
+    {
+      "index": 1,
+      "program": "지역균형",
+      "decision": "reject",
+      "reason": "원문 p.8(전형요소)·p.10(반영 교과·방법)·p.11(등급별 환산 점수)을 텍스트와 PDF 화면으로 대조. 맞은 것: 1-1~3-1, 학년별 가중치 없음, 교과 100%(1,000점), 5등급제 1=1000·2=960·3=900·4=750·5=600(2028년 2월 졸업예정자 표), 공통·일반선택은 석차등급, 진로선택은 등급과 성취도(A~E→1~5등급 변환) 중 상위, 융합선택 미반영, 한국사·역사·도덕은 사회 교과, 비교과(출결) 없음. reject 이유: 과목별 환산점수를 교과 점수로 합치는 산식(이수학점 가중 평균인지 단순 평균인지)이 이 문서 어디에도 없음(p.10~11 표·주석, 전 쪽 '단위·학점·가중·산출' 검색 확인. '이수학점'은 상상력인재학부 교과 선택·지원자격에만 나옴). credit_weighted는 점수를 바꾸는 값이라 추측 금지 → reject. 소수점 처리·공동교육과정 규정도 없음(공개 시 display_only·block_joint 대상). 초안 수정점(재검토 시): ①반영 교과 국·영·수·사·과(전체 모집단위, 지역균형 모집단위에 예술·AI융합디자인 없음). ②achievement_blend max → none + type_rules [진로선택 max, 융합선택 exclude].",
+      "rule": {
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "영어",
+          "수학",
+          "사회",
+          "과학"
+        ],
+        "selection": {
+          "mode": "all"
+        },
+        "rank_grade_points": {
+          "1": 1000,
+          "2": 960,
+          "3": 900,
+          "4": 750,
+          "5": 600
+        },
+        "achievement_points": {
+          "A": 1000,
+          "B": 960,
+          "C": 900,
+          "D": 750,
+          "E": 600
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 1000,
+        "base_score": 0,
+        "max_score": 1000,
+        "university": "한성대학교",
+        "program": "지역균형",
+        "admission_year": 2028,
+        "advanced": {
+          "type_rules": [
+            {
+              "types": [
+                "진로선택"
+              ],
+              "use": "max"
+            },
+            {
+              "types": [
+                "융합선택"
+              ],
+              "use": "exclude"
+            }
+          ],
+          "group_alias": {
+            "한국사": "사회"
+          }
+        },
+        "credit_weighted": null,
+        "rounding": null
+      },
+      "rule_note": "참고용 교정 초안. credit_weighted·rounding은 원문에 없어 null(공개 불가). 교과우수 subject_groups는 인문계 기준.",
+      "publication": null,
+      "cases": []
+    },
+    {
+      "index": 2,
+      "program": "기회균형(농어촌학생) (수시 · 학생부교과)",
+      "decision": "reject",
+      "reason": "원문 p.8(전형요소)·p.10(반영 교과·방법)·p.11(등급별 환산 점수)을 텍스트와 PDF 화면으로 대조. 맞은 것: 1-1~3-1, 학년별 가중치 없음, 교과 100%(1,000점), 5등급제 1=1000·2=960·3=900·4=750·5=600(2028년 2월 졸업예정자 표), 공통·일반선택은 석차등급, 진로선택은 등급과 성취도(A~E→1~5등급 변환) 중 상위, 융합선택 미반영, 한국사·역사·도덕은 사회 교과, 비교과(출결) 없음. reject 이유: 과목별 환산점수를 교과 점수로 합치는 산식(이수학점 가중 평균인지 단순 평균인지)이 이 문서 어디에도 없음(p.10~11 표·주석, 전 쪽 '단위·학점·가중·산출' 검색 확인. '이수학점'은 상상력인재학부 교과 선택·지원자격에만 나옴). credit_weighted는 점수를 바꾸는 값이라 추측 금지 → reject. 소수점 처리·공동교육과정 규정도 없음(공개 시 display_only·block_joint 대상). 초안 수정점(재검토 시): ①농어촌 AI융합디자인학부는 실기위주(p.8)이고 국·영·수·사, 200점 표(200/194/183/167/133)라 이 규칙에서 제외(excluded_departments) 필요. ②achievement_blend max → none + type_rules [진로선택 max, 융합선택 exclude].",
+      "rule": {
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "영어",
+          "수학",
+          "사회",
+          "과학"
+        ],
+        "selection": {
+          "mode": "all"
+        },
+        "rank_grade_points": {
+          "1": 1000,
+          "2": 960,
+          "3": 900,
+          "4": 750,
+          "5": 600
+        },
+        "achievement_points": {
+          "A": 1000,
+          "B": 960,
+          "C": 900,
+          "D": 750,
+          "E": 600
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 1000,
+        "base_score": 0,
+        "max_score": 1000,
+        "university": "한성대학교",
+        "program": "기회균형(농어촌학생) (수시 · 학생부교과)",
+        "admission_year": 2028,
+        "advanced": {
+          "type_rules": [
+            {
+              "types": [
+                "진로선택"
+              ],
+              "use": "max"
+            },
+            {
+              "types": [
+                "융합선택"
+              ],
+              "use": "exclude"
+            }
+          ],
+          "group_alias": {
+            "한국사": "사회"
+          }
+        },
+        "credit_weighted": null,
+        "rounding": null
+      },
+      "rule_note": "참고용 교정 초안. credit_weighted·rounding은 원문에 없어 null(공개 불가). 교과우수 subject_groups는 인문계 기준.",
+      "publication": null,
+      "cases": []
+    },
+    {
+      "index": 3,
+      "program": "기회균형(특성화고교졸업자) (수시 · 학생부교과)",
+      "decision": "reject",
+      "reason": "원문 p.8(전형요소)·p.10(반영 교과·방법)·p.11(등급별 환산 점수)을 텍스트와 PDF 화면으로 대조. 맞은 것: 1-1~3-1, 학년별 가중치 없음, 교과 100%(1,000점), 5등급제 1=1000·2=960·3=900·4=750·5=600(2028년 2월 졸업예정자 표), 공통·일반선택은 석차등급, 진로선택은 등급과 성취도(A~E→1~5등급 변환) 중 상위, 융합선택 미반영, 한국사·역사·도덕은 사회 교과, 비교과(출결) 없음. reject 이유: 과목별 환산점수를 교과 점수로 합치는 산식(이수학점 가중 평균인지 단순 평균인지)이 이 문서 어디에도 없음(p.10~11 표·주석, 전 쪽 '단위·학점·가중·산출' 검색 확인. '이수학점'은 상상력인재학부 교과 선택·지원자격에만 나옴). credit_weighted는 점수를 바꾸는 값이라 추측 금지 → reject. 소수점 처리·공동교육과정 규정도 없음(공개 시 display_only·block_joint 대상). 초안 수정점(재검토 시): ①특성화고교졸업자 AI융합디자인학부는 실기위주(p.8)이고 국·영·수·사, 200점 표라 제외 필요. ②achievement_blend max → none + type_rules [진로선택 max, 융합선택 exclude]. ③2028 졸업예정 특성화고 학생의 국·영·수·사·과 과목 구성이 일반고와 달라 반영 과목 수가 적을 수 있음(원문에 최소 과목 기준 없음).",
+      "rule": {
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "영어",
+          "수학",
+          "사회",
+          "과학"
+        ],
+        "selection": {
+          "mode": "all"
+        },
+        "rank_grade_points": {
+          "1": 1000,
+          "2": 960,
+          "3": 900,
+          "4": 750,
+          "5": 600
+        },
+        "achievement_points": {
+          "A": 1000,
+          "B": 960,
+          "C": 900,
+          "D": 750,
+          "E": 600
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 1000,
+        "base_score": 0,
+        "max_score": 1000,
+        "university": "한성대학교",
+        "program": "기회균형(특성화고교졸업자) (수시 · 학생부교과)",
+        "admission_year": 2028,
+        "advanced": {
+          "type_rules": [
+            {
+              "types": [
+                "진로선택"
+              ],
+              "use": "max"
+            },
+            {
+              "types": [
+                "융합선택"
+              ],
+              "use": "exclude"
+            }
+          ],
+          "group_alias": {
+            "한국사": "사회"
+          }
+        },
+        "credit_weighted": null,
+        "rounding": null
+      },
+      "rule_note": "참고용 교정 초안. credit_weighted·rounding은 원문에 없어 null(공개 불가). 교과우수 subject_groups는 인문계 기준.",
+      "publication": null,
+      "cases": []
+    }
+  ]
+}

@@ -1,0 +1,527 @@
+{
+  "entry": "plan-0000112",
+  "university": "목원대학교",
+  "source_file": "work/_data/admission-plans/scoring-rules-work/files/plan-0000112/batch-2026-11-23-20-04-0000112-1.pdf",
+  "programs": [
+    {
+      "index": 0,
+      "program": "교과Ⅰ",
+      "decision": "reject",
+      "reason": "원문 PDF p.10(쪽 이미지) 산식 '학생부반영점수 = (Σ(과목등급별 환산점수×이수학점)/Σ이수학점)×10 + 전형별 기본점수'에서 '전형별 기본점수' 값이 시행계획 어디에도 숫자로 없어요(PDF p.7 전형요소표는 '최고-최저 1000-0'만 있어 900으로 역산하면 최저 0과 맞지 않음, 추측 금지). 점수를 바꾸는 값이라 reject. 또한 PDF p.9 '※ 석차등급(성취도)이 없는 과목은 최하위 등급으로 간주하며, 이수학점은 1학점으로 인정'은 엔진 no_rank_subject_policy(exclude·achievement_convert·bonus)로 정확히 표현되지 않아요(최하위 5등급 8.0점·1학점 과목으로 넣어야 함). 원문과 일치 확인: 국·영·수·사·과, 학년 구분 없이 석차등급 상위 12과목, 학점 가중, 1~3등급 10.0·4등급 9.5·5등급 8.0(2028 졸업예정자 5등급표), 학생부 100%(1000), 출결 미반영. 공동교육과정·소수점 처리 규정 없음. (rule의 base_score는 원문에 없어 비워 둠, semesters·rounding은 참고용 자리값)",
+      "rule": {
+        "admission_year": 2028,
+        "university": "목원대학교",
+        "program": "교과Ⅰ",
+        "subject_groups": [
+          "국어",
+          "영어",
+          "수학",
+          "사회",
+          "과학"
+        ],
+        "selection": {
+          "mode": "top_n_total",
+          "n": 12
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 10.0,
+          "2": 10.0,
+          "3": 10.0,
+          "4": 9.5,
+          "5": 8.0
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "grade_max_score": 1000,
+        "max_score": 1000,
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "rounding": {
+          "digits": 2,
+          "mode": "round"
+        }
+      },
+      "publication": {
+        "pages": [
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": false,
+        "excluded_departments": []
+      },
+      "cases": []
+    },
+    {
+      "index": 2,
+      "program": "지역인재",
+      "decision": "reject",
+      "reason": "원문 PDF p.10(쪽 이미지) 산식 '학생부반영점수 = (Σ(과목등급별 환산점수×이수학점)/Σ이수학점)×10 + 전형별 기본점수'에서 '전형별 기본점수' 값이 시행계획 어디에도 숫자로 없어요(PDF p.7 전형요소표는 '최고-최저 1000-0'만 있어 900으로 역산하면 최저 0과 맞지 않음, 추측 금지). 점수를 바꾸는 값이라 reject. 또한 PDF p.9 '※ 석차등급(성취도)이 없는 과목은 최하위 등급으로 간주하며, 이수학점은 1학점으로 인정'은 엔진 no_rank_subject_policy(exclude·achievement_convert·bonus)로 정확히 표현되지 않아요(최하위 5등급 8.0점·1학점 과목으로 넣어야 함). 추가로 PDF p.11 '교과Ⅱ, 지역인재: 반영 교과목 중 1~2등급 과목 개수만큼 전형총점에서 +1점씩 추가 부여'는 엔진으로 표현할 수 없어요(과목 수만큼 총점 가산). 원문과 일치 확인: 국·영·수·사·과, 학년 구분 없이 석차등급 상위 15과목, 학점 가중, 1~3등급 10.0·4등급 9.5·5등급 8.0(2028 졸업예정자 5등급표), 학생부 100%(1000), 출결 미반영. 공동교육과정·소수점 처리 규정 없음. (rule의 base_score는 원문에 없어 비워 둠, semesters·rounding은 참고용 자리값)",
+      "rule": {
+        "admission_year": 2028,
+        "university": "목원대학교",
+        "program": "지역인재",
+        "subject_groups": [
+          "국어",
+          "영어",
+          "수학",
+          "사회",
+          "과학"
+        ],
+        "selection": {
+          "mode": "top_n_total",
+          "n": 15
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 10.0,
+          "2": 10.0,
+          "3": 10.0,
+          "4": 9.5,
+          "5": 8.0
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "grade_max_score": 1000,
+        "max_score": 1000,
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "rounding": {
+          "digits": 2,
+          "mode": "round"
+        }
+      },
+      "publication": {
+        "pages": [
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": false,
+        "excluded_departments": []
+      },
+      "cases": []
+    },
+    {
+      "index": 3,
+      "program": "사회적배려자",
+      "decision": "reject",
+      "reason": "원문 PDF p.10(쪽 이미지) 산식 '학생부반영점수 = (Σ(과목등급별 환산점수×이수학점)/Σ이수학점)×10 + 전형별 기본점수'에서 '전형별 기본점수' 값이 시행계획 어디에도 숫자로 없어요(PDF p.7 전형요소표는 '최고-최저 1000-0'만 있어 900으로 역산하면 최저 0과 맞지 않음, 추측 금지). 점수를 바꾸는 값이라 reject. 또한 PDF p.9 '※ 석차등급(성취도)이 없는 과목은 최하위 등급으로 간주하며, 이수학점은 1학점으로 인정'은 엔진 no_rank_subject_policy(exclude·achievement_convert·bonus)로 정확히 표현되지 않아요(최하위 5등급 8.0점·1학점 과목으로 넣어야 함). 사회적배려자는 PDF p.9 표에서 '상위 12개 과목' 행. 원문과 일치 확인: 국·영·수·사·과, 학년 구분 없이 석차등급 상위 12과목, 학점 가중, 1~3등급 10.0·4등급 9.5·5등급 8.0(2028 졸업예정자 5등급표), 학생부 100%(1000), 출결 미반영. 공동교육과정·소수점 처리 규정 없음. (rule의 base_score는 원문에 없어 비워 둠, semesters·rounding은 참고용 자리값)",
+      "rule": {
+        "admission_year": 2028,
+        "university": "목원대학교",
+        "program": "사회적배려자",
+        "subject_groups": [
+          "국어",
+          "영어",
+          "수학",
+          "사회",
+          "과학"
+        ],
+        "selection": {
+          "mode": "top_n_total",
+          "n": 12
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 10.0,
+          "2": 10.0,
+          "3": 10.0,
+          "4": 9.5,
+          "5": 8.0
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "grade_max_score": 1000,
+        "max_score": 1000,
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "rounding": {
+          "digits": 2,
+          "mode": "round"
+        }
+      },
+      "publication": {
+        "pages": [
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": false,
+        "excluded_departments": []
+      },
+      "cases": []
+    },
+    {
+      "index": 4,
+      "program": "교과Ⅱ",
+      "decision": "reject",
+      "reason": "원문 PDF p.10(쪽 이미지) 산식 '학생부반영점수 = (Σ(과목등급별 환산점수×이수학점)/Σ이수학점)×10 + 전형별 기본점수'에서 '전형별 기본점수' 값이 시행계획 어디에도 숫자로 없어요(PDF p.7 전형요소표는 '최고-최저 1000-0'만 있어 900으로 역산하면 최저 0과 맞지 않음, 추측 금지). 점수를 바꾸는 값이라 reject. 또한 PDF p.9 '※ 석차등급(성취도)이 없는 과목은 최하위 등급으로 간주하며, 이수학점은 1학점으로 인정'은 엔진 no_rank_subject_policy(exclude·achievement_convert·bonus)로 정확히 표현되지 않아요(최하위 5등급 8.0점·1학점 과목으로 넣어야 함). 추가로 PDF p.11 '교과Ⅱ, 지역인재: 반영 교과목 중 1~2등급 과목 개수만큼 전형총점에서 +1점씩 추가 부여'는 엔진으로 표현할 수 없어요(과목 수만큼 총점 가산). 수능최저(1개 영역 6등급 이내)는 학생부 계산 밖. 원문과 일치 확인: 국·영·수·사·과, 학년 구분 없이 석차등급 상위 15과목, 학점 가중, 1~3등급 10.0·4등급 9.5·5등급 8.0(2028 졸업예정자 5등급표), 학생부 100%(1000), 출결 미반영. 공동교육과정·소수점 처리 규정 없음. (rule의 base_score는 원문에 없어 비워 둠, semesters·rounding은 참고용 자리값)",
+      "rule": {
+        "admission_year": 2028,
+        "university": "목원대학교",
+        "program": "교과Ⅱ",
+        "subject_groups": [
+          "국어",
+          "영어",
+          "수학",
+          "사회",
+          "과학"
+        ],
+        "selection": {
+          "mode": "top_n_total",
+          "n": 15
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 10.0,
+          "2": 10.0,
+          "3": 10.0,
+          "4": 9.5,
+          "5": 8.0
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "grade_max_score": 1000,
+        "max_score": 1000,
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "rounding": {
+          "digits": 2,
+          "mode": "round"
+        }
+      },
+      "publication": {
+        "pages": [
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": false,
+        "excluded_departments": []
+      },
+      "cases": []
+    },
+    {
+      "index": 5,
+      "program": "농어촌학생 (학생부교과)",
+      "decision": "reject",
+      "reason": "원문 PDF p.10(쪽 이미지) 산식 '학생부반영점수 = (Σ(과목등급별 환산점수×이수학점)/Σ이수학점)×10 + 전형별 기본점수'에서 '전형별 기본점수' 값이 시행계획 어디에도 숫자로 없어요(PDF p.7 전형요소표는 '최고-최저 1000-0'만 있어 900으로 역산하면 최저 0과 맞지 않음, 추측 금지). 점수를 바꾸는 값이라 reject. 또한 PDF p.9 '※ 석차등급(성취도)이 없는 과목은 최하위 등급으로 간주하며, 이수학점은 1학점으로 인정'은 엔진 no_rank_subject_policy(exclude·achievement_convert·bonus)로 정확히 표현되지 않아요(최하위 5등급 8.0점·1학점 과목으로 넣어야 함). 정원외, PDF p.9 표 '상위 12개 과목' 행. 원문과 일치 확인: 국·영·수·사·과, 학년 구분 없이 석차등급 상위 12과목, 학점 가중, 1~3등급 10.0·4등급 9.5·5등급 8.0(2028 졸업예정자 5등급표), 학생부 100%(1000), 출결 미반영. 공동교육과정·소수점 처리 규정 없음. (rule의 base_score는 원문에 없어 비워 둠, semesters·rounding은 참고용 자리값)",
+      "rule": {
+        "admission_year": 2028,
+        "university": "목원대학교",
+        "program": "농어촌학생 (학생부교과)",
+        "subject_groups": [
+          "국어",
+          "영어",
+          "수학",
+          "사회",
+          "과학"
+        ],
+        "selection": {
+          "mode": "top_n_total",
+          "n": 12
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 10.0,
+          "2": 10.0,
+          "3": 10.0,
+          "4": 9.5,
+          "5": 8.0
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "grade_max_score": 1000,
+        "max_score": 1000,
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "rounding": {
+          "digits": 2,
+          "mode": "round"
+        }
+      },
+      "publication": {
+        "pages": [
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": false,
+        "excluded_departments": []
+      },
+      "cases": []
+    },
+    {
+      "index": 6,
+      "program": "특성화고교졸업자",
+      "decision": "reject",
+      "reason": "원문 PDF p.10(쪽 이미지) 산식 '학생부반영점수 = (Σ(과목등급별 환산점수×이수학점)/Σ이수학점)×10 + 전형별 기본점수'에서 '전형별 기본점수' 값이 시행계획 어디에도 숫자로 없어요(PDF p.7 전형요소표는 '최고-최저 1000-0'만 있어 900으로 역산하면 최저 0과 맞지 않음, 추측 금지). 점수를 바꾸는 값이라 reject. 또한 PDF p.9 '※ 석차등급(성취도)이 없는 과목은 최하위 등급으로 간주하며, 이수학점은 1학점으로 인정'은 엔진 no_rank_subject_policy(exclude·achievement_convert·bonus)로 정확히 표현되지 않아요(최하위 5등급 8.0점·1학점 과목으로 넣어야 함). 정원외, PDF p.9 표 '상위 12개 과목' 행. 원문과 일치 확인: 국·영·수·사·과, 학년 구분 없이 석차등급 상위 12과목, 학점 가중, 1~3등급 10.0·4등급 9.5·5등급 8.0(2028 졸업예정자 5등급표), 학생부 100%(1000), 출결 미반영. 공동교육과정·소수점 처리 규정 없음. (rule의 base_score는 원문에 없어 비워 둠, semesters·rounding은 참고용 자리값)",
+      "rule": {
+        "admission_year": 2028,
+        "university": "목원대학교",
+        "program": "특성화고교졸업자",
+        "subject_groups": [
+          "국어",
+          "영어",
+          "수학",
+          "사회",
+          "과학"
+        ],
+        "selection": {
+          "mode": "top_n_total",
+          "n": 12
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 10.0,
+          "2": 10.0,
+          "3": 10.0,
+          "4": 9.5,
+          "5": 8.0
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "grade_max_score": 1000,
+        "max_score": 1000,
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "rounding": {
+          "digits": 2,
+          "mode": "round"
+        }
+      },
+      "publication": {
+        "pages": [
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": false,
+        "excluded_departments": []
+      },
+      "cases": []
+    },
+    {
+      "index": 7,
+      "program": "기초생활수급자등",
+      "decision": "reject",
+      "reason": "원문 PDF p.10(쪽 이미지) 산식 '학생부반영점수 = (Σ(과목등급별 환산점수×이수학점)/Σ이수학점)×10 + 전형별 기본점수'에서 '전형별 기본점수' 값이 시행계획 어디에도 숫자로 없어요(PDF p.7 전형요소표는 '최고-최저 1000-0'만 있어 900으로 역산하면 최저 0과 맞지 않음, 추측 금지). 점수를 바꾸는 값이라 reject. 또한 PDF p.9 '※ 석차등급(성취도)이 없는 과목은 최하위 등급으로 간주하며, 이수학점은 1학점으로 인정'은 엔진 no_rank_subject_policy(exclude·achievement_convert·bonus)로 정확히 표현되지 않아요(최하위 5등급 8.0점·1학점 과목으로 넣어야 함). 정원외, PDF p.9 표 '상위 12개 과목' 행. 원문과 일치 확인: 국·영·수·사·과, 학년 구분 없이 석차등급 상위 12과목, 학점 가중, 1~3등급 10.0·4등급 9.5·5등급 8.0(2028 졸업예정자 5등급표), 학생부 100%(1000), 출결 미반영. 공동교육과정·소수점 처리 규정 없음. (rule의 base_score는 원문에 없어 비워 둠, semesters·rounding은 참고용 자리값)",
+      "rule": {
+        "admission_year": 2028,
+        "university": "목원대학교",
+        "program": "기초생활수급자등",
+        "subject_groups": [
+          "국어",
+          "영어",
+          "수학",
+          "사회",
+          "과학"
+        ],
+        "selection": {
+          "mode": "top_n_total",
+          "n": 12
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 10.0,
+          "2": 10.0,
+          "3": 10.0,
+          "4": 9.5,
+          "5": 8.0
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "grade_max_score": 1000,
+        "max_score": 1000,
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "rounding": {
+          "digits": 2,
+          "mode": "round"
+        }
+      },
+      "publication": {
+        "pages": [
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": false,
+        "excluded_departments": []
+      },
+      "cases": []
+    },
+    {
+      "index": 8,
+      "program": "장애인등대상자",
+      "decision": "reject",
+      "reason": "원문 PDF p.10(쪽 이미지) 산식 '학생부반영점수 = (Σ(과목등급별 환산점수×이수학점)/Σ이수학점)×10 + 전형별 기본점수'에서 '전형별 기본점수' 값이 시행계획 어디에도 숫자로 없어요(PDF p.7 전형요소표는 '최고-최저 1000-0'만 있어 900으로 역산하면 최저 0과 맞지 않음, 추측 금지). 점수를 바꾸는 값이라 reject. 또한 PDF p.9 '※ 석차등급(성취도)이 없는 과목은 최하위 등급으로 간주하며, 이수학점은 1학점으로 인정'은 엔진 no_rank_subject_policy(exclude·achievement_convert·bonus)로 정확히 표현되지 않아요(최하위 5등급 8.0점·1학점 과목으로 넣어야 함). 정원외, PDF p.9 표 '상위 12개 과목' 행. 원문과 일치 확인: 국·영·수·사·과, 학년 구분 없이 석차등급 상위 12과목, 학점 가중, 1~3등급 10.0·4등급 9.5·5등급 8.0(2028 졸업예정자 5등급표), 학생부 100%(1000), 출결 미반영. 공동교육과정·소수점 처리 규정 없음. (rule의 base_score는 원문에 없어 비워 둠, semesters·rounding은 참고용 자리값)",
+      "rule": {
+        "admission_year": 2028,
+        "university": "목원대학교",
+        "program": "장애인등대상자",
+        "subject_groups": [
+          "국어",
+          "영어",
+          "수학",
+          "사회",
+          "과학"
+        ],
+        "selection": {
+          "mode": "top_n_total",
+          "n": 12
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 10.0,
+          "2": 10.0,
+          "3": 10.0,
+          "4": 9.5,
+          "5": 8.0
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "grade_max_score": 1000,
+        "max_score": 1000,
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "rounding": {
+          "digits": 2,
+          "mode": "round"
+        }
+      },
+      "publication": {
+        "pages": [
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": false,
+        "excluded_departments": []
+      },
+      "cases": []
+    }
+  ]
+}

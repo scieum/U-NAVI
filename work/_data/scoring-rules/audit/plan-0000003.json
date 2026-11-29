@@ -1,0 +1,679 @@
+{
+  "entry": "plan-0000003",
+  "university": "강원대학교(춘천)",
+  "source_file": "work/_data/admission-plans/scoring-rules-work/files/plan-0000003/kangwon-chuncheon-20260611.pdf",
+  "programs": [
+    {
+      "index": 0,
+      "program": "학생부교과(일반전형)",
+      "decision": "publish",
+      "reason": "원문 p.4·6~8·15·32~34(텍스트)와 대조. 맞은 것: 반영 기간 1-1~3-1(p.32), 인문사회·자연과학·공학계 국·영·수·사·과 전체 이수과목(p.7·32), 석차등급 미기재 과목·사회/과학 융합선택 제외(p.7, 엔진 hasRank와 같음), 등급 500/470/430/380/100·성취도 500/481/461/441/400(p.7·33), 산출식 = Σ(등급점수×학점)/Σ학점 + Σ(성취도점수×학점)/Σ학점(p.33) → 엔진 weighted 0.5 × 1000과 같음(최고 1000·최저 500, p.15·32의 '기본 500 + 실질 500'과 일치, 80%/20%는 실질 반영 폭 400:100). 이 방법은 '모든 전형(학생부종합 제외)' 공통(p.32). 수정: (1) 출결은 '교과 총점에서 가감점'(0일 +3 ~ 10일 이상 −15, p.34)인데 엔진 출결은 만점에서 감점(만점 넘는 감점은 from_total로만, 이때 +3 가점이 사라짐)이라 정확히 표현 못 함 → attendance_rule 빼고 scope grade_component, max 1000. 출결 반영 학년도 원문에 없음. (2) 예체능계(무용·스포츠과학·디자인·미술·음악·체육교육) 국어·영어·사회만(p.32) → advanced.tracks, require_department. '생태조경디자인학과'(산림환경과학대학)가 '디자인학과'를 포함해 예체능으로 잡히지 않도록 자연 계열을 앞에 두고 units에 넣음. (3) 공동교육과정 언급 없음 → block_joint. (4) 소수점 처리 규정 없음 → display_only. (5) 한국사: 변경 전 '국,영,수,사,과,한국사'(2015 개정에선 한국사가 별도 교과) → 변경 후 '국,영,수,사,과 이수 전과목'(p.7·32 '반영 교과별 전체 이수과목'). 2028 졸업예정자(2022 개정)의 한국사1·2는 교과(군) 사회(역사/도덕 포함) 과목이라 사회 교과 이수과목에 들어감 → group_alias 한국사→사회(검증 단계 수정, 앞 단계는 한국사를 빼서 사회 이수과목을 누락했음; plan-0000249와 같은 처리). 이전 전형명 학생부교과(일반교과전형)(p.4·6). 전형 요소 학생부 교과 100% 1,000점(p.15). 주의: app/tools/build_scoring_release.py의 AUDITED에 plan-0000003이 있어 같은 id(source-audit-2028-plan-0000003-0)가 Codex 경로로도 공개됨 → 이 audit을 쓰려면 그 하드코딩을 빼야 중복 id가 안 생김(기존 Codex 규칙은 '생태조경디자인학과'를 예체능으로 계산하는 문제가 있음).",
+      "rule": {
+        "admission_year": 2028,
+        "university": "강원대학교(춘천)",
+        "program": "학생부교과(일반전형)",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "영어",
+          "수학",
+          "사회",
+          "과학"
+        ],
+        "selection": {
+          "mode": "all"
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 500,
+          "2": 470,
+          "3": 430,
+          "4": 380,
+          "5": 100
+        },
+        "achievement_points": {
+          "A": 500,
+          "B": 481,
+          "C": 461,
+          "D": 441,
+          "E": 400
+        },
+        "achievement_blend": {
+          "mode": "weighted",
+          "rank_ratio": 0.5
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 1000,
+        "base_score": 0,
+        "max_score": 1000,
+        "rounding": {
+          "digits": 6,
+          "mode": "round"
+        },
+        "advanced": {
+          "tracks": [
+            {
+              "name": "인문사회·자연과학·공학",
+              "units": [
+                "생태조경디자인",
+                "*"
+              ]
+            },
+            {
+              "name": "예체능",
+              "units": [
+                "무용학과",
+                "스포츠과학과",
+                "디자인학과",
+                "미술학과",
+                "음악학과",
+                "체육교육과"
+              ],
+              "subject_groups": [
+                "국어",
+                "영어",
+                "사회"
+              ]
+            }
+          ],
+          "group_alias": {
+            "한국사": "사회"
+          }
+        }
+      },
+      "publication": {
+        "pages": [
+          4,
+          6,
+          7,
+          8,
+          15,
+          32,
+          33,
+          34
+        ],
+        "scope": "grade_component",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [
+          "시행계획의 학생부 교과 1,000점만 계산해요. 출결 가감점(+3~−15)은 포함하지 않아요.",
+          "국어·영어·수학·사회·과학의 석차등급 점수와 성취도 점수를 각각 학점 가중평균해 더해요.",
+          "한국사(한국사1·2)는 2022 개정 교육과정에서 사회 교과 과목이라 사회로 반영해요.",
+          "예체능 모집단위(무용·스포츠과학·디자인·미술·음악·체육교육)는 국어·영어·사회만 반영해요.",
+          "소수점 처리 규정은 미확인이라 화면 소수점은 표시용이에요."
+        ],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": true,
+        "excluded_departments": [],
+        "previous_programs": [
+          "학생부교과(일반교과전형)"
+        ]
+      },
+      "cases": [
+        {
+          "label": "1등급·A 한 과목(최고점)",
+          "grades": [
+            {
+              "id": "m",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            }
+          ],
+          "attendance": "none",
+          "department": "화학과",
+          "expected_total": 1000,
+          "expected_max": 1000,
+          "working": "등급 500×4/4 = 500 + 성취도 500×4/4 = 500 → 1000"
+        },
+        {
+          "label": "5등급·E 한 과목(최저점 500)",
+          "grades": [
+            {
+              "id": "k",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 5,
+              "achievement": "E",
+              "is_joint": false
+            }
+          ],
+          "attendance": "clean",
+          "department": "경영학과",
+          "expected_total": 500,
+          "expected_max": 1000,
+          "working": "등급 100 + 성취도 400 = 500 (원문 최저 500점)"
+        },
+        {
+          "label": "등급 섞임 · 학점 가중 · 나누어떨어지지 않음",
+          "grades": [
+            {
+              "id": "k",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 2,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "m",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 4,
+              "achievement": "C",
+              "is_joint": false
+            },
+            {
+              "id": "e",
+              "subject_group": "영어",
+              "type": "진로선택",
+              "semester": "3-1",
+              "credits": 2,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            }
+          ],
+          "attendance": "clean",
+          "department": "경영학과",
+          "expected_total": 925.222222,
+          "expected_max": 1000,
+          "working": "Σ학점 9. 등급 (470×4 + 380×3 + 500×2)/9 = 4020/9 = 446.6667, 성취도 (481×4 + 461×3 + 500×2)/9 = 4307/9 = 478.5556, 합 8327/9 = 925.2222…(소수점 처리 미확인)"
+        },
+        {
+          "label": "사회 융합선택·3-2 제외, 한국사는 사회로 반영",
+          "grades": [
+            {
+              "id": "k",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 3,
+              "achievement": "C",
+              "is_joint": false
+            },
+            {
+              "id": "e",
+              "subject_group": "영어",
+              "type": "공통",
+              "semester": "1-2",
+              "credits": 1,
+              "rank_grade": 5,
+              "achievement": "E",
+              "is_joint": false
+            },
+            {
+              "id": "f",
+              "subject_group": "사회",
+              "type": "융합선택",
+              "semester": "2-1",
+              "credits": 2,
+              "rank_grade": null,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "h",
+              "subject_group": "한국사",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 5,
+              "achievement": "E",
+              "is_joint": false
+            },
+            {
+              "id": "s",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "3-2",
+              "credits": 4,
+              "rank_grade": 5,
+              "achievement": "E",
+              "is_joint": false
+            }
+          ],
+          "attendance": "none",
+          "department": "국어교육과",
+          "expected_total": 667.571429,
+          "expected_max": 1000,
+          "working": "반영: 국어 3등급 C 3학점, 영어 5등급 E 1학점, 한국사(→사회) 5등급 E 3학점. 사회 융합선택(석차등급 미기재)·3-2(반영 기간 밖)는 제외. 등급 (430×3 + 100×1 + 100×3)/7 = 1690/7 = 241.4286, 성취도 (461×3 + 400×1 + 400×3)/7 = 2983/7 = 426.1429 → 4673/7 = 667.571428…(소수점 처리 미확인, 6자리 667.571429)"
+        },
+        {
+          "label": "예체능(음악학과)은 국어·영어·사회만",
+          "grades": [
+            {
+              "id": "m",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "k",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 2,
+              "rank_grade": 4,
+              "achievement": "D",
+              "is_joint": false
+            },
+            {
+              "id": "so",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "s",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            }
+          ],
+          "attendance": "none",
+          "department": "음악학과 성악전공",
+          "expected_total": 899,
+          "expected_max": 1000,
+          "working": "수학·과학 제외. 등급 (380×2 + 470×3)/5 = 2170/5 = 434, 성취도 (441×2 + 481×3)/5 = 2325/5 = 465 → 899"
+        },
+        {
+          "label": "생태조경디자인학과는 예체능 디자인학과가 아님(자연계, 수학·과학 반영)",
+          "grades": [
+            {
+              "id": "m",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 2,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "s",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 2,
+              "rank_grade": 3,
+              "achievement": "B",
+              "is_joint": false
+            }
+          ],
+          "attendance": "none",
+          "department": "생태조경디자인학과",
+          "expected_total": 950.333333,
+          "expected_max": 1000,
+          "working": "등급 (470×4 + 430×2)/6 = 2740/6 = 456.6667, 성취도 (500×4 + 481×2)/6 = 2962/6 = 493.6667 → 5702/6 = 950.3333…"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "program": "학생부교과(강원인재전형)",
+      "decision": "publish",
+      "reason": "원문 p.4·6~8·15·32~34(텍스트)와 대조. 맞은 것: 반영 기간 1-1~3-1(p.32), 인문사회·자연과학·공학계 국·영·수·사·과 전체 이수과목(p.7·32), 석차등급 미기재 과목·사회/과학 융합선택 제외(p.7, 엔진 hasRank와 같음), 등급 500/470/430/380/100·성취도 500/481/461/441/400(p.7·33), 산출식 = Σ(등급점수×학점)/Σ학점 + Σ(성취도점수×학점)/Σ학점(p.33) → 엔진 weighted 0.5 × 1000과 같음(최고 1000·최저 500, p.15·32의 '기본 500 + 실질 500'과 일치, 80%/20%는 실질 반영 폭 400:100). 이 방법은 '모든 전형(학생부종합 제외)' 공통(p.32). 수정: (1) 출결은 '교과 총점에서 가감점'(0일 +3 ~ 10일 이상 −15, p.34)인데 엔진 출결은 만점에서 감점(만점 넘는 감점은 from_total로만, 이때 +3 가점이 사라짐)이라 정확히 표현 못 함 → attendance_rule 빼고 scope grade_component, max 1000. 출결 반영 학년도 원문에 없음. (2) 예체능계(무용·스포츠과학·디자인·미술·음악·체육교육) 국어·영어·사회만(p.32) → advanced.tracks, require_department. '생태조경디자인학과'(산림환경과학대학)가 '디자인학과'를 포함해 예체능으로 잡히지 않도록 자연 계열을 앞에 두고 units에 넣음. (3) 공동교육과정 언급 없음 → block_joint. (4) 소수점 처리 규정 없음 → display_only. (5) 한국사: 변경 전 '국,영,수,사,과,한국사'(2015 개정에선 한국사가 별도 교과) → 변경 후 '국,영,수,사,과 이수 전과목'(p.7·32 '반영 교과별 전체 이수과목'). 2028 졸업예정자(2022 개정)의 한국사1·2는 교과(군) 사회(역사/도덕 포함) 과목이라 사회 교과 이수과목에 들어감 → group_alias 한국사→사회(검증 단계 수정, 앞 단계는 한국사를 빼서 사회 이수과목을 누락했음; plan-0000249와 같은 처리). 이전 전형명 학생부교과(지역교과전형)(p.4·6). 전형 요소 학생부 교과 100% 1,000점(p.15, 표의 '최저1,000'은 '최고1,000' 오기로 보임). 강원지역 고교 이수 자격·간호학과 추가 자격은 계산과 무관. 주의: app/tools/build_scoring_release.py의 AUDITED에 plan-0000003이 있어 같은 id(source-audit-2028-plan-0000003-1)가 Codex 경로로도 공개됨 → 이 audit을 쓰려면 그 하드코딩을 빼야 중복 id가 안 생김(기존 Codex 규칙은 '생태조경디자인학과'를 예체능으로 계산하는 문제가 있음).",
+      "rule": {
+        "admission_year": 2028,
+        "university": "강원대학교(춘천)",
+        "program": "학생부교과(강원인재전형)",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "영어",
+          "수학",
+          "사회",
+          "과학"
+        ],
+        "selection": {
+          "mode": "all"
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 500,
+          "2": 470,
+          "3": 430,
+          "4": 380,
+          "5": 100
+        },
+        "achievement_points": {
+          "A": 500,
+          "B": 481,
+          "C": 461,
+          "D": 441,
+          "E": 400
+        },
+        "achievement_blend": {
+          "mode": "weighted",
+          "rank_ratio": 0.5
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 1000,
+        "base_score": 0,
+        "max_score": 1000,
+        "rounding": {
+          "digits": 6,
+          "mode": "round"
+        },
+        "advanced": {
+          "tracks": [
+            {
+              "name": "인문사회·자연과학·공학",
+              "units": [
+                "생태조경디자인",
+                "*"
+              ]
+            },
+            {
+              "name": "예체능",
+              "units": [
+                "무용학과",
+                "스포츠과학과",
+                "디자인학과",
+                "미술학과",
+                "음악학과",
+                "체육교육과"
+              ],
+              "subject_groups": [
+                "국어",
+                "영어",
+                "사회"
+              ]
+            }
+          ],
+          "group_alias": {
+            "한국사": "사회"
+          }
+        }
+      },
+      "publication": {
+        "pages": [
+          4,
+          6,
+          7,
+          8,
+          15,
+          32,
+          33,
+          34
+        ],
+        "scope": "grade_component",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [
+          "시행계획의 학생부 교과 1,000점만 계산해요. 출결 가감점(+3~−15)은 포함하지 않아요.",
+          "국어·영어·수학·사회·과학의 석차등급 점수와 성취도 점수를 각각 학점 가중평균해 더해요.",
+          "한국사(한국사1·2)는 2022 개정 교육과정에서 사회 교과 과목이라 사회로 반영해요.",
+          "예체능 모집단위(무용·스포츠과학·디자인·미술·음악·체육교육)는 국어·영어·사회만 반영해요.",
+          "소수점 처리 규정은 미확인이라 화면 소수점은 표시용이에요."
+        ],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": true,
+        "excluded_departments": [],
+        "previous_programs": [
+          "학생부교과(지역교과전형)"
+        ]
+      },
+      "cases": [
+        {
+          "label": "1등급·A 한 과목(최고점)",
+          "grades": [
+            {
+              "id": "m",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            }
+          ],
+          "attendance": "none",
+          "department": "화학과",
+          "expected_total": 1000,
+          "expected_max": 1000,
+          "working": "등급 500×4/4 = 500 + 성취도 500×4/4 = 500 → 1000"
+        },
+        {
+          "label": "5등급·E 한 과목(최저점 500)",
+          "grades": [
+            {
+              "id": "k",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 5,
+              "achievement": "E",
+              "is_joint": false
+            }
+          ],
+          "attendance": "clean",
+          "department": "경영학과",
+          "expected_total": 500,
+          "expected_max": 1000,
+          "working": "등급 100 + 성취도 400 = 500 (원문 최저 500점)"
+        },
+        {
+          "label": "등급 섞임 · 학점 가중 · 나누어떨어지지 않음",
+          "grades": [
+            {
+              "id": "k",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 2,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "m",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 4,
+              "achievement": "C",
+              "is_joint": false
+            },
+            {
+              "id": "e",
+              "subject_group": "영어",
+              "type": "진로선택",
+              "semester": "3-1",
+              "credits": 2,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            }
+          ],
+          "attendance": "clean",
+          "department": "경영학과",
+          "expected_total": 925.222222,
+          "expected_max": 1000,
+          "working": "Σ학점 9. 등급 (470×4 + 380×3 + 500×2)/9 = 4020/9 = 446.6667, 성취도 (481×4 + 461×3 + 500×2)/9 = 4307/9 = 478.5556, 합 8327/9 = 925.2222…(소수점 처리 미확인)"
+        },
+        {
+          "label": "사회 융합선택·3-2 제외, 한국사는 사회로 반영",
+          "grades": [
+            {
+              "id": "k",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 3,
+              "achievement": "C",
+              "is_joint": false
+            },
+            {
+              "id": "e",
+              "subject_group": "영어",
+              "type": "공통",
+              "semester": "1-2",
+              "credits": 1,
+              "rank_grade": 5,
+              "achievement": "E",
+              "is_joint": false
+            },
+            {
+              "id": "f",
+              "subject_group": "사회",
+              "type": "융합선택",
+              "semester": "2-1",
+              "credits": 2,
+              "rank_grade": null,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "h",
+              "subject_group": "한국사",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 5,
+              "achievement": "E",
+              "is_joint": false
+            },
+            {
+              "id": "s",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "3-2",
+              "credits": 4,
+              "rank_grade": 5,
+              "achievement": "E",
+              "is_joint": false
+            }
+          ],
+          "attendance": "none",
+          "department": "국어교육과",
+          "expected_total": 667.571429,
+          "expected_max": 1000,
+          "working": "반영: 국어 3등급 C 3학점, 영어 5등급 E 1학점, 한국사(→사회) 5등급 E 3학점. 사회 융합선택(석차등급 미기재)·3-2(반영 기간 밖)는 제외. 등급 (430×3 + 100×1 + 100×3)/7 = 1690/7 = 241.4286, 성취도 (461×3 + 400×1 + 400×3)/7 = 2983/7 = 426.1429 → 4673/7 = 667.571428…(소수점 처리 미확인, 6자리 667.571429)"
+        },
+        {
+          "label": "예체능(음악학과)은 국어·영어·사회만",
+          "grades": [
+            {
+              "id": "m",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "k",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 2,
+              "rank_grade": 4,
+              "achievement": "D",
+              "is_joint": false
+            },
+            {
+              "id": "so",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "s",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            }
+          ],
+          "attendance": "none",
+          "department": "음악학과 성악전공",
+          "expected_total": 899,
+          "expected_max": 1000,
+          "working": "수학·과학 제외. 등급 (380×2 + 470×3)/5 = 2170/5 = 434, 성취도 (441×2 + 481×3)/5 = 2325/5 = 465 → 899"
+        },
+        {
+          "label": "생태조경디자인학과는 예체능 디자인학과가 아님(자연계, 수학·과학 반영)",
+          "grades": [
+            {
+              "id": "m",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 2,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "s",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 2,
+              "rank_grade": 3,
+              "achievement": "B",
+              "is_joint": false
+            }
+          ],
+          "attendance": "none",
+          "department": "생태조경디자인학과",
+          "expected_total": 950.333333,
+          "expected_max": 1000,
+          "working": "등급 (470×4 + 430×2)/6 = 2740/6 = 456.6667, 성취도 (500×4 + 481×2)/6 = 2962/6 = 493.6667 → 5702/6 = 950.3333…"
+        }
+      ]
+    }
+  ]
+}

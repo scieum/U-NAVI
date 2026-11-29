@@ -5,6 +5,1104 @@
   "note": "app/public/data/admission-plans.json의 plan-0000056(university '경기대학교', campus '본교')을 그대로 씀. susi-results/index.json은 '경기대'로 적혀 있음. 원문 p.12 학교장추천전형 모집인원이 수원 287·서울 30으로 한 표에 있고 p.28~29 반영 방법은 캠퍼스 구분 없이 같음. 별도 문서인 plan-0000058(제2캠퍼스)는 이 audit 대상이 아님.",
   "programs": [
     {
+      "index": 0,
+      "program": "교과성적우수자전형",
+      "decision": "publish",
+      "reason": "p.7~8(모집단위·단과대학), p.12~13, p.28~29(PDF 화면)와 대조. 맞은 것: 1-1~3-1, 학년·교과 가중 없음, 이수학점 가중, [표1] 1=100·2=98·3=90·4=60·5=0, 2028 졸업예정자 '그 외 수시모집 모든 전형' = 공통·일반·진로 석차등급, 융합·전문교과 미반영, 교과 90점+출결 10점, 출결 감점표(4일 이하 10 / 5~6일 9 / 7~8일 7 / 9~10일 5 / 11~12일 2 / 13일 이상 0, 교과성적우수자·농어촌·기초생활 같은 값), 총 결석일수 = 미인정 결석 + (지각+조퇴+결과)/3 소수 첫째 자리 버림. 채운 빈 값: (1) subject_groups — 단과대학별 반영 교과를 advanced.tracks로 나눔(인문·사회과학대학 국수영사 / 소프트웨어경영·융합과학·창의공과대학 국수영사과, 학과는 p.7~8 소속표 기준 수원캠퍼스 모집단위). 서울캠퍼스 관광문화대학은 plan-0000058(경기대학교(서울)) 규칙이 맡으므로 여기선 계열을 두지 않아 계산하지 않음. (2) 공동교육과정 언급 없음 → block_joint. 수정: (3) 최종 3자리 버림 → [표4] 평균 넷째 자리 버림은 중간 처리라 advanced.mean_rounding {3, floor}, 최종 4자리 반올림(평균 3자리 × 0.9는 넷째 자리에서 끝남), 90점 환산 소수 처리는 원문에 없어 display_only. (4) 융합선택 미반영을 type_rules exclude로 명시(국어·수학·영어 융합선택에도 석차등급이 있음). (5) 한국사는 2022 개정 교육과정 사회(역사/도덕 포함) 교과(군) 과목으로 보고 group_alias 한국사→사회(같은 PDF를 쓴 plan-0000058 audit와 같은 해석). 학교폭력 감점(p.31)과 출결 없는 경우 대체 환산은 계산하지 않음.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "경기대학교",
+        "program": "교과성적우수자전형",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "과학"
+        ],
+        "selection": {
+          "mode": "all"
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 100,
+          "2": 98,
+          "3": 90,
+          "4": 60,
+          "5": 0
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 90,
+        "base_score": 0,
+        "attendance_rule": {
+          "years": [
+            1,
+            2,
+            3
+          ],
+          "tardy_to_absence": 3,
+          "max_score": 10,
+          "deduction_table": [
+            {
+              "absence_max": 4,
+              "points": 0
+            },
+            {
+              "absence_max": 6,
+              "points": 1
+            },
+            {
+              "absence_max": 8,
+              "points": 3
+            },
+            {
+              "absence_max": 10,
+              "points": 5
+            },
+            {
+              "absence_max": 12,
+              "points": 8
+            },
+            {
+              "absence_max": 9999,
+              "points": 10
+            }
+          ]
+        },
+        "max_score": 100,
+        "rounding": {
+          "digits": 4,
+          "mode": "round"
+        },
+        "advanced": {
+          "mean_rounding": {
+            "digits": 3,
+            "mode": "floor"
+          },
+          "group_alias": {
+            "한국사": "사회"
+          },
+          "type_rules": [
+            {
+              "types": [
+                "융합선택"
+              ],
+              "use": "exclude"
+            }
+          ],
+          "tracks": [
+            {
+              "name": "인문·사회과학대학",
+              "units": [
+                "인문학부",
+                "국어국문학과",
+                "영어영문학과",
+                "사학과",
+                "문헌정보학과",
+                "글로벌어문학부",
+                "유아교육과",
+                "사회과학부",
+                "법학과",
+                "무역학과",
+                "공공안전학부",
+                "사회복지·청소년학과",
+                "공공인재학부",
+                "경제학부"
+              ],
+              "subject_groups": [
+                "국어",
+                "수학",
+                "영어",
+                "사회"
+              ]
+            },
+            {
+              "name": "소프트웨어경영·융합과학·창의공과대학",
+              "units": [
+                "소프트웨어경영학부",
+                "경영학부",
+                "산업경영공학과",
+                "AI컴퓨터공학부",
+                "융합과학부",
+                "수학과",
+                "화학과",
+                "바이오융합학부",
+                "창의공학부",
+                "건축학과",
+                "사회에너지시스템공학과",
+                "기계시스템공학과",
+                "전자공학부",
+                "신소재화학공학부",
+                "스마트시티공학부"
+              ],
+              "subject_groups": [
+                "국어",
+                "수학",
+                "영어",
+                "사회",
+                "과학"
+              ]
+            }
+          ]
+        }
+      },
+      "publication": {
+        "pages": [
+          7,
+          8,
+          12,
+          13,
+          28,
+          29
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [
+          "수원캠퍼스 모집단위만 계산해요. 인문·사회과학대학은 국어·수학·영어·사회, 소프트웨어경영·융합과학·창의공과대학은 과학까지 반영해요.",
+          "공통·일반·진로선택 석차등급만 반영하고 융합선택은 빼요. 한국사는 사회 교과로 넣었어요.",
+          "환산점수의 이수학점 가중평균을 소수 넷째 자리에서 버린 뒤 90점 만점으로 바꾸고 출결 10점을 더해요.",
+          "학교폭력 조치 감점과 출결 기록이 없을 때의 대체 환산은 포함하지 않아요."
+        ],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": true,
+        "excluded_departments": []
+      },
+      "cases": [
+        {
+          "label": "1등급 한 과목 · 결석 없음 → 만점",
+          "grades": [
+            {
+              "id": "kor",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1,
+              "is_joint": false
+            }
+          ],
+          "attendance": "clean",
+          "department": "국어국문학과",
+          "expected_total": 100,
+          "expected_max": 100,
+          "working": "[표1] 1등급 100 → 평균 100×4/4 = 100.000 → 교과 100×0.9 = 90. 총 결석 0일(4일 이하) → 출결 10. 합 100."
+        },
+        {
+          "label": "인문·사회 계열: 과학·융합 빼고 진로선택은 석차등급, 한국사는 사회로",
+          "grades": [
+            {
+              "id": "kor",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "math",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 4,
+              "rank_grade": 3,
+              "is_joint": false
+            },
+            {
+              "id": "sci",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "1-2",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "eng",
+              "subject_group": "영어",
+              "type": "진로선택",
+              "semester": "2-2",
+              "credits": 2,
+              "rank_grade": 4,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "soc",
+              "subject_group": "사회",
+              "type": "융합선택",
+              "semester": "2-1",
+              "credits": 2,
+              "rank_grade": null,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "hist",
+              "subject_group": "한국사",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 5,
+              "is_joint": false
+            }
+          ],
+          "attendance": "clean",
+          "department": "사학과",
+          "expected_total": 68.05,
+          "expected_max": 100,
+          "working": "국어 2등급 98×3 = 294, 수학 3등급 90×4 = 360, 영어 진로 4등급 60×2 = 120(성취도 A는 안 씀), 한국사(사회) 5등급 0×3 = 0. 과학은 국수영사 계열이라 제외, 사회 융합선택은 미반영. 평균 = 774/12 = 64.500 → ×0.9 = 58.05, 출결 10 → 68.05."
+        },
+        {
+          "label": "같은 성적을 공학 계열로: 과학 포함",
+          "grades": [
+            {
+              "id": "kor",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "math",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 4,
+              "rank_grade": 3,
+              "is_joint": false
+            },
+            {
+              "id": "sci",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "1-2",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "eng",
+              "subject_group": "영어",
+              "type": "진로선택",
+              "semester": "2-2",
+              "credits": 2,
+              "rank_grade": 4,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "soc",
+              "subject_group": "사회",
+              "type": "융합선택",
+              "semester": "2-1",
+              "credits": 2,
+              "rank_grade": null,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "hist",
+              "subject_group": "한국사",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 5,
+              "is_joint": false
+            }
+          ],
+          "attendance": "clean",
+          "department": "화학과",
+          "expected_total": 74.44,
+          "expected_max": 100,
+          "working": "위 774에 과학 1등급 100×3 = 300 추가 → 1074/15 = 71.600 → ×0.9 = 64.44, 출결 10 → 74.44. 사회 융합선택은 여전히 미반영."
+        },
+        {
+          "label": "평균 넷째 자리 버림 경계 · 3학년 2학기 제외",
+          "grades": [
+            {
+              "id": "kor",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 1,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "math",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 2,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "late",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "3-2",
+              "credits": 4,
+              "rank_grade": 5,
+              "is_joint": false
+            }
+          ],
+          "attendance": "clean",
+          "department": "전자공학부",
+          "expected_total": 98.7994,
+          "expected_max": 100,
+          "working": "3-2 영어는 3학년 1학기까지라 제외. 평균 = (100×1 + 98×2)/3 = 296/3 = 98.6666… → 넷째 자리 버림 98.666(반올림이면 98.667) → ×0.9 = 88.7994, 출결 10 → 98.7994."
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "program": "농어촌학생전형 (수시 · 교과)",
+      "decision": "publish",
+      "reason": "p.7~8(모집단위·단과대학), p.12~13, p.28~29(PDF 화면)와 대조. 맞은 것: 1-1~3-1, 학년·교과 가중 없음, 이수학점 가중, [표1] 1=100·2=98·3=90·4=60·5=0, 2028 졸업예정자 '그 외 수시모집 모든 전형' = 공통·일반·진로 석차등급, 융합·전문교과 미반영, 교과 90점+출결 10점, 출결 감점표(4일 이하 10 / 5~6일 9 / 7~8일 7 / 9~10일 5 / 11~12일 2 / 13일 이상 0, 교과성적우수자·농어촌·기초생활 같은 값), 총 결석일수 = 미인정 결석 + (지각+조퇴+결과)/3 소수 첫째 자리 버림. 채운 빈 값: (1) subject_groups — 단과대학별 반영 교과를 advanced.tracks로 나눔(인문·사회과학대학 국수영사 / 소프트웨어경영·융합과학·창의공과대학 국수영사과, 학과는 p.7~8 소속표 기준 수원캠퍼스 모집단위). 서울캠퍼스 관광문화대학은 plan-0000058(경기대학교(서울)) 규칙이 맡으므로 여기선 계열을 두지 않아 계산하지 않음. (2) 공동교육과정 언급 없음 → block_joint. 수정: (3) 최종 3자리 버림 → [표4] 평균 넷째 자리 버림은 중간 처리라 advanced.mean_rounding {3, floor}, 최종 4자리 반올림(평균 3자리 × 0.9는 넷째 자리에서 끝남), 90점 환산 소수 처리는 원문에 없어 display_only. (4) 융합선택 미반영을 type_rules exclude로 명시(국어·수학·영어 융합선택에도 석차등급이 있음). (5) 한국사는 2022 개정 교육과정 사회(역사/도덕 포함) 교과(군) 과목으로 보고 group_alias 한국사→사회(같은 PDF를 쓴 plan-0000058 audit와 같은 해석). 학교폭력 감점(p.31)과 출결 없는 경우 대체 환산은 계산하지 않음.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "경기대학교",
+        "program": "농어촌학생전형 (수시 · 교과)",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "과학"
+        ],
+        "selection": {
+          "mode": "all"
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 100,
+          "2": 98,
+          "3": 90,
+          "4": 60,
+          "5": 0
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 90,
+        "base_score": 0,
+        "attendance_rule": {
+          "years": [
+            1,
+            2,
+            3
+          ],
+          "tardy_to_absence": 3,
+          "max_score": 10,
+          "deduction_table": [
+            {
+              "absence_max": 4,
+              "points": 0
+            },
+            {
+              "absence_max": 6,
+              "points": 1
+            },
+            {
+              "absence_max": 8,
+              "points": 3
+            },
+            {
+              "absence_max": 10,
+              "points": 5
+            },
+            {
+              "absence_max": 12,
+              "points": 8
+            },
+            {
+              "absence_max": 9999,
+              "points": 10
+            }
+          ]
+        },
+        "max_score": 100,
+        "rounding": {
+          "digits": 4,
+          "mode": "round"
+        },
+        "advanced": {
+          "mean_rounding": {
+            "digits": 3,
+            "mode": "floor"
+          },
+          "group_alias": {
+            "한국사": "사회"
+          },
+          "type_rules": [
+            {
+              "types": [
+                "융합선택"
+              ],
+              "use": "exclude"
+            }
+          ],
+          "tracks": [
+            {
+              "name": "인문·사회과학대학",
+              "units": [
+                "인문학부",
+                "국어국문학과",
+                "영어영문학과",
+                "사학과",
+                "문헌정보학과",
+                "글로벌어문학부",
+                "유아교육과",
+                "사회과학부",
+                "법학과",
+                "무역학과",
+                "공공안전학부",
+                "사회복지·청소년학과",
+                "공공인재학부",
+                "경제학부"
+              ],
+              "subject_groups": [
+                "국어",
+                "수학",
+                "영어",
+                "사회"
+              ]
+            },
+            {
+              "name": "소프트웨어경영·융합과학·창의공과대학",
+              "units": [
+                "소프트웨어경영학부",
+                "경영학부",
+                "산업경영공학과",
+                "AI컴퓨터공학부",
+                "융합과학부",
+                "수학과",
+                "화학과",
+                "바이오융합학부",
+                "창의공학부",
+                "건축학과",
+                "사회에너지시스템공학과",
+                "기계시스템공학과",
+                "전자공학부",
+                "신소재화학공학부",
+                "스마트시티공학부"
+              ],
+              "subject_groups": [
+                "국어",
+                "수학",
+                "영어",
+                "사회",
+                "과학"
+              ]
+            }
+          ]
+        }
+      },
+      "publication": {
+        "pages": [
+          7,
+          8,
+          12,
+          13,
+          28,
+          29
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [
+          "수원캠퍼스 모집단위만 계산해요. 인문·사회과학대학은 국어·수학·영어·사회, 소프트웨어경영·융합과학·창의공과대학은 과학까지 반영해요.",
+          "공통·일반·진로선택 석차등급만 반영하고 융합선택은 빼요. 한국사는 사회 교과로 넣었어요.",
+          "환산점수의 이수학점 가중평균을 소수 넷째 자리에서 버린 뒤 90점 만점으로 바꾸고 출결 10점을 더해요.",
+          "학교폭력 조치 감점과 출결 기록이 없을 때의 대체 환산은 포함하지 않아요."
+        ],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": true,
+        "excluded_departments": []
+      },
+      "cases": [
+        {
+          "label": "1등급 한 과목 · 결석 없음 → 만점",
+          "grades": [
+            {
+              "id": "kor",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1,
+              "is_joint": false
+            }
+          ],
+          "attendance": "clean",
+          "department": "국어국문학과",
+          "expected_total": 100,
+          "expected_max": 100,
+          "working": "[표1] 1등급 100 → 평균 100×4/4 = 100.000 → 교과 100×0.9 = 90. 총 결석 0일(4일 이하) → 출결 10. 합 100."
+        },
+        {
+          "label": "인문·사회 계열: 과학·융합 빼고 진로선택은 석차등급, 한국사는 사회로",
+          "grades": [
+            {
+              "id": "kor",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "math",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 4,
+              "rank_grade": 3,
+              "is_joint": false
+            },
+            {
+              "id": "sci",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "1-2",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "eng",
+              "subject_group": "영어",
+              "type": "진로선택",
+              "semester": "2-2",
+              "credits": 2,
+              "rank_grade": 4,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "soc",
+              "subject_group": "사회",
+              "type": "융합선택",
+              "semester": "2-1",
+              "credits": 2,
+              "rank_grade": null,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "hist",
+              "subject_group": "한국사",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 5,
+              "is_joint": false
+            }
+          ],
+          "attendance": "clean",
+          "department": "사학과",
+          "expected_total": 68.05,
+          "expected_max": 100,
+          "working": "국어 2등급 98×3 = 294, 수학 3등급 90×4 = 360, 영어 진로 4등급 60×2 = 120(성취도 A는 안 씀), 한국사(사회) 5등급 0×3 = 0. 과학은 국수영사 계열이라 제외, 사회 융합선택은 미반영. 평균 = 774/12 = 64.500 → ×0.9 = 58.05, 출결 10 → 68.05."
+        },
+        {
+          "label": "같은 성적을 공학 계열로: 과학 포함",
+          "grades": [
+            {
+              "id": "kor",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "math",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 4,
+              "rank_grade": 3,
+              "is_joint": false
+            },
+            {
+              "id": "sci",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "1-2",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "eng",
+              "subject_group": "영어",
+              "type": "진로선택",
+              "semester": "2-2",
+              "credits": 2,
+              "rank_grade": 4,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "soc",
+              "subject_group": "사회",
+              "type": "융합선택",
+              "semester": "2-1",
+              "credits": 2,
+              "rank_grade": null,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "hist",
+              "subject_group": "한국사",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 5,
+              "is_joint": false
+            }
+          ],
+          "attendance": "clean",
+          "department": "화학과",
+          "expected_total": 74.44,
+          "expected_max": 100,
+          "working": "위 774에 과학 1등급 100×3 = 300 추가 → 1074/15 = 71.600 → ×0.9 = 64.44, 출결 10 → 74.44. 사회 융합선택은 여전히 미반영."
+        },
+        {
+          "label": "평균 넷째 자리 버림 경계 · 3학년 2학기 제외",
+          "grades": [
+            {
+              "id": "kor",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 1,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "math",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 2,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "late",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "3-2",
+              "credits": 4,
+              "rank_grade": 5,
+              "is_joint": false
+            }
+          ],
+          "attendance": "clean",
+          "department": "전자공학부",
+          "expected_total": 98.7994,
+          "expected_max": 100,
+          "working": "3-2 영어는 3학년 1학기까지라 제외. 평균 = (100×1 + 98×2)/3 = 296/3 = 98.6666… → 넷째 자리 버림 98.666(반올림이면 98.667) → ×0.9 = 88.7994, 출결 10 → 98.7994."
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "program": "기초생활수급자등선발전형 (수시 · 교과)",
+      "decision": "publish",
+      "reason": "p.7~8(모집단위·단과대학), p.12~13, p.28~29(PDF 화면)와 대조. 맞은 것: 1-1~3-1, 학년·교과 가중 없음, 이수학점 가중, [표1] 1=100·2=98·3=90·4=60·5=0, 2028 졸업예정자 '그 외 수시모집 모든 전형' = 공통·일반·진로 석차등급, 융합·전문교과 미반영, 교과 90점+출결 10점, 출결 감점표(4일 이하 10 / 5~6일 9 / 7~8일 7 / 9~10일 5 / 11~12일 2 / 13일 이상 0, 교과성적우수자·농어촌·기초생활 같은 값), 총 결석일수 = 미인정 결석 + (지각+조퇴+결과)/3 소수 첫째 자리 버림. 채운 빈 값: (1) subject_groups — 단과대학별 반영 교과를 advanced.tracks로 나눔(인문·사회과학대학 국수영사 / 소프트웨어경영·융합과학·창의공과대학 국수영사과, 학과는 p.7~8 소속표 기준 수원캠퍼스 모집단위). 서울캠퍼스 관광문화대학은 plan-0000058(경기대학교(서울)) 규칙이 맡으므로 여기선 계열을 두지 않아 계산하지 않음. (2) 공동교육과정 언급 없음 → block_joint. 수정: (3) 최종 3자리 버림 → [표4] 평균 넷째 자리 버림은 중간 처리라 advanced.mean_rounding {3, floor}, 최종 4자리 반올림(평균 3자리 × 0.9는 넷째 자리에서 끝남), 90점 환산 소수 처리는 원문에 없어 display_only. (4) 융합선택 미반영을 type_rules exclude로 명시(국어·수학·영어 융합선택에도 석차등급이 있음). (5) 한국사는 2022 개정 교육과정 사회(역사/도덕 포함) 교과(군) 과목으로 보고 group_alias 한국사→사회(같은 PDF를 쓴 plan-0000058 audit와 같은 해석). 학교폭력 감점(p.31)과 출결 없는 경우 대체 환산은 계산하지 않음. 검증(반박) 단계 수정: 기초생활수급자등선발전형은 p.7~8에서 사학과·화학과를 모집하지 않아 케이스 학과를 이 전형 모집단위인 국어국문학과(인문·사회)·바이오융합학부(과학 포함)로 바꿈(기대값 같음).",
+      "rule": {
+        "admission_year": 2028,
+        "university": "경기대학교",
+        "program": "기초생활수급자등선발전형 (수시 · 교과)",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "과학"
+        ],
+        "selection": {
+          "mode": "all"
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 100,
+          "2": 98,
+          "3": 90,
+          "4": 60,
+          "5": 0
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 90,
+        "base_score": 0,
+        "attendance_rule": {
+          "years": [
+            1,
+            2,
+            3
+          ],
+          "tardy_to_absence": 3,
+          "max_score": 10,
+          "deduction_table": [
+            {
+              "absence_max": 4,
+              "points": 0
+            },
+            {
+              "absence_max": 6,
+              "points": 1
+            },
+            {
+              "absence_max": 8,
+              "points": 3
+            },
+            {
+              "absence_max": 10,
+              "points": 5
+            },
+            {
+              "absence_max": 12,
+              "points": 8
+            },
+            {
+              "absence_max": 9999,
+              "points": 10
+            }
+          ]
+        },
+        "max_score": 100,
+        "rounding": {
+          "digits": 4,
+          "mode": "round"
+        },
+        "advanced": {
+          "mean_rounding": {
+            "digits": 3,
+            "mode": "floor"
+          },
+          "group_alias": {
+            "한국사": "사회"
+          },
+          "type_rules": [
+            {
+              "types": [
+                "융합선택"
+              ],
+              "use": "exclude"
+            }
+          ],
+          "tracks": [
+            {
+              "name": "인문·사회과학대학",
+              "units": [
+                "인문학부",
+                "국어국문학과",
+                "영어영문학과",
+                "사학과",
+                "문헌정보학과",
+                "글로벌어문학부",
+                "유아교육과",
+                "사회과학부",
+                "법학과",
+                "무역학과",
+                "공공안전학부",
+                "사회복지·청소년학과",
+                "공공인재학부",
+                "경제학부"
+              ],
+              "subject_groups": [
+                "국어",
+                "수학",
+                "영어",
+                "사회"
+              ]
+            },
+            {
+              "name": "소프트웨어경영·융합과학·창의공과대학",
+              "units": [
+                "소프트웨어경영학부",
+                "경영학부",
+                "산업경영공학과",
+                "AI컴퓨터공학부",
+                "융합과학부",
+                "수학과",
+                "화학과",
+                "바이오융합학부",
+                "창의공학부",
+                "건축학과",
+                "사회에너지시스템공학과",
+                "기계시스템공학과",
+                "전자공학부",
+                "신소재화학공학부",
+                "스마트시티공학부"
+              ],
+              "subject_groups": [
+                "국어",
+                "수학",
+                "영어",
+                "사회",
+                "과학"
+              ]
+            }
+          ]
+        }
+      },
+      "publication": {
+        "pages": [
+          7,
+          8,
+          12,
+          13,
+          28,
+          29
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [
+          "수원캠퍼스 모집단위만 계산해요. 인문·사회과학대학은 국어·수학·영어·사회, 소프트웨어경영·융합과학·창의공과대학은 과학까지 반영해요.",
+          "공통·일반·진로선택 석차등급만 반영하고 융합선택은 빼요. 한국사는 사회 교과로 넣었어요.",
+          "환산점수의 이수학점 가중평균을 소수 넷째 자리에서 버린 뒤 90점 만점으로 바꾸고 출결 10점을 더해요.",
+          "학교폭력 조치 감점과 출결 기록이 없을 때의 대체 환산은 포함하지 않아요."
+        ],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": true,
+        "excluded_departments": []
+      },
+      "cases": [
+        {
+          "label": "1등급 한 과목 · 결석 없음 → 만점",
+          "grades": [
+            {
+              "id": "kor",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1,
+              "is_joint": false
+            }
+          ],
+          "attendance": "clean",
+          "department": "국어국문학과",
+          "expected_total": 100,
+          "expected_max": 100,
+          "working": "[표1] 1등급 100 → 평균 100×4/4 = 100.000 → 교과 100×0.9 = 90. 총 결석 0일(4일 이하) → 출결 10. 합 100."
+        },
+        {
+          "label": "인문·사회 계열: 과학·융합 빼고 진로선택은 석차등급, 한국사는 사회로",
+          "grades": [
+            {
+              "id": "kor",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "math",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 4,
+              "rank_grade": 3,
+              "is_joint": false
+            },
+            {
+              "id": "sci",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "1-2",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "eng",
+              "subject_group": "영어",
+              "type": "진로선택",
+              "semester": "2-2",
+              "credits": 2,
+              "rank_grade": 4,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "soc",
+              "subject_group": "사회",
+              "type": "융합선택",
+              "semester": "2-1",
+              "credits": 2,
+              "rank_grade": null,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "hist",
+              "subject_group": "한국사",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 5,
+              "is_joint": false
+            }
+          ],
+          "attendance": "clean",
+          "department": "국어국문학과",
+          "expected_total": 68.05,
+          "expected_max": 100,
+          "working": "국어 2등급 98×3 = 294, 수학 3등급 90×4 = 360, 영어 진로 4등급 60×2 = 120(성취도 A는 안 씀), 한국사(사회) 5등급 0×3 = 0. 과학은 국수영사 계열이라 제외, 사회 융합선택은 미반영. 평균 = 774/12 = 64.500 → ×0.9 = 58.05, 출결 10 → 68.05."
+        },
+        {
+          "label": "같은 성적을 공학 계열로: 과학 포함",
+          "grades": [
+            {
+              "id": "kor",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "math",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 4,
+              "rank_grade": 3,
+              "is_joint": false
+            },
+            {
+              "id": "sci",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "1-2",
+              "credits": 3,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "eng",
+              "subject_group": "영어",
+              "type": "진로선택",
+              "semester": "2-2",
+              "credits": 2,
+              "rank_grade": 4,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "soc",
+              "subject_group": "사회",
+              "type": "융합선택",
+              "semester": "2-1",
+              "credits": 2,
+              "rank_grade": null,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "hist",
+              "subject_group": "한국사",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 3,
+              "rank_grade": 5,
+              "is_joint": false
+            }
+          ],
+          "attendance": "clean",
+          "department": "바이오융합학부",
+          "expected_total": 74.44,
+          "expected_max": 100,
+          "working": "위 774에 과학 1등급 100×3 = 300 추가 → 1074/15 = 71.600 → ×0.9 = 64.44, 출결 10 → 74.44. 사회 융합선택은 여전히 미반영."
+        },
+        {
+          "label": "평균 넷째 자리 버림 경계 · 3학년 2학기 제외",
+          "grades": [
+            {
+              "id": "kor",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 1,
+              "rank_grade": 1,
+              "is_joint": false
+            },
+            {
+              "id": "math",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 2,
+              "rank_grade": 2,
+              "is_joint": false
+            },
+            {
+              "id": "late",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "3-2",
+              "credits": 4,
+              "rank_grade": 5,
+              "is_joint": false
+            }
+          ],
+          "attendance": "clean",
+          "department": "전자공학부",
+          "expected_total": 98.7994,
+          "expected_max": 100,
+          "working": "3-2 영어는 3학년 1학기까지라 제외. 평균 = (100×1 + 98×2)/3 = 296/3 = 98.6666… → 넷째 자리 버림 98.666(반올림이면 98.667) → ×0.9 = 88.7994, 출결 10 → 98.7994."
+        }
+      ]
+    },
+    {
       "index": 3,
       "program": "학교장추천전형",
       "decision": "publish",
@@ -13,42 +1111,119 @@
         "admission_year": 2028,
         "university": "경기대학교",
         "program": "학교장추천전형",
-        "semesters": ["1-1", "1-2", "2-1", "2-2", "3-1"],
-        "subject_groups": ["국어", "수학", "영어", "사회", "과학", "한국사", "기술·가정", "제2외국어", "한문", "정보"],
-        "selection": { "mode": "all" },
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "과학",
+          "한국사",
+          "기술·가정",
+          "제2외국어",
+          "한문",
+          "정보"
+        ],
+        "selection": {
+          "mode": "all"
+        },
         "credit_weighted": true,
-        "rank_grade_points": { "1": 100, "2": 98, "3": 90, "4": 60, "5": 0 },
-        "achievement_points": { "A": 100, "B": 98, "C": 90, "D": 60, "E": 0 },
-        "achievement_blend": { "mode": "none" },
+        "rank_grade_points": {
+          "1": 100,
+          "2": 98,
+          "3": 90,
+          "4": 60,
+          "5": 0
+        },
+        "achievement_points": {
+          "A": 100,
+          "B": 98,
+          "C": 90,
+          "D": 60,
+          "E": 0
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
         "no_rank_subject_policy": "exclude",
         "joint_curriculum_policy": "include",
         "grade_max_score": 90,
         "base_score": 0,
         "attendance_rule": {
-          "years": [1, 2, 3],
+          "years": [
+            1,
+            2,
+            3
+          ],
           "tardy_to_absence": 3,
           "max_score": 10,
           "deduction_table": [
-            { "absence_max": 4, "points": 0 },
-            { "absence_max": 6, "points": 1 },
-            { "absence_max": 8, "points": 3 },
-            { "absence_max": 10, "points": 5 },
-            { "absence_max": 12, "points": 8 },
-            { "absence_max": 9999, "points": 10 }
+            {
+              "absence_max": 4,
+              "points": 0
+            },
+            {
+              "absence_max": 6,
+              "points": 1
+            },
+            {
+              "absence_max": 8,
+              "points": 3
+            },
+            {
+              "absence_max": 10,
+              "points": 5
+            },
+            {
+              "absence_max": 12,
+              "points": 8
+            },
+            {
+              "absence_max": 9999,
+              "points": 10
+            }
           ]
         },
         "max_score": 100,
-        "rounding": { "digits": 4, "mode": "round" },
+        "rounding": {
+          "digits": 4,
+          "mode": "round"
+        },
         "advanced": {
-          "mean_rounding": { "digits": 3, "mode": "floor" },
+          "mean_rounding": {
+            "digits": 3,
+            "mode": "floor"
+          },
           "type_rules": [
-            { "types": ["진로선택"], "use": "max" },
-            { "types": ["융합선택"], "use": "max", "limit": 2 }
+            {
+              "types": [
+                "진로선택"
+              ],
+              "use": "max"
+            },
+            {
+              "types": [
+                "융합선택"
+              ],
+              "use": "max",
+              "limit": 2
+            }
           ]
         }
       },
       "publication": {
-        "pages": [12, 13, 28, 29],
+        "pages": [
+          12,
+          13,
+          28,
+          29
+        ],
         "scope": "student_record",
         "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
         "notes": [
@@ -66,9 +1241,36 @@
         {
           "label": "모두 1등급·결석 없음 → 만점",
           "grades": [
-            { "id": "k1", "subject_group": "국어", "type": "공통", "semester": "1-1", "credits": 4, "rank_grade": 1, "achievement": "A", "is_joint": false },
-            { "id": "m1", "subject_group": "수학", "type": "일반선택", "semester": "2-1", "credits": 4, "rank_grade": 1, "achievement": "A", "is_joint": false },
-            { "id": "h1", "subject_group": "한국사", "type": "공통", "semester": "1-2", "credits": 3, "rank_grade": 1, "achievement": "A", "is_joint": false }
+            {
+              "id": "k1",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "m1",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 4,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "h1",
+              "subject_group": "한국사",
+              "type": "공통",
+              "semester": "1-2",
+              "credits": 3,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            }
           ],
           "attendance": "clean",
           "expected_total": 100,
@@ -78,9 +1280,36 @@
         {
           "label": "등급 섞임 · 평균 넷째 자리 버림이 드러나는 경우",
           "grades": [
-            { "id": "k1", "subject_group": "국어", "type": "공통", "semester": "1-1", "credits": 2, "rank_grade": 2, "achievement": "A", "is_joint": false },
-            { "id": "m1", "subject_group": "수학", "type": "일반선택", "semester": "2-1", "credits": 4, "rank_grade": 3, "achievement": "B", "is_joint": false },
-            { "id": "e1", "subject_group": "영어", "type": "일반선택", "semester": "2-2", "credits": 3, "rank_grade": 3, "achievement": "B", "is_joint": false }
+            {
+              "id": "k1",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 2,
+              "rank_grade": 2,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "m1",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "2-1",
+              "credits": 4,
+              "rank_grade": 3,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "e1",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 3,
+              "achievement": "B",
+              "is_joint": false
+            }
           ],
           "attendance": "clean",
           "expected_total": 92.5993,
@@ -90,13 +1319,76 @@
         {
           "label": "진로선택 상위 성적·융합선택 2과목·제외 교과와 3학년 2학기",
           "grades": [
-            { "id": "k1", "subject_group": "국어", "type": "공통", "semester": "1-1", "credits": 4, "rank_grade": 1, "achievement": "A", "is_joint": false },
-            { "id": "m2", "subject_group": "수학", "type": "진로선택", "semester": "2-2", "credits": 3, "rank_grade": 3, "achievement": "A", "is_joint": false },
-            { "id": "so", "subject_group": "사회", "type": "융합선택", "semester": "3-1", "credits": 2, "rank_grade": null, "achievement": "B", "is_joint": false },
-            { "id": "sc", "subject_group": "과학", "type": "융합선택", "semester": "3-1", "credits": 2, "rank_grade": null, "achievement": "C", "is_joint": false },
-            { "id": "en", "subject_group": "영어", "type": "융합선택", "semester": "3-1", "credits": 2, "rank_grade": 2, "achievement": "A", "is_joint": false },
-            { "id": "pe", "subject_group": "체육", "type": "체육예술", "semester": "1-1", "credits": 2, "rank_grade": null, "achievement": "A", "is_joint": false },
-            { "id": "m3", "subject_group": "수학", "type": "일반선택", "semester": "3-2", "credits": 4, "rank_grade": 5, "achievement": "E", "is_joint": false }
+            {
+              "id": "k1",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "m2",
+              "subject_group": "수학",
+              "type": "진로선택",
+              "semester": "2-2",
+              "credits": 3,
+              "rank_grade": 3,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "so",
+              "subject_group": "사회",
+              "type": "융합선택",
+              "semester": "3-1",
+              "credits": 2,
+              "rank_grade": null,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "sc",
+              "subject_group": "과학",
+              "type": "융합선택",
+              "semester": "3-1",
+              "credits": 2,
+              "rank_grade": null,
+              "achievement": "C",
+              "is_joint": false
+            },
+            {
+              "id": "en",
+              "subject_group": "영어",
+              "type": "융합선택",
+              "semester": "3-1",
+              "credits": 2,
+              "rank_grade": 2,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "pe",
+              "subject_group": "체육",
+              "type": "체육예술",
+              "semester": "1-1",
+              "credits": 2,
+              "rank_grade": null,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "m3",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "3-2",
+              "credits": 4,
+              "rank_grade": 5,
+              "achievement": "E",
+              "is_joint": false
+            }
           ],
           "attendance": "clean",
           "expected_total": 99.6724,
@@ -106,8 +1398,26 @@
         {
           "label": "5등급·E 0점과 진로선택 성취도 A가 섞인 경계",
           "grades": [
-            { "id": "k1", "subject_group": "국어", "type": "공통", "semester": "1-1", "credits": 4, "rank_grade": 5, "achievement": "E", "is_joint": false },
-            { "id": "m2", "subject_group": "수학", "type": "진로선택", "semester": "2-1", "credits": 2, "rank_grade": 5, "achievement": "A", "is_joint": false }
+            {
+              "id": "k1",
+              "subject_group": "국어",
+              "type": "공통",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 5,
+              "achievement": "E",
+              "is_joint": false
+            },
+            {
+              "id": "m2",
+              "subject_group": "수학",
+              "type": "진로선택",
+              "semester": "2-1",
+              "credits": 2,
+              "rank_grade": 5,
+              "achievement": "A",
+              "is_joint": false
+            }
           ],
           "attendance": "clean",
           "expected_total": 39.9997,
@@ -115,6 +1425,13 @@
           "working": "국어 5등급 0점(4학점). 수학 진로선택 5등급 0 vs 성취도 A 100 → 100(2학점). 평균 = (0×4 + 100×2)/6 = 33.3333… → 버림 33.333. 교과 = 33.333 × 0.9 = 29.9997. 출결 10. 합 39.9997."
         }
       ]
+    },
+    {
+      "index": 4,
+      "program": "특성화고졸업자전형 (수시 · 교과)",
+      "decision": "reject",
+      "reason": "p.28 표(PDF 화면): 2028 특성화고졸업자전형은 공통·일반 석차등급, 진로 석차등급/성취도 중 상위, 융합 상위 성적 최대 2과목에 더해 전문교과를 성취도로 반영함. 앱 성적 입력에는 전문교과 교과(군)가 없어 학생부의 큰 몫인 전문교과를 계산에 넣을 수 없고, 보통교과만 계산하면 원문과 다른 점수가 되므로 공개하지 않음(초안도 fits_engine false).",
+      "cases": []
     }
   ]
 }

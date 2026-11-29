@@ -1,0 +1,157 @@
+{
+  "entry": "plan-0000209",
+  "university": "호남신학대학교",
+  "source_file": "work/_data/admission-plans/scoring-rules-work/files/plan-0000209/document-0000209.pdf",
+  "programs": [
+    {
+      "index": 0,
+      "program": "목회자추천자 (수시)",
+      "decision": "reject",
+      "reason": "원문 p.3 '매학기 해당 교과에서 석차등급 및 성취도를 반영(본교 환산기준 적용)하여 성적이 가장 우수한 1개 과목 반영, 반영교과가 없을 경우 반영하지 않은 교과 중 성적이 가장 높은 과목 반영': 학기마다 국어·영어 교과별 최우수 1과목을 고르고, 그 학기에 해당 교과가 없으면 다른 교과 최고 과목으로 대신하는 방식이에요. 엔진의 selection(top_n_per_group)은 전체 기간에서 교과별 상위 N, buckets는 학년(years)까지만 나눠 학기 단위 선택과 '없는 교과 대체'를 표현할 수 없어 점수가 달라져요(예: 1-1에 국어 2과목이 우수하고 1-2 국어가 낮으면 학년 묶음 상위 2는 1-1 두 과목을 고름). 또 학기별로 고른 과목을 학년 안에서 어떻게 평균하는지(단순 평균 여부), 출결 반영 학년·지각·조퇴·결과 환산 규정이 원문에 없어요(p.4 출석등급표만 있음: 0~2일 50, 3~6일 45, 7~15일 40, 16~30일 35, 31일 이상 30, 질병결석 제외). 그래서 reject. 원문으로 확인한 값: 반영 교과 국어·영어(진로선택 미반영), 1-1~3-1(졸업예정자 수시 3학년 1학기만), 학년 비율 20/30/50, 5등급제 석차등급 320/288/256/224/192 + 성취도 A~E 80/72/64/56/48(석차 80%+성취도 20%, 합 400 만점), 교과 400 + 출석 50 + 봉사 50 = 학생부 500, 교과 최저/최고 240/400. 초안에서 고칠 점: joint_curriculum_policy는 원문 언급이 없어 공개 시 block_joint 필요, 소수점 처리 규정 없음(display_only), 출결 years·tardy_to_absence 근거 없음, 봉사활동 50점은 엔진 밖이라 공개하려면 scope grade_component로 교과 400만 계산해야 함. 두 전형(목회자추천자·일반학생)은 p.3 '수시,정시(가),전형기간자율 전체학과' 공통 방법이라 같은 이유로 reject.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "호남신학대학교",
+        "program": "목회자추천자 (수시)",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "year_weights": {
+          "1": 0.2,
+          "2": 0.3,
+          "3": 0.5
+        },
+        "subject_groups": [
+          "국어",
+          "영어"
+        ],
+        "selection": {
+          "mode": "top_n_per_group",
+          "n": 1
+        },
+        "credit_weighted": false,
+        "rank_grade_points": {
+          "1": 320,
+          "2": 288,
+          "3": 256,
+          "4": 224,
+          "5": 192
+        },
+        "achievement_points": {
+          "A": 80,
+          "B": 72,
+          "C": 64,
+          "D": 56,
+          "E": 48
+        },
+        "achievement_blend": {
+          "mode": "weighted",
+          "rank_ratio": 0.8
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 400,
+        "base_score": 0,
+        "max_score": 400,
+        "rounding": {
+          "digits": 2,
+          "mode": "round"
+        }
+      },
+      "rule_note": "참고용(공개 아님): selection은 원문 '매학기 교과별 1과목'을 표현하지 못해 근사값이에요. 출결·봉사 제외.",
+      "publication": {
+        "pages": [
+          2,
+          3,
+          4
+        ],
+        "scope": "grade_component",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": false,
+        "excluded_departments": []
+      },
+      "cases": []
+    },
+    {
+      "index": 1,
+      "program": "일반학생 (수시 · 학생부교과)",
+      "decision": "reject",
+      "reason": "원문 p.3 '매학기 해당 교과에서 석차등급 및 성취도를 반영(본교 환산기준 적용)하여 성적이 가장 우수한 1개 과목 반영, 반영교과가 없을 경우 반영하지 않은 교과 중 성적이 가장 높은 과목 반영': 학기마다 국어·영어 교과별 최우수 1과목을 고르고, 그 학기에 해당 교과가 없으면 다른 교과 최고 과목으로 대신하는 방식이에요. 엔진의 selection(top_n_per_group)은 전체 기간에서 교과별 상위 N, buckets는 학년(years)까지만 나눠 학기 단위 선택과 '없는 교과 대체'를 표현할 수 없어 점수가 달라져요(예: 1-1에 국어 2과목이 우수하고 1-2 국어가 낮으면 학년 묶음 상위 2는 1-1 두 과목을 고름). 또 학기별로 고른 과목을 학년 안에서 어떻게 평균하는지(단순 평균 여부), 출결 반영 학년·지각·조퇴·결과 환산 규정이 원문에 없어요(p.4 출석등급표만 있음: 0~2일 50, 3~6일 45, 7~15일 40, 16~30일 35, 31일 이상 30, 질병결석 제외). 그래서 reject. 원문으로 확인한 값: 반영 교과 국어·영어(진로선택 미반영), 1-1~3-1(졸업예정자 수시 3학년 1학기만), 학년 비율 20/30/50, 5등급제 석차등급 320/288/256/224/192 + 성취도 A~E 80/72/64/56/48(석차 80%+성취도 20%, 합 400 만점), 교과 400 + 출석 50 + 봉사 50 = 학생부 500, 교과 최저/최고 240/400. 초안에서 고칠 점: joint_curriculum_policy는 원문 언급이 없어 공개 시 block_joint 필요, 소수점 처리 규정 없음(display_only), 출결 years·tardy_to_absence 근거 없음, 봉사활동 50점은 엔진 밖이라 공개하려면 scope grade_component로 교과 400만 계산해야 함. 두 전형(목회자추천자·일반학생)은 p.3 '수시,정시(가),전형기간자율 전체학과' 공통 방법이라 같은 이유로 reject.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "호남신학대학교",
+        "program": "일반학생 (수시 · 학생부교과)",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "year_weights": {
+          "1": 0.2,
+          "2": 0.3,
+          "3": 0.5
+        },
+        "subject_groups": [
+          "국어",
+          "영어"
+        ],
+        "selection": {
+          "mode": "top_n_per_group",
+          "n": 1
+        },
+        "credit_weighted": false,
+        "rank_grade_points": {
+          "1": 320,
+          "2": 288,
+          "3": 256,
+          "4": 224,
+          "5": 192
+        },
+        "achievement_points": {
+          "A": 80,
+          "B": 72,
+          "C": 64,
+          "D": 56,
+          "E": 48
+        },
+        "achievement_blend": {
+          "mode": "weighted",
+          "rank_ratio": 0.8
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 400,
+        "base_score": 0,
+        "max_score": 400,
+        "rounding": {
+          "digits": 2,
+          "mode": "round"
+        }
+      },
+      "rule_note": "참고용(공개 아님): selection은 원문 '매학기 교과별 1과목'을 표현하지 못해 근사값이에요. 출결·봉사 제외.",
+      "publication": {
+        "pages": [
+          2,
+          3,
+          4
+        ],
+        "scope": "grade_component",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": false,
+        "excluded_departments": []
+      },
+      "cases": []
+    }
+  ]
+}

@@ -423,6 +423,111 @@
         ]
       },
       "cases": []
+    },
+    {
+      "index": 4,
+      "program": "특성화",
+      "decision": "reject",
+      "reason": "원문 p.10 '※ 학생부교과(특성화고교졸업자전형), 학생부교과(재직자전형)은 전문교과를 추가 반영함': 이 전형은 국·영·수·사·과·한국사에 더해 전문교과(특성화고 전문교과Ⅱ 등)를 반영하는데, 앱 교과 분류(subject_group)로 전문교과를 표현할 수 없고 전문교과의 반영 범위(과목·학점)도 원문에 더 자세히 없어요. 또 p.10 '※ 사회/과학 융합선택과목은 성취도 100% 반영, 최소 이수 학점(단위) 적용함'의 최소 이수 학점 값이 원문에 숫자로 없고 엔진은 과목 유형별 가중 학점을 바꿀 수 없어요(인덱스 0~3과 같은 이유). 지원 자격도 특성화고(직업계고) 졸업(예정)자 정원외 전형이라 일반 국내 5등급제 졸업예정자 대상 계산으로 공개하기 어려워요. 그래서 reject. 원문과 일치 확인한 값: 기본 800 + 실질 200(총 1000), 1~5등급(A~E) 200/160/120/80/0, 등급 80%+성취도 20%, 3-1까지 전과목, 학점 가중, 소수점 처리 규정 없음(display_only), 공동교육과정 규정 없음(block_joint).",
+      "rule": {
+        "admission_year": 2028,
+        "university": "경상국립대학교",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "영어",
+          "수학",
+          "사회",
+          "과학",
+          "한국사"
+        ],
+        "selection": {
+          "mode": "all"
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 200,
+          "2": 160,
+          "3": 120,
+          "4": 80,
+          "5": 0
+        },
+        "achievement_points": {
+          "A": 200,
+          "B": 160,
+          "C": 120,
+          "D": 80,
+          "E": 0
+        },
+        "achievement_blend": {
+          "mode": "weighted",
+          "rank_ratio": 0.8
+        },
+        "no_rank_subject_policy": "achievement_convert",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 1000,
+        "base_score": 800,
+        "max_score": 1000,
+        "rounding": {
+          "digits": 2,
+          "mode": "round"
+        },
+        "advanced": {
+          "tracks": [
+            {
+              "name": "예체능",
+              "units": [
+                "디자인비즈니스학과",
+                "민속예술무용학과",
+                "미술교육과",
+                "음악교육과"
+              ],
+              "subject_groups": [
+                "국어",
+                "영어",
+                "사회",
+                "과학",
+                "한국사"
+              ]
+            },
+            {
+              "name": "인문·자연",
+              "units": [
+                "*"
+              ]
+            }
+          ]
+        },
+        "program": "특성화"
+      },
+      "rule_note": "참고용 교정 초안(공개 아님): 초안에 subject_groups가 빠져 있어 인덱스 3과 같은 6교과·예체능 트랙으로 교정. 전문교과 표현과 최소 이수 학점 값이 확인되기 전에는 공개 불가",
+      "publication": {
+        "pages": [
+          3,
+          5,
+          10
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": true,
+        "excluded_departments": [
+          "수의예과",
+          "의예과",
+          "약학과",
+          "체육교육과",
+          "스포츠헬스케어학과"
+        ]
+      },
+      "cases": []
     }
   ]
 }

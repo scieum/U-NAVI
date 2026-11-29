@@ -1,0 +1,619 @@
+{
+  "entry": "plan-0000076",
+  "university": "광주여자대학교",
+  "source_file": "work/_data/admission-plans/scoring-rules-work/files/plan-0000076/document-0000076.pdf",
+  "programs": [
+    {
+      "index": 0,
+      "program": "일반학생전형Ⅰ",
+      "decision": "reject",
+      "reason": "원문 p.7 '∑(반영과목 석차등급 × 이수단위) ÷ 반영과목 이수단위의 합 (환산등급은 소수점 둘째자리까지 표시하며, 셋째자리에서 반올림)' 뒤 p.8 '라) 교과성적 환산등급에 따른 반영점수' 5등급 표는 1.0·1.5·2.0…4.5·5.0 아홉 칸(수시 280/275/270/265/260/255/250/245/241)만 있고, 환산등급이 칸 사이(예 1.23, 2.74)일 때 어느 칸 점수를 주는지(내림·올림·가까운 칸·보간) 구간 경계가 원문에 없어요. 점수를 바꾸는 값이 불명확하므로 reject(average_table의 upto를 추측으로 정할 수 없음). 초안의 rank_grade_points(정수 등급만 옮김)로 과목별 선형 평균을 내면 원문 방식(평균등급 → 계단표)과 다른 점수가 나와요. 그 밖 확인값: 국·수·영·사·과·한국사 석차등급 표기 과목 전체 3-1까지, 이수단위 가중, 교과 280 + 출결 35 = 315, 출결(무단·미인정 결석일수만) 0일 35·1~2일 33·3~4일 31·5~6일 29·7일 이상 27, 반영과목 이수단위 합 70 이상 가산 5점(280 상한), 학교폭력 감점은 전형 총점에서(학생부 밖), 공동교육과정·최종 소수점 규정 없음. 일반학생전형Ⅰ은 학생부 315 + 면접 135(전형총점 450)라 공개하더라도 학생부 부분만 해당.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "광주여자대학교",
+        "program": "일반학생전형Ⅰ",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "과학",
+          "한국사"
+        ],
+        "selection": {
+          "mode": "all"
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 280,
+          "2": 270,
+          "3": 260,
+          "4": 250,
+          "5": 241
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 280,
+        "attendance_rule": {
+          "years": [
+            1,
+            2,
+            3
+          ],
+          "max_score": 35,
+          "deduction_table": [
+            {
+              "absence_max": 0,
+              "points": 0
+            },
+            {
+              "absence_max": 2,
+              "points": 2
+            },
+            {
+              "absence_max": 4,
+              "points": 4
+            },
+            {
+              "absence_max": 6,
+              "points": 6
+            },
+            {
+              "absence_max": 9999,
+              "points": 8
+            }
+          ]
+        },
+        "max_score": 315,
+        "advanced": {
+          "credits": {
+            "bonus_at": {
+              "min": 70,
+              "points": 5
+            }
+          }
+        },
+        "rounding": {
+          "digits": 2,
+          "mode": "round"
+        }
+      },
+      "rule_note": "초안 값 그대로 두고 rounding만 채움. attendance_rule.tardy_to_absence 없음(원문은 결석일수만). 원문 방식은 엔진 average_table(평균등급 계단표)로 옮길 수 있으나 칸 사이 경계가 원문에 없어 보류 — 모집요강에서 경계가 나오면 재검토.",
+      "publication": {
+        "pages": [
+          5,
+          7,
+          8
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": false,
+        "excluded_departments": []
+      },
+      "cases": []
+    },
+    {
+      "index": 1,
+      "program": "일반학생전형Ⅱ",
+      "decision": "reject",
+      "reason": "원문 p.7 '∑(반영과목 석차등급 × 이수단위) ÷ 반영과목 이수단위의 합 (환산등급은 소수점 둘째자리까지 표시하며, 셋째자리에서 반올림)' 뒤 p.8 '라) 교과성적 환산등급에 따른 반영점수' 5등급 표는 1.0·1.5·2.0…4.5·5.0 아홉 칸(수시 280/275/270/265/260/255/250/245/241)만 있고, 환산등급이 칸 사이(예 1.23, 2.74)일 때 어느 칸 점수를 주는지(내림·올림·가까운 칸·보간) 구간 경계가 원문에 없어요. 점수를 바꾸는 값이 불명확하므로 reject(average_table의 upto를 추측으로 정할 수 없음). 초안의 rank_grade_points(정수 등급만 옮김)로 과목별 선형 평균을 내면 원문 방식(평균등급 → 계단표)과 다른 점수가 나와요. 그 밖 확인값: 국·수·영·사·과·한국사 석차등급 표기 과목 전체 3-1까지, 이수단위 가중, 교과 280 + 출결 35 = 315, 출결(무단·미인정 결석일수만) 0일 35·1~2일 33·3~4일 31·5~6일 29·7일 이상 27, 반영과목 이수단위 합 70 이상 가산 5점(280 상한), 학교폭력 감점은 전형 총점에서(학생부 밖), 공동교육과정·최종 소수점 규정 없음.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "광주여자대학교",
+        "program": "일반학생전형Ⅱ",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "과학",
+          "한국사"
+        ],
+        "selection": {
+          "mode": "all"
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 280,
+          "2": 270,
+          "3": 260,
+          "4": 250,
+          "5": 241
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 280,
+        "attendance_rule": {
+          "years": [
+            1,
+            2,
+            3
+          ],
+          "max_score": 35,
+          "deduction_table": [
+            {
+              "absence_max": 0,
+              "points": 0
+            },
+            {
+              "absence_max": 2,
+              "points": 2
+            },
+            {
+              "absence_max": 4,
+              "points": 4
+            },
+            {
+              "absence_max": 6,
+              "points": 6
+            },
+            {
+              "absence_max": 9999,
+              "points": 8
+            }
+          ]
+        },
+        "max_score": 315,
+        "advanced": {
+          "credits": {
+            "bonus_at": {
+              "min": 70,
+              "points": 5
+            }
+          }
+        },
+        "rounding": {
+          "digits": 2,
+          "mode": "round"
+        }
+      },
+      "rule_note": "초안 값 그대로 두고 rounding만 채움. attendance_rule.tardy_to_absence 없음(원문은 결석일수만). 원문 방식은 엔진 average_table(평균등급 계단표)로 옮길 수 있으나 칸 사이 경계가 원문에 없어 보류 — 모집요강에서 경계가 나오면 재검토.",
+      "publication": {
+        "pages": [
+          5,
+          7,
+          8
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": false,
+        "excluded_departments": []
+      },
+      "cases": []
+    },
+    {
+      "index": 2,
+      "program": "지역인재전형",
+      "decision": "reject",
+      "reason": "원문 p.7 '∑(반영과목 석차등급 × 이수단위) ÷ 반영과목 이수단위의 합 (환산등급은 소수점 둘째자리까지 표시하며, 셋째자리에서 반올림)' 뒤 p.8 '라) 교과성적 환산등급에 따른 반영점수' 5등급 표는 1.0·1.5·2.0…4.5·5.0 아홉 칸(수시 280/275/270/265/260/255/250/245/241)만 있고, 환산등급이 칸 사이(예 1.23, 2.74)일 때 어느 칸 점수를 주는지(내림·올림·가까운 칸·보간) 구간 경계가 원문에 없어요. 점수를 바꾸는 값이 불명확하므로 reject(average_table의 upto를 추측으로 정할 수 없음). 초안의 rank_grade_points(정수 등급만 옮김)로 과목별 선형 평균을 내면 원문 방식(평균등급 → 계단표)과 다른 점수가 나와요. 그 밖 확인값: 국·수·영·사·과·한국사 석차등급 표기 과목 전체 3-1까지, 이수단위 가중, 교과 280 + 출결 35 = 315, 출결(무단·미인정 결석일수만) 0일 35·1~2일 33·3~4일 31·5~6일 29·7일 이상 27, 반영과목 이수단위 합 70 이상 가산 5점(280 상한), 학교폭력 감점은 전형 총점에서(학생부 밖), 공동교육과정·최종 소수점 규정 없음.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "광주여자대학교",
+        "program": "지역인재전형",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "과학",
+          "한국사"
+        ],
+        "selection": {
+          "mode": "all"
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 280,
+          "2": 270,
+          "3": 260,
+          "4": 250,
+          "5": 241
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 280,
+        "attendance_rule": {
+          "years": [
+            1,
+            2,
+            3
+          ],
+          "max_score": 35,
+          "deduction_table": [
+            {
+              "absence_max": 0,
+              "points": 0
+            },
+            {
+              "absence_max": 2,
+              "points": 2
+            },
+            {
+              "absence_max": 4,
+              "points": 4
+            },
+            {
+              "absence_max": 6,
+              "points": 6
+            },
+            {
+              "absence_max": 9999,
+              "points": 8
+            }
+          ]
+        },
+        "max_score": 315,
+        "advanced": {
+          "credits": {
+            "bonus_at": {
+              "min": 70,
+              "points": 5
+            }
+          }
+        },
+        "rounding": {
+          "digits": 2,
+          "mode": "round"
+        }
+      },
+      "rule_note": "초안 값 그대로 두고 rounding만 채움. attendance_rule.tardy_to_absence 없음(원문은 결석일수만). 원문 방식은 엔진 average_table(평균등급 계단표)로 옮길 수 있으나 칸 사이 경계가 원문에 없어 보류 — 모집요강에서 경계가 나오면 재검토.",
+      "publication": {
+        "pages": [
+          5,
+          7,
+          8
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": false,
+        "excluded_departments": []
+      },
+      "cases": []
+    },
+    {
+      "index": 3,
+      "program": "성인학습자전형 (수시)",
+      "decision": "reject",
+      "reason": "원문 p.7 '∑(반영과목 석차등급 × 이수단위) ÷ 반영과목 이수단위의 합 (환산등급은 소수점 둘째자리까지 표시하며, 셋째자리에서 반올림)' 뒤 p.8 '라) 교과성적 환산등급에 따른 반영점수' 5등급 표는 1.0·1.5·2.0…4.5·5.0 아홉 칸(수시 280/275/270/265/260/255/250/245/241)만 있고, 환산등급이 칸 사이(예 1.23, 2.74)일 때 어느 칸 점수를 주는지(내림·올림·가까운 칸·보간) 구간 경계가 원문에 없어요. 점수를 바꾸는 값이 불명확하므로 reject(average_table의 upto를 추측으로 정할 수 없음). 초안의 rank_grade_points(정수 등급만 옮김)로 과목별 선형 평균을 내면 원문 방식(평균등급 → 계단표)과 다른 점수가 나와요. 그 밖 확인값: 국·수·영·사·과·한국사 석차등급 표기 과목 전체 3-1까지, 이수단위 가중, 교과 280 + 출결 35 = 315, 출결(무단·미인정 결석일수만) 0일 35·1~2일 33·3~4일 31·5~6일 29·7일 이상 27, 반영과목 이수단위 합 70 이상 가산 5점(280 상한), 학교폭력 감점은 전형 총점에서(학생부 밖), 공동교육과정·최종 소수점 규정 없음. 또한 성인학습자전형은 2028.3.1. 기준 30세 이상 지원자격(p.7)이라 2028학년도 국내 고교 5등급제 졸업예정자에게 해당하지 않고, p.8 '※ 정원외 성인학습자전형(전형기간자율)은 정시 기준 환산점수표를 적용함'과 수시 정원내 성인학습자전형의 관계도 불명확해요.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "광주여자대학교",
+        "program": "성인학습자전형 (수시)",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "과학",
+          "한국사"
+        ],
+        "selection": {
+          "mode": "all"
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 280,
+          "2": 270,
+          "3": 260,
+          "4": 250,
+          "5": 241
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 280,
+        "attendance_rule": {
+          "years": [
+            1,
+            2,
+            3
+          ],
+          "max_score": 35,
+          "deduction_table": [
+            {
+              "absence_max": 0,
+              "points": 0
+            },
+            {
+              "absence_max": 2,
+              "points": 2
+            },
+            {
+              "absence_max": 4,
+              "points": 4
+            },
+            {
+              "absence_max": 6,
+              "points": 6
+            },
+            {
+              "absence_max": 9999,
+              "points": 8
+            }
+          ]
+        },
+        "max_score": 315,
+        "advanced": {
+          "credits": {
+            "bonus_at": {
+              "min": 70,
+              "points": 5
+            }
+          }
+        },
+        "rounding": {
+          "digits": 2,
+          "mode": "round"
+        }
+      },
+      "rule_note": "초안 값 그대로 두고 rounding만 채움. attendance_rule.tardy_to_absence 없음(원문은 결석일수만). 원문 방식은 엔진 average_table(평균등급 계단표)로 옮길 수 있으나 칸 사이 경계가 원문에 없어 보류 — 모집요강에서 경계가 나오면 재검토.",
+      "publication": {
+        "pages": [
+          5,
+          7,
+          8
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": false,
+        "excluded_departments": []
+      },
+      "cases": []
+    },
+    {
+      "index": 4,
+      "program": "농어촌학생전형",
+      "decision": "reject",
+      "reason": "원문 p.7 '∑(반영과목 석차등급 × 이수단위) ÷ 반영과목 이수단위의 합 (환산등급은 소수점 둘째자리까지 표시하며, 셋째자리에서 반올림)' 뒤 p.8 '라) 교과성적 환산등급에 따른 반영점수' 5등급 표는 1.0·1.5·2.0…4.5·5.0 아홉 칸(수시 280/275/270/265/260/255/250/245/241)만 있고, 환산등급이 칸 사이(예 1.23, 2.74)일 때 어느 칸 점수를 주는지(내림·올림·가까운 칸·보간) 구간 경계가 원문에 없어요. 점수를 바꾸는 값이 불명확하므로 reject(average_table의 upto를 추측으로 정할 수 없음). 초안의 rank_grade_points(정수 등급만 옮김)로 과목별 선형 평균을 내면 원문 방식(평균등급 → 계단표)과 다른 점수가 나와요. 그 밖 확인값: 국·수·영·사·과·한국사 석차등급 표기 과목 전체 3-1까지, 이수단위 가중, 교과 280 + 출결 35 = 315, 출결(무단·미인정 결석일수만) 0일 35·1~2일 33·3~4일 31·5~6일 29·7일 이상 27, 반영과목 이수단위 합 70 이상 가산 5점(280 상한), 학교폭력 감점은 전형 총점에서(학생부 밖), 공동교육과정·최종 소수점 규정 없음.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "광주여자대학교",
+        "program": "농어촌학생전형",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "과학",
+          "한국사"
+        ],
+        "selection": {
+          "mode": "all"
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 280,
+          "2": 270,
+          "3": 260,
+          "4": 250,
+          "5": 241
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 280,
+        "attendance_rule": {
+          "years": [
+            1,
+            2,
+            3
+          ],
+          "max_score": 35,
+          "deduction_table": [
+            {
+              "absence_max": 0,
+              "points": 0
+            },
+            {
+              "absence_max": 2,
+              "points": 2
+            },
+            {
+              "absence_max": 4,
+              "points": 4
+            },
+            {
+              "absence_max": 6,
+              "points": 6
+            },
+            {
+              "absence_max": 9999,
+              "points": 8
+            }
+          ]
+        },
+        "max_score": 315,
+        "advanced": {
+          "credits": {
+            "bonus_at": {
+              "min": 70,
+              "points": 5
+            }
+          }
+        },
+        "rounding": {
+          "digits": 2,
+          "mode": "round"
+        }
+      },
+      "rule_note": "초안 값 그대로 두고 rounding만 채움. attendance_rule.tardy_to_absence 없음(원문은 결석일수만). 원문 방식은 엔진 average_table(평균등급 계단표)로 옮길 수 있으나 칸 사이 경계가 원문에 없어 보류 — 모집요강에서 경계가 나오면 재검토.",
+      "publication": {
+        "pages": [
+          5,
+          7,
+          8
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": false,
+        "excluded_departments": []
+      },
+      "cases": []
+    },
+    {
+      "index": 5,
+      "program": "기초생활수급자·차상위계층·한부모가족전형",
+      "decision": "reject",
+      "reason": "원문 p.7 '∑(반영과목 석차등급 × 이수단위) ÷ 반영과목 이수단위의 합 (환산등급은 소수점 둘째자리까지 표시하며, 셋째자리에서 반올림)' 뒤 p.8 '라) 교과성적 환산등급에 따른 반영점수' 5등급 표는 1.0·1.5·2.0…4.5·5.0 아홉 칸(수시 280/275/270/265/260/255/250/245/241)만 있고, 환산등급이 칸 사이(예 1.23, 2.74)일 때 어느 칸 점수를 주는지(내림·올림·가까운 칸·보간) 구간 경계가 원문에 없어요. 점수를 바꾸는 값이 불명확하므로 reject(average_table의 upto를 추측으로 정할 수 없음). 초안의 rank_grade_points(정수 등급만 옮김)로 과목별 선형 평균을 내면 원문 방식(평균등급 → 계단표)과 다른 점수가 나와요. 그 밖 확인값: 국·수·영·사·과·한국사 석차등급 표기 과목 전체 3-1까지, 이수단위 가중, 교과 280 + 출결 35 = 315, 출결(무단·미인정 결석일수만) 0일 35·1~2일 33·3~4일 31·5~6일 29·7일 이상 27, 반영과목 이수단위 합 70 이상 가산 5점(280 상한), 학교폭력 감점은 전형 총점에서(학생부 밖), 공동교육과정·최종 소수점 규정 없음. 정원 외 기초생활수급자·차상위·한부모 전형(p.5 농어촌과 같은 칸, 학생부 100% 315).",
+      "rule": {
+        "admission_year": 2028,
+        "university": "광주여자대학교",
+        "program": "기초생활수급자·차상위계층·한부모가족전형",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "과학",
+          "한국사"
+        ],
+        "selection": {
+          "mode": "all"
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 280,
+          "2": 270,
+          "3": 260,
+          "4": 250,
+          "5": 241
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 280,
+        "attendance_rule": {
+          "years": [
+            1,
+            2,
+            3
+          ],
+          "max_score": 35,
+          "deduction_table": [
+            {
+              "absence_max": 0,
+              "points": 0
+            },
+            {
+              "absence_max": 2,
+              "points": 2
+            },
+            {
+              "absence_max": 4,
+              "points": 4
+            },
+            {
+              "absence_max": 6,
+              "points": 6
+            },
+            {
+              "absence_max": 9999,
+              "points": 8
+            }
+          ]
+        },
+        "max_score": 315,
+        "advanced": {
+          "credits": {
+            "bonus_at": {
+              "min": 70,
+              "points": 5
+            }
+          }
+        },
+        "rounding": {
+          "digits": 2,
+          "mode": "round"
+        }
+      },
+      "rule_note": "초안 값 그대로 두고 rounding만 채움. attendance_rule.tardy_to_absence 없음(원문은 결석일수만). 원문 방식은 엔진 average_table(평균등급 계단표)로 옮길 수 있으나 칸 사이 경계가 원문에 없어 보류 — 모집요강에서 경계가 나오면 재검토.",
+      "publication": {
+        "pages": [
+          5,
+          7,
+          8
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": false,
+        "excluded_departments": []
+      },
+      "cases": []
+    }
+  ]
+}

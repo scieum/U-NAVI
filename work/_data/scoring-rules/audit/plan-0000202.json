@@ -1,0 +1,604 @@
+{
+  "entry": "plan-0000202",
+  "university": "한신대학교",
+  "source_file": "work/_data/admission-plans/scoring-rules-work/files/plan-0000202/document-0000202.pdf",
+  "programs": [
+    {
+      "index": 0,
+      "program": "참인재",
+      "decision": "reject",
+      "reason": "원문 p.15(PDF 화면 확인) '교과성적 반영방법'은 '국어/영어/수학/사회/과학교과 중 15과목(한국사포함)·석차등급', 학년 가중 없음, 1-1~3-1, 5등급 환산점수 100/98/96/94/50, 성취도만 있는 과목 미반영까지만 적고 점수를 바꾸는 세 값이 없음: (1) 이수단위(학점) 가중 여부 — 검정고시 행에 '이수단위는 모두 1로 적용'만 있어 가중을 시사하지만 국내 고교 산출식이 명시되지 않음, (2) 15과목을 고르는 기준(상위 15과목인지 등 '우수' 표현 없음), (3) 과목 환산점수 평균(100점 척도, 최저 50)을 전형총점 1,000 중 교과 몫으로 바꾸는 식(단순 비율 곱인지, 기본점수가 있는지). 지침상 이수단위 가중·반영 과목 수·변환 값이 불명확하면 reject. 모집요강의 산출식 확인 후 재검토. 이 전형 고유: 교과 54%+출결 6%+면접 40%(p.6·p.7). 출결표 0~3일 60/4~6일 58/7~9일 56/10~14일 54/15일 이상 30(전형총점 1,000 기준), 미인정 지각·조퇴·결과 3회 = 결석 1일 — 초안 감점표(0/2/4/6/30)는 원문과 일치. 면접 40%가 있어 교과·출결 부분만 계산 대상(scope grade_component).",
+      "rule": {
+        "admission_year": 2028,
+        "university": "한신대학교",
+        "program": "참인재",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "한국사",
+          "과학"
+        ],
+        "selection": {
+          "mode": "top_n_total",
+          "n": 15
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 100,
+          "2": 98,
+          "3": 96,
+          "4": 94,
+          "5": 50
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 540,
+        "base_score": 0,
+        "attendance_rule": {
+          "years": [
+            1,
+            2,
+            3
+          ],
+          "tardy_to_absence": 3,
+          "max_score": 60,
+          "deduction_table": [
+            {
+              "absence_max": 3,
+              "points": 0
+            },
+            {
+              "absence_max": 6,
+              "points": 2
+            },
+            {
+              "absence_max": 9,
+              "points": 4
+            },
+            {
+              "absence_max": 14,
+              "points": 6
+            },
+            {
+              "absence_max": 9999,
+              "points": 30
+            }
+          ]
+        },
+        "max_score": 600,
+        "rounding": {
+          "digits": 2,
+          "mode": "round"
+        }
+      },
+      "rule_note": "참고용 초안(공개 아님): credit_weighted·rounding은 원문 미확인 자리값. 모집요강에서 이수단위 가중·15과목 선택 기준·교과 점수 변환식이 확인되면 재검토.",
+      "publication": {
+        "pages": [
+          6,
+          7,
+          15
+        ],
+        "scope": "grade_component",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": false,
+        "excluded_departments": []
+      },
+      "cases": []
+    },
+    {
+      "index": 1,
+      "program": "교과우수자",
+      "decision": "reject",
+      "reason": "원문 p.15(PDF 화면 확인) '교과성적 반영방법'은 '국어/영어/수학/사회/과학교과 중 15과목(한국사포함)·석차등급', 학년 가중 없음, 1-1~3-1, 5등급 환산점수 100/98/96/94/50, 성취도만 있는 과목 미반영까지만 적고 점수를 바꾸는 세 값이 없음: (1) 이수단위(학점) 가중 여부 — 검정고시 행에 '이수단위는 모두 1로 적용'만 있어 가중을 시사하지만 국내 고교 산출식이 명시되지 않음, (2) 15과목을 고르는 기준(상위 15과목인지 등 '우수' 표현 없음), (3) 과목 환산점수 평균(100점 척도, 최저 50)을 전형총점 1,000 중 교과 몫으로 바꾸는 식(단순 비율 곱인지, 기본점수가 있는지). 지침상 이수단위 가중·반영 과목 수·변환 값이 불명확하면 reject. 모집요강의 산출식 확인 후 재검토. 이 전형 고유: 학생부교과 100%(p.6·p.8), 출결 미반영.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "한신대학교",
+        "program": "교과우수자",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "한국사",
+          "과학"
+        ],
+        "selection": {
+          "mode": "top_n_total",
+          "n": 15
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 100,
+          "2": 98,
+          "3": 96,
+          "4": 94,
+          "5": 50
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 1000,
+        "base_score": 0,
+        "max_score": 1000,
+        "rounding": {
+          "digits": 2,
+          "mode": "round"
+        }
+      },
+      "rule_note": "참고용 초안(공개 아님): credit_weighted·rounding은 원문 미확인 자리값. 모집요강에서 이수단위 가중·15과목 선택 기준·교과 점수 변환식이 확인되면 재검토.",
+      "publication": {
+        "pages": [
+          6,
+          8,
+          15
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": false,
+        "excluded_departments": []
+      },
+      "cases": []
+    },
+    {
+      "index": 2,
+      "program": "기회균형선발",
+      "decision": "reject",
+      "reason": "원문 p.15(PDF 화면 확인) '교과성적 반영방법'은 '국어/영어/수학/사회/과학교과 중 15과목(한국사포함)·석차등급', 학년 가중 없음, 1-1~3-1, 5등급 환산점수 100/98/96/94/50, 성취도만 있는 과목 미반영까지만 적고 점수를 바꾸는 세 값이 없음: (1) 이수단위(학점) 가중 여부 — 검정고시 행에 '이수단위는 모두 1로 적용'만 있어 가중을 시사하지만 국내 고교 산출식이 명시되지 않음, (2) 15과목을 고르는 기준(상위 15과목인지 등 '우수' 표현 없음), (3) 과목 환산점수 평균(100점 척도, 최저 50)을 전형총점 1,000 중 교과 몫으로 바꾸는 식(단순 비율 곱인지, 기본점수가 있는지). 지침상 이수단위 가중·반영 과목 수·변환 값이 불명확하면 reject. 모집요강의 산출식 확인 후 재검토. 이 전형 고유: 정원외, 학생부교과 100%(p.6·p.11).",
+      "rule": {
+        "admission_year": 2028,
+        "university": "한신대학교",
+        "program": "기회균형선발",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "한국사",
+          "과학"
+        ],
+        "selection": {
+          "mode": "top_n_total",
+          "n": 15
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 100,
+          "2": 98,
+          "3": 96,
+          "4": 94,
+          "5": 50
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 1000,
+        "base_score": 0,
+        "max_score": 1000,
+        "rounding": {
+          "digits": 2,
+          "mode": "round"
+        }
+      },
+      "rule_note": "참고용 초안(공개 아님): credit_weighted·rounding은 원문 미확인 자리값. 모집요강에서 이수단위 가중·15과목 선택 기준·교과 점수 변환식이 확인되면 재검토.",
+      "publication": {
+        "pages": [
+          6,
+          11,
+          15
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": false,
+        "excluded_departments": []
+      },
+      "cases": []
+    },
+    {
+      "index": 3,
+      "program": "농어촌학생",
+      "decision": "reject",
+      "reason": "원문 p.15(PDF 화면 확인) '교과성적 반영방법'은 '국어/영어/수학/사회/과학교과 중 15과목(한국사포함)·석차등급', 학년 가중 없음, 1-1~3-1, 5등급 환산점수 100/98/96/94/50, 성취도만 있는 과목 미반영까지만 적고 점수를 바꾸는 세 값이 없음: (1) 이수단위(학점) 가중 여부 — 검정고시 행에 '이수단위는 모두 1로 적용'만 있어 가중을 시사하지만 국내 고교 산출식이 명시되지 않음, (2) 15과목을 고르는 기준(상위 15과목인지 등 '우수' 표현 없음), (3) 과목 환산점수 평균(100점 척도, 최저 50)을 전형총점 1,000 중 교과 몫으로 바꾸는 식(단순 비율 곱인지, 기본점수가 있는지). 지침상 이수단위 가중·반영 과목 수·변환 값이 불명확하면 reject. 모집요강의 산출식 확인 후 재검토. 이 전형 고유: 정원외, 학생부교과 100%(p.6·p.12).",
+      "rule": {
+        "admission_year": 2028,
+        "university": "한신대학교",
+        "program": "농어촌학생",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "한국사",
+          "과학"
+        ],
+        "selection": {
+          "mode": "top_n_total",
+          "n": 15
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 100,
+          "2": 98,
+          "3": 96,
+          "4": 94,
+          "5": 50
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 1000,
+        "base_score": 0,
+        "max_score": 1000,
+        "rounding": {
+          "digits": 2,
+          "mode": "round"
+        }
+      },
+      "rule_note": "참고용 초안(공개 아님): credit_weighted·rounding은 원문 미확인 자리값. 모집요강에서 이수단위 가중·15과목 선택 기준·교과 점수 변환식이 확인되면 재검토.",
+      "publication": {
+        "pages": [
+          6,
+          12,
+          15
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": false,
+        "excluded_departments": []
+      },
+      "cases": []
+    },
+    {
+      "index": 4,
+      "program": "학교장추천",
+      "decision": "reject",
+      "reason": "원문 p.15(PDF 화면 확인) '교과성적 반영방법'은 '국어/영어/수학/사회/과학교과 중 15과목(한국사포함)·석차등급', 학년 가중 없음, 1-1~3-1, 5등급 환산점수 100/98/96/94/50, 성취도만 있는 과목 미반영까지만 적고 점수를 바꾸는 세 값이 없음: (1) 이수단위(학점) 가중 여부 — 검정고시 행에 '이수단위는 모두 1로 적용'만 있어 가중을 시사하지만 국내 고교 산출식이 명시되지 않음, (2) 15과목을 고르는 기준(상위 15과목인지 등 '우수' 표현 없음), (3) 과목 환산점수 평균(100점 척도, 최저 50)을 전형총점 1,000 중 교과 몫으로 바꾸는 식(단순 비율 곱인지, 기본점수가 있는지). 지침상 이수단위 가중·반영 과목 수·변환 값이 불명확하면 reject. 모집요강의 산출식 확인 후 재검토. 이 전형 고유: 교과 90%+출결 10%(p.6·p.8). 출결표 0~3일 100/4~6일 95/7~9일 90/10~14일 80/15일 이상 50 — 초안 감점표(0/5/10/20/50)는 원문과 일치.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "한신대학교",
+        "program": "학교장추천",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "한국사",
+          "과학"
+        ],
+        "selection": {
+          "mode": "top_n_total",
+          "n": 15
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 100,
+          "2": 98,
+          "3": 96,
+          "4": 94,
+          "5": 50
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 900,
+        "base_score": 0,
+        "attendance_rule": {
+          "years": [
+            1,
+            2,
+            3
+          ],
+          "tardy_to_absence": 3,
+          "max_score": 100,
+          "deduction_table": [
+            {
+              "absence_max": 3,
+              "points": 0
+            },
+            {
+              "absence_max": 6,
+              "points": 5
+            },
+            {
+              "absence_max": 9,
+              "points": 10
+            },
+            {
+              "absence_max": 14,
+              "points": 20
+            },
+            {
+              "absence_max": 9999,
+              "points": 50
+            }
+          ]
+        },
+        "max_score": 1000,
+        "rounding": {
+          "digits": 2,
+          "mode": "round"
+        }
+      },
+      "rule_note": "참고용 초안(공개 아님): credit_weighted·rounding은 원문 미확인 자리값. 모집요강에서 이수단위 가중·15과목 선택 기준·교과 점수 변환식이 확인되면 재검토.",
+      "publication": {
+        "pages": [
+          6,
+          8,
+          15
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": false,
+        "excluded_departments": []
+      },
+      "cases": []
+    },
+    {
+      "index": 5,
+      "program": "사회배려자",
+      "decision": "reject",
+      "reason": "원문 p.15(PDF 화면 확인) '교과성적 반영방법'은 '국어/영어/수학/사회/과학교과 중 15과목(한국사포함)·석차등급', 학년 가중 없음, 1-1~3-1, 5등급 환산점수 100/98/96/94/50, 성취도만 있는 과목 미반영까지만 적고 점수를 바꾸는 세 값이 없음: (1) 이수단위(학점) 가중 여부 — 검정고시 행에 '이수단위는 모두 1로 적용'만 있어 가중을 시사하지만 국내 고교 산출식이 명시되지 않음, (2) 15과목을 고르는 기준(상위 15과목인지 등 '우수' 표현 없음), (3) 과목 환산점수 평균(100점 척도, 최저 50)을 전형총점 1,000 중 교과 몫으로 바꾸는 식(단순 비율 곱인지, 기본점수가 있는지). 지침상 이수단위 가중·반영 과목 수·변환 값이 불명확하면 reject. 모집요강의 산출식 확인 후 재검토. 이 전형 고유: 학생부교과 100%(p.6·p.9).",
+      "rule": {
+        "admission_year": 2028,
+        "university": "한신대학교",
+        "program": "사회배려자",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "한국사",
+          "과학"
+        ],
+        "selection": {
+          "mode": "top_n_total",
+          "n": 15
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 100,
+          "2": 98,
+          "3": 96,
+          "4": 94,
+          "5": 50
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 1000,
+        "base_score": 0,
+        "max_score": 1000,
+        "rounding": {
+          "digits": 2,
+          "mode": "round"
+        }
+      },
+      "rule_note": "참고용 초안(공개 아님): credit_weighted·rounding은 원문 미확인 자리값. 모집요강에서 이수단위 가중·15과목 선택 기준·교과 점수 변환식이 확인되면 재검토.",
+      "publication": {
+        "pages": [
+          6,
+          9,
+          15
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": false,
+        "excluded_departments": []
+      },
+      "cases": []
+    },
+    {
+      "index": 6,
+      "program": "고른기회",
+      "decision": "reject",
+      "reason": "원문 p.15(PDF 화면 확인) '교과성적 반영방법'은 '국어/영어/수학/사회/과학교과 중 15과목(한국사포함)·석차등급', 학년 가중 없음, 1-1~3-1, 5등급 환산점수 100/98/96/94/50, 성취도만 있는 과목 미반영까지만 적고 점수를 바꾸는 세 값이 없음: (1) 이수단위(학점) 가중 여부 — 검정고시 행에 '이수단위는 모두 1로 적용'만 있어 가중을 시사하지만 국내 고교 산출식이 명시되지 않음, (2) 15과목을 고르는 기준(상위 15과목인지 등 '우수' 표현 없음), (3) 과목 환산점수 평균(100점 척도, 최저 50)을 전형총점 1,000 중 교과 몫으로 바꾸는 식(단순 비율 곱인지, 기본점수가 있는지). 지침상 이수단위 가중·반영 과목 수·변환 값이 불명확하면 reject. 모집요강의 산출식 확인 후 재검토. 이 전형 고유: 학생부교과 100%(p.6·p.10).",
+      "rule": {
+        "admission_year": 2028,
+        "university": "한신대학교",
+        "program": "고른기회",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "한국사",
+          "과학"
+        ],
+        "selection": {
+          "mode": "top_n_total",
+          "n": 15
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 100,
+          "2": 98,
+          "3": 96,
+          "4": 94,
+          "5": 50
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 1000,
+        "base_score": 0,
+        "max_score": 1000,
+        "rounding": {
+          "digits": 2,
+          "mode": "round"
+        }
+      },
+      "rule_note": "참고용 초안(공개 아님): credit_weighted·rounding은 원문 미확인 자리값. 모집요강에서 이수단위 가중·15과목 선택 기준·교과 점수 변환식이 확인되면 재검토.",
+      "publication": {
+        "pages": [
+          6,
+          10,
+          15
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": false,
+        "excluded_departments": []
+      },
+      "cases": []
+    },
+    {
+      "index": 7,
+      "program": "특성화고교졸업자",
+      "decision": "reject",
+      "reason": "원문 p.15(PDF 화면 확인) '교과성적 반영방법'은 '국어/영어/수학/사회/과학교과 중 15과목(한국사포함)·석차등급', 학년 가중 없음, 1-1~3-1, 5등급 환산점수 100/98/96/94/50, 성취도만 있는 과목 미반영까지만 적고 점수를 바꾸는 세 값이 없음: (1) 이수단위(학점) 가중 여부 — 검정고시 행에 '이수단위는 모두 1로 적용'만 있어 가중을 시사하지만 국내 고교 산출식이 명시되지 않음, (2) 15과목을 고르는 기준(상위 15과목인지 등 '우수' 표현 없음), (3) 과목 환산점수 평균(100점 척도, 최저 50)을 전형총점 1,000 중 교과 몫으로 바꾸는 식(단순 비율 곱인지, 기본점수가 있는지). 지침상 이수단위 가중·반영 과목 수·변환 값이 불명확하면 reject. 모집요강의 산출식 확인 후 재검토. 이 전형 고유: 정원외 특성화고교졸업자는 p.15 '고교 재학 중 이수한 전 과목을 반영'이라 전문교과까지 들어가는데 앱 교과 목록으로 표현할 수 없고, 이 경우에도 15과목 선택이 적용되는지 불명확. 국내 5등급제 일반고 졸업예정자는 지원 대상 아님(p.6 일반고 X).",
+      "rule": {
+        "admission_year": 2028,
+        "university": "한신대학교",
+        "program": "특성화고교졸업자",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "과학",
+          "한국사",
+          "기술·가정",
+          "제2외국어",
+          "한문",
+          "정보",
+          "교양",
+          "체육",
+          "예술"
+        ],
+        "selection": {
+          "mode": "top_n_total",
+          "n": 15
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 100,
+          "2": 98,
+          "3": 96,
+          "4": 94,
+          "5": 50
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 1000,
+        "base_score": 0,
+        "max_score": 1000,
+        "rounding": {
+          "digits": 2,
+          "mode": "round"
+        }
+      },
+      "rule_note": "참고용 초안(공개 아님): credit_weighted·rounding은 원문 미확인 자리값. 모집요강에서 이수단위 가중·15과목 선택 기준·교과 점수 변환식이 확인되면 재검토.",
+      "publication": {
+        "pages": [
+          6,
+          12,
+          15
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": false,
+        "excluded_departments": []
+      },
+      "cases": []
+    }
+  ]
+}

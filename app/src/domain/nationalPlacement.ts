@@ -129,7 +129,7 @@ export function universityPoints(rows: readonly NationalPlacementRow[], cut: Cut
 }
 
 // 2026-11-29 사용자 요청: 검색하면 내 위치에 가까운 대학부터, 등급 높은순(1에 가까운 순)·낮은순으로도 정렬해요.
-// '추천'이 아니라 발표 등급과 내 참고 범위의 거리만 봐요(합격 가능성 판단 아님).
+// '추천'이 아니라 발표 등급과 내 참고 범위의 거리만 봐요(NEVER-2: 결과 예측이 아님).
 export type PlacementOrder = 'near' | 'high' | 'low' | 'name';
 export const PLACEMENT_ORDERS: [PlacementOrder, string][] = [['near', '내 위치 가까운 순'], ['high', '등급 높은순'], ['low', '등급 낮은순'], ['name', '가나다순']];
 export type MyRange = { lo: number; hi: number };

@@ -1703,6 +1703,78 @@
       ]
     },
     {
+      "index": 3,
+      "program": "특성화고교교과성적전형",
+      "decision": "reject",
+      "reason": "원문 p.7(2) 전체 교과 반영 방법: 전 모집단위 전체교과·전 학년 100%·교과 100%·출결 반영안함·5학기까지)과 p.8(2) 전체 교과 반영(특성화고교교과성적, 특성화고교졸업자 전형): 480+[{(5-반영과목의 평균등급)/4}×120], 등급 우선, 성취도 5단계 A~E→1~5등급, 성취도 3단계 과목 반영 안함) 대조. reject 이유: '반영과목의 평균등급'을 이수단위(학점)로 가중해 내는지, 과목 수로 단순 평균하는지 원문에 없어요(p.7 '학생부 가중치 및 가산점 적용: 없음'은 가산 규정이라 단위수 가중 여부의 근거가 아님). 학점이 다른 과목이 섞이면 평균등급과 600점 환산값이 달라지므로 추측 금지 원칙에 따라 reject. 그 밖의 값은 원문과 일치 확인: 기본 480·만점 600, 5학기(3-1)까지, 출결 미반영. 초안에서 고칠 점(재검토 시): ① 성취도 3단계 과목(과탐실험·체육·예술) 반영 안함을 type_rules exclude로 넣어야 함(초안은 포함) ② '전체교과'의 범위(교양 등) 확인 ③ 공동교육과정 언급 없음 → block_joint ④ 소수점 처리 규정 없음 → display_only.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "성공회대학교",
+        "program": "특성화고교교과성적전형",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "과학",
+          "한국사",
+          "기술·가정",
+          "제2외국어",
+          "한문",
+          "정보",
+          "교양",
+          "체육",
+          "예술"
+        ],
+        "selection": {
+          "mode": "all"
+        },
+        "rank_grade_points": {
+          "1": 4,
+          "2": 3,
+          "3": 2,
+          "4": 1,
+          "5": 0
+        },
+        "achievement_points": {
+          "A": 4,
+          "B": 3,
+          "C": 2,
+          "D": 1,
+          "E": 0
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "achievement_convert",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 600,
+        "base_score": 480,
+        "max_score": 600
+      },
+      "publication": {
+        "pages": [
+          7,
+          8
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": false,
+        "excluded_departments": []
+      },
+      "cases": []
+    },
+    {
       "index": 4,
       "program": "기회균형선발전형 (수시)",
       "decision": "publish",
@@ -2833,6 +2905,78 @@
           "working": "국어 1등급 10 + 영어 3등급 8 + 융합선택 사회 성취도 C→3등급 8 = 26. 부족 9과목 × 4점 = 36 (최저점 528 기준으로 채움). 480 + 62 = 542."
         }
       ]
+    },
+    {
+      "index": 6,
+      "program": "특성화고교졸업자전형 (수시)",
+      "decision": "reject",
+      "reason": "원문 p.7(2) 전체 교과 반영 방법: 전 모집단위 전체교과·전 학년 100%·교과 100%·출결 반영안함·5학기까지)과 p.8(2) 전체 교과 반영(특성화고교교과성적, 특성화고교졸업자 전형): 480+[{(5-반영과목의 평균등급)/4}×120], 등급 우선, 성취도 5단계 A~E→1~5등급, 성취도 3단계 과목 반영 안함) 대조. reject 이유: '반영과목의 평균등급'을 이수단위(학점)로 가중해 내는지, 과목 수로 단순 평균하는지 원문에 없어요(p.7 '학생부 가중치 및 가산점 적용: 없음'은 가산 규정이라 단위수 가중 여부의 근거가 아님). 학점이 다른 과목이 섞이면 평균등급과 600점 환산값이 달라지므로 추측 금지 원칙에 따라 reject. 그 밖의 값은 원문과 일치 확인: 기본 480·만점 600, 5학기(3-1)까지, 출결 미반영. 초안에서 고칠 점(재검토 시): ① 성취도 3단계 과목(과탐실험·체육·예술) 반영 안함을 type_rules exclude로 넣어야 함(초안은 포함) ② '전체교과'의 범위(교양 등) 확인 ③ 공동교육과정 언급 없음 → block_joint ④ 소수점 처리 규정 없음 → display_only.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "성공회대학교",
+        "program": "특성화고교졸업자전형 (수시)",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "과학",
+          "한국사",
+          "기술·가정",
+          "제2외국어",
+          "한문",
+          "정보",
+          "교양",
+          "체육",
+          "예술"
+        ],
+        "selection": {
+          "mode": "all"
+        },
+        "rank_grade_points": {
+          "1": 4,
+          "2": 3,
+          "3": 2,
+          "4": 1,
+          "5": 0
+        },
+        "achievement_points": {
+          "A": 4,
+          "B": 3,
+          "C": 2,
+          "D": 1,
+          "E": 0
+        },
+        "achievement_blend": {
+          "mode": "none"
+        },
+        "no_rank_subject_policy": "achievement_convert",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 600,
+        "base_score": 480,
+        "max_score": 600
+      },
+      "publication": {
+        "pages": [
+          7,
+          8
+        ],
+        "scope": "student_record",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": false,
+        "excluded_departments": []
+      },
+      "cases": []
     }
   ]
 }

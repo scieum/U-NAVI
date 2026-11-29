@@ -1,0 +1,2486 @@
+{
+ "entry": "plan-0000151",
+ "university": "영남대학교",
+ "source_file": "work/_data/admission-plans/scoring-rules-work/files/plan-0000151/document-0000151.pdf",
+ "programs": [
+  {
+   "index": 0,
+   "program": "일반학생 (수시 · 학생부교과)",
+   "decision": "publish",
+   "reason": "원문 PDF p.10(전형방법: 학생부성적 800점 100%, 반영방법은 시행계획 36쪽=PDF p.38 참조)와 PDF p.38 표 이미지 대조. 맞은 것: 석차등급 환산점수 1=100·2=99·3=98·4=97·5=95(5등급제 기준 표), 과목별 석차등급과 이수학점 반영(학점 가중), 공통·일반·진로·융합선택 중 석차등급 있는 과목만(등급 미제공 교과 미반영 → no_rank exclude), 지원계열 반영교과 중 이수한 모든 과목(selection all), 학년별 반영비율 1~3학년 통합 100%(학년 가중 없음). 고친 것: (1) 초안은 semesters·subject_groups·max_score가 비어 형식 검사 실패 → 반영 학기 1-1~3-1(수시 졸업예정자 학생부), 1학년 국수영사과 / 2·3학년 계열별 교과를 advanced.tracks 안 학년 buckets(years [1] / [2,3])로 표현. (2) 원문 p.38 '한국사 교과는 사회(역사/도덕 포함)에 포함' → group_alias 한국사→사회(자연 2·3학년 한국사는 미반영). (3) 교과 만점 720점은 원문 '교과성적 90%' 반영비율대로 학생부성적 800점 × 0.9로 읽고, 환산점수 학점가중 평균(100점 척도) × 720/100으로 선형 환산(기본점수 언급 없음, 같은 방식의 경기대 audit와 같은 해석). 변환 수식과 소수 처리는 원문에 없어 rounding display_only. (4) 출결성적 5%(미인정 결석일수 등급표)와 서류평가(교과이수노력) 5%(반영교과 이수학점수 기준)는 등급표·산식이 이 문서에 없어 계산하지 않고 scope grade_component. (5) 공동교육과정 언급 없음 → block_joint. (6) 계열은 PDF p.6~7 모집단위 표의 계열 열로 학과를 나눠 require_department, 계열이 '-'인 전공자유선택학부(인문·자연)는 반영 교과를 정할 수 없어 excluded_departments. 실기 전형만 있는 예체능 학과는 units에서 뺌. 학교폭력 감점(PDF p.39)은 계산하지 않음.",
+   "rule": {
+    "admission_year": 2028,
+    "university": "영남대학교",
+    "program": "일반학생 (수시 · 학생부교과)",
+    "semesters": [
+     "1-1",
+     "1-2",
+     "2-1",
+     "2-2",
+     "3-1"
+    ],
+    "subject_groups": [
+     "국어",
+     "수학",
+     "영어",
+     "사회",
+     "과학"
+    ],
+    "selection": {
+     "mode": "all"
+    },
+    "credit_weighted": true,
+    "rank_grade_points": {
+     "1": 100,
+     "2": 99,
+     "3": 98,
+     "4": 97,
+     "5": 95
+    },
+    "achievement_blend": {
+     "mode": "none"
+    },
+    "no_rank_subject_policy": "exclude",
+    "joint_curriculum_policy": "include",
+    "grade_max_score": 720,
+    "base_score": 0,
+    "max_score": 720,
+    "rounding": {
+     "digits": 2,
+     "mode": "round"
+    },
+    "advanced": {
+     "group_alias": {
+      "한국사": "사회"
+     },
+     "tracks": [
+      {
+       "name": "자연",
+       "units": [
+        "의예과",
+        "약학부",
+        "수학과",
+        "통계학과",
+        "물리학과",
+        "화학과",
+        "생명과학과",
+        "건설시스템공학과",
+        "환경공학과",
+        "도시공학과",
+        "건축학부",
+        "기계공학부",
+        "신소재공학부",
+        "전기공학과",
+        "화학공학부",
+        "파이버시스템공학과",
+        "전자공학과",
+        "컴퓨터공학전공",
+        "정보통신공학전공",
+        "소프트웨어보안전공",
+        "AI융합전공",
+        "미래자동차공학과",
+        "로봇공학과",
+        "차세대반도체학과",
+        "원예생명과학과",
+        "조경학과",
+        "산림자원학과",
+        "식품공학과",
+        "생명공학과",
+        "의생명공학과",
+        "주거환경학과",
+        "식품영양학과",
+        "의류패션학과",
+        "수학교육과"
+       ],
+       "subject_groups": [
+        "국어",
+        "수학",
+        "영어",
+        "사회",
+        "과학"
+       ],
+       "buckets": [
+        {
+         "name": "1학년",
+         "groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "과학"
+         ],
+         "years": [
+          1
+         ]
+        },
+        {
+         "name": "2·3학년",
+         "groups": [
+          "국어",
+          "수학",
+          "영어",
+          "과학"
+         ],
+         "years": [
+          2,
+          3
+         ]
+        }
+       ]
+      },
+      {
+       "name": "예체능",
+       "units": [
+        "음악학부",
+        "특수체육교육과"
+       ],
+       "subject_groups": [
+        "국어",
+        "영어",
+        "사회"
+       ]
+      },
+      {
+       "name": "인문사회",
+       "units": [
+        "국어국문학과",
+        "일어일문학과",
+        "영어영문학과",
+        "프랑스어문전공",
+        "독일언어문화전공",
+        "철학과",
+        "역사학과",
+        "문화인류학과",
+        "정치외교학과",
+        "행정학과",
+        "심리학과",
+        "사회학과",
+        "미디어커뮤니케이션학과",
+        "경찰행정학과",
+        "군사학과",
+        "경제금융학부",
+        "경영학과",
+        "무역학부",
+        "회계세무학과",
+        "식품경제외식학과",
+        "휴먼서비스학과",
+        "교육학과",
+        "국어교육과",
+        "영어교육과",
+        "한문교육과",
+        "유아교육과",
+        "중국언어문화학과",
+        "국제개발새마을학과",
+        "글로벌교육학부",
+        "글로벌비즈니스학과",
+        "영어통번역전공",
+        "응용중국어통번역전공"
+       ],
+       "subject_groups": [
+        "국어",
+        "수학",
+        "영어",
+        "사회",
+        "과학"
+       ],
+       "buckets": [
+        {
+         "name": "1학년",
+         "groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "과학"
+         ],
+         "years": [
+          1
+         ]
+        },
+        {
+         "name": "2·3학년",
+         "groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회"
+         ],
+         "years": [
+          2,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "publication": {
+    "pages": [
+     7,
+     10,
+     38
+    ],
+    "scope": "grade_component",
+    "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+    "notes": [
+     "학생부성적 800점 중 교과성적(90%) 720점만 계산해요. 출결 5%와 서류평가(교과이수노력) 5%는 원문에 등급표가 없어 포함하지 않아요.",
+     "1학년은 국어·수학·영어·사회(한국사 포함)·과학, 2·3학년은 계열별 교과(인문사회 국수영사 · 자연 국수영과 · 예체능 국영사)의 석차등급 있는 과목을 학점으로 가중평균해요(3학년 1학기까지, 학년 가중 없음).",
+     "석차등급 환산점수(1~5등급 100·99·98·97·95점) 평균을 100점 기준으로 교과 720점에 비례해 환산해요.",
+     "소수점 처리 규정은 미확인으로, 화면 소수점은 표시용이에요."
+    ],
+    "rounding": "display_only",
+    "block_joint": true,
+    "require_department": true,
+    "excluded_departments": [
+     "전공자유선택학부"
+    ]
+   },
+   "cases": [
+    {
+     "label": "자연(기계공학부): 2학년 사회·한국사 빼고 1학년 수학·2학년 과학",
+     "grades": [
+      {
+       "id": "m",
+       "subject_group": "수학",
+       "type": "공통",
+       "semester": "1-1",
+       "credits": 4,
+       "rank_grade": 1,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "s",
+       "subject_group": "사회",
+       "type": "일반선택",
+       "semester": "2-1",
+       "credits": 3,
+       "rank_grade": 1,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "h",
+       "subject_group": "한국사",
+       "type": "공통",
+       "semester": "2-1",
+       "credits": 2,
+       "rank_grade": 5,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "c",
+       "subject_group": "과학",
+       "type": "일반선택",
+       "semester": "2-1",
+       "credits": 3,
+       "rank_grade": 2,
+       "achievement": "A",
+       "is_joint": false
+      }
+     ],
+     "attendance": "none",
+     "department": "기계공학부",
+     "expected_total": 716.91,
+     "expected_max": 720,
+     "working": "제외: s(2학년 사회: 자연 미반영), h(2학년 한국사: 자연 미반영). 반영: 100×4 + 99×3 = 697 / 7학점 = 99.571429; × 720/100 = 716.914286 → 소수 둘째 자리 반올림(표시용) 716.91"
+    },
+    {
+     "label": "인문사회(국어국문학과): 등급 섞임 · 1학년 과학 반영 · 2학년 과학과 사회 융합선택(등급 없음) 빼기",
+     "grades": [
+      {
+       "id": "k",
+       "subject_group": "국어",
+       "type": "공통",
+       "semester": "1-1",
+       "credits": 4,
+       "rank_grade": 3,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "c1",
+       "subject_group": "과학",
+       "type": "공통",
+       "semester": "1-2",
+       "credits": 4,
+       "rank_grade": 5,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "c2",
+       "subject_group": "과학",
+       "type": "일반선택",
+       "semester": "2-1",
+       "credits": 3,
+       "rank_grade": 2,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "s",
+       "subject_group": "사회",
+       "type": "일반선택",
+       "semester": "2-2",
+       "credits": 3,
+       "rank_grade": 4,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "f",
+       "subject_group": "사회",
+       "type": "융합선택",
+       "semester": "2-1",
+       "credits": 2,
+       "rank_grade": null,
+       "achievement": "A",
+       "is_joint": false
+      }
+     ],
+     "attendance": "none",
+     "department": "국어국문학과",
+     "expected_total": 695.78,
+     "expected_max": 720,
+     "working": "제외: c2(2학년 과학: 인문사회 미반영), f(석차등급 없음, 등급 미제공 교과 미반영). 반영: 98×4 + 95×4 + 97×3 = 1063 / 11학점 = 96.636364; × 720/100 = 695.781818 → 소수 둘째 자리 반올림(표시용) 695.78"
+    },
+    {
+     "label": "예체능(음악학부): 수학 빼고 국어·영어·한국사(사회로 반영)",
+     "grades": [
+      {
+       "id": "m",
+       "subject_group": "수학",
+       "type": "공통",
+       "semester": "1-1",
+       "credits": 4,
+       "rank_grade": 1,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "e",
+       "subject_group": "영어",
+       "type": "공통",
+       "semester": "1-1",
+       "credits": 4,
+       "rank_grade": 2,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "k",
+       "subject_group": "국어",
+       "type": "진로선택",
+       "semester": "3-1",
+       "credits": 2,
+       "rank_grade": 5,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "h",
+       "subject_group": "한국사",
+       "type": "공통",
+       "semester": "1-1",
+       "credits": 3,
+       "rank_grade": 1,
+       "achievement": "A",
+       "is_joint": false
+      }
+     ],
+     "attendance": "none",
+     "department": "음악학부",
+     "expected_total": 708.8,
+     "expected_max": 720,
+     "working": "제외: m(1학년 수학: 예체능 미반영). 반영: 99×4 + 95×2 + 100×3 = 886 / 9학점 = 98.444444; × 720/100 = 708.800000 → 소수 둘째 자리 반올림(표시용) 708.80"
+    },
+    {
+     "label": "반올림 경계(셋째 자리 5 이상 올림) · 3-2 학기 제외",
+     "grades": [
+      {
+       "id": "k",
+       "subject_group": "국어",
+       "type": "공통",
+       "semester": "1-1",
+       "credits": 3,
+       "rank_grade": 1,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "e",
+       "subject_group": "영어",
+       "type": "일반선택",
+       "semester": "2-1",
+       "credits": 4,
+       "rank_grade": 2,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "m",
+       "subject_group": "수학",
+       "type": "일반선택",
+       "semester": "3-2",
+       "credits": 4,
+       "rank_grade": 5,
+       "achievement": "A",
+       "is_joint": false
+      }
+     ],
+     "attendance": "none",
+     "department": "경영학과",
+     "expected_total": 715.89,
+     "expected_max": 720,
+     "working": "제외: m(3-2 반영 학기 밖). 반영: 100×3 + 99×4 = 696 / 7학점 = 99.428571; × 720/100 = 715.885714 → 소수 둘째 자리 반올림(표시용) 715.89"
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "program": "지역인재 (수시 · 학생부교과)",
+   "decision": "publish",
+   "reason": "원문 PDF p.11(전형방법: 학생부성적 800점 100%, 반영방법은 시행계획 36쪽=PDF p.38 참조)와 PDF p.38 표 이미지 대조. 맞은 것: 석차등급 환산점수 1=100·2=99·3=98·4=97·5=95(5등급제 기준 표), 과목별 석차등급과 이수학점 반영(학점 가중), 공통·일반·진로·융합선택 중 석차등급 있는 과목만(등급 미제공 교과 미반영 → no_rank exclude), 지원계열 반영교과 중 이수한 모든 과목(selection all), 학년별 반영비율 1~3학년 통합 100%(학년 가중 없음). 고친 것: (1) 초안은 semesters·subject_groups·max_score가 비어 형식 검사 실패 → 반영 학기 1-1~3-1(수시 졸업예정자 학생부), 1학년 국수영사과 / 2·3학년 계열별 교과를 advanced.tracks 안 학년 buckets(years [1] / [2,3])로 표현. (2) 원문 p.38 '한국사 교과는 사회(역사/도덕 포함)에 포함' → group_alias 한국사→사회(자연 2·3학년 한국사는 미반영). (3) 교과 만점 720점은 원문 '교과성적 90%' 반영비율대로 학생부성적 800점 × 0.9로 읽고, 환산점수 학점가중 평균(100점 척도) × 720/100으로 선형 환산(기본점수 언급 없음, 같은 방식의 경기대 audit와 같은 해석). 변환 수식과 소수 처리는 원문에 없어 rounding display_only. (4) 출결성적 5%(미인정 결석일수 등급표)와 서류평가(교과이수노력) 5%(반영교과 이수학점수 기준)는 등급표·산식이 이 문서에 없어 계산하지 않고 scope grade_component. (5) 공동교육과정 언급 없음 → block_joint. (6) 계열은 PDF p.6~7 모집단위 표의 계열 열로 학과를 나눠 require_department, 계열이 '-'인 전공자유선택학부(인문·자연)는 반영 교과를 정할 수 없어 excluded_departments. 실기 전형만 있는 예체능 학과는 units에서 뺌. 학교폭력 감점(PDF p.39)은 계산하지 않음.",
+   "rule": {
+    "admission_year": 2028,
+    "university": "영남대학교",
+    "program": "지역인재 (수시 · 학생부교과)",
+    "semesters": [
+     "1-1",
+     "1-2",
+     "2-1",
+     "2-2",
+     "3-1"
+    ],
+    "subject_groups": [
+     "국어",
+     "수학",
+     "영어",
+     "사회",
+     "과학"
+    ],
+    "selection": {
+     "mode": "all"
+    },
+    "credit_weighted": true,
+    "rank_grade_points": {
+     "1": 100,
+     "2": 99,
+     "3": 98,
+     "4": 97,
+     "5": 95
+    },
+    "achievement_blend": {
+     "mode": "none"
+    },
+    "no_rank_subject_policy": "exclude",
+    "joint_curriculum_policy": "include",
+    "grade_max_score": 720,
+    "base_score": 0,
+    "max_score": 720,
+    "rounding": {
+     "digits": 2,
+     "mode": "round"
+    },
+    "advanced": {
+     "group_alias": {
+      "한국사": "사회"
+     },
+     "tracks": [
+      {
+       "name": "자연",
+       "units": [
+        "의예과",
+        "약학부",
+        "수학과",
+        "통계학과",
+        "물리학과",
+        "화학과",
+        "생명과학과",
+        "건설시스템공학과",
+        "환경공학과",
+        "도시공학과",
+        "건축학부",
+        "기계공학부",
+        "신소재공학부",
+        "전기공학과",
+        "화학공학부",
+        "파이버시스템공학과",
+        "전자공학과",
+        "컴퓨터공학전공",
+        "정보통신공학전공",
+        "소프트웨어보안전공",
+        "AI융합전공",
+        "미래자동차공학과",
+        "로봇공학과",
+        "차세대반도체학과",
+        "원예생명과학과",
+        "조경학과",
+        "산림자원학과",
+        "식품공학과",
+        "생명공학과",
+        "의생명공학과",
+        "주거환경학과",
+        "식품영양학과",
+        "의류패션학과",
+        "수학교육과"
+       ],
+       "subject_groups": [
+        "국어",
+        "수학",
+        "영어",
+        "사회",
+        "과학"
+       ],
+       "buckets": [
+        {
+         "name": "1학년",
+         "groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "과학"
+         ],
+         "years": [
+          1
+         ]
+        },
+        {
+         "name": "2·3학년",
+         "groups": [
+          "국어",
+          "수학",
+          "영어",
+          "과학"
+         ],
+         "years": [
+          2,
+          3
+         ]
+        }
+       ]
+      },
+      {
+       "name": "예체능",
+       "units": [
+        "음악학부",
+        "특수체육교육과"
+       ],
+       "subject_groups": [
+        "국어",
+        "영어",
+        "사회"
+       ]
+      },
+      {
+       "name": "인문사회",
+       "units": [
+        "국어국문학과",
+        "일어일문학과",
+        "영어영문학과",
+        "프랑스어문전공",
+        "독일언어문화전공",
+        "철학과",
+        "역사학과",
+        "문화인류학과",
+        "정치외교학과",
+        "행정학과",
+        "심리학과",
+        "사회학과",
+        "미디어커뮤니케이션학과",
+        "경찰행정학과",
+        "군사학과",
+        "경제금융학부",
+        "경영학과",
+        "무역학부",
+        "회계세무학과",
+        "식품경제외식학과",
+        "휴먼서비스학과",
+        "교육학과",
+        "국어교육과",
+        "영어교육과",
+        "한문교육과",
+        "유아교육과",
+        "중국언어문화학과",
+        "국제개발새마을학과",
+        "글로벌교육학부",
+        "글로벌비즈니스학과",
+        "영어통번역전공",
+        "응용중국어통번역전공"
+       ],
+       "subject_groups": [
+        "국어",
+        "수학",
+        "영어",
+        "사회",
+        "과학"
+       ],
+       "buckets": [
+        {
+         "name": "1학년",
+         "groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "과학"
+         ],
+         "years": [
+          1
+         ]
+        },
+        {
+         "name": "2·3학년",
+         "groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회"
+         ],
+         "years": [
+          2,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "publication": {
+    "pages": [
+     7,
+     11,
+     38
+    ],
+    "scope": "grade_component",
+    "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+    "notes": [
+     "학생부성적 800점 중 교과성적(90%) 720점만 계산해요. 출결 5%와 서류평가(교과이수노력) 5%는 원문에 등급표가 없어 포함하지 않아요.",
+     "1학년은 국어·수학·영어·사회(한국사 포함)·과학, 2·3학년은 계열별 교과(인문사회 국수영사 · 자연 국수영과 · 예체능 국영사)의 석차등급 있는 과목을 학점으로 가중평균해요(3학년 1학기까지, 학년 가중 없음).",
+     "석차등급 환산점수(1~5등급 100·99·98·97·95점) 평균을 100점 기준으로 교과 720점에 비례해 환산해요.",
+     "소수점 처리 규정은 미확인으로, 화면 소수점은 표시용이에요."
+    ],
+    "rounding": "display_only",
+    "block_joint": true,
+    "require_department": true,
+    "excluded_departments": [
+     "전공자유선택학부"
+    ]
+   },
+   "cases": [
+    {
+     "label": "자연(기계공학부): 2학년 사회·한국사 빼고 1학년 수학·2학년 과학",
+     "grades": [
+      {
+       "id": "m",
+       "subject_group": "수학",
+       "type": "공통",
+       "semester": "1-1",
+       "credits": 4,
+       "rank_grade": 1,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "s",
+       "subject_group": "사회",
+       "type": "일반선택",
+       "semester": "2-1",
+       "credits": 3,
+       "rank_grade": 1,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "h",
+       "subject_group": "한국사",
+       "type": "공통",
+       "semester": "2-1",
+       "credits": 2,
+       "rank_grade": 5,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "c",
+       "subject_group": "과학",
+       "type": "일반선택",
+       "semester": "2-1",
+       "credits": 3,
+       "rank_grade": 2,
+       "achievement": "A",
+       "is_joint": false
+      }
+     ],
+     "attendance": "none",
+     "department": "기계공학부",
+     "expected_total": 716.91,
+     "expected_max": 720,
+     "working": "제외: s(2학년 사회: 자연 미반영), h(2학년 한국사: 자연 미반영). 반영: 100×4 + 99×3 = 697 / 7학점 = 99.571429; × 720/100 = 716.914286 → 소수 둘째 자리 반올림(표시용) 716.91"
+    },
+    {
+     "label": "인문사회(국어국문학과): 등급 섞임 · 1학년 과학 반영 · 2학년 과학과 사회 융합선택(등급 없음) 빼기",
+     "grades": [
+      {
+       "id": "k",
+       "subject_group": "국어",
+       "type": "공통",
+       "semester": "1-1",
+       "credits": 4,
+       "rank_grade": 3,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "c1",
+       "subject_group": "과학",
+       "type": "공통",
+       "semester": "1-2",
+       "credits": 4,
+       "rank_grade": 5,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "c2",
+       "subject_group": "과학",
+       "type": "일반선택",
+       "semester": "2-1",
+       "credits": 3,
+       "rank_grade": 2,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "s",
+       "subject_group": "사회",
+       "type": "일반선택",
+       "semester": "2-2",
+       "credits": 3,
+       "rank_grade": 4,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "f",
+       "subject_group": "사회",
+       "type": "융합선택",
+       "semester": "2-1",
+       "credits": 2,
+       "rank_grade": null,
+       "achievement": "A",
+       "is_joint": false
+      }
+     ],
+     "attendance": "none",
+     "department": "국어국문학과",
+     "expected_total": 695.78,
+     "expected_max": 720,
+     "working": "제외: c2(2학년 과학: 인문사회 미반영), f(석차등급 없음, 등급 미제공 교과 미반영). 반영: 98×4 + 95×4 + 97×3 = 1063 / 11학점 = 96.636364; × 720/100 = 695.781818 → 소수 둘째 자리 반올림(표시용) 695.78"
+    },
+    {
+     "label": "예체능(음악학부): 수학 빼고 국어·영어·한국사(사회로 반영)",
+     "grades": [
+      {
+       "id": "m",
+       "subject_group": "수학",
+       "type": "공통",
+       "semester": "1-1",
+       "credits": 4,
+       "rank_grade": 1,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "e",
+       "subject_group": "영어",
+       "type": "공통",
+       "semester": "1-1",
+       "credits": 4,
+       "rank_grade": 2,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "k",
+       "subject_group": "국어",
+       "type": "진로선택",
+       "semester": "3-1",
+       "credits": 2,
+       "rank_grade": 5,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "h",
+       "subject_group": "한국사",
+       "type": "공통",
+       "semester": "1-1",
+       "credits": 3,
+       "rank_grade": 1,
+       "achievement": "A",
+       "is_joint": false
+      }
+     ],
+     "attendance": "none",
+     "department": "음악학부",
+     "expected_total": 708.8,
+     "expected_max": 720,
+     "working": "제외: m(1학년 수학: 예체능 미반영). 반영: 99×4 + 95×2 + 100×3 = 886 / 9학점 = 98.444444; × 720/100 = 708.800000 → 소수 둘째 자리 반올림(표시용) 708.80"
+    },
+    {
+     "label": "반올림 경계(셋째 자리 5 이상 올림) · 3-2 학기 제외",
+     "grades": [
+      {
+       "id": "k",
+       "subject_group": "국어",
+       "type": "공통",
+       "semester": "1-1",
+       "credits": 3,
+       "rank_grade": 1,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "e",
+       "subject_group": "영어",
+       "type": "일반선택",
+       "semester": "2-1",
+       "credits": 4,
+       "rank_grade": 2,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "m",
+       "subject_group": "수학",
+       "type": "일반선택",
+       "semester": "3-2",
+       "credits": 4,
+       "rank_grade": 5,
+       "achievement": "A",
+       "is_joint": false
+      }
+     ],
+     "attendance": "none",
+     "department": "경영학과",
+     "expected_total": 715.89,
+     "expected_max": 720,
+     "working": "제외: m(3-2 반영 학기 밖). 반영: 100×3 + 99×4 = 696 / 7학점 = 99.428571; × 720/100 = 715.885714 → 소수 둘째 자리 반올림(표시용) 715.89"
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "program": "의학창의인재",
+   "decision": "publish",
+   "reason": "원문 PDF p.12(전형방법: 학생부성적 560점 100%, 반영방법은 시행계획 36쪽=PDF p.38 참조)와 PDF p.38 표 이미지 대조. 맞은 것: 석차등급 환산점수 1=100·2=99·3=98·4=97·5=95(5등급제 기준 표), 과목별 석차등급과 이수학점 반영(학점 가중), 공통·일반·진로·융합선택 중 석차등급 있는 과목만(등급 미제공 교과 미반영 → no_rank exclude), 지원계열 반영교과 중 이수한 모든 과목(selection all), 학년별 반영비율 1~3학년 통합 100%(학년 가중 없음). 고친 것: (1) 초안은 semesters·subject_groups·max_score가 비어 형식 검사 실패 → 반영 학기 1-1~3-1(수시 졸업예정자 학생부), 1학년 국수영사과 / 2·3학년 계열별 교과를 advanced.tracks 안 학년 buckets(years [1] / [2,3])로 표현. (2) 원문 p.38 '한국사 교과는 사회(역사/도덕 포함)에 포함' → group_alias 한국사→사회(자연 2·3학년 한국사는 미반영). (3) 교과 만점 504점은 원문 '교과성적 90%' 반영비율대로 학생부성적 560점 × 0.9로 읽고, 환산점수 학점가중 평균(100점 척도) × 504/100으로 선형 환산(기본점수 언급 없음, 같은 방식의 경기대 audit와 같은 해석). 변환 수식과 소수 처리는 원문에 없어 rounding display_only. (4) 출결성적 5%(미인정 결석일수 등급표)와 서류평가(교과이수노력) 5%(반영교과 이수학점수 기준)는 등급표·산식이 이 문서에 없어 계산하지 않고 scope grade_component. (5) 공동교육과정 언급 없음 → block_joint. (6) 계열은 PDF p.6~7 모집단위 표의 계열 열로 학과를 나눠 require_department. 이 전형 모집단위(의예과)만 계산. 2단계 면접고사 240점은 미포함. 학교폭력 감점(PDF p.39)은 계산하지 않음.",
+   "rule": {
+    "admission_year": 2028,
+    "university": "영남대학교",
+    "program": "의학창의인재",
+    "semesters": [
+     "1-1",
+     "1-2",
+     "2-1",
+     "2-2",
+     "3-1"
+    ],
+    "subject_groups": [
+     "국어",
+     "수학",
+     "영어",
+     "사회",
+     "과학"
+    ],
+    "selection": {
+     "mode": "all"
+    },
+    "credit_weighted": true,
+    "rank_grade_points": {
+     "1": 100,
+     "2": 99,
+     "3": 98,
+     "4": 97,
+     "5": 95
+    },
+    "achievement_blend": {
+     "mode": "none"
+    },
+    "no_rank_subject_policy": "exclude",
+    "joint_curriculum_policy": "include",
+    "grade_max_score": 504,
+    "base_score": 0,
+    "max_score": 504,
+    "rounding": {
+     "digits": 2,
+     "mode": "round"
+    },
+    "advanced": {
+     "group_alias": {
+      "한국사": "사회"
+     },
+     "tracks": [
+      {
+       "name": "자연",
+       "units": [
+        "의예과"
+       ],
+       "subject_groups": [
+        "국어",
+        "수학",
+        "영어",
+        "사회",
+        "과학"
+       ],
+       "buckets": [
+        {
+         "name": "1학년",
+         "groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "과학"
+         ],
+         "years": [
+          1
+         ]
+        },
+        {
+         "name": "2·3학년",
+         "groups": [
+          "국어",
+          "수학",
+          "영어",
+          "과학"
+         ],
+         "years": [
+          2,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "publication": {
+    "pages": [
+     12,
+     38
+    ],
+    "scope": "grade_component",
+    "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+    "notes": [
+     "학생부성적 560점 중 교과성적(90%) 504점만 계산해요. 출결 5%와 서류평가(교과이수노력) 5%는 원문에 등급표가 없어 포함하지 않아요. 2단계 면접고사 240점은 포함하지 않아요.",
+     "1학년은 국어·수학·영어·사회(한국사 포함)·과학, 2·3학년은 계열별 교과(인문사회 국수영사 · 자연 국수영과 · 예체능 국영사)의 석차등급 있는 과목을 학점으로 가중평균해요(3학년 1학기까지, 학년 가중 없음).",
+     "석차등급 환산점수(1~5등급 100·99·98·97·95점) 평균을 100점 기준으로 교과 504점에 비례해 환산해요.",
+     "소수점 처리 규정은 미확인으로, 화면 소수점은 표시용이에요."
+    ],
+    "rounding": "display_only",
+    "block_joint": true,
+    "require_department": true,
+    "excluded_departments": []
+   },
+   "cases": [
+    {
+     "label": "의예과: 1학년 사회 반영 · 등급 섞임",
+     "grades": [
+      {
+       "id": "m",
+       "subject_group": "수학",
+       "type": "공통",
+       "semester": "1-1",
+       "credits": 4,
+       "rank_grade": 1,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "s",
+       "subject_group": "사회",
+       "type": "공통",
+       "semester": "1-1",
+       "credits": 3,
+       "rank_grade": 2,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "c",
+       "subject_group": "과학",
+       "type": "일반선택",
+       "semester": "2-1",
+       "credits": 3,
+       "rank_grade": 3,
+       "achievement": "A",
+       "is_joint": false
+      }
+     ],
+     "attendance": "none",
+     "department": "의예과",
+     "expected_total": 499.46,
+     "expected_max": 504,
+     "working": "반영: 100×4 + 99×3 + 98×3 = 991 / 10학점 = 99.100000; × 504/100 = 499.464000 → 소수 둘째 자리 반올림(표시용) 499.46"
+    },
+    {
+     "label": "의예과: 2학년 사회 빼기 · 진로선택 석차등급 반영",
+     "grades": [
+      {
+       "id": "s",
+       "subject_group": "사회",
+       "type": "일반선택",
+       "semester": "2-2",
+       "credits": 3,
+       "rank_grade": 1,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "e",
+       "subject_group": "영어",
+       "type": "진로선택",
+       "semester": "3-1",
+       "credits": 4,
+       "rank_grade": 4,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "k",
+       "subject_group": "국어",
+       "type": "공통",
+       "semester": "1-2",
+       "credits": 4,
+       "rank_grade": 2,
+       "achievement": "A",
+       "is_joint": false
+      }
+     ],
+     "attendance": "none",
+     "department": "의예과",
+     "expected_total": 493.92,
+     "expected_max": 504,
+     "working": "제외: s(2학년 사회: 자연 미반영). 반영: 97×4 + 99×4 = 784 / 8학점 = 98.000000; × 504/100 = 493.920000 → 소수 둘째 자리 반올림(표시용) 493.92"
+    },
+    {
+     "label": "반올림 경계(셋째 자리 올림)",
+     "grades": [
+      {
+       "id": "k",
+       "subject_group": "국어",
+       "type": "공통",
+       "semester": "1-1",
+       "credits": 4,
+       "rank_grade": 2,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "m",
+       "subject_group": "수학",
+       "type": "일반선택",
+       "semester": "2-1",
+       "credits": 4,
+       "rank_grade": 3,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "c",
+       "subject_group": "과학",
+       "type": "일반선택",
+       "semester": "2-2",
+       "credits": 3,
+       "rank_grade": 5,
+       "achievement": "A",
+       "is_joint": false
+      }
+     ],
+     "attendance": "none",
+     "department": "의예과",
+     "expected_total": 491.63,
+     "expected_max": 504,
+     "working": "반영: 99×4 + 98×4 + 95×3 = 1073 / 11학점 = 97.545455; × 504/100 = 491.629091 → 소수 둘째 자리 반올림(표시용) 491.63"
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "program": "지역기회균형(의약)",
+   "decision": "publish",
+   "reason": "원문 PDF p.13(전형방법: 학생부성적 800점 100%, 반영방법은 시행계획 36쪽=PDF p.38 참조)와 PDF p.38 표 이미지 대조. 맞은 것: 석차등급 환산점수 1=100·2=99·3=98·4=97·5=95(5등급제 기준 표), 과목별 석차등급과 이수학점 반영(학점 가중), 공통·일반·진로·융합선택 중 석차등급 있는 과목만(등급 미제공 교과 미반영 → no_rank exclude), 지원계열 반영교과 중 이수한 모든 과목(selection all), 학년별 반영비율 1~3학년 통합 100%(학년 가중 없음). 고친 것: (1) 초안은 semesters·subject_groups·max_score가 비어 형식 검사 실패 → 반영 학기 1-1~3-1(수시 졸업예정자 학생부), 1학년 국수영사과 / 2·3학년 계열별 교과를 advanced.tracks 안 학년 buckets(years [1] / [2,3])로 표현. (2) 원문 p.38 '한국사 교과는 사회(역사/도덕 포함)에 포함' → group_alias 한국사→사회(자연 2·3학년 한국사는 미반영). (3) 교과 만점 720점은 원문 '교과성적 90%' 반영비율대로 학생부성적 800점 × 0.9로 읽고, 환산점수 학점가중 평균(100점 척도) × 720/100으로 선형 환산(기본점수 언급 없음, 같은 방식의 경기대 audit와 같은 해석). 변환 수식과 소수 처리는 원문에 없어 rounding display_only. (4) 출결성적 5%(미인정 결석일수 등급표)와 서류평가(교과이수노력) 5%(반영교과 이수학점수 기준)는 등급표·산식이 이 문서에 없어 계산하지 않고 scope grade_component. (5) 공동교육과정 언급 없음 → block_joint. (6) 계열은 PDF p.6~7 모집단위 표의 계열 열로 학과를 나눠 require_department. 이 전형 모집단위(의예과, 약학부)만 계산. 학교폭력 감점(PDF p.39)은 계산하지 않음.",
+   "rule": {
+    "admission_year": 2028,
+    "university": "영남대학교",
+    "program": "지역기회균형(의약)",
+    "semesters": [
+     "1-1",
+     "1-2",
+     "2-1",
+     "2-2",
+     "3-1"
+    ],
+    "subject_groups": [
+     "국어",
+     "수학",
+     "영어",
+     "사회",
+     "과학"
+    ],
+    "selection": {
+     "mode": "all"
+    },
+    "credit_weighted": true,
+    "rank_grade_points": {
+     "1": 100,
+     "2": 99,
+     "3": 98,
+     "4": 97,
+     "5": 95
+    },
+    "achievement_blend": {
+     "mode": "none"
+    },
+    "no_rank_subject_policy": "exclude",
+    "joint_curriculum_policy": "include",
+    "grade_max_score": 720,
+    "base_score": 0,
+    "max_score": 720,
+    "rounding": {
+     "digits": 2,
+     "mode": "round"
+    },
+    "advanced": {
+     "group_alias": {
+      "한국사": "사회"
+     },
+     "tracks": [
+      {
+       "name": "자연",
+       "units": [
+        "의예과",
+        "약학부"
+       ],
+       "subject_groups": [
+        "국어",
+        "수학",
+        "영어",
+        "사회",
+        "과학"
+       ],
+       "buckets": [
+        {
+         "name": "1학년",
+         "groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "과학"
+         ],
+         "years": [
+          1
+         ]
+        },
+        {
+         "name": "2·3학년",
+         "groups": [
+          "국어",
+          "수학",
+          "영어",
+          "과학"
+         ],
+         "years": [
+          2,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "publication": {
+    "pages": [
+     13,
+     38
+    ],
+    "scope": "grade_component",
+    "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+    "notes": [
+     "학생부성적 800점 중 교과성적(90%) 720점만 계산해요. 출결 5%와 서류평가(교과이수노력) 5%는 원문에 등급표가 없어 포함하지 않아요.",
+     "1학년은 국어·수학·영어·사회(한국사 포함)·과학, 2·3학년은 계열별 교과(인문사회 국수영사 · 자연 국수영과 · 예체능 국영사)의 석차등급 있는 과목을 학점으로 가중평균해요(3학년 1학기까지, 학년 가중 없음).",
+     "석차등급 환산점수(1~5등급 100·99·98·97·95점) 평균을 100점 기준으로 교과 720점에 비례해 환산해요.",
+     "소수점 처리 규정은 미확인으로, 화면 소수점은 표시용이에요."
+    ],
+    "rounding": "display_only",
+    "block_joint": true,
+    "require_department": true,
+    "excluded_departments": []
+   },
+   "cases": [
+    {
+     "label": "약학부: 1학년 사회 반영 · 등급 섞임",
+     "grades": [
+      {
+       "id": "m",
+       "subject_group": "수학",
+       "type": "공통",
+       "semester": "1-1",
+       "credits": 4,
+       "rank_grade": 1,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "s",
+       "subject_group": "사회",
+       "type": "공통",
+       "semester": "1-1",
+       "credits": 3,
+       "rank_grade": 2,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "c",
+       "subject_group": "과학",
+       "type": "일반선택",
+       "semester": "2-1",
+       "credits": 3,
+       "rank_grade": 3,
+       "achievement": "A",
+       "is_joint": false
+      }
+     ],
+     "attendance": "none",
+     "department": "약학부",
+     "expected_total": 713.52,
+     "expected_max": 720,
+     "working": "반영: 100×4 + 99×3 + 98×3 = 991 / 10학점 = 99.100000; × 720/100 = 713.520000 → 소수 둘째 자리 반올림(표시용) 713.52"
+    },
+    {
+     "label": "약학부: 2학년 사회 빼기 · 진로선택 석차등급 반영",
+     "grades": [
+      {
+       "id": "s",
+       "subject_group": "사회",
+       "type": "일반선택",
+       "semester": "2-2",
+       "credits": 3,
+       "rank_grade": 1,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "e",
+       "subject_group": "영어",
+       "type": "진로선택",
+       "semester": "3-1",
+       "credits": 4,
+       "rank_grade": 4,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "k",
+       "subject_group": "국어",
+       "type": "공통",
+       "semester": "1-2",
+       "credits": 4,
+       "rank_grade": 2,
+       "achievement": "A",
+       "is_joint": false
+      }
+     ],
+     "attendance": "none",
+     "department": "약학부",
+     "expected_total": 705.6,
+     "expected_max": 720,
+     "working": "제외: s(2학년 사회: 자연 미반영). 반영: 97×4 + 99×4 = 784 / 8학점 = 98.000000; × 720/100 = 705.600000 → 소수 둘째 자리 반올림(표시용) 705.60"
+    },
+    {
+     "label": "반올림 경계(셋째 자리 올림)",
+     "grades": [
+      {
+       "id": "k",
+       "subject_group": "국어",
+       "type": "공통",
+       "semester": "1-1",
+       "credits": 4,
+       "rank_grade": 2,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "m",
+       "subject_group": "수학",
+       "type": "일반선택",
+       "semester": "2-1",
+       "credits": 4,
+       "rank_grade": 3,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "c",
+       "subject_group": "과학",
+       "type": "일반선택",
+       "semester": "2-2",
+       "credits": 3,
+       "rank_grade": 5,
+       "achievement": "A",
+       "is_joint": false
+      }
+     ],
+     "attendance": "none",
+     "department": "약학부",
+     "expected_total": 702.33,
+     "expected_max": 720,
+     "working": "반영: 99×4 + 98×4 + 95×3 = 1073 / 11학점 = 97.545455; × 720/100 = 702.327273 → 소수 둘째 자리 반올림(표시용) 702.33"
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "program": "지역의사선발 (학생부교과)",
+   "decision": "publish",
+   "reason": "원문 PDF p.14(전형방법: 학생부성적 800점 100%, 반영방법은 시행계획 36쪽=PDF p.38 참조)와 PDF p.38 표 이미지 대조. 맞은 것: 석차등급 환산점수 1=100·2=99·3=98·4=97·5=95(5등급제 기준 표), 과목별 석차등급과 이수학점 반영(학점 가중), 공통·일반·진로·융합선택 중 석차등급 있는 과목만(등급 미제공 교과 미반영 → no_rank exclude), 지원계열 반영교과 중 이수한 모든 과목(selection all), 학년별 반영비율 1~3학년 통합 100%(학년 가중 없음). 고친 것: (1) 초안은 semesters·subject_groups·max_score가 비어 형식 검사 실패 → 반영 학기 1-1~3-1(수시 졸업예정자 학생부), 1학년 국수영사과 / 2·3학년 계열별 교과를 advanced.tracks 안 학년 buckets(years [1] / [2,3])로 표현. (2) 원문 p.38 '한국사 교과는 사회(역사/도덕 포함)에 포함' → group_alias 한국사→사회(자연 2·3학년 한국사는 미반영). (3) 교과 만점 720점은 원문 '교과성적 90%' 반영비율대로 학생부성적 800점 × 0.9로 읽고, 환산점수 학점가중 평균(100점 척도) × 720/100으로 선형 환산(기본점수 언급 없음, 같은 방식의 경기대 audit와 같은 해석). 변환 수식과 소수 처리는 원문에 없어 rounding display_only. (4) 출결성적 5%(미인정 결석일수 등급표)와 서류평가(교과이수노력) 5%(반영교과 이수학점수 기준)는 등급표·산식이 이 문서에 없어 계산하지 않고 scope grade_component. (5) 공동교육과정 언급 없음 → block_joint. (6) 계열은 PDF p.6~7 모집단위 표의 계열 열로 학과를 나눠 require_department. 이 전형 모집단위(의예과)만 계산. 학교폭력 감점(PDF p.39)은 계산하지 않음.",
+   "rule": {
+    "admission_year": 2028,
+    "university": "영남대학교",
+    "program": "지역의사선발 (학생부교과)",
+    "semesters": [
+     "1-1",
+     "1-2",
+     "2-1",
+     "2-2",
+     "3-1"
+    ],
+    "subject_groups": [
+     "국어",
+     "수학",
+     "영어",
+     "사회",
+     "과학"
+    ],
+    "selection": {
+     "mode": "all"
+    },
+    "credit_weighted": true,
+    "rank_grade_points": {
+     "1": 100,
+     "2": 99,
+     "3": 98,
+     "4": 97,
+     "5": 95
+    },
+    "achievement_blend": {
+     "mode": "none"
+    },
+    "no_rank_subject_policy": "exclude",
+    "joint_curriculum_policy": "include",
+    "grade_max_score": 720,
+    "base_score": 0,
+    "max_score": 720,
+    "rounding": {
+     "digits": 2,
+     "mode": "round"
+    },
+    "advanced": {
+     "group_alias": {
+      "한국사": "사회"
+     },
+     "tracks": [
+      {
+       "name": "자연",
+       "units": [
+        "의예과"
+       ],
+       "subject_groups": [
+        "국어",
+        "수학",
+        "영어",
+        "사회",
+        "과학"
+       ],
+       "buckets": [
+        {
+         "name": "1학년",
+         "groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "과학"
+         ],
+         "years": [
+          1
+         ]
+        },
+        {
+         "name": "2·3학년",
+         "groups": [
+          "국어",
+          "수학",
+          "영어",
+          "과학"
+         ],
+         "years": [
+          2,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "publication": {
+    "pages": [
+     14,
+     38
+    ],
+    "scope": "grade_component",
+    "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+    "notes": [
+     "학생부성적 800점 중 교과성적(90%) 720점만 계산해요. 출결 5%와 서류평가(교과이수노력) 5%는 원문에 등급표가 없어 포함하지 않아요.",
+     "1학년은 국어·수학·영어·사회(한국사 포함)·과학, 2·3학년은 계열별 교과(인문사회 국수영사 · 자연 국수영과 · 예체능 국영사)의 석차등급 있는 과목을 학점으로 가중평균해요(3학년 1학기까지, 학년 가중 없음).",
+     "석차등급 환산점수(1~5등급 100·99·98·97·95점) 평균을 100점 기준으로 교과 720점에 비례해 환산해요.",
+     "소수점 처리 규정은 미확인으로, 화면 소수점은 표시용이에요."
+    ],
+    "rounding": "display_only",
+    "block_joint": true,
+    "require_department": true,
+    "excluded_departments": []
+   },
+   "cases": [
+    {
+     "label": "의예과: 1학년 사회 반영 · 등급 섞임",
+     "grades": [
+      {
+       "id": "m",
+       "subject_group": "수학",
+       "type": "공통",
+       "semester": "1-1",
+       "credits": 4,
+       "rank_grade": 1,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "s",
+       "subject_group": "사회",
+       "type": "공통",
+       "semester": "1-1",
+       "credits": 3,
+       "rank_grade": 2,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "c",
+       "subject_group": "과학",
+       "type": "일반선택",
+       "semester": "2-1",
+       "credits": 3,
+       "rank_grade": 3,
+       "achievement": "A",
+       "is_joint": false
+      }
+     ],
+     "attendance": "none",
+     "department": "의예과",
+     "expected_total": 713.52,
+     "expected_max": 720,
+     "working": "반영: 100×4 + 99×3 + 98×3 = 991 / 10학점 = 99.100000; × 720/100 = 713.520000 → 소수 둘째 자리 반올림(표시용) 713.52"
+    },
+    {
+     "label": "의예과: 2학년 사회 빼기 · 진로선택 석차등급 반영",
+     "grades": [
+      {
+       "id": "s",
+       "subject_group": "사회",
+       "type": "일반선택",
+       "semester": "2-2",
+       "credits": 3,
+       "rank_grade": 1,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "e",
+       "subject_group": "영어",
+       "type": "진로선택",
+       "semester": "3-1",
+       "credits": 4,
+       "rank_grade": 4,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "k",
+       "subject_group": "국어",
+       "type": "공통",
+       "semester": "1-2",
+       "credits": 4,
+       "rank_grade": 2,
+       "achievement": "A",
+       "is_joint": false
+      }
+     ],
+     "attendance": "none",
+     "department": "의예과",
+     "expected_total": 705.6,
+     "expected_max": 720,
+     "working": "제외: s(2학년 사회: 자연 미반영). 반영: 97×4 + 99×4 = 784 / 8학점 = 98.000000; × 720/100 = 705.600000 → 소수 둘째 자리 반올림(표시용) 705.60"
+    },
+    {
+     "label": "반올림 경계(셋째 자리 올림)",
+     "grades": [
+      {
+       "id": "k",
+       "subject_group": "국어",
+       "type": "공통",
+       "semester": "1-1",
+       "credits": 4,
+       "rank_grade": 2,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "m",
+       "subject_group": "수학",
+       "type": "일반선택",
+       "semester": "2-1",
+       "credits": 4,
+       "rank_grade": 3,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "c",
+       "subject_group": "과학",
+       "type": "일반선택",
+       "semester": "2-2",
+       "credits": 3,
+       "rank_grade": 5,
+       "achievement": "A",
+       "is_joint": false
+      }
+     ],
+     "attendance": "none",
+     "department": "의예과",
+     "expected_total": 702.33,
+     "expected_max": 720,
+     "working": "반영: 99×4 + 98×4 + 95×3 = 1073 / 11학점 = 97.545455; × 720/100 = 702.327273 → 소수 둘째 자리 반올림(표시용) 702.33"
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "program": "군사학특별",
+   "decision": "publish",
+   "reason": "원문 PDF p.15(전형방법: 학생부성적 700점 100%, 반영방법은 시행계획 36쪽=PDF p.38 참조)와 PDF p.38 표 이미지 대조. 맞은 것: 석차등급 환산점수 1=100·2=99·3=98·4=97·5=95(5등급제 기준 표), 과목별 석차등급과 이수학점 반영(학점 가중), 공통·일반·진로·융합선택 중 석차등급 있는 과목만(등급 미제공 교과 미반영 → no_rank exclude), 지원계열 반영교과 중 이수한 모든 과목(selection all), 학년별 반영비율 1~3학년 통합 100%(학년 가중 없음). 고친 것: (1) 초안은 semesters·subject_groups·max_score가 비어 형식 검사 실패 → 반영 학기 1-1~3-1(수시 졸업예정자 학생부), 1학년 국수영사과 / 2·3학년 계열별 교과를 advanced.tracks 안 학년 buckets(years [1] / [2,3])로 표현. (2) 원문 p.38 '한국사 교과는 사회(역사/도덕 포함)에 포함' → group_alias 한국사→사회(자연 2·3학년 한국사는 미반영). (3) 교과 만점 630점은 원문 '교과성적 90%' 반영비율대로 학생부성적 700점 × 0.9로 읽고, 환산점수 학점가중 평균(100점 척도) × 630/100으로 선형 환산(기본점수 언급 없음, 같은 방식의 경기대 audit와 같은 해석). 변환 수식과 소수 처리는 원문에 없어 rounding display_only. (4) 출결성적 5%(미인정 결석일수 등급표)와 서류평가(교과이수노력) 5%(반영교과 이수학점수 기준)는 등급표·산식이 이 문서에 없어 계산하지 않고 scope grade_component. (5) 공동교육과정 언급 없음 → block_joint. (6) 계열은 PDF p.6~7 모집단위 표의 계열 열로 학과를 나눠 require_department. 이 전형 모집단위(군사학과)만 계산. 2단계 체력검정·면접고사는 미포함. 학교폭력 감점(PDF p.39)은 계산하지 않음.",
+   "rule": {
+    "admission_year": 2028,
+    "university": "영남대학교",
+    "program": "군사학특별",
+    "semesters": [
+     "1-1",
+     "1-2",
+     "2-1",
+     "2-2",
+     "3-1"
+    ],
+    "subject_groups": [
+     "국어",
+     "수학",
+     "영어",
+     "사회",
+     "과학"
+    ],
+    "selection": {
+     "mode": "all"
+    },
+    "credit_weighted": true,
+    "rank_grade_points": {
+     "1": 100,
+     "2": 99,
+     "3": 98,
+     "4": 97,
+     "5": 95
+    },
+    "achievement_blend": {
+     "mode": "none"
+    },
+    "no_rank_subject_policy": "exclude",
+    "joint_curriculum_policy": "include",
+    "grade_max_score": 630,
+    "base_score": 0,
+    "max_score": 630,
+    "rounding": {
+     "digits": 2,
+     "mode": "round"
+    },
+    "advanced": {
+     "group_alias": {
+      "한국사": "사회"
+     },
+     "tracks": [
+      {
+       "name": "인문사회",
+       "units": [
+        "군사학과"
+       ],
+       "subject_groups": [
+        "국어",
+        "수학",
+        "영어",
+        "사회",
+        "과학"
+       ],
+       "buckets": [
+        {
+         "name": "1학년",
+         "groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "과학"
+         ],
+         "years": [
+          1
+         ]
+        },
+        {
+         "name": "2·3학년",
+         "groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회"
+         ],
+         "years": [
+          2,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "publication": {
+    "pages": [
+     15,
+     38
+    ],
+    "scope": "grade_component",
+    "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+    "notes": [
+     "학생부성적 700점 중 교과성적(90%) 630점만 계산해요. 출결 5%와 서류평가(교과이수노력) 5%는 원문에 등급표가 없어 포함하지 않아요. 2단계 체력검정·면접고사는 포함하지 않아요.",
+     "1학년은 국어·수학·영어·사회(한국사 포함)·과학, 2·3학년은 계열별 교과(인문사회 국수영사 · 자연 국수영과 · 예체능 국영사)의 석차등급 있는 과목을 학점으로 가중평균해요(3학년 1학기까지, 학년 가중 없음).",
+     "석차등급 환산점수(1~5등급 100·99·98·97·95점) 평균을 100점 기준으로 교과 630점에 비례해 환산해요.",
+     "소수점 처리 규정은 미확인으로, 화면 소수점은 표시용이에요."
+    ],
+    "rounding": "display_only",
+    "block_joint": true,
+    "require_department": true,
+    "excluded_departments": []
+   },
+   "cases": [
+    {
+     "label": "군사학과: 1등급 한 과목",
+     "grades": [
+      {
+       "id": "k",
+       "subject_group": "국어",
+       "type": "공통",
+       "semester": "1-1",
+       "credits": 4,
+       "rank_grade": 1,
+       "achievement": "A",
+       "is_joint": false
+      }
+     ],
+     "attendance": "none",
+     "department": "군사학과",
+     "expected_total": 630.0,
+     "expected_max": 630,
+     "working": "반영: 100×4 = 400 / 4학점 = 100.000000; × 630/100 = 630.000000 → 소수 둘째 자리 반올림(표시용) 630.00"
+    },
+    {
+     "label": "군사학과: 1학년 과학 반영 · 사회 융합선택(등급 없음) 빼기",
+     "grades": [
+      {
+       "id": "k",
+       "subject_group": "국어",
+       "type": "공통",
+       "semester": "1-1",
+       "credits": 4,
+       "rank_grade": 1,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "c",
+       "subject_group": "과학",
+       "type": "공통",
+       "semester": "1-1",
+       "credits": 3,
+       "rank_grade": 3,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "f",
+       "subject_group": "사회",
+       "type": "융합선택",
+       "semester": "2-1",
+       "credits": 2,
+       "rank_grade": null,
+       "achievement": "A",
+       "is_joint": false
+      }
+     ],
+     "attendance": "none",
+     "department": "군사학과",
+     "expected_total": 624.6,
+     "expected_max": 630,
+     "working": "제외: f(석차등급 없음, 등급 미제공 교과 미반영). 반영: 100×4 + 98×3 = 694 / 7학점 = 99.142857; × 630/100 = 624.600000 → 소수 둘째 자리 반올림(표시용) 624.60"
+    },
+    {
+     "label": "반올림 경계(셋째 자리 올림) · 2학년 과학 빼기",
+     "grades": [
+      {
+       "id": "c",
+       "subject_group": "과학",
+       "type": "일반선택",
+       "semester": "2-1",
+       "credits": 3,
+       "rank_grade": 1,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "s",
+       "subject_group": "사회",
+       "type": "일반선택",
+       "semester": "2-1",
+       "credits": 3,
+       "rank_grade": 2,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "m",
+       "subject_group": "수학",
+       "type": "일반선택",
+       "semester": "3-1",
+       "credits": 4,
+       "rank_grade": 5,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "e",
+       "subject_group": "영어",
+       "type": "공통",
+       "semester": "1-2",
+       "credits": 4,
+       "rank_grade": 3,
+       "achievement": "A",
+       "is_joint": false
+      }
+     ],
+     "attendance": "none",
+     "department": "군사학과",
+     "expected_total": 612.25,
+     "expected_max": 630,
+     "working": "제외: c(2학년 과학: 인문사회 미반영). 반영: 99×3 + 95×4 + 98×4 = 1069 / 11학점 = 97.181818; × 630/100 = 612.245455 → 소수 둘째 자리 반올림(표시용) 612.25"
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "program": "농어촌학생",
+   "decision": "publish",
+   "reason": "원문 PDF p.24(전형방법: 학생부성적 800점 100%, 반영방법은 시행계획 36쪽=PDF p.38 참조)와 PDF p.38 표 이미지 대조. 맞은 것: 석차등급 환산점수 1=100·2=99·3=98·4=97·5=95(5등급제 기준 표), 과목별 석차등급과 이수학점 반영(학점 가중), 공통·일반·진로·융합선택 중 석차등급 있는 과목만(등급 미제공 교과 미반영 → no_rank exclude), 지원계열 반영교과 중 이수한 모든 과목(selection all), 학년별 반영비율 1~3학년 통합 100%(학년 가중 없음). 고친 것: (1) 초안은 semesters·subject_groups·max_score가 비어 형식 검사 실패 → 반영 학기 1-1~3-1(수시 졸업예정자 학생부), 1학년 국수영사과 / 2·3학년 계열별 교과를 advanced.tracks 안 학년 buckets(years [1] / [2,3])로 표현. (2) 원문 p.38 '한국사 교과는 사회(역사/도덕 포함)에 포함' → group_alias 한국사→사회(자연 2·3학년 한국사는 미반영). (3) 교과 만점 720점은 원문 '교과성적 90%' 반영비율대로 학생부성적 800점 × 0.9로 읽고, 환산점수 학점가중 평균(100점 척도) × 720/100으로 선형 환산(기본점수 언급 없음, 같은 방식의 경기대 audit와 같은 해석). 변환 수식과 소수 처리는 원문에 없어 rounding display_only. (4) 출결성적 5%(미인정 결석일수 등급표)와 서류평가(교과이수노력) 5%(반영교과 이수학점수 기준)는 등급표·산식이 이 문서에 없어 계산하지 않고 scope grade_component. (5) 공동교육과정 언급 없음 → block_joint. (6) 계열은 PDF p.6~7 모집단위 표의 계열 열로 학과를 나눠 require_department, 계열이 '-'인 전공자유선택학부(인문·자연)는 반영 교과를 정할 수 없어 excluded_departments. 실기 전형만 있는 예체능 학과는 units에서 뺌. 학교폭력 감점(PDF p.39)은 계산하지 않음.",
+   "rule": {
+    "admission_year": 2028,
+    "university": "영남대학교",
+    "program": "농어촌학생",
+    "semesters": [
+     "1-1",
+     "1-2",
+     "2-1",
+     "2-2",
+     "3-1"
+    ],
+    "subject_groups": [
+     "국어",
+     "수학",
+     "영어",
+     "사회",
+     "과학"
+    ],
+    "selection": {
+     "mode": "all"
+    },
+    "credit_weighted": true,
+    "rank_grade_points": {
+     "1": 100,
+     "2": 99,
+     "3": 98,
+     "4": 97,
+     "5": 95
+    },
+    "achievement_blend": {
+     "mode": "none"
+    },
+    "no_rank_subject_policy": "exclude",
+    "joint_curriculum_policy": "include",
+    "grade_max_score": 720,
+    "base_score": 0,
+    "max_score": 720,
+    "rounding": {
+     "digits": 2,
+     "mode": "round"
+    },
+    "advanced": {
+     "group_alias": {
+      "한국사": "사회"
+     },
+     "tracks": [
+      {
+       "name": "자연",
+       "units": [
+        "의예과",
+        "약학부",
+        "수학과",
+        "통계학과",
+        "물리학과",
+        "화학과",
+        "생명과학과",
+        "건설시스템공학과",
+        "환경공학과",
+        "도시공학과",
+        "건축학부",
+        "기계공학부",
+        "신소재공학부",
+        "전기공학과",
+        "화학공학부",
+        "파이버시스템공학과",
+        "전자공학과",
+        "컴퓨터공학전공",
+        "정보통신공학전공",
+        "소프트웨어보안전공",
+        "AI융합전공",
+        "미래자동차공학과",
+        "로봇공학과",
+        "차세대반도체학과",
+        "원예생명과학과",
+        "조경학과",
+        "산림자원학과",
+        "식품공학과",
+        "생명공학과",
+        "의생명공학과",
+        "주거환경학과",
+        "식품영양학과",
+        "의류패션학과",
+        "수학교육과"
+       ],
+       "subject_groups": [
+        "국어",
+        "수학",
+        "영어",
+        "사회",
+        "과학"
+       ],
+       "buckets": [
+        {
+         "name": "1학년",
+         "groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "과학"
+         ],
+         "years": [
+          1
+         ]
+        },
+        {
+         "name": "2·3학년",
+         "groups": [
+          "국어",
+          "수학",
+          "영어",
+          "과학"
+         ],
+         "years": [
+          2,
+          3
+         ]
+        }
+       ]
+      },
+      {
+       "name": "예체능",
+       "units": [
+        "음악학부",
+        "특수체육교육과"
+       ],
+       "subject_groups": [
+        "국어",
+        "영어",
+        "사회"
+       ]
+      },
+      {
+       "name": "인문사회",
+       "units": [
+        "국어국문학과",
+        "일어일문학과",
+        "영어영문학과",
+        "프랑스어문전공",
+        "독일언어문화전공",
+        "철학과",
+        "역사학과",
+        "문화인류학과",
+        "정치외교학과",
+        "행정학과",
+        "심리학과",
+        "사회학과",
+        "미디어커뮤니케이션학과",
+        "경찰행정학과",
+        "군사학과",
+        "경제금융학부",
+        "경영학과",
+        "무역학부",
+        "회계세무학과",
+        "식품경제외식학과",
+        "휴먼서비스학과",
+        "교육학과",
+        "국어교육과",
+        "영어교육과",
+        "한문교육과",
+        "유아교육과",
+        "중국언어문화학과",
+        "국제개발새마을학과",
+        "글로벌교육학부",
+        "글로벌비즈니스학과",
+        "영어통번역전공",
+        "응용중국어통번역전공"
+       ],
+       "subject_groups": [
+        "국어",
+        "수학",
+        "영어",
+        "사회",
+        "과학"
+       ],
+       "buckets": [
+        {
+         "name": "1학년",
+         "groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "과학"
+         ],
+         "years": [
+          1
+         ]
+        },
+        {
+         "name": "2·3학년",
+         "groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회"
+         ],
+         "years": [
+          2,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "publication": {
+    "pages": [
+     7,
+     24,
+     38
+    ],
+    "scope": "grade_component",
+    "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+    "notes": [
+     "학생부성적 800점 중 교과성적(90%) 720점만 계산해요. 출결 5%와 서류평가(교과이수노력) 5%는 원문에 등급표가 없어 포함하지 않아요.",
+     "1학년은 국어·수학·영어·사회(한국사 포함)·과학, 2·3학년은 계열별 교과(인문사회 국수영사 · 자연 국수영과 · 예체능 국영사)의 석차등급 있는 과목을 학점으로 가중평균해요(3학년 1학기까지, 학년 가중 없음).",
+     "석차등급 환산점수(1~5등급 100·99·98·97·95점) 평균을 100점 기준으로 교과 720점에 비례해 환산해요.",
+     "소수점 처리 규정은 미확인으로, 화면 소수점은 표시용이에요."
+    ],
+    "rounding": "display_only",
+    "block_joint": true,
+    "require_department": true,
+    "excluded_departments": [
+     "전공자유선택학부"
+    ]
+   },
+   "cases": [
+    {
+     "label": "자연(기계공학부): 2학년 사회·한국사 빼고 1학년 수학·2학년 과학",
+     "grades": [
+      {
+       "id": "m",
+       "subject_group": "수학",
+       "type": "공통",
+       "semester": "1-1",
+       "credits": 4,
+       "rank_grade": 1,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "s",
+       "subject_group": "사회",
+       "type": "일반선택",
+       "semester": "2-1",
+       "credits": 3,
+       "rank_grade": 1,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "h",
+       "subject_group": "한국사",
+       "type": "공통",
+       "semester": "2-1",
+       "credits": 2,
+       "rank_grade": 5,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "c",
+       "subject_group": "과학",
+       "type": "일반선택",
+       "semester": "2-1",
+       "credits": 3,
+       "rank_grade": 2,
+       "achievement": "A",
+       "is_joint": false
+      }
+     ],
+     "attendance": "none",
+     "department": "기계공학부",
+     "expected_total": 716.91,
+     "expected_max": 720,
+     "working": "제외: s(2학년 사회: 자연 미반영), h(2학년 한국사: 자연 미반영). 반영: 100×4 + 99×3 = 697 / 7학점 = 99.571429; × 720/100 = 716.914286 → 소수 둘째 자리 반올림(표시용) 716.91"
+    },
+    {
+     "label": "인문사회(국어국문학과): 등급 섞임 · 1학년 과학 반영 · 2학년 과학과 사회 융합선택(등급 없음) 빼기",
+     "grades": [
+      {
+       "id": "k",
+       "subject_group": "국어",
+       "type": "공통",
+       "semester": "1-1",
+       "credits": 4,
+       "rank_grade": 3,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "c1",
+       "subject_group": "과학",
+       "type": "공통",
+       "semester": "1-2",
+       "credits": 4,
+       "rank_grade": 5,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "c2",
+       "subject_group": "과학",
+       "type": "일반선택",
+       "semester": "2-1",
+       "credits": 3,
+       "rank_grade": 2,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "s",
+       "subject_group": "사회",
+       "type": "일반선택",
+       "semester": "2-2",
+       "credits": 3,
+       "rank_grade": 4,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "f",
+       "subject_group": "사회",
+       "type": "융합선택",
+       "semester": "2-1",
+       "credits": 2,
+       "rank_grade": null,
+       "achievement": "A",
+       "is_joint": false
+      }
+     ],
+     "attendance": "none",
+     "department": "국어국문학과",
+     "expected_total": 695.78,
+     "expected_max": 720,
+     "working": "제외: c2(2학년 과학: 인문사회 미반영), f(석차등급 없음, 등급 미제공 교과 미반영). 반영: 98×4 + 95×4 + 97×3 = 1063 / 11학점 = 96.636364; × 720/100 = 695.781818 → 소수 둘째 자리 반올림(표시용) 695.78"
+    },
+    {
+     "label": "예체능(음악학부): 수학 빼고 국어·영어·한국사(사회로 반영)",
+     "grades": [
+      {
+       "id": "m",
+       "subject_group": "수학",
+       "type": "공통",
+       "semester": "1-1",
+       "credits": 4,
+       "rank_grade": 1,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "e",
+       "subject_group": "영어",
+       "type": "공통",
+       "semester": "1-1",
+       "credits": 4,
+       "rank_grade": 2,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "k",
+       "subject_group": "국어",
+       "type": "진로선택",
+       "semester": "3-1",
+       "credits": 2,
+       "rank_grade": 5,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "h",
+       "subject_group": "한국사",
+       "type": "공통",
+       "semester": "1-1",
+       "credits": 3,
+       "rank_grade": 1,
+       "achievement": "A",
+       "is_joint": false
+      }
+     ],
+     "attendance": "none",
+     "department": "음악학부",
+     "expected_total": 708.8,
+     "expected_max": 720,
+     "working": "제외: m(1학년 수학: 예체능 미반영). 반영: 99×4 + 95×2 + 100×3 = 886 / 9학점 = 98.444444; × 720/100 = 708.800000 → 소수 둘째 자리 반올림(표시용) 708.80"
+    },
+    {
+     "label": "반올림 경계(셋째 자리 5 이상 올림) · 3-2 학기 제외",
+     "grades": [
+      {
+       "id": "k",
+       "subject_group": "국어",
+       "type": "공통",
+       "semester": "1-1",
+       "credits": 3,
+       "rank_grade": 1,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "e",
+       "subject_group": "영어",
+       "type": "일반선택",
+       "semester": "2-1",
+       "credits": 4,
+       "rank_grade": 2,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "m",
+       "subject_group": "수학",
+       "type": "일반선택",
+       "semester": "3-2",
+       "credits": 4,
+       "rank_grade": 5,
+       "achievement": "A",
+       "is_joint": false
+      }
+     ],
+     "attendance": "none",
+     "department": "경영학과",
+     "expected_total": 715.89,
+     "expected_max": 720,
+     "working": "제외: m(3-2 반영 학기 밖). 반영: 100×3 + 99×4 = 696 / 7학점 = 99.428571; × 720/100 = 715.885714 → 소수 둘째 자리 반올림(표시용) 715.89"
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "program": "약학고른기회",
+   "decision": "publish",
+   "reason": "원문 PDF p.25(전형방법: 학생부성적 800점 100%, 반영방법은 시행계획 36쪽=PDF p.38 참조)와 PDF p.38 표 이미지 대조. 맞은 것: 석차등급 환산점수 1=100·2=99·3=98·4=97·5=95(5등급제 기준 표), 과목별 석차등급과 이수학점 반영(학점 가중), 공통·일반·진로·융합선택 중 석차등급 있는 과목만(등급 미제공 교과 미반영 → no_rank exclude), 지원계열 반영교과 중 이수한 모든 과목(selection all), 학년별 반영비율 1~3학년 통합 100%(학년 가중 없음). 고친 것: (1) 초안은 semesters·subject_groups·max_score가 비어 형식 검사 실패 → 반영 학기 1-1~3-1(수시 졸업예정자 학생부), 1학년 국수영사과 / 2·3학년 계열별 교과를 advanced.tracks 안 학년 buckets(years [1] / [2,3])로 표현. (2) 원문 p.38 '한국사 교과는 사회(역사/도덕 포함)에 포함' → group_alias 한국사→사회(자연 2·3학년 한국사는 미반영). (3) 교과 만점 720점은 원문 '교과성적 90%' 반영비율대로 학생부성적 800점 × 0.9로 읽고, 환산점수 학점가중 평균(100점 척도) × 720/100으로 선형 환산(기본점수 언급 없음, 같은 방식의 경기대 audit와 같은 해석). 변환 수식과 소수 처리는 원문에 없어 rounding display_only. (4) 출결성적 5%(미인정 결석일수 등급표)와 서류평가(교과이수노력) 5%(반영교과 이수학점수 기준)는 등급표·산식이 이 문서에 없어 계산하지 않고 scope grade_component. (5) 공동교육과정 언급 없음 → block_joint. (6) 계열은 PDF p.6~7 모집단위 표의 계열 열로 학과를 나눠 require_department. 이 전형 모집단위(약학부)만 계산. 학교폭력 감점(PDF p.39)은 계산하지 않음.",
+   "rule": {
+    "admission_year": 2028,
+    "university": "영남대학교",
+    "program": "약학고른기회",
+    "semesters": [
+     "1-1",
+     "1-2",
+     "2-1",
+     "2-2",
+     "3-1"
+    ],
+    "subject_groups": [
+     "국어",
+     "수학",
+     "영어",
+     "사회",
+     "과학"
+    ],
+    "selection": {
+     "mode": "all"
+    },
+    "credit_weighted": true,
+    "rank_grade_points": {
+     "1": 100,
+     "2": 99,
+     "3": 98,
+     "4": 97,
+     "5": 95
+    },
+    "achievement_blend": {
+     "mode": "none"
+    },
+    "no_rank_subject_policy": "exclude",
+    "joint_curriculum_policy": "include",
+    "grade_max_score": 720,
+    "base_score": 0,
+    "max_score": 720,
+    "rounding": {
+     "digits": 2,
+     "mode": "round"
+    },
+    "advanced": {
+     "group_alias": {
+      "한국사": "사회"
+     },
+     "tracks": [
+      {
+       "name": "자연",
+       "units": [
+        "약학부"
+       ],
+       "subject_groups": [
+        "국어",
+        "수학",
+        "영어",
+        "사회",
+        "과학"
+       ],
+       "buckets": [
+        {
+         "name": "1학년",
+         "groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "과학"
+         ],
+         "years": [
+          1
+         ]
+        },
+        {
+         "name": "2·3학년",
+         "groups": [
+          "국어",
+          "수학",
+          "영어",
+          "과학"
+         ],
+         "years": [
+          2,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "publication": {
+    "pages": [
+     25,
+     38
+    ],
+    "scope": "grade_component",
+    "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+    "notes": [
+     "학생부성적 800점 중 교과성적(90%) 720점만 계산해요. 출결 5%와 서류평가(교과이수노력) 5%는 원문에 등급표가 없어 포함하지 않아요.",
+     "1학년은 국어·수학·영어·사회(한국사 포함)·과학, 2·3학년은 계열별 교과(인문사회 국수영사 · 자연 국수영과 · 예체능 국영사)의 석차등급 있는 과목을 학점으로 가중평균해요(3학년 1학기까지, 학년 가중 없음).",
+     "석차등급 환산점수(1~5등급 100·99·98·97·95점) 평균을 100점 기준으로 교과 720점에 비례해 환산해요.",
+     "소수점 처리 규정은 미확인으로, 화면 소수점은 표시용이에요."
+    ],
+    "rounding": "display_only",
+    "block_joint": true,
+    "require_department": true,
+    "excluded_departments": []
+   },
+   "cases": [
+    {
+     "label": "약학부: 1학년 사회 반영 · 등급 섞임",
+     "grades": [
+      {
+       "id": "m",
+       "subject_group": "수학",
+       "type": "공통",
+       "semester": "1-1",
+       "credits": 4,
+       "rank_grade": 1,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "s",
+       "subject_group": "사회",
+       "type": "공통",
+       "semester": "1-1",
+       "credits": 3,
+       "rank_grade": 2,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "c",
+       "subject_group": "과학",
+       "type": "일반선택",
+       "semester": "2-1",
+       "credits": 3,
+       "rank_grade": 3,
+       "achievement": "A",
+       "is_joint": false
+      }
+     ],
+     "attendance": "none",
+     "department": "약학부",
+     "expected_total": 713.52,
+     "expected_max": 720,
+     "working": "반영: 100×4 + 99×3 + 98×3 = 991 / 10학점 = 99.100000; × 720/100 = 713.520000 → 소수 둘째 자리 반올림(표시용) 713.52"
+    },
+    {
+     "label": "약학부: 2학년 사회 빼기 · 진로선택 석차등급 반영",
+     "grades": [
+      {
+       "id": "s",
+       "subject_group": "사회",
+       "type": "일반선택",
+       "semester": "2-2",
+       "credits": 3,
+       "rank_grade": 1,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "e",
+       "subject_group": "영어",
+       "type": "진로선택",
+       "semester": "3-1",
+       "credits": 4,
+       "rank_grade": 4,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "k",
+       "subject_group": "국어",
+       "type": "공통",
+       "semester": "1-2",
+       "credits": 4,
+       "rank_grade": 2,
+       "achievement": "A",
+       "is_joint": false
+      }
+     ],
+     "attendance": "none",
+     "department": "약학부",
+     "expected_total": 705.6,
+     "expected_max": 720,
+     "working": "제외: s(2학년 사회: 자연 미반영). 반영: 97×4 + 99×4 = 784 / 8학점 = 98.000000; × 720/100 = 705.600000 → 소수 둘째 자리 반올림(표시용) 705.60"
+    },
+    {
+     "label": "반올림 경계(셋째 자리 올림)",
+     "grades": [
+      {
+       "id": "k",
+       "subject_group": "국어",
+       "type": "공통",
+       "semester": "1-1",
+       "credits": 4,
+       "rank_grade": 2,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "m",
+       "subject_group": "수학",
+       "type": "일반선택",
+       "semester": "2-1",
+       "credits": 4,
+       "rank_grade": 3,
+       "achievement": "A",
+       "is_joint": false
+      },
+      {
+       "id": "c",
+       "subject_group": "과학",
+       "type": "일반선택",
+       "semester": "2-2",
+       "credits": 3,
+       "rank_grade": 5,
+       "achievement": "A",
+       "is_joint": false
+      }
+     ],
+     "attendance": "none",
+     "department": "약학부",
+     "expected_total": 702.33,
+     "expected_max": 720,
+     "working": "반영: 99×4 + 98×4 + 95×3 = 1073 / 11학점 = 97.545455; × 720/100 = 702.327273 → 소수 둘째 자리 반올림(표시용) 702.33"
+    }
+   ]
+  }
+ ]
+}

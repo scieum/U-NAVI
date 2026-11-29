@@ -3388,6 +3388,476 @@
           "working": "(9×24+7.5×24+9.5×25)/73 = 633.5/73 = 8.6780822 → 607.4657534 + 300 = 907.4657534 → 907.47. 융합선택은 반영 안 함."
         }
       ]
+    },
+    {
+      "index": 10,
+      "program": "특성화고교졸업자",
+      "decision": "reject",
+      "reason": "검증 수정: 원래 사유는 틀렸어요. PDF p.18을 직접 보면 '■ 모집단위별 교과(군): 추후 공고'는 지원자격의 동일 계열 인정(전문 교과 24학점) 기준이지 반영 교과가 아니고, p.40 '특성화고교졸업자전형 … 이수학점에 따른 별도 산식을 따르지 않음'은 70학점 이하 감산만 빼는 예외라 p.40 수시 공통 반영방법(계열별 교과·융합선택 제외·×70+300, 실질 표 1,000/300 일치)이 이 전형에도 적용된다고 읽혀요. 그래도 이 항목의 rule은 계열별 반영 교과(tracks·subject_groups), 융합선택 제외, 모집단위 필요(require_department), publication·cases가 모두 빠져 있어 그대로 공개하면 전 교과·융합선택까지 계산돼 틀린 점수가 나와요. 교과우수(0번)와 같은 방식(70학점 감산·minimum 없이)으로 다시 작성·검증할 때까지 reject.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "건국대학교(글로컬)",
+        "program": "특성화고교졸업자",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "selection": {
+          "mode": "all"
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 5,
+          "2": 4,
+          "3": 3,
+          "4": 1.5,
+          "5": 0
+        },
+        "achievement_points": {
+          "A": 5,
+          "B": 4.5,
+          "C": 4,
+          "D": 2.5,
+          "E": 0
+        },
+        "achievement_blend": {
+          "mode": "weighted",
+          "rank_ratio": 0.5
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 1000,
+        "base_score": 300,
+        "max_score": 1000
+      }
+    },
+    {
+      "index": 11,
+      "program": "특수교육대상자",
+      "decision": "publish",
+      "reason": "p.21 전형방법 학생부교과 600(60%)+면접 400, 실질반영 표 최고 600·최저 180(차이 420)과 p.40 수시 공통 반영방법(1,000점 기준 Σ(기준점수×학점)/Σ학점×70+300, 계열별 교과, 융합선택 제외, 석차등급·성취도 모두 있는 과목만, 3-1까지)을 대조. 600/180은 1,000/300의 정확히 60% 비례라 grade_max 600·base 180 선형 환산으로 표현(엔진 180+평균/10×420 = 0.6×(평균×70+300)). 교과우수(0번)와 같은 수정: ①개근 가산점 제외(개근 정의 미확인, 게다가 600점 만점의 2%=12점 한도와 1회 10점의 관계도 원문에 없음)→grade_component ②70학점 이하 감산 대상 불명확 → credits.minimum 71 계산 보류(이 전형은 p.40 '별도 산식 따르지 않음' 예외 대상 아님) ③소수점 규정 없음 → display_only 2자리 ④공동교육과정 언급 없음 → block_joint. 면접 400점은 계산하지 않음.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "건국대학교(글로컬)",
+        "program": "특수교육대상자",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "영어",
+          "수학",
+          "사회",
+          "한국사"
+        ],
+        "selection": {
+          "mode": "all"
+        },
+        "credit_weighted": true,
+        "rank_grade_points": {
+          "1": 5,
+          "2": 4,
+          "3": 3,
+          "4": 1.5,
+          "5": 0
+        },
+        "achievement_points": {
+          "A": 5,
+          "B": 4.5,
+          "C": 4,
+          "D": 2.5,
+          "E": 0
+        },
+        "achievement_blend": {
+          "mode": "weighted",
+          "rank_ratio": 0.5
+        },
+        "no_rank_subject_policy": "exclude",
+        "joint_curriculum_policy": "include",
+        "grade_max_score": 600,
+        "base_score": 180,
+        "max_score": 600,
+        "advanced": {
+          "tracks": [
+            {
+              "name": "인문계/예체능계(A)",
+              "units": [
+                "경영",
+                "경제통상",
+                "경찰",
+                "문헌정보",
+                "유아교육",
+                "사회복지",
+                "신문방송",
+                "동화",
+                "영어문화",
+                "라이프설계",
+                "스포츠건강",
+                "골프산업",
+                "디자인",
+                "미디어콘텐츠",
+                "조형예술"
+              ],
+              "subject_groups": [
+                "국어",
+                "영어",
+                "수학",
+                "사회",
+                "한국사"
+              ]
+            },
+            {
+              "name": "자연계(B)",
+              "units": [
+                "소방방재",
+                "메카트로닉스",
+                "컴퓨터공학",
+                "바이오메디컬",
+                "녹색기술",
+                "에너지신소재",
+                "간호",
+                "바이오의약",
+                "생명공학",
+                "식품영양",
+                "뷰티화장품",
+                "의예",
+                "첨단산업"
+              ],
+              "subject_groups": [
+                "국어",
+                "영어",
+                "수학",
+                "한국사",
+                "과학"
+              ]
+            },
+            {
+              "name": "광역계(KU자유전공학부)",
+              "units": [
+                "KU자유전공"
+              ],
+              "best_of": [
+                "인문계/예체능계(A)",
+                "자연계(B)"
+              ]
+            }
+          ],
+          "type_rules": [
+            {
+              "types": [
+                "융합선택"
+              ],
+              "use": "exclude"
+            }
+          ],
+          "credits": {
+            "minimum": 71,
+            "count": "chosen"
+          }
+        },
+        "rounding": {
+          "digits": 2,
+          "mode": "round"
+        }
+      },
+      "publication": {
+        "pages": [
+          5,
+          21,
+          40
+        ],
+        "scope": "grade_component",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [
+          "과목 점수는 등급 기준점수(5·4·3·1.5·0)와 성취도 기준점수(5·4.5·4·2.5·0)의 합(10점 만점)이에요. 1,000점 기준 산식(학점 가중평균 × 70 + 300)을 학생부교과 600점(최저 180점)으로 비례해 보여줘요.",
+          "인문·예체능계는 국어·영어·수학·사회(한국사 포함), 자연계는 국어·영어·수학·한국사·과학, KU자유전공학부는 두 성적 중 높은 쪽이에요. 기준점수표는 시행계획 (안)이라 바뀔 수 있어요.",
+          "학생부교과 점수만 계산해요. 면접(400점)과 1·2학년 개근 가산점은 넣지 않았어요. 소수점 처리 규정은 미확인이라 둘째 자리까지 표시만 해요.",
+          "융합선택과 석차등급·성취도가 함께 없는 과목은 빼요. 반영 과목이 70학점 이하이면 감산 산식의 적용 대상이 분명하지 않아 계산하지 않아요(KU자유전공학부는 한 계열만 보류되면 다른 계열 점수만 보여요)."
+        ],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": true,
+        "excluded_departments": []
+      },
+      "cases": [
+        {
+          "label": "인문계(경영학과) 전 과목 1등급·A, 80학점",
+          "department": "경영학과",
+          "attendance": "clean",
+          "grades": [
+            {
+              "id": "kor",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 20,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "eng",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 20,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "math",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 20,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "soc",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 20,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            }
+          ],
+          "expected_total": 600,
+          "expected_max": 600,
+          "working": "과목 점수 5+5=10 → 1,000점 기준 10×70+300=1000 → 600점 만점 비례(×0.6) = 600. 실질 표 p.21 최고 600과 일치. 개근 가산은 넣지 않음."
+        },
+        {
+          "label": "인문계 등급 섞임 + 과학·융합선택 제외",
+          "department": "경영학과",
+          "attendance": "none",
+          "grades": [
+            {
+              "id": "kor",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 20,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "math",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 20,
+              "rank_grade": 2,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "eng",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 20,
+              "rank_grade": 3,
+              "achievement": "C",
+              "is_joint": false
+            },
+            {
+              "id": "soc",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 15,
+              "rank_grade": 4,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "sci",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 20,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "kor2",
+              "subject_group": "국어",
+              "type": "융합선택",
+              "semester": "1-1",
+              "credits": 4,
+              "rank_grade": 5,
+              "achievement": "E",
+              "is_joint": false
+            }
+          ],
+          "expected_total": 520.2,
+          "expected_max": 600,
+          "working": "표: 1A=10, 2B=4+4.5=8.5, 3C=3+4=7, 4A=1.5+5=6.5. 과학은 인문계 교과 아님, 융합선택 제외. (200+170+140+97.5)/75 = 607.5/75 = 8.1 → 1,000점 기준 867 → ×0.6 = 520.2 (=8.1×42+180)."
+        },
+        {
+          "label": "자연계(컴퓨터공학과) 반올림, 사회 제외",
+          "department": "컴퓨터공학과",
+          "attendance": "none",
+          "grades": [
+            {
+              "id": "kor",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 24,
+              "rank_grade": 2,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "sci",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 24,
+              "rank_grade": 3,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "his",
+              "subject_group": "한국사",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 25,
+              "rank_grade": 1,
+              "achievement": "B",
+              "is_joint": false
+            },
+            {
+              "id": "soc",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 20,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            }
+          ],
+          "expected_total": 544.48,
+          "expected_max": 600,
+          "working": "2A=9, 3B=7.5, 1B=9.5. 사회는 자연계 교과 아님. (216+180+237.5)/73 = 633.5/73 = 8.6780822 → ×42 = 364.4794521 + 180 = 544.4794521 → 둘째 자리 표시 544.48."
+        },
+        {
+          "label": "KU자유전공학부: A·B 중 높은 B",
+          "department": "KU자유전공학부",
+          "attendance": "none",
+          "grades": [
+            {
+              "id": "kor",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 20,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "math",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 20,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "eng",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 20,
+              "rank_grade": 1,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "soc",
+              "subject_group": "사회",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 20,
+              "rank_grade": 5,
+              "achievement": "E",
+              "is_joint": false
+            },
+            {
+              "id": "sci",
+              "subject_group": "과학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 20,
+              "rank_grade": 3,
+              "achievement": "C",
+              "is_joint": false
+            }
+          ],
+          "expected_total": 568.5,
+          "expected_max": 600,
+          "working": "A(국영수사): 600/80 = 7.5 → 7.5×42+180 = 495. B(국영수한과): (600+140)/80 = 9.25 → 388.5+180 = 568.5. 우수한 B 568.5."
+        },
+        {
+          "label": "반영 71학점 경계(감산 대상 아님)",
+          "department": "경영학과",
+          "attendance": "none",
+          "grades": [
+            {
+              "id": "kor",
+              "subject_group": "국어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 30,
+              "rank_grade": 2,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "eng",
+              "subject_group": "영어",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 30,
+              "rank_grade": 2,
+              "achievement": "A",
+              "is_joint": false
+            },
+            {
+              "id": "math",
+              "subject_group": "수학",
+              "type": "일반선택",
+              "semester": "1-1",
+              "credits": 11,
+              "rank_grade": 5,
+              "achievement": "E",
+              "is_joint": false
+            }
+          ],
+          "expected_total": 499.44,
+          "expected_max": 600,
+          "working": "71학점 > 70이라 감산 없음. (270+270+0)/71 = 7.6056338 → ×42 = 319.4366197 + 180 = 499.4366197 → 499.44."
+        }
+      ]
     }
   ]
 }

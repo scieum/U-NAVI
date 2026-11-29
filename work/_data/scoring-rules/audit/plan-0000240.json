@@ -1,0 +1,41 @@
+{
+  "entry": "plan-0000240",
+  "university": "우송대학교",
+  "source_file": "work/_data/admission-plans/scoring-rules-work/files/plan-0000240/document-0000240.pdf",
+  "programs": [
+    {
+      "index": 7,
+      "program": "재직자",
+      "decision": "reject",
+      "reason": "원문 p.5 재직자(정원외)(3월) 지원자격은 '산업체 근무 경력이 3년 이상인 재직자'로, 특성화고·산업수요 맞춤형고 등을 이미 졸업한 사람만 해당해요. 2028학년도 국내 고교 5등급제 졸업예정자는 지원 대상이 아니에요. 또 p.7은 교과 80%+면접 20% 비율만, p.8 학생부 반영방법 표에서 재직자는 교과면접·체육·뷰티·특성화와 같은 8과목 묶음에 들어 있는 것으로 보이나(텍스트 추출 기준, 표 경계 불확실) 석차등급별 점수·성취도 점수·출석 감점표·만점은 없고, 문서 어디에도 5등급제 등급별 환산 점수표가 없어 점수를 바꾸는 값을 원문으로 채울 수 없음. 추측 금지로 reject.",
+      "rule": {
+        "admission_year": 2028,
+        "university": "우송대학교",
+        "program": "재직자",
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ]
+      },
+      "rule_note": "초안 rule(semesters만)을 그대로 둠. 등급점수·만점·출결표가 원문에 없어 validateScoringRule 대상 아님.",
+      "publication": {
+        "pages": [
+          5,
+          7,
+          8
+        ],
+        "scope": "grade_component",
+        "applicant": "2028학년도 국내 고교 5등급제 졸업예정자",
+        "notes": [],
+        "rounding": "display_only",
+        "block_joint": true,
+        "require_department": false,
+        "excluded_departments": []
+      },
+      "cases": []
+    }
+  ]
+}
