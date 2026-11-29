@@ -128,6 +128,26 @@ export function universityPoints(rows: readonly NationalPlacementRow[], cut: Cut
     points: [...values].sort(([a], [b]) => a - b).map(([value, records]) => ({ value, records })) }));
 }
 
+// 2026-11-29 사용자 요청: 검색하면 내 위치에 가까운 대학부터, 등급 높은순(1에 가까운 순)·낮은순으로도 정렬해요.
+// '추천'이 아니라 발표 등급과 내 참고 범위의 거리만 봐요(합격 가능성 판단 아님).
+export type PlacementOrder = 'near' | 'high' | 'low' | 'name';
+export const PLACEMENT_ORDERS: [PlacementOrder, string][] = [['near', '내 위치 가까운 순'], ['high', '등급 높은순'], ['low', '등급 낮은순'], ['name', '가나다순']];
+export type MyRange = { lo: number; hi: number };
+export const rangeDistance = (value: number, mine: MyRange) => value < mine.lo ? mine.lo - value : value > mine.hi ? value - mine.hi : 0;
+/** 대학 묶음 정렬: 가까운 순 = 가장 가까운 점의 거리, 높은순 = 가장 좋은(작은) 등급, 낮은순 = 가장 큰 등급. 같으면 가나다순. */
+export function orderUniversities<T extends { university: string; points: { value: number }[] }>(groups: readonly T[], order: PlacementOrder, mine: MyRange | null): T[] {
+  const key = (g: T) => { const v = g.points.map(p => p.value);
+    return order === 'near' && mine ? Math.min(...v.map(x => rangeDistance(x, mine))) : order === 'high' ? Math.min(...v) : order === 'low' ? -Math.max(...v) : 0; };
+  return [...groups].sort((a, b) => key(a) - key(b) || a.university.localeCompare(b.university, 'ko'));
+}
+/** 목록 행 정렬(좌표 없는 행은 뒤로). */
+export function orderRows(rows: readonly NationalPlacementRow[], order: PlacementOrder, mine: MyRange | null, cut: CutField): NationalPlacementRow[] {
+  if (order === 'name' || (order === 'near' && !mine)) return [...rows];
+  const key = (r: NationalPlacementRow) => { const v = gradeCoordinate(statisticValue(r, cut)); if (v === null) return Infinity;
+    return order === 'near' ? rangeDistance(v, mine!) : order === 'high' ? v : -v; };
+  return [...rows].sort((a, b) => key(a) - key(b));
+}
+
 /** Move overlapping points only vertically; horizontal coordinates always stay exact. */
 export const placementX = (grade: number, trackWidth = 720) => 16 + (grade - 1) / 8 * (trackWidth - 32);
 export function pointLanes(points: ReturnType<typeof universityPoints>[number]['points'], trackWidth = 720) {

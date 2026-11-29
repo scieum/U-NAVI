@@ -2,6 +2,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
+import { orderRows, orderUniversities, rangeDistance } from '../src/domain/nationalPlacement';
 import { parseCollectedIndex, parseCollectedRows } from '../src/domain/collectedResults';
 import { defaultPlacementFilters, filterNationalRows, gradeCoordinate, parseNationalIndex, parseNationalRows, placementBounds, placementCoverage, PLACEMENT_FIELDS, pointLanes, STATISTIC_LABELS, universityPoints, type NationalPlacementRow } from '../src/domain/nationalPlacement';
 
@@ -105,4 +106,17 @@ test('전형 유형 탭 기타는 교과·종합·논술이 아닌 유형(실기
   const rows = [row(), row({ id: 'b', admission_type: '실기' }), row({ id: 'c', admission_type: '논술' })];
   expect(filterNationalRows(rows, { ...defaultPlacementFilters, type: '기타' }).map(r => r.id)).toEqual(['b']);
   expect(filterNationalRows(rows, { ...defaultPlacementFilters, type: '논술' }).map(r => r.id)).toEqual(['c']);
+});
+test('정렬: 내 위치 가까운 순 · 등급 높은순 · 낮은순', () => {
+
+  const g = (university: string, ...v: number[]) => ({ university, points: v.map(value => ({ value })) });
+  const groups = [g('가대', 1.2, 4.0), g('나대', 2.5), g('다대', 1.8)];
+  const mine = { lo: 2.0, hi: 2.4 };
+  expect(rangeDistance(2.2, mine)).toBe(0);
+  expect(orderUniversities(groups, 'near', mine).map(x => x.university)).toEqual(['나대', '다대', '가대']);
+  expect(orderUniversities(groups, 'high', mine).map(x => x.university)).toEqual(['가대', '다대', '나대']);
+  expect(orderUniversities(groups, 'low', mine).map(x => x.university)).toEqual(['가대', '나대', '다대']);
+  expect(orderUniversities(groups, 'name', null).map(x => x.university)).toEqual(['가대', '나대', '다대']);
+  const row = (id: string, cut_70: string) => ({ id, cut_70 }) as never;
+  expect(orderRows([row('a', '3.0'), row('b', ''), row('c', '1.5')], 'high', null, 'cut_70').map((r: { id: string }) => r.id)).toEqual(['c', 'a', 'b']);
 });

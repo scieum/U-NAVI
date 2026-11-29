@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { Link, useSearchParams } from 'react-router-dom';
 import { loadNationalCatalog, loadNationalYear, loadPlacementSource } from '../data/nationalPlacement';
 import { dataAsOf } from '../data/catalog';
-import { defaultPlacementFilters, filterNationalRows, gradeCoordinate, matchesUniversity, placementBounds, statisticValue, statisticDetail, STATISTIC_LABELS, typeBucket, universityPoints, type CutField, type NationalPlacementRow, type PlacementFilters } from '../domain/nationalPlacement';
+import { defaultPlacementFilters, filterNationalRows, gradeCoordinate, matchesUniversity, orderRows, orderUniversities, placementBounds, PLACEMENT_ORDERS, type PlacementOrder, statisticValue, statisticDetail, STATISTIC_LABELS, typeBucket, universityPoints, type CutField, type NationalPlacementRow, type PlacementFilters } from '../domain/nationalPlacement';
 import { currentUniversityName } from '../domain/universityIdentity';
 import { fiveToNineFor } from '../domain/results';
 import { useStudent } from '../store/studentDb';
@@ -62,7 +62,11 @@ export function NationalPlacement() {
     return () => { active = false; };
   }, [catalog, year, attempt]);
   const filtered = useMemo(() => filterNationalRows(rows ?? [], filters), [rows, filters]);
-  const groups = useMemo(() => universityPoints(filtered, filters.cut), [filtered, filters.cut]);
+  // 대학·학과를 검색하면(성적이 있을 때) 내 위치에 가까운 대학이 먼저 와요. 사용자가 고른 정렬이 있으면 그걸 써요.
+  const [chosenOrder, setChosenOrder] = useState<PlacementOrder | null>(null);
+  const autoOrder: PlacementOrder = mine && (filters.university.trim() || filters.query.trim()) ? 'near' : 'name';
+  const order: PlacementOrder = chosenOrder === 'near' && !mine ? 'name' : chosenOrder ?? autoOrder;
+  const groups = useMemo(() => orderUniversities(universityPoints(filtered, filters.cut), order, mine), [filtered, filters.cut, order, mine]);
   const searching = !!(filters.university.trim() || filters.query.trim());
   const alternatives = useMemo(() => {
     const visible = new Set(filtered.map(r => r.university));
@@ -72,7 +76,7 @@ export function NationalPlacement() {
   const collectedMatches = useMemo(() => filters.university.trim()
     ? catalog?.collection.universities.filter(e => matchesUniversity(e.university, filters.university)) ?? [] : [], [catalog, filters.university]);
   const tableValue = (row: NationalPlacementRow, key: SortKey) => key in STATISTIC_LABELS ? statisticValue(row, key as CutField) : key === 'basis' ? statisticDetail(row, filters.cut) : row[key as 'university'];
-  const sorted = sortTableRows(filtered, sort, tableValue, key => key in STATISTIC_LABELS);
+  const sorted = sort ? sortTableRows(filtered, sort, tableValue, key => key in STATISTIC_LABELS) : orderRows(filtered, order, mine, filters.cut);
   const tableColumns: [SortKey, string][] = [['university', '대학·캠퍼스'], ['recruit_unit', '모집단위'], ['program', '전형'], ['admission_type', '유형'], ['round', '시기'], [filters.cut, STATISTIC_LABELS[filters.cut]], ['basis', '산출 기준·대상']];
   const pages = Math.max(1, Math.ceil((view === 'plot' ? groups.length : filtered.length) / (view === 'plot' ? UNIVERSITY_PAGE : ROW_PAGE)));
   const current = Math.min(page, pages - 1), bounds = placementBounds(filters);
@@ -105,6 +109,9 @@ export function NationalPlacement() {
   const viewTabs = catalog && <SegmentedControl label="배치표 보기" value={view} onChange={value => { setView(value); setPage(0); }} options={[{ value: 'plot', label: compact ? '좌표' : '좌표 배치표' }, { value: 'table', label: compact ? '목록' : '전체 목록' }, { value: 'coverage', label: `수집 대학 ${collectedCount}` }]} />;
   const chipSelect = (label: string, text: string, on: boolean, value: string, onChange: (v: string) => void, options: [string, string][]) =>
     <label className="filter-chip" data-on={on || undefined}><span aria-hidden="true">{text} <span className="np-caret">▾</span></span><select aria-label={label} value={value} onChange={e => onChange(e.target.value)}>{options.map(([v, t]) => <option key={v} value={v}>{t}</option>)}</select></label>;
+  const orders = PLACEMENT_ORDERS.filter(([value]) => value !== 'near' || mine);
+  const orderLabel = orders.find(([value]) => value === order)?.[1] ?? '가나다순';
+  const orderChip = chipSelect('정렬', orderLabel, order !== autoOrder, order, v => { setChosenOrder(v as PlacementOrder); setSort(null); setPage(0); }, orders);
   return <section className="student-screen national-placement" data-slug="national-placement" aria-label="전국 대학 배치표">
     {head && createPortal(<><h1 className="np-title">전국 대학 배치표</h1><p className="np-lead">대학이 발표한 지난 입결의 위치를 살펴봐요</p></>, head)}
     {compact ? <div className="np-head"><h2>전국 대학 배치표</h2><p className="np-lead">대학이 발표한 지난 입결의 위치를 살펴봐요</p>
@@ -153,8 +160,8 @@ export function NationalPlacement() {
             : !rows ? <p role="status">{year}학년도 배치표를 읽고 있어요.</p>
               : view === 'coverage' ? <PlacementCoverage key={JSON.stringify([year, filters])} collection={catalog.collection} rows={rows} filters={filters} year={year} onChoose={(university, cut) => { patch({ university, cut, min: DEFAULTS.min, max: DEFAULTS.max }); setSort(null); setView('plot'); }} />
                 : !filtered.length ? <div className="empty-state"><h4 className="t-heading-3">조건에 맞는 입결 좌표가 없어요</h4><p>대학·학과 검색이나 학년도·지표·컷 기준을 바꿔 보세요. 9등급제와 선택한 컷 수치가 명시된 자료만 표시해요.</p></div> : <>
+                  <div className="np-order-row">{view === 'plot' ? <p className="np-caption">가로 = 발표 등급 · 1이 왼쪽 · 세로 위치는 {order === 'name' ? '대학 가나다순' : orderLabel}</p> : <span />}{orderChip}</div>
                   {view === 'plot' ? <>
-                    <p className="np-caption">가로 = 발표 등급 · 1이 왼쪽 · 세로 위치는 대학 가나다순</p>
                     <NationalPlot key={JSON.stringify([year, current, filters])} groups={groups.slice(current * UNIVERSITY_PAGE, (current + 1) * UNIVERSITY_PAGE)} cut={filters.cut} mine={mine} onSelect={setSelected} />
                   </> : <div className="table-scroll"><table className="data-table national-table"><caption className="sr-only">전국 대학 수집 입결 목록</caption><thead><tr>{tableColumns.map(([key, label]) => <SortableHeader key={key} column={key} label={label} sort={sort} onSort={key => { setSort(s => nextTableSort(s, key)); setPage(0); }} />)}<th scope="col">상세</th></tr></thead>
                     <tbody>{sorted.slice(current * ROW_PAGE, (current + 1) * ROW_PAGE).map(r => <tr key={r.id}>{tableColumns.map(([key]) => <td key={key}>{tableValue(r, key) || '—'}</td>)}<td><button className="text-button" onClick={() => setSelected([r])} aria-label={`${r.university} ${r.program} ${r.recruit_unit} 원문 상세`}>원문·상세</button></td></tr>)}</tbody></table></div>}

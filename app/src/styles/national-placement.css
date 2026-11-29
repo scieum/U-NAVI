@@ -166,3 +166,8 @@
 .np-bubble { position: absolute; top: 0; width: max-content; transform: translateX(-50%); padding: 2px 0.5px; background: var(--color-accent); color: var(--color-on-primary); font-size: 12px; font-weight: 600; line-height: 17px; white-space: nowrap; }
 .np-bubble::after { content: ''; position: absolute; left: calc(50% - 1px); top: 100%; width: 2px; height: 6px; background: var(--color-accent); }
 .np-mine > strong { font-size: 15px; font-weight: 700; color: var(--color-accent); }
+
+/* 2026-11-29 사용자 요청: 정렬(내 위치 가까운 순 · 등급 높은순 · 낮은순 · 가나다순) — 설명 글 오른쪽, 모바일도 같은 줄 */
+.np-order-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+.np-order-row > .np-caption { flex: 1; min-width: 0; }
+.np-order-row > .filter-chip { flex: none; }
