@@ -278,3 +278,6 @@
 .sidebar__footer button.button-pill-soft { border: 0; font: inherit; font-size: var(--font-link-size); font-weight: 600; cursor: pointer; }
 /* 2026-11-25 사용자 요청: 상단 바 기준일 배지는 음영 없이 글자만(화면별 채움 규칙보다 우선) */
 .topbar .data-status-badge, .appbar .data-status-badge { background: transparent !important; }
+
+/* 2026-11-29 사용자 요청: 관리자 탭 5개가 390에서 1px 넘쳐 '대학 위치'가 잘려 보였어요 → 좌우 여백 11.5로 390 안에 맞춰요 */
+.shell:has(a.sub-nav__tab[href^="/admin/"]) .sub-nav__tab { padding-inline: 11.5px; }
