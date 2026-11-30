@@ -119,3 +119,9 @@ test('출처마다 자릿수만 다른 같은 값은 자세한 쪽 하나만 보
   expect(cells([row({ competition_rate: '3.91' }), row({ competition_rate: '3.9' })], 'competition_rate')).toBe('3.91:1');
   expect(cells([row({ competition_rate: '3.91' }), row({ competition_rate: '4.2' })], 'competition_rate')).toBe('3.91:1 / 4.2:1');
 });
+test('같은 전형 입학처 원문이 상위 N과목이면 그 전형을 일부 과목 반영으로 알리고 꼬리표를 달아요', async () => {
+  setup([row({ basis: '학생부 환산등급 50%/70% (표 머리글 원문)' }), row({ cut_70: '', cut_other: '학생부(전과목) 평균 1.12 / 학생부(10과목) 평균 1.00', basis: '학생부(전과목): 전 교과목 평균 등급 / 학생부(10과목): 반영교과 상위 10과목 평균 등급' })]);
+  render(<MemoryRouter initialEntries={['/admission-results']}><AdmissionResults /></MemoryRouter>);
+  await screen.findByRole('button', { name: '의예과 2026학년도 70% 컷 1.230' });
+  expect(screen.getByText(/이 전형은 상위 10과목 평균으로 발표했어요\(같은 전형 입학처 원문 기준 · 관리자 확인 전\)/)).toBeTruthy();
+});

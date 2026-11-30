@@ -1,3 +1,4 @@
+import { programPartial } from '../domain/partialSubjects';
 import { PartialSubjectBadge } from './PartialSubjectBadge';
 // 수시 입결 · 대학별 (Figma admission-results 346:267881 · 346:266645, spec 02-spec.md 2장·4장).
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
@@ -70,7 +71,10 @@ export function UniversityResultOverview({ tabs }: { tabs: ReactNode }) {
   const visible = plotted.slice(page * 12, (page + 1) * 12);
   const student = useStudent();
   const conversion = useMemo(() => student?.data?.grades.length ? fiveToNineFor(student.data.grades, '전 교과') : null, [student]);
-  const mine = conversion?.min != null && conversion.max != null ? { lo: Math.floor(conversion.min * 10) / 10, hi: Math.ceil(conversion.max * 10) / 10 } : null;
+  const estimate = conversion?.min != null && conversion.max != null ? { lo: Math.floor(conversion.min * 10) / 10, hi: Math.ceil(conversion.max * 10) / 10 } : null;
+  // 2026-11-30 사용자 결정: 일부 과목만 반영한 전형(같은 전형 원문에서 물려받은 것 포함)은 내 전 과목 평균 범위를 같은 축에 겹치지 않아요
+  const partial = useMemo(() => rows ? programPartial(rows, university, model.selected) : null, [rows, university, model.selected]);
+  const mine = partial ? null : estimate;
   const auto = axisRange([...plotted.flatMap(d => d.points.map(r => gradeCut(r, model.cut)!)), ...(mine ? [mine.lo, mine.hi] : [])]);
   const [zoom, setZoom] = useState<{ key: string; min: number; max: number } | null>(null), zoomKey = `${university}|${model.selected}|${year}|${model.cut}`;
   const range = zoom?.key === zoomKey ? zoom : auto, zoomed = range !== auto;
@@ -188,6 +192,7 @@ export function UniversityResultOverview({ tabs }: { tabs: ReactNode }) {
           {error ? <div role="alert" className="ar-error"><p><Icon name="triangle-alert" size={20} />{error}</p><button className="button-outline" onClick={() => setAttempt(n => n + 1)}>대학 자료 다시 불러오기</button></div>
           : !rows ? <p role="status" className="ar-lead">{currentUniversityName(university)} 자료를 읽고 있어요.</p> : <>
             {model.programs.length > 1 && <label className="ar-program"><span className="sr-only">전형 선택</span><select className="text-input" aria-label="전형 선택" value={model.selected} onChange={e => update({ gp: e.target.value })}>{model.programs.map(p => <option key={p} value={p}>{p || '전형 미기재'}</option>)}</select><Icon name="chevron-down" size={20} /></label>}
+            {partial && <p className="notice">이 전형은 {partial.label} 평균으로 발표했어요{partial.inferred ? '(같은 전형 입학처 원문 기준 · 관리자 확인 전)' : ''}. 전 과목 평균보다 높게 보일 수 있어서{estimate ? ' 내 환산 범위(전 과목 평균 기준)를 같은 축에 겹치지 않았어요' : ' 내 평균과 바로 비교하지 않아요'}.</p>}
             {!sample && model.rows.some(r => susiIssues(r).length) && <p className="notice">원문 대조가 필요한 {model.rows.filter(r => susiIssues(r).length).length}행은 표·원문 상세에서 확인할 수 있어요.</p>}
             {!departments.length ? <div className="empty-state"><h4 className="t-heading-4">조건에 맞는 학과가 없어요</h4><p>다른 전형 유형을 골라 보세요.</p></div> : view === 'table' ? <ResultTable key={`${university}|${model.selected}`} university={university} program={model.selected} departments={departments} years={shownYears} cut={model.cut} selected={selected?.name} onPick={d => pick(d)} /> : !plotted.length ? <div className="empty-state"><h4 className="t-heading-4">그래프로 그릴 {model.cutLabel}이 없어요</h4><p>{noPlotReason(model.rows)} 발표한 값은 표에서 그대로 볼 수 있어요.</p><button className="button-primary" onClick={() => setView('table')}>표로 보기</button></div> : <>
               <div className="ar-head">

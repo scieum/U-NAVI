@@ -17,3 +17,16 @@ test('진로선택·정시 설명과 전과목 값이 함께 적힌 행은 꼬�
   expect(partialSubjectLabel('수능 과목별 평균등급: 최종등록자(탐구는 상위 1과목)')).toBeNull();
   expect(partialSubjectLabel('최종등록자 교과성적 학생부등급 50%·70% cut')).toBeNull();
 });
+
+test('어디가 행에 범위가 없어도 같은 전형 입학처 원문의 상위 N과목을 물려받아 추정으로 표시해요', async () => {
+  const { programPartial } = await import('./partialSubjects');
+  const rows = [
+    { university: '동국대학교(서울)', program: '학교장추천인재', basis: '학생부 환산등급 50%/70% (표 머리글 원문)', note: '' },
+    { university: '동국대학교(서울)', program: '학교장추천인재', basis: '학생부(전과목): 전 교과목 평균 등급 / 학생부(10과목): 반영교과 상위 10과목 평균 등급', note: '' },
+    { university: '동국대학교(서울)', program: '기회균형통합', basis: '최종등록자 기준, 전 교과목 평균 등급', note: '' },
+    { university: '동국대학교(서울)', program: '논술', basis: '최종등록자 기준, 반영교과 상위 10과목 평균 등급', note: '' },
+  ];
+  expect(programPartial(rows, '동국대학교(서울)', '학교장추천인재')).toEqual({ label: '상위 10과목', inferred: true });
+  expect(programPartial(rows, '동국대학교(서울)', '논술')).toEqual({ label: '상위 10과목', inferred: false });
+  expect(programPartial(rows, '동국대학교(서울)', '기회균형통합')).toBeNull();
+});
