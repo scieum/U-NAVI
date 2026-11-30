@@ -19,4 +19,4 @@ export function referenceConversion(raw: number | string, inputBasis: InputBasis
   return model.calculate(grade, inputBasis);
 }
 
-export const referenceNote = '예상 대응표의 두 시나리오를 따로 계산해요. 입력 기준에 따라 정확한 대응 또는 반올림을 포함한 범위를 표시하며, 신뢰구간이나 합격 예측은 아니에요.';
+export const referenceNote = '예상 대응표의 두 가정을 따로 계산해요. 입력 기준에 따라 정확한 대응 또는 반올림을 포함한 범위를 표시하며, 신뢰구간이나 합격 예측은 아니에요.';

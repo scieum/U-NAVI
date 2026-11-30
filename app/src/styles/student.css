@@ -66,6 +66,8 @@
   .quick-links { grid-template-columns: 1fr; }
 }
 .data-status-badge { display: inline-block; justify-self: start; padding: var(--spacing-xs) var(--spacing-sm); color: var(--color-text-muted); background: var(--color-canvas-soft); font-size: var(--font-label-size); font-weight: var(--font-label-weight); }
+/* design.md data-status-badge 변형 fact — 특수 계열 · 일부 과목 반영 꼬리표(2026-11-30)가 함께 써요 */
+.data-status-badge--fact { padding: 0 var(--spacing-xs); line-height: 20px; background: var(--color-canvas); border: 1px solid var(--color-hairline); color: var(--color-ink-soft); }
 /* design.md text-input-error: 아이콘 14 + 간격 4 + caption 위험색, 채움 없음 */
 .input-errors { display: grid; gap: var(--spacing-xxs); }
 .input-errors p { display: flex; gap: 4px; align-items: center; margin: 0; color: var(--color-judge-risk); }

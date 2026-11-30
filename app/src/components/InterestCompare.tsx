@@ -34,7 +34,7 @@ import { ScreenActions } from './ScreenActions';
 import '../styles/university-result-overview.css';
 
 export const COMPARE_MAX = 10;
-const short = (u: string) => currentUniversityName(u).replace(/대학교$/, '대');
+const short = (u: string) => currentUniversityName(u);
 const SYNC_FLAG = 'jinhak-navi-app-interest-sync-v1';
 const narrow = () => typeof window !== 'undefined' && !!window.matchMedia?.('(max-width: 1023px)').matches;
 const PAN_MIN = 1, PAN_SPAN = 8; // 그래프 아래 이동 막대: 전체 1~9등급(대학별과 같음)

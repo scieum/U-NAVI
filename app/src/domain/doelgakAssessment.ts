@@ -8,7 +8,7 @@ import type { Calculation } from '../engine/types';
 /** User-authorized reference policy (2026-11-28), NOT an official admission judgment. */
 export const REFERENCE_POLICY = {
   version: 'reference-cut-v1', thresholds: [-0.3, 0.1, 0.4] as const,
-  description: '참고 구간: 보수 쪽 추정등급 − 70% 컷이 −0.3 이하 안정, 0.1 이하 적정, 0.4 이하 소신, 그 밖 위험. 합격 여부를 예측하지 않는 자체 비교 기준이에요.',
+  description: '참고 구간: 엄격한 쪽 추정등급 − 70% 컷이 −0.3 이하 안정, 0.1 이하 적정, 0.4 이하 소신, 그 밖 위험. 합격 여부를 예측하지 않는 자체 비교 기준이에요.',
 };
 export type ReferenceLabel = '안정' | '적정' | '소신' | '위험';
 export type ReferenceAssessment = { status: 'pending'; reason: string } | {

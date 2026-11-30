@@ -76,7 +76,7 @@
 .cs .cs-table th { height: 32px; padding: 6px 16px; border: 0; color: var(--color-ink-soft); font-size: 12px; font-weight: 600; line-height: 17px; }
 .cs .cs-table td { height: 36px; padding: 6px 16px; border-bottom: 1px solid var(--color-hairline-soft); font-size: 14px; line-height: 20px; overflow-wrap: normal; }
 .cs .cs-table th:last-child, .cs .cs-table td:last-child { width: 96px; }
-.cs-univ { display: flex; align-items: center; gap: 8px; }
+.cs-univ { display: flex; align-items: center; gap: 8px; word-break: keep-all; overflow-wrap: normal; } /* 풀네임(2026-11-30) 낱말 단위 줄바꿈 */
 .cs-univ .university-logo { display: inline-grid; place-items: center; flex: 0 0 24px; width: 24px; height: 24px; }
 .cs-univ .university-logo img, .cs-univ .university-logo .icon { width: 24px !important; height: 24px !important; object-fit: contain; }
 .cs .judge-edge { color: var(--color-judge-edge); background: var(--color-canvas); outline: 1px dashed var(--color-judge-edge); outline-offset: -1px; }

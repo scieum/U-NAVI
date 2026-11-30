@@ -38,7 +38,7 @@
 .mb-stack { display: grid; justify-items: start; gap: 2px; min-width: 0; }
 .mb-univ { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .mb-univ .university-logo { flex: 0 0 24px; width: 24px; height: 24px; }
-.mb-univ .mb-stack > span:first-child { font-size: 14px; line-height: 19.6px; }
+.mb-univ .mb-stack > span:first-child { font-size: 14px; line-height: 19.6px; white-space: nowrap; } /* 풀네임(2026-11-30)이 낱말 중간에서 끊기지 않게 */
 .mb-caption { font-size: 12px; line-height: 16.8px; color: var(--color-text-muted); }
 .mb-mono { display: grid; place-items: center; flex: none; width: 24px; height: 24px; background: var(--color-canvas-soft); color: var(--color-ink); font-size: 14px; font-weight: 700; line-height: 1; }
 .mb-mono::before { content: attr(data-ch); }

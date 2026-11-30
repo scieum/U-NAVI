@@ -8,6 +8,7 @@ import { parseCollectedIndex, parseCollectedRows, type CollectedEntry } from '..
 import { loadCollectedIndex, loadCollectedRows } from '../src/data/collectedResults';
 import { groupUnits, parseRelease, RESULT_COLUMNS, rowIssues } from '../src/domain/resultReview';
 import { parseCsv } from '../src/io/grades';
+import { currentUniversityName } from '../src/domain/universityIdentity';
 
 const root = fileURLToPath(new URL('../public/data/collected-results/', import.meta.url));
 const readIndex = () => parseCollectedIndex(JSON.parse(readFileSync(root + 'index.json', 'utf8')));
@@ -23,7 +24,9 @@ describe('수집 입결 패키지', () => {
     const [columns, ...rows] = parseCsv(raw.toString('utf8'));
     expect(columns).toEqual([...RESULT_COLUMNS]);
     const expected = new Map<string, ReturnType<typeof createHash>>();
-    for (const row of rows) {
+    for (const raw of rows) {
+      // 화면에서는 대학 이름만 풀네임으로 바꿔 읽어요(한양대 → 한양대학교). 나머지 열은 원문 그대로.
+      const row = [currentUniversityName(raw[0]), ...raw.slice(1)];
       if (!expected.has(row[0])) expected.set(row[0], createHash('sha256'));
       expected.get(row[0])!.update(JSON.stringify(row) + '\n');
     }

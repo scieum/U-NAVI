@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { Link, useSearchParams } from 'react-router-dom';
 import { loadNationalCatalog, loadNationalYear, loadPlacementSource } from '../data/nationalPlacement';
 import { dataAsOf } from '../data/catalog';
+import { PartialSubjectBadge } from '../components/PartialSubjectBadge';
 import { defaultPlacementFilters, filterNationalRows, gradeCoordinate, matchesUniversity, orderRows, orderUniversities, placementBounds, PLACEMENT_ORDERS, type PlacementOrder, statisticValue, statisticDetail, STATISTIC_LABELS, typeBucket, universityPoints, type CutField, type NationalPlacementRow, type PlacementFilters } from '../domain/nationalPlacement';
 import { currentUniversityName } from '../domain/universityIdentity';
 import { fiveToNineFor } from '../domain/results';
@@ -164,7 +165,7 @@ export function NationalPlacement() {
                   {view === 'plot' ? <>
                     <NationalPlot key={JSON.stringify([year, current, filters])} groups={groups.slice(current * UNIVERSITY_PAGE, (current + 1) * UNIVERSITY_PAGE)} cut={filters.cut} mine={mine} onSelect={setSelected} />
                   </> : <div className="table-scroll"><table className="data-table national-table"><caption className="sr-only">전국 대학 수집 입결 목록</caption><thead><tr>{tableColumns.map(([key, label]) => <SortableHeader key={key} column={key} label={label} sort={sort} onSort={key => { setSort(s => nextTableSort(s, key)); setPage(0); }} />)}<th scope="col">상세</th></tr></thead>
-                    <tbody>{sorted.slice(current * ROW_PAGE, (current + 1) * ROW_PAGE).map(r => <tr key={r.id}>{tableColumns.map(([key]) => <td key={key}>{tableValue(r, key) || '—'}</td>)}<td><button className="text-button" onClick={() => setSelected([r])} aria-label={`${r.university} ${r.program} ${r.recruit_unit} 원문 상세`}>원문·상세</button></td></tr>)}</tbody></table></div>}
+                    <tbody>{sorted.slice(current * ROW_PAGE, (current + 1) * ROW_PAGE).map(r => <tr key={r.id}>{tableColumns.map(([key]) => <td key={key}>{tableValue(r, key) || '—'}{key === filters.cut && <PartialSubjectBadge basis={r.basis} />}</td>)}<td><button className="text-button" onClick={() => setSelected([r])} aria-label={`${r.university} ${r.program} ${r.recruit_unit} 원문 상세`}>원문·상세</button></td></tr>)}</tbody></table></div>}
                   <nav className="np-pagination" aria-label="배치표 페이지"><button className="button-outline" disabled={!current} onClick={() => setPage(p => p - 1)}>이전</button><span>{current + 1} / {pages}</span><button className="button-outline" disabled={current + 1 >= pages} onClick={() => setPage(p => p + 1)}>다음</button></nav>
                 </>}
         </section>
@@ -250,7 +251,7 @@ function NationalSource({ records, cut, collection, onClose }: { records: Nation
   }, [chosen, collection, attempt]);
   return <Modal wide label="배치표 입결 원문 상세" onClose={onClose}>
     <div className="section-row"><h3 className="t-heading-3">{records[0].university} · {records[0].year}학년도</h3><button className="button-outline" onClick={onClose}>닫기</button></div>
-    {chosen ? <><div className="national-coverage-note"><strong>{STATISTIC_LABELS[cut]} · {statisticValue(chosen, cut)}등급</strong><p>{statisticDetail(chosen, cut)}</p></div>{records.length > 1 && <button className="button-outline" onClick={() => setChosen(null)}>같은 위치의 {records.length}행 보기</button>}
+    {chosen ? <><div className="national-coverage-note"><strong>{STATISTIC_LABELS[cut]} · {statisticValue(chosen, cut)}등급</strong> <PartialSubjectBadge basis={chosen.basis} /><p>{statisticDetail(chosen, cut)}</p></div>{records.length > 1 && <button className="button-outline" onClick={() => setChosen(null)}>같은 위치의 {records.length}행 보기</button>}
       {error ? <div role="alert"><p>{error}</p><button className="button-outline" onClick={() => setAttempt(n => n + 1)}>원문 다시 불러오기</button></div> : row ? <CollectedResultFields row={row} /> : <p role="status">원문 자료를 읽고 있어요.</p>}</>
       : <><p>같은 위치의 원문 {records.length}행이에요. 확인할 전형·모집단위를 선택해 주세요.</p><div className="national-source-options">{records.slice(page * 20, (page + 1) * 20).map(r => <button className="button-outline" key={r.id} onClick={() => setChosen(r)}><span>{r.recruit_unit} · {r.program} · {r.round}</span><span className="t-caption text-muted">{r.basis || '산출 기준 미기재'}</span></button>)}</div>
         {records.length > 20 && <nav className="toolbar" aria-label="같은 좌표 원문 페이지"><button className="button-outline" disabled={!page} onClick={() => setPage(p => p - 1)}>이전</button><span>{page + 1} / {Math.ceil(records.length / 20)}</span><button className="button-outline" disabled={(page + 1) * 20 >= records.length} onClick={() => setPage(p => p + 1)}>다음</button></nav>}</>}

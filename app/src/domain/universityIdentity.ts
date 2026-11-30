@@ -6,13 +6,21 @@ const normalize = (s: string) => s.normalize('NFKC').toLowerCase().replace(/대�
 const effective = registry.identities.filter(i => !i.effective_date || i.effective_date <= registry.as_of);
 const displayAliases = Object.entries(displayNames);
 
+// 2026-11-30 사용자 요청: 대학 이름은 늘 풀네임으로(한양대 → 한양대학교, 숙명여대 → 숙명여자대학교). 대응표에 없는 줄임 이름에만 써요.
+const SUFFIX: [RegExp, string][] = [[/여대$/, '여자대학교'], [/외대$/, '외국어대학교'], [/예대$/, '예술대학교'], [/체대$/, '체육대학교'], [/과기대$/, '과학기술대학교'], [/교대$/, '교육대학교'], [/공대$/, '공과대학교'], [/대$/, '대학교']];
+export function fullName(name: string): string {
+  const m = /^(.*?[가-힣A-Za-z])(\(.*\))?$/.exec(name.trim());
+  if (!m || !/대$/.test(m[1]) || m[1].length < 2) return name;
+  const rule = SUFFIX.find(([re]) => re.test(m[1]))!;
+  return m[1].replace(rule[0], rule[1]) + (m[2] ?? '');
+}
 // 별칭 목록을 매번 훑으면 입결 10만 행에서 수 초가 걸려요(특수 계열 모아보기 렉). 이름마다 한 번만 찾아요.
 const currentNames = new Map<string, string>();
 export function currentUniversityName(name: string): string {
   const cached = currentNames.get(name);
   if (cached !== undefined) return cached;
   const item = effective.find(i => i.aliases.some(a => normalize(a) === normalize(name)));
-  const current = item?.current_name ?? displayAliases.find(([alias]) => normalize(alias) === normalize(name))?.[1] ?? name;
+  const current = item?.current_name ?? displayAliases.find(([alias]) => normalize(alias) === normalize(name))?.[1] ?? fullName(name);
   currentNames.set(name, current);
   return current;
 }

@@ -1,3 +1,4 @@
+import { currentUniversityName } from '../domain/universityIdentity';
 import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ButtonOutline, ButtonPrimary } from '../components/Buttons';
@@ -44,7 +45,8 @@ function criterionLines(c: Criterion): string[] {
 function univOf(t?: Target) {
   if (!t?.university) return null;
   const [name, ...rest] = t.university.trim().split(/\s+/);
-  return { full: name, short: name.replace(/대학교$/, '대'), unit: t.unit ?? rest.join(' ') };
+  const full = currentUniversityName(name);
+  return { full, short: full, unit: t.unit ?? rest.join(' ') };
 }
 const fmt = (n: number) => Number.isInteger(n) ? String(n) : n.toFixed(1);
 

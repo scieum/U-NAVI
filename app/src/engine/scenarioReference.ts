@@ -78,7 +78,7 @@ export function createScenarioReference(value: unknown) {
   } });
 }
 
-export const scenarioLabels: Record<Scenario, string> = { optimistic: '낙관 시나리오', conservative: '보수 시나리오' };
+export const scenarioLabels: Record<Scenario, string> = { optimistic: '유리한 가정', conservative: '엄격한 가정' };
 // Outward rounding preserves the source rounding interval, including plateau edges.
 export function formatScenarioRange(range: Range | null): string {
   if (!range) return '자료 범위 밖';

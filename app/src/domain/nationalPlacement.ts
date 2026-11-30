@@ -1,6 +1,6 @@
 import type { CollectedIndex } from './collectedResults';
 import { sortNumber } from './tableSort';
-import { matchesUniversityIdentity } from './universityIdentity';
+import { currentUniversityName, matchesUniversityIdentity } from './universityIdentity';
 
 export const PLACEMENT_FIELDS = ['university', 'round', 'admission_type', 'program', 'recruit_unit', 'metric', 'basis', 'cut_50', 'cut_70', 'grade_system'] as const;
 export const STATISTIC_LABELS = { cut_70: '70% 컷', cut_50: '50% 컷', cut_75: '75% 컷', cut_80: '80% 컷', cut_85: '85% 컷', cut_90: '90% 컷', cut_100: '100% 컷', mean: '평균', mean_university: '평균 · 대학 반영/환산', mean_all: '평균 · 전과목', mean_top9: '평균 · 상위 9과목', mean_main: '평균 · 국영수사과' } as const;
@@ -43,8 +43,10 @@ export function parseNationalRows(value: unknown, year: PlacementYear, collectio
     if (!Array.isArray(cells) || cells.length !== PLACEMENT_FIELDS.length + 1 || !Number.isSafeInteger(cells[0]) || cells[0] < 0
       || !cells.slice(1).every(id => Number.isSafeInteger(id) && id >= 0 && id < v.strings.length)) throw invalid();
     const row = Object.fromEntries(PLACEMENT_FIELDS.map((f, i) => [f, v.strings[cells[i + 1]]])) as Record<typeof PLACEMENT_FIELDS[number], string>;
+    const raw = row.university;
+    row.university = currentUniversityName(raw); // 수집 목록과 같게 풀네임(parseCollectedIndex)
     const source = entries.get(row.university), id = `${row.university}:${cells[0]}`;
-    if (!source || v.sources[row.university] !== source.sha256 || cells[0] >= source.rows || seen.has(id) || !source.years.includes(year.year)) throw invalid();
+    if (!source || v.sources[raw] !== source.sha256 || cells[0] >= source.rows || seen.has(id) || !source.years.includes(year.year)) throw invalid();
     seen.add(id);
     return { ...row, id, sourceRow: cells[0], year: year.year };
   });

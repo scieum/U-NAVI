@@ -1,3 +1,4 @@
+import { PartialSubjectBadge } from './PartialSubjectBadge';
 // 수시 입결 · 대학별 (Figma admission-results 346:267881 · 346:266645, spec 02-spec.md 2장·4장).
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -26,7 +27,7 @@ import { ScreenActions } from './ScreenActions';
 import { usePinchZoom } from './usePinchZoom';
 import '../styles/university-result-overview.css';
 
-const short = (university: string) => currentUniversityName(university).replace(/대학교$/, '대');
+const short = (university: string) => currentUniversityName(university);
 const tick = (t: number) => String(Math.round(t * 10) / 10);
 const byYear = (rows: readonly ResultRow[]) => [...rows].sort((a, b) => Number(a.result_year) - Number(b.result_year));
 const narrow = () => typeof window !== 'undefined' && !!window.matchMedia?.('(max-width: 1023px)').matches;
@@ -220,7 +221,7 @@ export function UniversityResultOverview({ tabs }: { tabs: ReactNode }) {
                           }}
                           aria-label={`${d.name} ${r.result_year}학년도 ${model.cutLabel} ${r[model.cut]}`} aria-pressed={r === selectedPoint}><svg aria-hidden="true" viewBox="0 0 17 17"><circle className="ring" cx="8.5" cy="8.5" r="7.5" /><circle cx="8.5" cy="8.5" r="5.5" /></svg></button>)}
                         {tip && points.includes(tip) && inRange(gradeCut(tip, model.cut)!) && <div className={`ar-plot__tip${hover ? '' : picked ? '' : ' is-default'}`} style={gradeCut(tip, model.cut)! >= (range.min + range.max) / 2 + (range.max - range.min) * 0.2 - 1e-9 ? { right: `calc(100% - ${x(gradeCut(tip, model.cut)!)} + 12px)` } : { left: `calc(${x(gradeCut(tip, model.cut)!)} + 12px)` }}>
-                          <strong>{d.name} · {tip.result_year} · {model.cutLabel} {tip[model.cut]}</strong><span>{[tip.program, tip.basis || '산출 기준 미기재'].join(' · ')}</span></div>}
+                          <strong>{d.name} · {tip.result_year} · {model.cutLabel} {tip[model.cut]}</strong><span>{[tip.program, tip.basis || '산출 기준 미기재'].join(' · ')}</span><PartialSubjectBadge basis={tip.basis} note={tip.note} /></div>}
                       </div>
                     </div>;
                   })}
@@ -278,7 +279,7 @@ export function SelectedDetail({ university, program, department, years, cut, pr
   return <div className="ar-detail">
     <p className="ar-muted ar-caption">고른 학과</p>
     <div className="ar-detail__head"><h4 aria-label={`${currentUniversityName(university)} ${department.name}`}><span className="ar-detail__univ"><UniversityLogo university={university} />{currentUniversityName(university)}</span>{department.name}</h4>{program && <InterestButton university={university} program={program} department={department.name} compact />}</div>
-    <p className="ar-muted">{[program, basis, latest?.basis && !basis.endsWith(latest.basis) ? latest.basis : ''].filter(Boolean).join(' · ')}</p>
+    <p className="ar-muted">{[program, basis, latest?.basis && !basis.endsWith(latest.basis) ? latest.basis : ''].filter(Boolean).join(' · ')}{latest && <> <PartialSubjectBadge basis={latest.basis} note={latest.note} /></>}</p>
     <table className="data-table ar-detail__table"><thead><tr><th scope="col">구분</th>{desc.map(y => <th scope="col" key={y}>{y}</th>)}</tr></thead>
       <tbody>{lines.map(([label, key]) => <tr key={key}><th scope="row">{label}</th>{desc.map((y, i) => <td key={y} className={i ? undefined : 'is-latest'}>{cells(byYear(y), key)}</td>)}</tr>)}</tbody></table>
     {multiple && <details><summary>출처별 값 {department.rows.length}건 확인</summary><p className="t-caption text-muted">같은 학년의 출처·지표별 값을 각각 확인해 주세요.</p>{department.rows.map((r, i) => <p key={i}><button type="button" className="text-button" onClick={() => onSource(r)}>{r.result_year} · {r.metric || '지표 미기재'} · {r[cut] || r.cut_other || '컷 미기재'} · 원문 {i + 1}</button>{susiIssues(r).length > 0 && <span className="data-status-badge">확인 필요</span>}</p>)}</details>}
@@ -299,7 +300,7 @@ function ResultTable({ university, program, departments: all, years, cut, select
       const allAt = (y: number) => d.rows.filter(r => Number(r.result_year) === y), last = allAt(latest);
       const values = (key: Parameters<typeof cell>[1]) => cells(last, key);
       return <tr key={d.name} aria-selected={d.name === selected} onClick={() => onPick(d)}><th scope="row"><button type="button" onClick={() => onPick(d)}>{d.name || '모집단위 미기재'}</button></th>
-        {years.map(y => { const items = allAt(y), mixed = new Set(items.map(r => `${r.metric}|${r.basis}`)).size > 1; return <td key={y}>{[...new Set(items.map(r => `${r[cut] || r.cut_other || '—'}${mixed ? ` (${r.metric || '지표 미기재'} · ${r.basis || '기준 미기재'})` : ''}`))].join(' / ') || '—'}{items.some(r => susiIssues(r).length) && <span className="data-status-badge">확인 필요</span>}</td>; })}
+        {years.map(y => { const items = allAt(y), mixed = new Set(items.map(r => `${r.metric}|${r.basis}`)).size > 1; return <td key={y}>{[...new Set(items.map(r => `${r[cut] || r.cut_other || '—'}${mixed ? ` (${r.metric || '지표 미기재'} · ${r.basis || '기준 미기재'})` : ''}`))].join(' / ') || '—'}{items.some(r => susiIssues(r).length) && <span className="data-status-badge">확인 필요</span>}{items[0] && <PartialSubjectBadge basis={items[0].basis} note={items[0].note} />}</td>; })}
         <td>{values('cut_50')}</td><td>{values('competition_rate')}</td><td>{values('quota')}</td><td>{values('fill_rate')}</td>
         <td>{d.rows.some(r => gradeCut(r, cut) !== null) ? `${cut === 'cut_50' ? '50%' : '70%'} 컷 · ${last[0]?.basis || '산출 기준 미기재'}` : `${last[0]?.basis || d.rows[0]?.basis || '다른 기준'} (좌표에 없음)`}</td>
         {/* 하트는 행 고르기와 따로예요(누르면 담기만) */}

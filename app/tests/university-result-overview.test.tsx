@@ -10,9 +10,9 @@ import { gradeCut, universityPlot } from '../src/domain/universityResultPlot';
 import { studentDb } from '../src/store/studentDb';
 import { setSampleFlag } from '../src/data/sample/mode';
 vi.mock('../src/data/releasedResults', () => ({ useReleasedResults: () => [] }));
-const row = (change: Partial<ResultRow> = {}): ResultRow => ({ ...Object.fromEntries(RESULT_COLUMNS.map(c => [c, ''])), university: '가온대', result_year: '2026', round: '수시', admission_type: '교과', program: '지역균형', recruit_unit: '의예과', grade_system: '9', metric: '교과등급', cut_70: '1.230', source_url: 'https://example.invalid/result.pdf', basis: '반영 교과 평균', source_page: '12쪽', ...change }) as ResultRow;
+const row = (change: Partial<ResultRow> = {}): ResultRow => ({ ...Object.fromEntries(RESULT_COLUMNS.map(c => [c, ''])), university: '가온대학교', result_year: '2026', round: '수시', admission_type: '교과', program: '지역균형', recruit_unit: '의예과', grade_system: '9', metric: '교과등급', cut_70: '1.230', source_url: 'https://example.invalid/result.pdf', basis: '반영 교과 평균', source_page: '12쪽', ...change }) as ResultRow;
 const index: CollectedIndex = { format: 'jinhak-navi-collected-index', version: 1, status: 'draft', generated_at: '', source_file: '_all.csv', source_sha256: 'a'.repeat(64), rows: 2, sources: 2,
-  universities: ['가온대', '누리대'].map(university => ({ university, file: 'a'.repeat(64) + '.json', sha256: 'a'.repeat(64), bytes: 1, rows: 1, sources: 1, years: ['2026'], rounds: { 수시: 1 } })) };
+  universities: ['가온대학교', '누리대학교'].map(university => ({ university, file: 'a'.repeat(64) + '.json', sha256: 'a'.repeat(64), bytes: 1, rows: 1, sources: 1, years: ['2026'], rounds: { 수시: 1 } })) };
 beforeEach(async () => { await studentDb.clearStudentData(); });
 afterEach(() => { cleanup(); setSampleFlag('off'); vi.restoreAllMocks(); });
 function setup(rows: ResultRow[]) { vi.spyOn(loader, 'loadSusiIndex').mockResolvedValue(index); return vi.spyOn(loader, 'loadSusiRows').mockResolvedValue(rows); }
@@ -55,14 +55,14 @@ test('기본 경로는 그래프·고른 학과 패널을 표시하고 점 원�
   expect(screen.queryByText(/내 환산 범위 약/)).toBeNull(); // 성적이 없으면 내 범위를 그리지 않아요
   fireEvent.click(point);
   const panel = within(screen.getByRole('region', { name: '고른 학과' }));
-  expect(panel.getByRole('heading', { name: '가온대 의예과' })).toBeTruthy();
+  expect(panel.getByRole('heading', { name: '가온대학교 의예과' })).toBeTruthy();
   fireEvent.click(panel.getByRole('button', { name: '원문 보기 ›' }));
   expect(within(screen.getByRole('dialog')).getByText('1.230')).toBeTruthy();
   expect(within(screen.getByRole('dialog')).getByText('12쪽')).toBeTruthy();
   fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: '닫기' }));
-  const heart = await screen.findByRole('button', { name: '가온대 지역균형 의예과 관심에 담기' });
+  const heart = await screen.findByRole('button', { name: '가온대학교 지역균형 의예과 관심에 담기' });
   await waitFor(() => expect((heart as HTMLButtonElement).disabled).toBe(false)); fireEvent.click(heart);
-  await screen.findByRole('button', { name: '가온대 지역균형 의예과 관심에서 빼기' });
+  await screen.findByRole('button', { name: '가온대학교 지역균형 의예과 관심에서 빼기' });
   expect((await studentDb.interests.toArray()).map(r => r.department)).toEqual(['의예과']);
   await screen.findByText('내 비교 1개');
   fireEvent.click(screen.getByRole('button', { name: /다른 기준\(최종 등록자 평균\)으로 공개된 학과 1개/ }));
@@ -74,11 +74,11 @@ test('전형 유형·전형 변경, 빈 상태, 대학 변경 중 늦은 응답�
   vi.spyOn(loader, 'loadSusiIndex').mockResolvedValue(index);
   let resolveOld!: (r: ResultRow[]) => void;
   vi.spyOn(loader, 'loadSusiRows').mockImplementationOnce(() => new Promise(resolve => { resolveOld = resolve; }))
-    .mockResolvedValueOnce([row({ university: '누리대', admission_type: '종합', program: '학생부종합', recruit_unit: '간호학과' })]);
+    .mockResolvedValueOnce([row({ university: '누리대학교', admission_type: '종합', program: '학생부종합', recruit_unit: '간호학과' })]);
   render(<MemoryRouter><AdmissionResults /></MemoryRouter>);
   fireEvent.click(await screen.findByRole('button', { name: '대학 바꾸기' }));
   fireEvent.change(screen.getByLabelText('대학 검색'), { target: { value: '누리' } });
-  fireEvent.click(screen.getByRole('button', { name: '누리대' }));
+  fireEvent.click(screen.getByRole('button', { name: '누리대학교' }));
   // 교과에 컷이 없는 대학은 컷이 있는 첫 탭(종합)을 바로 열어요(2026-11-27 한국교원대)
   await screen.findByRole('button', { name: '간호학과' });
   expect(screen.queryByText('조건에 맞는 학과가 없어요')).toBeNull();
@@ -87,7 +87,7 @@ test('전형 유형·전형 변경, 빈 상태, 대학 변경 중 늦은 응답�
   fireEvent.click(screen.getByRole('button', { name: '종합' }));
   await screen.findByRole('button', { name: '간호학과' });
   resolveOld([row()]);
-  await waitFor(() => expect(screen.getByRole('heading', { name: '누리대' })).toBeTruthy());
+  await waitFor(() => expect(screen.getByRole('heading', { name: '누리대학교' })).toBeTruthy());
   expect(screen.queryByRole('button', { name: '의예과' })).toBeNull();
 });
 test('실패한 데이터는 재시도하며 빈 자료로 오인하지 않는다', async () => {
@@ -108,7 +108,7 @@ test('표 보기: 학과 이름으로 찾고, 행 끝 하트로 그 학과를 �
   await waitFor(() => expect(table().querySelectorAll('tbody tr')).toHaveLength(3));
   fireEvent.change(screen.getByRole('searchbox', { name: '학과 검색' }), { target: { value: '간호학' } }); // 띄어쓰기 달라도 찾아요
   expect([...table().querySelectorAll('tbody th')].map(th => th.textContent)).toEqual(['간호 학과']);
-  const heart = within(table()).getByRole('button', { name: '가온대 지역균형 간호 학과 관심에 담기' });
+  const heart = within(table()).getByRole('button', { name: '가온대학교 지역균형 간호 학과 관심에 담기' });
   await waitFor(() => expect((heart as HTMLButtonElement).disabled).toBe(false)); fireEvent.click(heart);
   await waitFor(async () => expect((await studentDb.interests.toArray()).map(r => r.department)).toEqual(['간호 학과']));
   fireEvent.change(screen.getByRole('searchbox', { name: '학과 검색' }), { target: { value: '없는과' } });

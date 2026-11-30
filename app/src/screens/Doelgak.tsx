@@ -160,7 +160,7 @@ function InterestReference({ data }: { data: StudentBackup }) {
             <details className="dg-reference-basis"><summary>참고 판정 기준과 한계</summary>
               <p className="t-caption text-muted">{REFERENCE_POLICY.description}</p>
               {assessment.limitations.map(note => <p className="t-caption text-muted" key={note}>{note}</p>)}
-              <p className="t-caption text-muted">5→9 참고 모델 v{assessment.modelVersion} · 판정은 반올림 전 보수 쪽 값 기준</p>
+              <p className="t-caption text-muted">5→9 참고 모델 v{assessment.modelVersion} · 판정은 반올림 전 엄격한 쪽 값 기준</p>
             </details>
           </> : <p className="t-caption text-muted">{assessment.reason}</p>}
         </section>

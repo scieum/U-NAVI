@@ -25,16 +25,16 @@ export function ReferenceGradeAnalysis({ viewTabs, desktop }: { viewTabs: ReactN
     <p className="t-caption text-muted">과거 입결과 비교하는 목록이며 합격할 대학을 뜻하지 않아요.</p></div>;
   const tile = <div className="stat-tile f2n-tile"><span className="t-caption text-muted">내 환산 9등급 (참고 추정)</span>
     <strong className="t-display num f2n-range">약 {range}</strong>
-    {!desktop && <p className="num">5등급 평균 {r.g5?.toFixed(2)} · 두 시나리오 전체 범위</p>}</div>;
+    {!desktop && <p className="num">5등급 평균 {r.g5?.toFixed(2)} · 두 가정 전체 범위</p>}</div>;
   const rangeCard = <section className="f2n-card" aria-label="5 to 9 내 위치"><h3 className="t-title">5 to 9 내 위치</h3>
     <GradeRange min={r.min} max={r.max} representative={r.representative ?? undefined} digits={2} />
     <span className="data-status-badge">참고 추정 · v{r.modelVersion}</span>{entry}</section>;
   const methodCard = <section className="f2n-card" aria-label="수치 모델 계산"><h3 className="t-heading-4">수치 모델 계산</h3>
     <table className="data-table f2n-methods f2n-reference-methods"><thead><tr><th scope="col">항목</th><th scope="col">값</th></tr></thead><tbody>
       <tr><th scope="row">학점 가중 5등급 평균</th><td className="num">{r.g5?.toFixed(2)}</td></tr>
-      <tr><th scope="row">낙관 시나리오</th><td className="num">{formatScenarioRange(r.numericModel?.scenarios.optimistic.range9 ?? null)}</td></tr>
-      <tr><th scope="row">보수 시나리오</th><td className="num">{formatScenarioRange(r.numericModel?.scenarios.conservative.range9 ?? null)}</td></tr>
-    </tbody></table><p className="t-body-sm text-muted">두 시나리오는 별개의 가정이에요. {r.numericModel?.inputBasis === 'exact_all_one' ? '반영 과목이 모두 1등급이라 정확한 대응을 표시해요. 보수표의 겹친 범위는 그대로 보존해요.' : '하나의 대표값으로 합치지 않으며 범위에는 반올림을 반영해요.'}</p></section>;
+      <tr><th scope="row">유리한 가정</th><td className="num">{formatScenarioRange(r.numericModel?.scenarios.optimistic.range9 ?? null)}</td></tr>
+      <tr><th scope="row">엄격한 가정</th><td className="num">{formatScenarioRange(r.numericModel?.scenarios.conservative.range9 ?? null)}</td></tr>
+    </tbody></table><p className="t-body-sm text-muted">두 가정은 서로 별개예요. {r.numericModel?.inputBasis === 'exact_all_one' ? '반영 과목이 모두 1등급이라 정확한 대응을 표시해요. 엄격한 가정 표의 겹친 범위는 그대로 보존해요.' : '하나의 대표값으로 합치지 않으며 범위에는 반올림을 반영해요.'}</p></section>;
   const reasonCard = <section className="f2n-card" aria-label="환산 해석 기준"><h3 className="t-heading-4">환산 해석 기준</h3>
     <table className="data-table f2n-reasons"><tbody><tr><th scope="row">반영 과목</th><td>{r.stats.rankedCount}개</td></tr>
       <tr><th scope="row">환산 제외 과목</th><td>{r.stats.excludedCount}개</td></tr>
@@ -46,7 +46,7 @@ export function ReferenceGradeAnalysis({ viewTabs, desktop }: { viewTabs: ReactN
     </li>)}</ol></TraceAccordion>;
   const note = <p className="disclaimer-note t-caption text-muted f2n-note"><Icon name="info" size={16} /><span>{referenceNote}</span></p>;
   return desktop ? <div className="f2n-layout"><div className="f2n-main">{viewTabs}{comboTabs}{tile}
-    <p className="num f2n-summary">5등급 평균 {r.g5?.toFixed(2)} · 시나리오 비교 · 반영 과목 {r.stats.rankedCount}개</p>{rangeCard}{methodCard}</div>
+    <p className="num f2n-summary">5등급 평균 {r.g5?.toFixed(2)} · 두 가정 비교 · 반영 과목 {r.stats.rankedCount}개</p>{rangeCard}{methodCard}</div>
     <aside className="f2n-aside" aria-label="환산 해석과 근거">{reasonCard}{trace}</aside>{note}</div>
     : <div className="f2n-layout">{viewTabs}{tile}{comboTabs}{rangeCard}{methodCard}<aside className="f2n-aside" aria-label="환산 해석과 근거">{reasonCard}{trace}</aside>{note}</div>;
 }

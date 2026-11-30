@@ -1,4 +1,5 @@
 import { RESULT_COLUMNS, type ResultRow } from './resultReview';
+import { currentUniversityName } from './universityIdentity';
 
 export interface CollectedEntry {
   university: string; file: string; sha256: string; bytes: number; rows: number;
@@ -28,19 +29,21 @@ export function parseCollectedIndex(value: unknown): CollectedIndex {
   if (new Set(v.universities.map(e => e.university)).size !== v.universities.length
     || v.universities.reduce((n, e) => n + e.rows, 0) !== v.rows
     || v.universities.reduce((n, e) => n + e.sources, 0) !== v.sources) throw invalid();
-  return v;
+  // 2026-11-30 사용자 요청: 수집본의 줄임 이름(한양대·동국대(서울))은 화면에서 늘 풀네임(한양대학교·동국대학교(서울))으로 보여요. 파일 해시 검증은 원본 그대로.
+  return { ...v, universities: v.universities.map(e => ({ ...e, university: currentUniversityName(e.university) })) };
 }
 
 /** Dictionary packing is lossless: no number conversion, deduplication, or inferred values. */
 export function parseCollectedRows(value: unknown, entry: CollectedEntry): ResultRow[] {
   const v = value as { format: string; version: number; status: string; university: string; columns: string[]; strings: string[]; rows: number[][] };
-  if (v?.format !== 'jinhak-navi-collected-results' || v.version !== 1 || v.status !== 'draft' || v.university !== entry.university
+  if (v?.format !== 'jinhak-navi-collected-results' || v.version !== 1 || v.status !== 'draft' || currentUniversityName(v.university) !== entry.university
     || !Array.isArray(v.columns) || v.columns.length !== RESULT_COLUMNS.length || v.columns.some((c, i) => c !== RESULT_COLUMNS[i])
     || !Array.isArray(v.strings) || !v.strings.every(s => typeof s === 'string') || !Array.isArray(v.rows) || v.rows.length !== entry.rows) throw invalid();
   return v.rows.map(cells => {
     if (!Array.isArray(cells) || cells.length !== RESULT_COLUMNS.length
       || !cells.every(id => Number.isSafeInteger(id) && id >= 0 && id < v.strings.length)) throw invalid();
     const row = Object.fromEntries(RESULT_COLUMNS.map((c, i) => [c, v.strings[cells[i]]])) as ResultRow;
+    row.university = currentUniversityName(row.university);
     if (row.university !== entry.university || !entry.years.includes(row.result_year)) throw invalid();
     return row;
   });

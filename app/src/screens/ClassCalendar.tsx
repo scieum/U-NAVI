@@ -229,7 +229,7 @@ function WeekTable({ days, rows, today, day, name, onPick }: { days: string[]; r
     <tbody>{numbers.map(n => <tr key={n}><th scope="row" className="num">{name(n)}</th>{days.map(d => {
       const items = rows.filter(r => r.number === n && r.date === d);
       return <td key={d} className={d === day ? 'is-picked' : ''}>{items.length > 0 && <button type="button" className="cc-week-cell" aria-label={`${name(n)} ${longDate(d)} ${items.map(r => `${r.university} ${r.label}`).join(', ')}`} onClick={() => onPick(d)}>
-        {items.slice(0, 2).map(r => <span key={r.id} className="cc-week-item" data-kind={KIND_TOKEN[r.kind]}><span>{r.label}</span><span>{r.university.replace(/대학교.*$/, '대')}</span><span className="text-muted">{r.result ? r.value : r.checkable ? rowStatus(r, today) : ''}</span></span>)}
+        {items.slice(0, 2).map(r => <span key={r.id} className="cc-week-item" data-kind={KIND_TOKEN[r.kind]}><span>{r.label}</span><span>{r.university}</span><span className="text-muted">{r.result ? r.value : r.checkable ? rowStatus(r, today) : ''}</span></span>)}
         {items.length > 2 && <span className="t-caption">외 {items.length - 2}건</span>}</button>}</td>;
     })}</tr>)}</tbody></table></div>;
 }

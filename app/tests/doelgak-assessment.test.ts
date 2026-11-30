@@ -26,7 +26,7 @@ describe('참고 판정', () => {
     expect(referenceAssessment([subject()], interest, { reason: '입결 없음' }).status).toBe('pending');
     expect(referenceAssessment([subject()], interest, { ...ref(), row: { ...row, grade_system: '5' } } as ReferenceCut).status).toBe('pending');
   });
-  test('구간 경계는 반올림 전 보수 쪽 값으로 판정하고 전체 범위의 경계를 표시한다', () => {
+  test('구간 경계는 반올림 전 엄격한 쪽 값으로 판정하고 전체 범위의 경계를 표시한다', () => {
     const original = conversion.referenceConversion(2)!;
     const mock = vi.spyOn(conversion, 'referenceConversion').mockReturnValue({ ...original, grade9Range: [2, 2.5] });
     try {

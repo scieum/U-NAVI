@@ -20,7 +20,7 @@ const KINDS = [['checklist', 'doc', '원서·서류'], ['exam', 'exam', '면접�
 const KIND = { checklist: KINDS[0], exam: KINDS[1] };
 const Mark = ({ kind }: { kind: 'doc' | 'exam' }) => <span className="event-mark" data-kind={kind} aria-hidden="true" />;
 const Tag = ({ e }: { e: ApplicationEvent }) => <span className="event-tag" data-kind={KIND[e.kind][1]}><Mark kind={KIND[e.kind][1]} />{KIND[e.kind][2]}</span>;
-const short = (u: string) => u.replace(/대학교$/, '대');
+const short = (u: string) => u;
 
 export function ApplicationCalendar() {
   const state = useStudent(), [query, setQuery] = useSearchParams(), desktop = usePreparationDesktop(), sample = useSampleMode();

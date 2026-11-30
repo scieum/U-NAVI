@@ -1,0 +1,19 @@
+import { expect, test } from 'vitest';
+import { partialSubjectLabel } from './partialSubjects';
+
+test('원문에 적힌 일부 과목 반영만 꼬리표로 읽어요', () => {
+  expect(partialSubjectLabel('최종등록자 기준, 반영교과 상위 10과목 평균 등급 (반영교과: 국어, 수학, 사회, 과학, 영어, 한국사)')).toBe('상위 10과목');
+  expect(partialSubjectLabel('원문 열: …; 평가에 반영된 교과목: 국, 영, 수, 사·과 중 상위 3개 교과')).toBe('상위 3개 교과');
+  expect(partialSubjectLabel('국/영/수/사(과) 교과별 상위 5개과목의 단순평균값')).toBe('교과별 상위 5과목');
+  expect(partialSubjectLabel('최종합격자', '국영수 상위6과목·사과한국사 상위3과목')).toBe('상위 6과목 · 상위 3과목');
+  expect(partialSubjectLabel('최종등록자; 원문 기준', '국어, 수학, 영어, 탐구 교과 중 상위 10과목 성적의 평균')).toBe('상위 10과목');
+});
+
+test('진로선택·정시 설명과 전과목 값이 함께 적힌 행은 꼬리표를 달지 않아요', () => {
+  expect(partialSubjectLabel('이수단위 가중평균, 진로선택 반영교과 상위 5과목 반영')).toBeNull();
+  expect(partialSubjectLabel('2022년 이후 졸업(예정)자 진로선택 상위 3과목 등급 변환 반영')).toBeNull();
+  expect(partialSubjectLabel('최종등록자; 수시 이수단위 포함 학생부등급; 정시 상위 3과목')).toBeNull();
+  expect(partialSubjectLabel('학생부(전과목): 전 교과목 평균 등급 / 학생부(10과목): 반영교과 상위 10과목 평균 등급')).toBeNull();
+  expect(partialSubjectLabel('수능 과목별 평균등급: 최종등록자(탐구는 상위 1과목)')).toBeNull();
+  expect(partialSubjectLabel('최종등록자 교과성적 학생부등급 50%·70% cut')).toBeNull();
+});

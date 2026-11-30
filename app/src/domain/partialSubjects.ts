@@ -1,0 +1,24 @@
+/**
+ * 2026-11-30 사용자 요청: 일부 과목만 반영한 입결 등급(예: 동국대 "반영교과 상위 10과목 평균")은
+ * 전 과목 평균보다 높아 보여서, 원문 산출 기준(basis · note)에 적힌 범위를 꼬리표로 보여 줘요.
+ * 원문에 적힌 것만 읽고 추정하지 않아요.
+ */
+const TOP = /(교과별\s*)?상위\s*(\d+)\s*(개\s*)?(과목|교과)/g;
+// 진로선택만 상위 N과목을 더하는 경우(숙명여대·아주대), 정시 설명(공주대), 수능 탐구 설명(건국대)은 교과 평균 범위가 아니라 제외해요.
+const EXCLUDED_BEFORE = /(진로선택(\s*반영교과)?|정시|탐구[은는]?)\s*$/;
+// 전과목 값과 상위 N과목 값을 함께 적은 행(동국대 일부)은 값마다 이름이 붙어 있어 꼬리표를 달지 않아요.
+const BOTH = /전\s*과목|전\s*교과목/;
+
+export function partialSubjectLabel(basis: string, note = ''): string | null {
+  const text = `${basis} ${note}`;
+  if (BOTH.test(text)) return null;
+  const found: string[] = [];
+  for (const m of text.matchAll(TOP)) {
+    if (EXCLUDED_BEFORE.test(text.slice(Math.max(0, m.index! - 12), m.index))) continue;
+    const label = `${m[1] ? '교과별 ' : ''}상위 ${m[2]}${m[4] === '교과' ? '개 교과' : '과목'}`;
+    if (!found.includes(label)) found.push(label);
+  }
+  return found.length ? found.join(' · ') : null;
+}
+
+export const PARTIAL_SUBJECT_NOTE = '일부 과목만 반영한 평균이라 전 과목 평균보다 높게 보일 수 있어요.';

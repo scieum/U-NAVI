@@ -17,7 +17,9 @@ test('같은 대학의 캠퍼스는 별도로 유지하고 수시 유형만 연�
   expect(rows.map(r => r.plan.campus)).toEqual(['서울', '분교']);
   expect(rows.map(r => r.programs.map(p => p.name))).toEqual([['교과'], ['교과']]);
   expect(plansForTier(index, '시험대학교(별도)', '종합').map(r => r.plan.id)).toEqual(['c']);
-  expect(plansForTier(index, '시험대', '교과')).toEqual([]);
+  // 줄임 이름은 풀네임과 같은 대학이에요(시험대 = 시험대학교)
+  expect(plansForTier(index, '시험대', '교과')).toHaveLength(2);
+  expect(plansForTier(index, '다른대학교', '교과')).toEqual([]);
   expect(plansForTier(indexTierPlans(null), '시험대학교', '교과')).toEqual([]);
 });
 

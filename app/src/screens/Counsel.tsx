@@ -26,7 +26,7 @@ import { WarningBadge, latestMinimum, signals } from './TeacherDashboard';
 import '../styles/counsel.css';
 
 const today = () => new Date().toLocaleDateString('sv-SE');
-const short = (u: string) => u.replace(/대학교$/, '대');
+const short = (u: string) => u;
 const md = (d: string) => d.slice(5);
 type ListFilter = 'all' | 'need';
 type HistoryFilter = 'all' | '수시로' | 'waiting';
@@ -75,11 +75,11 @@ function CounselBody(c: ClassState & { info: NonNullable<ClassState['info']> }) 
   const g9Of = (n: string) => {
     const records = grade(n)?.records;
     const r = records?.length ? fiveToNineFor(records, '전 교과') : null;
-    if (r && r.min !== null && r.max !== null && r.g5 !== null) return { g5: r.g5, range: `약 ${formatScenarioRange([r.min, r.max])}`, sub: '낙관·보수 전체 범위 · 참고 추정', steps: r.trace.map(t => `${t.label} ${typeof t.value === 'number' ? t.value.toFixed(2) : t.value}`) };
+    if (r && r.min !== null && r.max !== null && r.g5 !== null) return { g5: r.g5, range: `약 ${formatScenarioRange([r.min, r.max])}`, sub: '두 가정 전체 범위 · 참고 추정', steps: r.trace.map(t => `${t.label} ${typeof t.value === 'number' ? t.value.toFixed(2) : t.value}`) };
     const g5 = schoolAverage(grade(n)); if (g5 === null) return null;
     const result = referenceConversion(g5), range = result?.grade9Range;
     if (!range) return null;
-    return { g5, range: `약 ${formatScenarioRange(range)}`, sub: '낙관·보수 전체 범위 · 참고 추정', steps: [`내신 5등급 평균 ${g5.toFixed(2)} (불러온 학기 평균의 단순 평균)`, '자체 수치 모델 v0.5 · 낙관·보수 시나리오 별도 계산', '자료의 성적 정의와 모집단이 달라 참고 범위로 해석해요'] };
+    return { g5, range: `약 ${formatScenarioRange(range)}`, sub: '두 가정 전체 범위 · 참고 추정', steps: [`내신 5등급 평균 ${g5.toFixed(2)} (불러온 학기 평균의 단순 평균)`, '자체 수치 모델 v0.5 · 유리·엄격 두 가정 별도 계산', '자료의 성적 정의와 모집단이 달라 참고 범위로 해석해요'] };
   };
   const line2 = (s: Student) => {
     const g = g9Of(s.number), m = minOf(s.number), due = upcoming(s.number), k = mine(s.number).length;
