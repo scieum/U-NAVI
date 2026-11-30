@@ -121,7 +121,10 @@
   /* 수시로 v2 시안 머리(346:131303): 로고 y 12 · 제목 y 43 · sub-nav y 89 · 경고 바 y 145 — 다른 수시 전략 화면(sub-nav 100)보다 11 낮아요 */
   .shell:has(.susiro) { --shell-appbar-height: 43px; }
   .shell:has(.susiro) .appbar-title { margin-top: -3px; min-height: 49px; align-items: flex-start; } /* 시안 제목 글자 상자 y 39.7, sub-nav는 그대로 89 */
-  .susi-slot__badges { margin-right: 4px; } /* 시안: 판정·날짜 칩 오른쪽 끝 318(grip 칸 앞 12) */
+  /* 2026-11-30 사용자 결정(③): 모바일 칸은 판정·일정 배지를 대학명 아래 둘째 줄로 — 대학명이 글자 중간에서 끊기지 않게 */
+  .susi-slot__open { grid-template-columns: auto 40px minmax(0, 1fr); grid-template-areas: 'rank logo info' 'rank logo badges'; row-gap: 8px; min-height: 106px; } /* 시안 칸 107(테두리 1 포함) — 글자 줄높이 25.65 소수점이 쌓이지 않게 */
+  .susi-slot__badges { flex-direction: row; flex-wrap: wrap; align-items: center; justify-self: start; gap: 4px 8px; margin-right: 4px; }
+  .susi-slot--exempt .susi-slot__open { grid-template-columns: 40px minmax(0, 1fr) auto; grid-template-areas: 'logo info ex' 'logo badges badges'; row-gap: 8px; }
   .shell:has(.susiro) .shell__content { padding-top: 12px; }
 }
 
