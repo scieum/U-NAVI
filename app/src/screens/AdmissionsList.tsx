@@ -82,7 +82,7 @@ const FILTERS = {
   founding: ['국립', '공립', '사립', '그 밖'],
   campus: ['본교', '분교', '제2캠퍼스 이상'],
   field: [...PLAN_FIELDS],
-  cond: ['수능최저 있음', '수능최저 없음', '면접 있음', '재학생만'],
+  cond: ['수능최저 있음', '수능최저 없음', '면접 없음', '재학생만'], // 2026-11-30 사용자 결정: 면접 있음 → 면접 없음(면접 부담 없는 전형 찾기)
 };
 type FilterKey = keyof typeof FILTERS;
 type Filters = Record<FilterKey, string[]>;
@@ -114,7 +114,7 @@ const facet = (row: Row, key: FilterKey, value: string) => key === 'region' ? ro
   : key === 'founding' ? row.plan.founding === value
   : key === 'campus' ? planCampusCategory(row.plan.campus) === value
   : key === 'field' ? !!row.program?.fields?.some(f => f === value)
-  : key === 'cond' ? (value === '수능최저 있음' ? row.minimum === '있음' : value === '수능최저 없음' ? row.minimum === '없음' : value === '면접 있음' ? row.interview === '있음' : false)
+  : key === 'cond' ? (value === '수능최저 있음' ? row.minimum === '있음' : value === '수능최저 없음' ? row.minimum === '없음' : value === '면접 없음' ? row.interview === '없음' : false)
   : false;
 // 세부 시·도('전남광주' 같은 원문 합성 이름은 화면에서 시·도로 풀려서 빼요)
 const SUBS: Record<string, string[]> = Object.fromEntries(REGIONS.map(([g, list]) => [g, list.filter(x => x !== '전남광주')]));
@@ -180,7 +180,7 @@ export function AdmissionsList() {
     if (f.field.length) { const n = left({ ...f, field: [] }, r => !r.program!.fields); lines.push(`계열은 검수 전 학과 계열표 기준이에요${n ? ` · 계열 정보가 없는 전형 ${n}개는 빠졌어요` : ''}`); }
     const minimum = f.cond.some(v => v.startsWith('수능최저')) && left({ ...f, cond: f.cond.filter(v => !v.startsWith('수능최저')) }, r => !r.minimum);
     if (minimum) lines.push(`수능최저가 원문 확인인 전형 ${minimum}개는 빠졌어요`);
-    const interview = f.cond.includes('면접 있음') && left({ ...f, cond: f.cond.filter(v => v !== '면접 있음') }, r => !r.interview);
+    const interview = f.cond.includes('면접 없음') && left({ ...f, cond: f.cond.filter(v => v !== '면접 없음') }, r => !r.interview);
     if (interview) lines.push(`면접이 원문 확인인 전형 ${interview}개는 빠졌어요`);
     return lines.length ? <div role="status">{lines.map(line => <p key={line} className="t-caption text-muted">{line}</p>)}</div> : null;
   };
