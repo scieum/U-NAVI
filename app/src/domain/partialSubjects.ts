@@ -1,3 +1,5 @@
+import type { ScoringRule } from '../engine/scoring';
+import { currentUniversityName } from './universityIdentity';
 /**
  * 2026-11-30 사용자 요청: 일부 과목만 반영한 입결 등급(예: 동국대 "반영교과 상위 10과목 평균")은
  * 전 과목 평균보다 높아 보여서, 원문 산출 기준(basis · note)에 적힌 범위를 꼬리표로 보여 줘요.
@@ -27,28 +29,69 @@ export function partialSubjectLabel(basis: string, note = ''): string | null {
 }
 
 type Row = { university: string; program: string; basis: string; note?: string };
-export type ProgramPartial = { label: string; inferred: boolean };
+/** inferred = 이 행에 안 적혀 있어 물려받은 것(관리자 확인 전). source 'rule' = 2028 환산 규칙에서 추정. except = 원문이 전 과목으로 따로 적은 모집단위·전형. */
+export type ProgramPartial = { label: string; inferred: boolean; source?: 'result' | 'rule'; except?: string[] };
 /**
  * 2026-11-30 사용자 결정(같은 전형 문구 물려받기 + 관리자 확인): 어디가 70% 컷 행에는 산출 범위가 안 적혀 있어요.
  * 같은 대학·전형의 다른 행(입학처 원문)에 "상위 N과목"이 있으면 그 전형 전체를 일부 과목 반영으로 보고 inferred로 표시해요.
  */
-export function programPartial(rows: readonly Row[], university: string, program: string): ProgramPartial | null {
-  return programPartials(rows.filter(r => r.university === university && r.program === program)).get(`${university}|${program}`) ?? null;
+export function programPartial(rows: readonly Row[], university: string, program: string, rules?: Map<string, string>): ProgramPartial | null {
+  return programPartials(rows.filter(r => r.university === university && r.program === program), rules).get(`${university}|${program}`) ?? null;
 }
-/** 전국 배치표처럼 행이 많을 때: 대학|전형마다 한 번만 판단해요. */
-export function programPartials(rows: readonly Row[]): Map<string, ProgramPartial> {
-  const own = new Map<string, string>(), inherited = new Map<string, Set<string>>();
+/** 전국 배치표처럼 행이 많을 때: 대학|전형마다 한 번만 판단해요. rules = ruleProfiles() 결과(원문에 범위가 없는 대학만 씀). */
+export function programPartials(rows: readonly Row[], rules?: Map<string, string>): Map<string, ProgramPartial> {
+  const own = new Map<string, string>(), inherited = new Map<string, Set<string>>(), except = new Map<string, string[]>();
+  const out = new Map<string, ProgramPartial>();
   for (const r of rows) {
     const key = `${r.university}|${r.program}`, text = `${r.basis} ${r.note ?? ''}`;
-    if (!TOP_HINT.test(text)) continue;
+    if (!TOP_HINT.test(text)) {
+      const rule = rules?.get(currentUniversityName(r.university));
+      if (rule && !out.has(key)) out.set(key, { label: rule, inferred: true, source: 'rule' });
+      continue;
+    }
     const label = partialSubjectLabel(r.basis, r.note);
     if (label && !own.has(key)) own.set(key, label);
     for (const l of topLabels(text)) (inherited.get(key) ?? inherited.set(key, new Set()).get(key)!).add(l);
+    if (!except.has(key)) { const units = allSubjectUnits(text); if (units.length) except.set(key, units); }
   }
-  const out = new Map<string, ProgramPartial>();
-  for (const [key, labels] of inherited) out.set(key, own.has(key) ? { label: own.get(key)!, inferred: false } : { label: [...labels].join(' · '), inferred: true });
+  for (const [key, labels] of inherited) {
+    const units = except.get(key);
+    // 울산대처럼 "전 모집단위 상위 10과목 / 자율전공학부·의예과·간호학과는 전 과목"이 원문에 함께 적혀 있으면 원문 기준(추정 아님)이에요
+    out.set(key, own.has(key) ? { label: own.get(key)!, inferred: false, source: 'result' } : units ? { label: [...labels].join(' · '), inferred: false, source: 'result', except: units } : { label: [...labels].join(' · '), inferred: true, source: 'result' });
+  }
   return out;
 }
 const TOP_HINT = /상위/;
+/** "- 자율전공학부, 의예과, 간호학과 : … 전 과목 …" 처럼 원문이 전 과목으로 따로 적은 이름들 */
+function allSubjectUnits(text: string): string[] {
+  const names: string[] = [];
+  for (const m of text.matchAll(/-\s*([^:\-\[\]]+?)\s*:\s*([^\-]*)/g)) if (/전\s*과목|전\s*교과목/.test(m[2]) && !/상위/.test(m[2])) names.push(...m[1].split(',').map(x => x.trim()).filter(Boolean));
+  return names;
+}
+/** 그 행(모집단위·전형)이 원문에서 전 과목으로 따로 적혀 있으면 꼬리표를 달지 않아요. */
+export function partialFor(p: ProgramPartial | null | undefined, row: { program: string; recruit_unit?: string }): ProgramPartial | null {
+  if (!p) return null;
+  return p.except?.some(x => row.recruit_unit?.trim() === x || row.program.includes(x)) ? null : p;
+}
+
+/**
+ * 2026-11-30 사용자 결정: 지난 입결 원문에 범위가 없어도 2028 환산 규칙(검수 완료)이 '상위 N과목'이면 그 대학 입결에 '추정' 꼬리표를 달아요.
+ * 연도마다 방식이 바뀌었을 수 있어 확정으로 쓰지 않아요(관리자 확인 전). 대학 안에서 전형마다 다르면 '일부 과목'으로만 적어요.
+ */
+export function ruleSelectionLabel(rule: ScoringRule): string | null {
+  const adv = rule.advanced ?? {}, s = rule.selection;
+  if (s.mode === 'top_n_total') return `상위 ${s.n}과목`;
+  if (s.mode === 'top_n_per_group') return `교과별 상위 ${s.n}과목`;
+  const buckets = [...(adv.buckets ?? []), ...(adv.tracks ?? []).flatMap(t => t.buckets ?? [])].filter(b => b.n);
+  if (buckets.length === 1) return `상위 ${buckets[0].n}과목`;
+  if (buckets.length) return '일부 과목';
+  if (adv.top_groups || adv.tracks?.some(t => t.top_groups)) return `상위 ${adv.top_groups ?? adv.tracks!.find(t => t.top_groups)!.top_groups}개 교과`;
+  return null;
+}
+export function ruleProfiles(rules: readonly ScoringRule[]): Map<string, string> {
+  const by = new Map<string, Set<string>>();
+  for (const r of rules) { const l = ruleSelectionLabel(r); if (l) { const u = currentUniversityName(r.university); (by.get(u) ?? by.set(u, new Set()).get(u)!).add(l); } }
+  return new Map([...by].map(([u, ls]) => [u, ls.size === 1 ? [...ls][0] : '일부 과목']));
+}
 
 export const PARTIAL_SUBJECT_NOTE = '일부 과목만 반영한 평균이라 전 과목 평균보다 높게 보일 수 있어요.';

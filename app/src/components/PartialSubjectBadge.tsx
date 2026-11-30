@@ -8,6 +8,6 @@ export function PartialSubjectBadge({ basis, note, program }: { basis: string; n
   const own = partialSubjectLabel(basis, note);
   const label = own ?? (program ? `${program.label}${program.inferred ? ' 추정' : ''}` : null);
   if (!label) return null;
-  const why = own ? `원문: ${basis}` : '같은 전형 입학처 원문 기준 · 관리자 확인 전';
+  const why = own ? `원문: ${basis}` : program?.source === 'rule' ? '2028 환산 규칙 기준 · 관리자 확인 전' : program?.inferred ? '같은 전형 입학처 원문 기준 · 관리자 확인 전' : '같은 전형 입학처 원문 기준';
   return <span className="data-status-badge data-status-badge--fact" title={`${PARTIAL_SUBJECT_NOTE} ${why}`} aria-label={`${label} · ${PARTIAL_SUBJECT_NOTE} ${why}`}>{label}</span>;
 }

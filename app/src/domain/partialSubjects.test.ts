@@ -26,7 +26,31 @@ test('어디가 행에 범위가 없어도 같은 전형 입학처 원문의 상
     { university: '동국대학교(서울)', program: '기회균형통합', basis: '최종등록자 기준, 전 교과목 평균 등급', note: '' },
     { university: '동국대학교(서울)', program: '논술', basis: '최종등록자 기준, 반영교과 상위 10과목 평균 등급', note: '' },
   ];
-  expect(programPartial(rows, '동국대학교(서울)', '학교장추천인재')).toEqual({ label: '상위 10과목', inferred: true });
-  expect(programPartial(rows, '동국대학교(서울)', '논술')).toEqual({ label: '상위 10과목', inferred: false });
+  expect(programPartial(rows, '동국대학교(서울)', '학교장추천인재')).toEqual({ label: '상위 10과목', inferred: true, source: 'result' });
+  expect(programPartial(rows, '동국대학교(서울)', '논술')).toEqual({ label: '상위 10과목', inferred: false, source: 'result' });
   expect(programPartial(rows, '동국대학교(서울)', '기회균형통합')).toBeNull();
+});
+
+test('울산대처럼 원문이 일부 학과·전형만 전 과목으로 적으면 그 학과·전형은 꼬리표를 빼요', async () => {
+  const { programPartials, partialFor } = await import('./partialSubjects');
+  const note = '※ 성적산출 방법 안내 ※ - 전 모집단위(아래 별도) : 국어, 수학, 영어, 탐구(사회 및 과학) 교과 중 상위 10과목 성적의 평균 [성적산출식: ∑(상위 10개 과목 석차등급)/10] - 자율전공학부, 의예과, 간호학과 : 국어, 수학, 영어, 탐구(사회 및 과학) 이수단위를 반영한 전 과목 석차등급의 평균 - 특성화고교졸업자(정원외): 석차등급이 있는 전 과목의 평균 성적';
+  const p = programPartials([{ university: '울산대학교', program: '일반교과전형', basis: '최종등록자; 원문 기준', note }]).get('울산대학교|일반교과전형');
+  expect(p).toMatchObject({ label: '상위 10과목', inferred: false });
+  expect(partialFor(p, { program: '일반교과전형', recruit_unit: 'ICT융합학부' })).toBe(p);
+  expect(partialFor(p, { program: '일반교과전형', recruit_unit: '간호학과' })).toBeNull();
+  expect(partialFor(p, { program: '특성화고교졸업자(정원외)전형', recruit_unit: 'ICT융합학부' })).toBeNull();
+});
+
+test('입결 원문에 범위가 없으면 2028 환산 규칙의 상위 N과목을 추정으로 물려받아요', async () => {
+  const { programPartials, ruleProfiles, ruleSelectionLabel } = await import('./partialSubjects');
+  const rule = (university: string, selection: object, advanced?: object) => ({ university, selection, advanced }) as never;
+  expect(ruleSelectionLabel(rule('선문대학교', { mode: 'top_n_total', n: 15 }))).toBe('상위 15과목');
+  expect(ruleSelectionLabel(rule('상지대학교', { mode: 'top_n_per_group', n: 3 }))).toBe('교과별 상위 3과목');
+  expect(ruleSelectionLabel(rule('동의대학교', { mode: 'all' }, { buckets: [{ groups: ['국어'], n: 15 }] }))).toBe('상위 15과목');
+  expect(ruleSelectionLabel(rule('고려대학교', { mode: 'all' }))).toBeNull();
+  const map = ruleProfiles([rule('선문대학교', { mode: 'top_n_total', n: 15 }), rule('동서대학교', { mode: 'top_n_total', n: 10 }), rule('동서대학교', { mode: 'top_n_total', n: 14 })]);
+  expect(map.get('동서대학교')).toBe('일부 과목');
+  const out = programPartials([{ university: '선문대학교', program: '일반학생', basis: '최종등록자' }, { university: '고려대학교', program: '학교추천', basis: '최종등록자' }], map);
+  expect(out.get('선문대학교|일반학생')).toEqual({ label: '상위 15과목', inferred: true, source: 'rule' });
+  expect(out.get('고려대학교|학교추천')).toBeUndefined();
 });

@@ -1,4 +1,5 @@
-import { programPartial, type ProgramPartial } from '../domain/partialSubjects';
+import { partialFor, programPartial, ruleProfiles, type ProgramPartial } from '../domain/partialSubjects';
+import { useReleasedRules } from '../data/releasedRules';
 import { PartialSubjectBadge } from './PartialSubjectBadge';
 // 수시 입결 · 대학별 (Figma admission-results 346:267881 · 346:266645, spec 02-spec.md 2장·4장).
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
@@ -73,7 +74,10 @@ export function UniversityResultOverview({ tabs }: { tabs: ReactNode }) {
   const conversion = useMemo(() => student?.data?.grades.length ? fiveToNineFor(student.data.grades, '전 교과') : null, [student]);
   const estimate = conversion?.min != null && conversion.max != null ? { lo: Math.floor(conversion.min * 10) / 10, hi: Math.ceil(conversion.max * 10) / 10 } : null;
   // 2026-11-30 사용자 결정: 일부 과목만 반영한 전형(같은 전형 원문에서 물려받은 것 포함)은 내 전 과목 평균 범위를 같은 축에 겹치지 않아요
-  const partial = useMemo(() => rows ? programPartial(rows, university, model.selected) : null, [rows, university, model.selected]);
+  const released = useReleasedRules(), ruleMap = useMemo(() => ruleProfiles(released), [released]);
+  const programWide = useMemo(() => rows ? programPartial(rows, university, model.selected, ruleMap) : null, [rows, university, model.selected, ruleMap]);
+  // shortcut: 원문이 전 과목으로 따로 적은 학과(울산대 간호학과 등)가 있어도 전형 단위로 띠를 빼요. 학과별로 띠를 켜려면 selected 계산 뒤로 옮겨야 해요
+  const partial = programWide;
   const mine = partial ? null : estimate;
   const auto = axisRange([...plotted.flatMap(d => d.points.map(r => gradeCut(r, model.cut)!)), ...(mine ? [mine.lo, mine.hi] : [])]);
   const [zoom, setZoom] = useState<{ key: string; min: number; max: number } | null>(null), zoomKey = `${university}|${model.selected}|${year}|${model.cut}`;
@@ -192,9 +196,9 @@ export function UniversityResultOverview({ tabs }: { tabs: ReactNode }) {
           {error ? <div role="alert" className="ar-error"><p><Icon name="triangle-alert" size={20} />{error}</p><button className="button-outline" onClick={() => setAttempt(n => n + 1)}>대학 자료 다시 불러오기</button></div>
           : !rows ? <p role="status" className="ar-lead">{currentUniversityName(university)} 자료를 읽고 있어요.</p> : <>
             {model.programs.length > 1 && <label className="ar-program"><span className="sr-only">전형 선택</span><select className="text-input" aria-label="전형 선택" value={model.selected} onChange={e => update({ gp: e.target.value })}>{model.programs.map(p => <option key={p} value={p}>{p || '전형 미기재'}</option>)}</select><Icon name="chevron-down" size={20} /></label>}
-            {partial && <p className="notice">이 전형은 {partial.label} 평균으로 발표했어요{partial.inferred ? '(같은 전형 입학처 원문 기준 · 관리자 확인 전)' : ''}. 전 과목 평균보다 높게 보일 수 있어서{estimate ? ' 내 환산 범위(전 과목 평균 기준)를 같은 축에 겹치지 않았어요' : ' 내 평균과 바로 비교하지 않아요'}.</p>}
+            {partial && <p className="notice">이 전형은 {partial.label} 평균으로 발표했어요{partial.source === 'rule' ? '(2028 환산 규칙 기준 추정 · 관리자 확인 전)' : partial.inferred ? '(같은 전형 입학처 원문 기준 · 관리자 확인 전)' : ''}{partial.except ? `(${partial.except.join('·')}은 전 과목)` : ''}. 전 과목 평균보다 높게 보일 수 있어서{estimate ? ' 내 환산 범위(전 과목 평균 기준)를 같은 축에 겹치지 않았어요' : ' 내 평균과 바로 비교하지 않아요'}.</p>}
             {!sample && model.rows.some(r => susiIssues(r).length) && <p className="notice">원문 대조가 필요한 {model.rows.filter(r => susiIssues(r).length).length}행은 표·원문 상세에서 확인할 수 있어요.</p>}
-            {!departments.length ? <div className="empty-state"><h4 className="t-heading-4">조건에 맞는 학과가 없어요</h4><p>다른 전형 유형을 골라 보세요.</p></div> : view === 'table' ? <ResultTable key={`${university}|${model.selected}`} university={university} program={model.selected} departments={departments} years={shownYears} cut={model.cut} selected={selected?.name} onPick={d => pick(d)} partial={partial} /> : !plotted.length ? <div className="empty-state"><h4 className="t-heading-4">그래프로 그릴 {model.cutLabel}이 없어요</h4><p>{noPlotReason(model.rows)} 발표한 값은 표에서 그대로 볼 수 있어요.</p><button className="button-primary" onClick={() => setView('table')}>표로 보기</button></div> : <>
+            {!departments.length ? <div className="empty-state"><h4 className="t-heading-4">조건에 맞는 학과가 없어요</h4><p>다른 전형 유형을 골라 보세요.</p></div> : view === 'table' ? <ResultTable key={`${university}|${model.selected}`} university={university} program={model.selected} departments={departments} years={shownYears} cut={model.cut} selected={selected?.name} onPick={d => pick(d)} partial={programWide} /> : !plotted.length ? <div className="empty-state"><h4 className="t-heading-4">그래프로 그릴 {model.cutLabel}이 없어요</h4><p>{noPlotReason(model.rows)} 발표한 값은 표에서 그대로 볼 수 있어요.</p><button className="button-primary" onClick={() => setView('table')}>표로 보기</button></div> : <>
               <div className="ar-head">
                 <p className="ar-lead">{lead}<span className="ar-desktop"> 점에 올리면 값이, 누르면 오른쪽에 자세한 값이 보여요.</span><span className="ar-mobile"> 점 하나가 한 해의 컷이에요.</span></p>
                 <div className="ar-legend">{[...model.years].reverse().map(y => <span key={y}><svg aria-hidden="true" viewBox="0 0 11 11" className={`result-plot ar-dot ${yearTone(model.rows, y)}`}><circle cx="5.5" cy="5.5" r="5" /></svg>{y}학년도</span>)}{mine && <span><i className="ar-swatch" />내 환산 범위</span>}</div>
@@ -226,7 +230,7 @@ export function UniversityResultOverview({ tabs }: { tabs: ReactNode }) {
                           }}
                           aria-label={`${d.name} ${r.result_year}학년도 ${model.cutLabel} ${r[model.cut]}`} aria-pressed={r === selectedPoint}><svg aria-hidden="true" viewBox="0 0 17 17"><circle className="ring" cx="8.5" cy="8.5" r="7.5" /><circle cx="8.5" cy="8.5" r="5.5" /></svg></button>)}
                         {tip && points.includes(tip) && inRange(gradeCut(tip, model.cut)!) && <div className={`ar-plot__tip${hover ? '' : picked ? '' : ' is-default'}`} style={gradeCut(tip, model.cut)! >= (range.min + range.max) / 2 + (range.max - range.min) * 0.2 - 1e-9 ? { right: `calc(100% - ${x(gradeCut(tip, model.cut)!)} + 12px)` } : { left: `calc(${x(gradeCut(tip, model.cut)!)} + 12px)` }}>
-                          <strong>{d.name} · {tip.result_year} · {model.cutLabel} {tip[model.cut]}</strong><span>{[tip.program, tip.basis || '산출 기준 미기재'].join(' · ')}</span><PartialSubjectBadge basis={tip.basis} note={tip.note} program={partial} /></div>}
+                          <strong>{d.name} · {tip.result_year} · {model.cutLabel} {tip[model.cut]}</strong><span>{[tip.program, tip.basis || '산출 기준 미기재'].join(' · ')}</span><PartialSubjectBadge basis={tip.basis} note={tip.note} program={partialFor(programWide, tip)} /></div>}
                       </div>
                     </div>;
                   })}
@@ -305,7 +309,7 @@ function ResultTable({ university, program, departments: all, years, cut, select
       const allAt = (y: number) => d.rows.filter(r => Number(r.result_year) === y), last = allAt(latest);
       const values = (key: Parameters<typeof cell>[1]) => cells(last, key);
       return <tr key={d.name} aria-selected={d.name === selected} onClick={() => onPick(d)}><th scope="row"><button type="button" onClick={() => onPick(d)}>{d.name || '모집단위 미기재'}</button></th>
-        {years.map(y => { const items = allAt(y), mixed = new Set(items.map(r => `${r.metric}|${r.basis}`)).size > 1; return <td key={y}>{[...new Set(items.map(r => `${r[cut] || r.cut_other || '—'}${mixed ? ` (${r.metric || '지표 미기재'} · ${r.basis || '기준 미기재'})` : ''}`))].join(' / ') || '—'}{items.some(r => susiIssues(r).length) && <span className="data-status-badge">확인 필요</span>}{items[0] && <PartialSubjectBadge basis={items[0].basis} note={items[0].note} program={partial} />}</td>; })}
+        {years.map(y => { const items = allAt(y), mixed = new Set(items.map(r => `${r.metric}|${r.basis}`)).size > 1; return <td key={y}>{[...new Set(items.map(r => `${r[cut] || r.cut_other || '—'}${mixed ? ` (${r.metric || '지표 미기재'} · ${r.basis || '기준 미기재'})` : ''}`))].join(' / ') || '—'}{items.some(r => susiIssues(r).length) && <span className="data-status-badge">확인 필요</span>}{items[0] && <PartialSubjectBadge basis={items[0].basis} note={items[0].note} program={partialFor(partial, items[0])} />}</td>; })}
         <td>{values('cut_50')}</td><td>{values('competition_rate')}</td><td>{values('quota')}</td><td>{values('fill_rate')}</td>
         <td>{d.rows.some(r => gradeCut(r, cut) !== null) ? `${cut === 'cut_50' ? '50%' : '70%'} 컷 · ${last[0]?.basis || '산출 기준 미기재'}` : `${last[0]?.basis || d.rows[0]?.basis || '다른 기준'} (좌표에 없음)`}</td>
         {/* 하트는 행 고르기와 따로예요(누르면 담기만) */}
