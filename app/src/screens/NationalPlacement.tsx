@@ -8,7 +8,7 @@ import { methodProfiles, partialFor, partialRules, programPartials, ruleSelectio
 import { useSelectionProfiles } from '../data/selectionProfiles';
 import { useReleasedRules } from '../data/releasedRules';
 import { usePartialProfiles } from '../data/partialReviews';
-import { defaultPlacementFilters, filterNationalRows, gradeCoordinate, matchesUniversity, orderRows, orderUniversities, placementBounds, PLACEMENT_ORDERS, type PlacementOrder, statisticValue, statisticDetail, STATISTIC_LABELS, typeBucket, universityPoints, type CutField, type NationalPlacementRow, type PlacementFilters } from '../domain/nationalPlacement';
+import { defaultPlacementFilters, filterNationalRows, gradeCoordinate, matchesUniversity, orderRows, orderUniversities, placementBounds, PLACEMENT_ORDERS, smallSample, type PlacementOrder, statisticValue, statisticDetail, STATISTIC_LABELS, typeBucket, universityPoints, type CutField, type NationalPlacementRow, type PlacementFilters } from '../domain/nationalPlacement';
 import { currentUniversityName } from '../domain/universityIdentity';
 import { fiveToNineFor, partialFiveToNine } from '../domain/results';
 import { useStudent } from '../store/studentDb';
@@ -128,6 +128,9 @@ export function NationalPlacement() {
       <label className="text-input np-grade"><input type="number" min="1" max="9" step="0.1" aria-label="등급 범위 시작" value={filters.min} onChange={e => patch({ min: e.target.value })} /></label><span aria-hidden="true">~</span>
       <label className="text-input np-grade"><input type="number" min="1" max="9" step="0.1" aria-label="등급 범위 끝" value={filters.max} onChange={e => patch({ max: e.target.value })} /></label>
       <span className="np-hint">1~9 사이, 0.1 단위</span></div></div>
+    <div className="np-field"><span className="np-label">특별전형</span><div className="np-range">
+      <button type="button" className="filter-chip" aria-pressed={!!filters.special} onClick={() => patch({ special: !filters.special })}>특별전형 포함</button>
+      <span className="np-hint">특성화고·기회균형·농어촌 등은 모집 인원이 적어 값이 튈 수 있어 기본으로 숨겨요</span></div></div>
   </div>;
   const viewTabs = catalog && <SegmentedControl label="배치표 보기" value={view} onChange={value => { setView(value); setPage(0); }} options={[{ value: 'plot', label: compact ? '좌표' : '좌표 배치표' }, { value: 'table', label: compact ? '목록' : '전체 목록' }, { value: 'coverage', label: `수집 대학 ${collectedCount}` }]} />;
   const chipSelect = (label: string, text: string, on: boolean, value: string, onChange: (v: string) => void, options: [string, string][]) =>
@@ -152,6 +155,7 @@ export function NationalPlacement() {
             {chipSelect('컷·통계 기준', cutLabel, filters.cut !== DEFAULTS.cut, filters.cut, v => chooseCut(v as CutField), (Object.entries(STATISTIC_LABELS) as [string, string][]))}
             <button type="button" className="filter-chip" data-on={filters.min !== DEFAULTS.min || filters.max !== DEFAULTS.max || undefined} onClick={() => setSheet(true)}>{range} <span className="np-caret" aria-hidden="true">▾</span></button>
             <button type="button" className="filter-chip" data-on={!!filters.query.trim() || undefined} onClick={() => setSheet(true)}>{filters.query.trim() ? `학과·전형: ${filters.query.trim()}` : '학과·전형'} <span className="np-caret" aria-hidden="true">▾</span></button>
+            <button type="button" className="filter-chip" aria-pressed={!!filters.special} onClick={() => patch({ special: !filters.special })}>특별전형 포함</button>
           </div>
           {viewTabs}
           {sheet && <Modal label="조회 조건" onClose={() => setSheet(false)}><div className="section-row"><h3 className="t-heading-3">조회 조건</h3><button className="button-outline" onClick={() => setSheet(false)}>닫기</button></div>
@@ -187,7 +191,7 @@ export function NationalPlacement() {
                   {view === 'plot' ? <>
                     <NationalPlot key={JSON.stringify([year, current, filters])} groups={groups.slice(current * UNIVERSITY_PAGE, (current + 1) * UNIVERSITY_PAGE)} cut={filters.cut} mine={mine} rangeOf={rangeOf} ownRanges={ownRanges} onSelect={setSelected} />
                   </> : <div className="table-scroll"><table className="data-table national-table"><caption className="sr-only">전국 대학 수집 입결 목록</caption><thead><tr>{tableColumns.map(([key, label]) => <SortableHeader key={key} column={key} label={label} sort={sort} onSort={key => { setSort(s => nextTableSort(s, key)); setPage(0); }} />)}<th scope="col">상세</th></tr></thead>
-                    <tbody>{sorted.slice(current * ROW_PAGE, (current + 1) * ROW_PAGE).map(r => <tr key={r.id}>{tableColumns.map(([key]) => <td key={key}>{tableValue(r, key) || '—'}{key === filters.cut && <PartialSubjectBadge basis={r.basis} program={partialFor(partials.get(`${r.university}|${r.program}`), r)} />}</td>)}<td><button className="text-button" onClick={() => setSelected([r])} aria-label={`${r.university} ${r.program} ${r.recruit_unit} 원문 상세`}>원문·상세</button></td></tr>)}</tbody></table></div>}
+                    <tbody>{sorted.slice(current * ROW_PAGE, (current + 1) * ROW_PAGE).map(r => <tr key={r.id}>{tableColumns.map(([key]) => <td key={key}>{tableValue(r, key) || '—'}{key === filters.cut && smallSample(r) && <span className="np-thin-tag">표본 적음</span>}{key === filters.cut && <PartialSubjectBadge basis={r.basis} program={partialFor(partials.get(`${r.university}|${r.program}`), r)} />}</td>)}<td><button className="text-button" onClick={() => setSelected([r])} aria-label={`${r.university} ${r.program} ${r.recruit_unit} 원문 상세`}>원문·상세</button></td></tr>)}</tbody></table></div>}
                   <nav className="np-pagination" aria-label="배치표 페이지"><button className="button-outline" disabled={!current} onClick={() => setPage(p => p - 1)}>이전</button><span>{current + 1} / {pages}</span><button className="button-outline" disabled={current + 1 >= pages} onClick={() => setPage(p => p + 1)}>다음</button></nav>
                 </>}
         </section>
@@ -250,7 +254,7 @@ function NationalPlot({ groups, cut, mine, rangeOf, ownRanges, onSelect }: { gro
     style={{ left: pct(m.lo), width: `calc(${pct(m.hi)} - ${pct(m.lo)})` }}><span className="np-bubble np-own-tip" aria-hidden="true">내 {m.label} 약 {m.lo.toFixed(1)}~{m.hi.toFixed(1)}</span></span>;
   const band = bandOf(mine);
   return <div className="result-plot np-plot">
-    <div className="np-legend" aria-hidden="true">{['교과', '종합', '논술', '기타'].map(t => <span key={t}><Mark type={t} />{t}</span>)}</div>
+    <div className="np-legend" aria-hidden="true">{['교과', '종합', '논술', '기타'].map(t => <span key={t}><Mark type={t} />{t}</span>)}<span className="np-legend__thin"><Mark type="교과" />흐린 점 = 50%·70% 컷 같음(표본 적음)</span></div>
     <div className="np-rows">
       {mine && <div className="np-row np-bubble-row" aria-hidden="true"><div /><div className="np-row__cell"><span className="np-bubble" style={{ left: pct(mid!) }}>내 환산 범위 약 {mine.lo.toFixed(1)}~{mine.hi.toFixed(1)}</span></div></div>}
       {groups.map(group => { const points = plotPoints(group.points, width), lanes = Math.max(...points.map(p => p.lane)) + 1, logo = universityLogoFile(group.university), name = currentUniversityName(group.university);
@@ -259,9 +263,10 @@ function NationalPlot({ groups, cut, mine, rangeOf, ownRanges, onSelect }: { gro
         return <div className="np-row" key={group.university} style={{ '--np-lanes': lanes - 1 } as CSSProperties}>
           <div className="np-row__head">{logo ? <img className="np-logo" src={`${import.meta.env.BASE_URL}assets/universities/${logo}`} alt="" width={20} height={20} loading="lazy" /> : <span className="np-monogram" aria-hidden="true">{name.slice(0, 1)}</span>}<span>{name}</span></div>
           <div className="np-row__cell">{grid}{rowBand}{own && ownTip(own)}
-            {points.map(point => <button type="button" key={`${point.value}-${point.bucket}`} className="np-dot" style={{ left: point.x, '--np-lane': point.lane } as CSSProperties} onClick={() => onSelect(point.records)}
-              title={`${group.university} · ${point.bucket} · ${point.value}등급 · ${point.records.length}행`}
-              aria-label={`${group.university} ${STATISTIC_LABELS[cut]} ${point.value}등급, ${point.bucket}, 원문 ${point.records.length}행 상세`}><Mark type={point.bucket} />{point.records.length > 1 && <span className="np-count" aria-hidden="true">{point.records.length}</span>}</button>)}
+            {points.map(point => { const thin = point.records.every(smallSample), note = thin ? ' · 표본 적음(50%·70% 컷 같음)' : '';
+              return <button type="button" key={`${point.value}-${point.bucket}`} className={thin ? 'np-dot np-dot--thin' : 'np-dot'} style={{ left: point.x, '--np-lane': point.lane } as CSSProperties} onClick={() => onSelect(point.records)}
+              title={`${group.university} · ${point.bucket} · ${point.value}등급 · ${point.records.length}행${note}`}
+              aria-label={`${group.university} ${STATISTIC_LABELS[cut]} ${point.value}등급, ${point.bucket}, 원문 ${point.records.length}행${note} 상세`}><Mark type={point.bucket} />{point.records.length > 1 && <span className="np-count" aria-hidden="true">{point.records.length}</span>}</button>; })}
           </div>
         </div>;
       })}
@@ -280,7 +285,7 @@ function NationalSource({ records, cut, collection, onClose, partials }: { recor
   }, [chosen, collection, attempt]);
   return <Modal wide label="배치표 입결 원문 상세" onClose={onClose}>
     <div className="section-row"><h3 className="t-heading-3">{records[0].university} · {records[0].year}학년도</h3><button className="button-outline" onClick={onClose}>닫기</button></div>
-    {chosen ? <><div className="national-coverage-note"><strong>{STATISTIC_LABELS[cut]} · {statisticValue(chosen, cut)}등급</strong> <PartialSubjectBadge basis={chosen.basis} program={partialFor(partials.get(`${chosen.university}|${chosen.program}`), chosen)} /><p>{statisticDetail(chosen, cut)}</p></div>{records.length > 1 && <button className="button-outline" onClick={() => setChosen(null)}>같은 위치의 {records.length}행 보기</button>}
+    {chosen ? <><div className="national-coverage-note"><strong>{STATISTIC_LABELS[cut]} · {statisticValue(chosen, cut)}등급</strong> <PartialSubjectBadge basis={chosen.basis} program={partialFor(partials.get(`${chosen.university}|${chosen.program}`), chosen)} /><p>{statisticDetail(chosen, cut)}</p>{smallSample(chosen) && <p className="np-thin-note">표본 적음 · 50%·70% 컷이 {chosen.cut_50}등급으로 같아요. 합격자가 아주 적었을 수 있어 참고만 해 주세요.</p>}</div>{records.length > 1 && <button className="button-outline" onClick={() => setChosen(null)}>같은 위치의 {records.length}행 보기</button>}
       {error ? <div role="alert"><p>{error}</p><button className="button-outline" onClick={() => setAttempt(n => n + 1)}>원문 다시 불러오기</button></div> : row ? <CollectedResultFields row={row} /> : <p role="status">원문 자료를 읽고 있어요.</p>}</>
       : <><p>같은 위치의 원문 {records.length}행이에요. 확인할 전형·모집단위를 선택해 주세요.</p><div className="national-source-options">{records.slice(page * 20, (page + 1) * 20).map(r => <button className="button-outline" key={r.id} onClick={() => setChosen(r)}><span>{r.recruit_unit} · {r.program} · {r.round}</span><span className="t-caption text-muted">{r.basis || '산출 기준 미기재'}</span></button>)}</div>
         {records.length > 20 && <nav className="toolbar" aria-label="같은 좌표 원문 페이지"><button className="button-outline" disabled={!page} onClick={() => setPage(p => p - 1)}>이전</button><span>{page + 1} / {Math.ceil(records.length / 20)}</span><button className="button-outline" disabled={(page + 1) * 20 >= records.length} onClick={() => setPage(p => p + 1)}>다음</button></nav>}</>}

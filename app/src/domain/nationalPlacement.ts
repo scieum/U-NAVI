@@ -13,7 +13,7 @@ export interface NationalPlacementIndex {
   format: 'jinhak-national-placement-index'; version: 2; status: 'draft'; collection_sha256: string;
   collection_rows: number; collection_universities: number; years: PlacementYear[];
 }
-export type PlacementFilters = { round: string; type: string; university: string; query: string; metric: string; cut: CutField; min: string; max: string };
+export type PlacementFilters = { round: string; type: string; university: string; query: string; metric: string; cut: CutField; min: string; max: string; special?: boolean };
 export const defaultPlacementFilters: PlacementFilters = { round: '수시', type: '전체', university: '', query: '', metric: '교과등급', cut: 'cut_70', min: '1', max: '9' };
 export const gradeCoordinate = (value: string) => { const n = sortNumber(value); return n !== null && n >= 1 && n <= 9 ? n : null; };
 const hash = (v: unknown): v is string => typeof v === 'string' && /^[a-f0-9]{64}$/.test(v);
@@ -72,8 +72,14 @@ export function statisticDetail(row: NationalPlacementRow, cut: CutField) {
 /** 시안 전형 유형 탭(교과 · 종합 · 논술 · 기타): 실기 등 나머지 유형은 '기타'로 묶어요. */
 export const PLACEMENT_TYPES = ['교과', '종합', '논술', '기타'] as const;
 export const typeBucket = (type: string) => (PLACEMENT_TYPES as readonly string[]).includes(type) ? type : '기타';
+// 2026-12-01 사용자 결정(③): 특성화고·기회균형·농어촌 같은 지원 자격 특별전형은 모집이 1~2명이라 극단값이 많아요. 기본은 숨기고 칩으로 켜요.
+export const SPECIAL_PROGRAM = /특성화|기회균|고른\s*기회|농\W?어촌|특수\s*교육|저소득|기초\s*생활|차상위|장애|북한\s*이탈|새터민|재외국민|외국인|재직자|서해|만학|보훈|국가\s*유공|다문화|배려|사회\s*통합|평생|성인\s*학습|군위탁|자립|교육\s*기회|한부모|아동\s*복지|소년소녀|다자녀/;
+export const isSpecialProgram = (program: string) => SPECIAL_PROGRAM.test(program);
+// 12-01 사용자 결정(①): 50%·70% 컷이 같으면 합격자가 아주 적었을 수 있어요(표본 적음) — 지우지 않고 흐리게
+export const smallSample = (row: NationalPlacementRow) => !!row.cut_50 && gradeCoordinate(row.cut_50) !== null && row.cut_50 === row.cut_70;
 export function matchesPlacementQuery(row: NationalPlacementRow, filters: PlacementFilters) {
-  return (filters.round === '전체' || row.round === filters.round) && (filters.type === '전체' || typeBucket(row.admission_type) === filters.type)
+  // 학과·전형 검색어가 특별전형 이름이면(예: 농어촌) 칩을 꺼도 보여 줘요
+  return (filters.special || !isSpecialProgram(row.program) || isSpecialProgram(filters.query)) && (filters.round === '전체' || row.round === filters.round) && (filters.type === '전체' || typeBucket(row.admission_type) === filters.type)
     && matchesUniversity(row.university, filters.university)
     && (!filters.query.trim() || `${row.program} ${row.recruit_unit}`.includes(filters.query.trim()));
 }
