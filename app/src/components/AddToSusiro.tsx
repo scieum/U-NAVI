@@ -26,7 +26,7 @@ export function AddToSusiro({ interest, boards }: { interest: Interest; boards: 
   };
   const label = [interest.university, interest.program, interest.department].filter(Boolean).join(' · ');
   return <>
-    <button type="button" className="t-link t-caption" aria-label={`${label} 수시로에 담기`} onClick={() => { setError(''); setOpen(true); }}>수시로에 담기 ›</button>
+    <ButtonOutline className="dg-add-susiro" aria-label={`${label} 수시로에 담기`} onClick={() => { setError(''); setOpen(true); }}><Icon name="plus" size={16} />수시로에 담기</ButtonOutline>
     {open && <Modal label="수시로에 담기" onClose={() => { if (!busy) setOpen(false); }}>
       <div className="susi-sheet__head"><div><h3 className="t-heading-4">수시로 어느 안에 담을까요?</h3><p className="t-caption text-muted">{label}</p></div>
         <button type="button" className="susi-sheet__close" aria-label="수시로에 담기 닫기" onClick={() => { if (!busy) setOpen(false); }}><Icon name="x" /></button></div>

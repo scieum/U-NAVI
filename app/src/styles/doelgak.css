@@ -146,3 +146,11 @@
 /* 2026-11-25 사용자 요청 "조건 줄 규칙"(전국 배치표와 같음): 필터 묶음 사이 hairline-soft 실선 · 위아래 12 */
 .dg-filters fieldset { gap: 12px; }
 .dg-filters fieldset > .dg-field + .dg-field { padding-top: 12px; border-top: 1px solid var(--color-hairline-soft); }
+/* 2026-12-01 카드 아래 행동 줄: 카드마다 같은 높이(margin-top auto) · 위 구분선 · 왼쪽 원문 링크, 오른쪽 담기 버튼 */
+.dg-card__actions { display: grid; gap: var(--spacing-xs); margin-top: auto; padding-top: var(--spacing-sm); border-top: 1px solid var(--color-hairline-soft); }
+.dg-card__actions .t-link { justify-self: start; white-space: nowrap; }
+.dg-card__actions .dg-add-susiro { display: flex; justify-content: center; align-items: center; gap: 4px; width: 100%; height: 40px; padding: 0 var(--spacing-sm); font-size: 14px; font-weight: 600; white-space: nowrap; }
+/* 관심 전형 카드(참고 비교 구역)의 안내 글은 줄바꿈해서 다 보여요 · 2027 추정 값은 '/ 만점'까지 한 덩어리, 꼬리표는 넘치면 다음 줄 */
+.dg-others .dg-card__numbers .t-caption { white-space: normal; overflow-wrap: anywhere; }
+.dg-card__range { flex-wrap: wrap; }
+.dg-card__range strong { overflow-wrap: normal; word-break: keep-all; }

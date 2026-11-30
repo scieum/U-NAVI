@@ -182,8 +182,9 @@ function InterestReference({ data }: { data: StudentBackup }) {
         {score && score.status !== 'ready' && <Link className="t-link t-caption" to="/grade-input">성적·출결 입력 확인 ›</Link>}
         <div className="dg-card__chips"><span className="data-status-badge">{assessment.status === 'ready' ? '참고 비교 · 합격 예측 아님' : '판정 준비 중'}</span>{cut && <span className="data-status-badge">과거 입결 참고자료</span>}</div>
         {/* 짝지은 입결 행의 대학·전형 이름으로 걸어야 원문 화면에서 찾아져요(전형계획 이름과 수집 이름이 달라요) */}
-        {i.department && <Link className="t-link t-caption" to={cut ? collectedProgramPath(cut.row.university, cut.row.program, cut.row.recruit_unit) : collectedProgramPath(i.university, i.program, i.department)}>입결 원문 보기 ›</Link>}
-        <AddToSusiro interest={i} boards={data.boards ?? []} />
+        {/* 2026-12-01 사용자 요청(유아이볼 비교 카드 참고): 카드 맨 아래 같은 높이에 링크 + 담기 버튼 줄 */}
+        <div className="dg-card__actions">{i.department ? <Link className="t-link t-caption" to={cut ? collectedProgramPath(cut.row.university, cut.row.program, cut.row.recruit_unit) : collectedProgramPath(i.university, i.program, i.department)}>입결 원문 보기 ›</Link> : null}
+          <AddToSusiro interest={i} boards={data.boards ?? []} /></div>
       </article>;
     })}</div></>;
 }
