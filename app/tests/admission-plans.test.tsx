@@ -189,7 +189,7 @@ test('전형 1행 목록: 검색·상세 원문·유형 칩·지역 칩·페이�
   fireEvent.click(first('강원'));
   expect(screen.getByText('전형 24개')).toBeTruthy();
   fireEvent.click(first('면접 없음'));
-  expect(screen.getByText('전형 3개')).toBeTruthy();
+  expect(screen.getByText('전형 5개')).toBeTruthy(); // 2026-11-30 전형방법 100%·면접 없는 전형도 '면접 없음'으로 읽어요
   fireEvent.click(first('사립'));
   expect(rowsShown().length).toBeGreaterThan(0);
   const privateNames = classified.entries.filter(p => p.founding === '사립' && p.region === '강원').map(p => p.university);
@@ -308,8 +308,8 @@ test('실제 자료 필터 조합: 지역+유형, 계열, 수능최저+면접, �
   expect(statusLines()).toEqual([`계열은 검수 전 학과 계열표 기준이에요 · 계열 정보가 없는 전형 ${programs.filter(p => !p.fields).length}개는 빠졌어요`]);
   fireEvent.click(screen.getByRole('button', { name: '초기화' }));
   fireEvent.click(first('수능최저 있음')); fireEvent.click(first('면접 없음'));
-  expect(screen.getByText('전형 10개')).toBeTruthy();
-  expect(statusLines()).toEqual(['면접이 원문 확인인 전형 161개는 빠졌어요']);
+  expect(screen.getByText('전형 83개')).toBeTruthy();
+  expect(statusLines()).toEqual(['수능최저가 원문 확인인 전형 136개는 빠졌어요', '면접이 원문 확인인 전형 88개는 빠졌어요']);
   fireEvent.click(screen.getByRole('button', { name: '초기화' }));
   fireEvent.click(first('국립'));
   expect(screen.getByText('전형 398개')).toBeTruthy();

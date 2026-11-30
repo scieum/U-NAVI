@@ -1,6 +1,6 @@
 // 대학 상세(univ-detail, v2 시안 346:144159 · 346:143371) 화면 자료. 실제 모드는 2028 시행계획 목록(admission-plans.json)에서,
 // 샘플 모드는 data/sample/univDetail.ts(시안 데모)에서 만들어요. 판정·환산은 없어요(공개 자료 화면).
-import type { AdmissionPlan } from './admissionPlans';
+import { interviewFact, interviewText, type AdmissionPlan } from './admissionPlans';
 import { programPath } from './interests';
 
 export type UdType = '교과' | '종합' | '논술' | '기타' | '정시';
@@ -36,8 +36,8 @@ export function planView(plan: AdmissionPlan): UdView {
       return {
         name: p.name, type: typeOf(round, p.type), sub: p.scope ?? '—', round, quota: Number.isFinite(quota) ? quota : null,
         minimum: round === '정시' ? '해당 없음' : p.minimum === UNKNOWN ? '원문 확인' : none(p.minimum) ? '없음' : '있음',
-        interview: p.interview === UNKNOWN ? '원문 확인' : none(p.interview) ? '없음' : '있음',
-        facts: [['모집인원', p.quota], ['전형요소', p.method], ['수능최저', p.minimum], ['면접', p.interview ?? '원문 확인']],
+        interview: interviewFact(p) ?? (p.interview === UNKNOWN || !p.interview ? '원문 확인' : none(p.interview) ? '없음' : '있음'),
+        facts: [['모집인원', p.quota], ['전형요소', p.method], ['수능최저', p.minimum], ['면접', interviewText(p)]],
         path: programPath(plan.university, p.name), source: plan.documents.find(d => d.id === p.document_id)?.source_url,
       };
     }),

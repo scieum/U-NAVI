@@ -121,8 +121,11 @@ test('정렬: 내 위치 가까운 순 · 등급 높은순 · 낮은순', () => 
   expect(orderRows([row('a', '3.0'), row('b', ''), row('c', '1.5')], 'high', null, 'cut_70').map((r: { id: string }) => r.id)).toEqual(['c', 'a', 'b']);
 
   // 일부 과목 반영 행은 잣대가 달라 가까운 순에서 비교 가능한 행 뒤로 가요
-  const part = (r: { id: string }) => r.id === 'p';
+  const part = (r: { id: string }) => r.id === 'p' ? null : mine;
   expect(orderRows([row('p', '2.2'), row('a', '3.0')], 'near', mine, 'cut_70', part).map((r: { id: string }) => r.id)).toEqual(['a', 'p']);
   const pg = (university: string, value: number, id: string) => ({ university, points: [{ value, records: [row(id, String(value))] }] });
   expect(orderUniversities([pg('가대', 2.2, 'p'), pg('나대', 3.0, 'a')], 'near', mine, part).map(x => x.university)).toEqual(['나대', '가대']);
+  // 2안: 그 대학 방식으로 다시 낸 내 범위(1.5~1.7)로 재면 가대가 더 가까워요
+  const own = (r: { id: string }) => r.id === 'p' ? { lo: 1.5, hi: 1.7 } : mine;
+  expect(orderUniversities([pg('가대', 1.8, 'p'), pg('나대', 3.0, 'a')], 'near', mine, own).map(x => x.university)).toEqual(['가대', '나대']);
 });

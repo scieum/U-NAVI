@@ -184,3 +184,19 @@ export function planPageUrl(doc: PlanDocument, page: number) {
   if (doc.local_file) return `${planFileUrl(doc)}#page=${page}`;
   const result = new URL(doc.download_url); result.hash = `page=${page}`; return result.href;
 }
+
+/**
+ * 면접 여부(사실 글자만, 판정 아님). 원문 요약이 '있음/없음'이면 그대로, '원문 확인 필요'여도 전형방법이
+ * 한 단계 100%로 적혀 있고 면접·구술이 없으면(예: "교과 100%", "교과 30% · 수능 70%") 없음으로 봐요(2026-11-30: 면접 없음 칩이 16개뿐이었어요).
+ */
+export function interviewFact(p: { interview?: string; method?: string }): '있음' | '없음' | undefined {
+  const v = p.interview ?? '', m = p.method ?? '';
+  if (/^있음/.test(v)) return '있음';
+  if (/^(면접\s*)?없음/.test(v)) return '없음';
+  if (!m || /면접|구술|단계|원문/.test(m)) return undefined;
+  const total = [...m.matchAll(/(\d+(?:\.\d+)?)\s*%/g)].reduce((a, x) => a + Number(x[1]), 0);
+  return Math.abs(total - 100) < 1e-9 ? '없음' : undefined;
+}
+/** 화면에 보이는 면접 글자: 전형방법에서 읽은 없음은 근거를 붙여요. */
+export const interviewText = (p: { interview?: string; method?: string }) =>
+  /^(있음|(면접\s*)?없음)/.test(p.interview ?? '') ? p.interview! : interviewFact(p) === '없음' ? `없음(전형방법 ${p.method} 기준)` : p.interview || '면접 여부는 원문 확인 필요';

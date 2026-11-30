@@ -1,0 +1,24 @@
+import { expect, test } from 'vitest';
+import { fiveToNineFor, partialFiveToNine } from './results';
+import { newGrade, type GradeRecord } from './student';
+
+const g = (semester: GradeRecord['semester'], subject_group: string, rank_grade: number, credits = 4): GradeRecord =>
+  ({ ...newGrade(semester), name: `${subject_group}${rank_grade}`, subject_group, rank_grade, credits, enrolled_count: 200 });
+// 1등급 3과목 + 4등급 7과목: 상위 3과목만 보면 전 과목 평균보다 훨씬 좋아요
+const grades = [g('1-1', '국어', 1), g('1-1', '수학', 1), g('1-2', '영어', 1), ...['1-1', '1-2', '2-1', '2-2', '3-1', '2-1', '2-2'].map((s, i) => g(s as GradeRecord['semester'], ['국어', '수학', '영어', '사회', '과학'][i % 5], 4))];
+const rule = (selection: object, advanced?: object) => ({ semesters: ['1-1', '1-2', '2-1', '2-2', '3-1'], subject_groups: ['국어', '수학', '영어', '사회', '과학'], selection, credit_weighted: true, advanced }) as never;
+
+test('2안: 규칙의 상위 N과목대로 골라 다시 내면 전 과목 범위보다 좋은(작은) 범위가 나와요', () => {
+  const all = fiveToNineFor(grades, '전 교과');
+  const top3 = partialFiveToNine(grades, rule({ mode: 'top_n_total', n: 3 }))!;
+  expect(top3.count).toBe(3);
+  expect(top3.hi).toBeLessThan(all.min!);
+  expect(partialFiveToNine(grades, rule({ mode: 'top_n_per_group', n: 1 }))!.count).toBe(5);
+  expect(partialFiveToNine(grades, rule({ mode: 'all' }, { buckets: [{ groups: ['국어', '수학'], n: 2 }] }))!.count).toBe(2);
+});
+
+test('규칙이 나타내지 못하는 선택(상위 교과·묶음 여러 개)이나 반영 과목이 없으면 계산하지 않아요(NEVER-1)', () => {
+  expect(partialFiveToNine(grades, rule({ mode: 'all' }, { top_groups: 3 }))).toBeNull();
+  expect(partialFiveToNine(grades, rule({ mode: 'all' }, { buckets: [{ groups: ['국어'], n: 2 }, { groups: ['수학'], n: 2 }] }))).toBeNull();
+  expect(partialFiveToNine([], rule({ mode: 'top_n_total', n: 3 }))).toBeNull();
+});

@@ -108,3 +108,9 @@ export function ruleProfiles(rules: readonly ScoringRule[]): Map<string, string>
 }
 
 export const PARTIAL_SUBJECT_NOTE = '일부 과목만 반영한 평균이라 전 과목 평균보다 높게 보일 수 있어요.';
+/** 대학마다 다시 계산에 쓸 규칙 하나(대학 안 '상위 N과목' 규칙이 모두 같은 범위일 때만). */
+export function partialRules(rules: readonly ScoringRule[]): Map<string, ScoringRule> {
+  const profiles = ruleProfiles(rules), out = new Map<string, ScoringRule>();
+  for (const r of rules) { const u = currentUniversityName(r.university), l = ruleSelectionLabel(r); if (l && l === profiles.get(u) && !out.has(u)) out.set(u, r); }
+  return out;
+}

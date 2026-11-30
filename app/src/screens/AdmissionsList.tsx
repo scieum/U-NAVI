@@ -9,7 +9,7 @@ import { Icon } from '../components/Icon';
 import { Modal } from '../components/Modal';
 import { SegmentedControl } from '../components/SegmentedControl';
 import { ScreenActions } from '../components/ScreenActions';
-import { PLAN_FIELDS, matchedUnits, matchesProgram, planCampusCategory, planFileName, planFileUrl, planPageUrl, type AdmissionPlan, type PlanCatalog, type PlanDocument, type PlanProgram } from '../domain/admissionPlans';
+import { PLAN_FIELDS, interviewFact, interviewText, matchedUnits, matchesProgram, planCampusCategory, planFileName, planFileUrl, planPageUrl, type AdmissionPlan, type PlanCatalog, type PlanDocument, type PlanProgram } from '../domain/admissionPlans';
 import { interestId } from '../domain/interests';
 import { studentDb } from '../store/studentDb';
 import '../styles/interests.css';
@@ -65,7 +65,7 @@ function PlanDetail({ plan, onClose }: { plan: AdmissionPlan; onClose: () => voi
         {plan.programs.map(p => { const doc = plan.documents.find(d => d.id === p.document_id)!;
           return <article className="plan-document" key={p.name}><h5 className="t-heading-3">{p.name}</h5><p>{p.round} · {p.type} · <Quota program={p} /></p>
             {p.scope && <p className="t-caption text-muted">요약 범위: {p.scope}</p>}
-            <dl className="plan-facts">{([['eligibility', '지원자격'], ['method', '전형방법'], ['minimum', '수능최저'], ['interview', '면접']] as const).map(([key, label]) => <div className="plan-fact-row" key={key}><dt>{label}</dt><dd>{p[key] || '면접 여부는 원문 확인 필요'}{p.field_pages?.[key] && <span className="plan-field-sources">{p.field_pages[key].map(page => <SourceLink key={page} href={planPageUrl(doc, page)}>{label} 근거 PDF {page}쪽</SourceLink>)}</span>}</dd></div>)}</dl>
+            <dl className="plan-facts">{([['eligibility', '지원자격'], ['method', '전형방법'], ['minimum', '수능최저'], ['interview', '면접']] as const).map(([key, label]) => <div className="plan-fact-row" key={key}><dt>{label}</dt><dd>{key === 'interview' ? interviewText(p) : p[key]}{p.field_pages?.[key] && <span className="plan-field-sources">{p.field_pages[key].map(page => <SourceLink key={page} href={planPageUrl(doc, page)}>{label} 근거 PDF {page}쪽</SourceLink>)}</span>}</dd></div>)}</dl>
             <div className="toolbar">근거: {p.pages.map(page => <SourceLink key={page} href={planPageUrl(doc, page)}>PDF {page}쪽</SourceLink>)}</div>
           </article>;
         })}</>}
@@ -104,7 +104,7 @@ function toRows(catalog: PlanCatalog): Row[] {
       date: plan.documents.find(d => d.id === program.document_id)?.checked_at ?? latest,
       // 사실 글자만(판정 아님): 원문 요약이 "미적용"으로 시작하면 없음, 정시는 해당 없음, 근거 없이 "원문 확인 필요"면 비워 둠, 그 밖에 기준이 적혀 있으면 있음
       minimum: program.round === '정시' ? '해당 없음' : /^(수능최저\s*)?미적용/.test(program.minimum) ? '없음' : program.minimum === '원문 확인 필요' ? undefined : '있음',
-      interview: /^있음/.test(program.interview ?? '') ? '있음' : /^(면접\s*)?없음/.test(program.interview ?? '') ? '없음' : undefined,
+      interview: interviewFact(program),
     } satisfies Row));
   });
 }

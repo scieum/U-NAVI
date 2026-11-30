@@ -1,3 +1,4 @@
+import type { ScoringRule } from '../engine/scoring';
 import { convertSubjects } from '../engine/conversion';
 import { baseConversionRule, enrollmentRule, distributionRule, placementCandidates } from '../data/conversion-rules';
 import { admissionYear, confidenceRule, programs } from '../data/catalog';
@@ -100,4 +101,29 @@ export function judgeUniversity(grades: readonly GradeRecord[], university: stri
     if (r.status === 'ready') return { p, v: r.value };
   }
   return null;
+}
+
+/**
+ * 2026-11-30 사용자 결정(2안): 입결이 '상위 N과목' 평균인 대학은 검수 완료 환산 규칙의 과목 선택대로 내 과목을 골라
+ * 같은 5→9 참고 범위로 다시 내요(전국 배치표에서 그 대학 줄에만 띠). 규칙에 없는 계산은 하지 않아요(NEVER-1):
+ * 과목 선택이 상위 N(전체·교과별) 또는 묶음 하나뿐일 때만 계산하고, 그 밖(상위 교과 선택·묶음 여러 개)은 null.
+ */
+export function partialFiveToNine(grades: readonly GradeRecord[], rule: ScoringRule): { lo: number; hi: number; count: number } | null {
+  const adv = rule.advanced ?? {}, alias = adv.group_alias ?? {};
+  const buckets = [...(adv.buckets ?? []), ...(adv.tracks ?? []).flatMap(t => t.buckets ?? [])].filter(b => b.n);
+  if (buckets.length > 1 || adv.top_groups || adv.tracks?.some(t => t.top_groups)) return null;
+  const bucket = buckets[0];
+  const groups = bucket?.groups ?? rule.subject_groups;
+  const ranked = grades.map(g => alias[g.subject_group] ? { ...g, subject_group: alias[g.subject_group] } : g)
+    .filter(g => !validateGrade(g).length && ['공통', '일반선택', '진로선택', '융합선택'].includes(g.type) && rule.semesters.includes(g.semester) && groups.includes(g.subject_group)
+      && g.rank_grade != null && !(g.enrolled_count != null && g.enrolled_count <= 5))
+    .sort((a, b) => a.rank_grade! - b.rank_grade! || b.credits - a.credits);
+  const counts = new Map<string, number>();
+  const chosen = bucket ? ranked.slice(0, bucket.n) : rule.selection.mode === 'top_n_total' ? ranked.slice(0, rule.selection.n)
+    : rule.selection.mode === 'top_n_per_group' ? ranked.filter(g => { const n = counts.get(g.subject_group) ?? 0; counts.set(g.subject_group, n + 1); return n < rule.selection.n!; }) : null;
+  if (!chosen?.length) return null;
+  const w = (g: GradeRecord) => rule.credit_weighted ? g.credits : 1;
+  const g5 = chosen.reduce((s, g) => s + g.rank_grade! * w(g), 0) / chosen.reduce((s, g) => s + w(g), 0);
+  const range = referenceConversion(g5, chosen.every(g => g.rank_grade === 1) ? 'exact_all_one' : 'rounded_average')?.grade9Range;
+  return range ? { lo: floor1(range[0]), hi: ceil1(range[1]), count: chosen.length } : null;
 }

@@ -4,11 +4,12 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { loadNationalCatalog, loadNationalYear, loadPlacementSource } from '../data/nationalPlacement';
 import { dataAsOf } from '../data/catalog';
 import { PartialSubjectBadge } from '../components/PartialSubjectBadge';
-import { partialFor, programPartials, type ProgramPartial } from '../domain/partialSubjects';
+import { partialFor, partialRules, programPartials, ruleSelectionLabel, type ProgramPartial } from '../domain/partialSubjects';
+import { useReleasedRules } from '../data/releasedRules';
 import { usePartialProfiles } from '../data/partialReviews';
 import { defaultPlacementFilters, filterNationalRows, gradeCoordinate, matchesUniversity, orderRows, orderUniversities, placementBounds, PLACEMENT_ORDERS, type PlacementOrder, statisticValue, statisticDetail, STATISTIC_LABELS, typeBucket, universityPoints, type CutField, type NationalPlacementRow, type PlacementFilters } from '../domain/nationalPlacement';
 import { currentUniversityName } from '../domain/universityIdentity';
-import { fiveToNineFor } from '../domain/results';
+import { fiveToNineFor, partialFiveToNine } from '../domain/results';
 import { useStudent } from '../store/studentDb';
 import { nextTableSort, sortTableRows, type TableSort } from '../domain/tableSort';
 import type { ResultRow } from '../domain/resultReview';
@@ -72,8 +73,16 @@ export function NationalPlacement() {
   const [chosenOrder, setChosenOrder] = useState<PlacementOrder | null>(null);
   const autoOrder: PlacementOrder = mine && (filters.university.trim() || filters.query.trim()) ? 'near' : 'name';
   const order: PlacementOrder = chosenOrder === 'near' && !mine ? 'name' : chosenOrder ?? autoOrder;
-  const isPartial = useCallback((r: NationalPlacementRow) => !!partialFor(partials.get(`${r.university}|${r.program}`), r), [partials]);
-  const groups = useMemo(() => orderUniversities(universityPoints(filtered, filters.cut), order, mine, isPartial), [filtered, filters.cut, order, mine, isPartial]);
+  // 2026-11-30 사용자 결정(2안): 규칙이 있는 '상위 N과목' 대학은 내 과목을 그 대학 방식으로 골라 다시 낸 범위를 그 대학 줄에만 보여 줘요
+  // 관리자가 '전 과목'으로 확인했거나 범위를 다르게 확인한 대학은 규칙 범위로 다시 계산하지 않아요
+  const released = useReleasedRules();
+  const ownRanges = useMemo(() => { const g = student?.data?.grades, out = new Map<string, { lo: number; hi: number; label: string }>();
+    if (!g?.length) return out;
+    for (const [u, rule] of partialRules(released)) { const p = ruleMap.get(u), r = p && (p.source === 'rule' || (p.source === 'review' && p.label === ruleSelectionLabel(rule))) ? partialFiveToNine(g, rule) : null; if (r && p) out.set(u, { lo: r.lo, hi: r.hi, label: p.label }); }
+    return out; }, [student?.data?.grades, released, ruleMap]);
+  // 행마다 비교할 내 범위: 일부 과목 행은 그 대학 방식 범위(없으면 null = 비교 안 함), 나머지는 전 과목 범위
+  const rangeOf = useCallback((r: NationalPlacementRow) => partialFor(partials.get(`${r.university}|${r.program}`), r) ? ownRanges.get(currentUniversityName(r.university)) ?? null : mine, [partials, ownRanges, mine]);
+  const groups = useMemo(() => orderUniversities(universityPoints(filtered, filters.cut), order, mine, rangeOf), [filtered, filters.cut, order, mine, rangeOf]);
   const searching = !!(filters.university.trim() || filters.query.trim());
   const alternatives = useMemo(() => {
     const visible = new Set(filtered.map(r => r.university));
@@ -83,7 +92,7 @@ export function NationalPlacement() {
   const collectedMatches = useMemo(() => filters.university.trim()
     ? catalog?.collection.universities.filter(e => matchesUniversity(e.university, filters.university)) ?? [] : [], [catalog, filters.university]);
   const tableValue = (row: NationalPlacementRow, key: SortKey) => key in STATISTIC_LABELS ? statisticValue(row, key as CutField) : key === 'basis' ? statisticDetail(row, filters.cut) : row[key as 'university'];
-  const sorted = sort ? sortTableRows(filtered, sort, tableValue, key => key in STATISTIC_LABELS) : orderRows(filtered, order, mine, filters.cut, isPartial);
+  const sorted = sort ? sortTableRows(filtered, sort, tableValue, key => key in STATISTIC_LABELS) : orderRows(filtered, order, mine, filters.cut, rangeOf);
   const tableColumns: [SortKey, string][] = [['university', '대학·캠퍼스'], ['recruit_unit', '모집단위'], ['program', '전형'], ['admission_type', '유형'], ['round', '시기'], [filters.cut, STATISTIC_LABELS[filters.cut]], ['basis', '산출 기준·대상']];
   const pages = Math.max(1, Math.ceil((view === 'plot' ? groups.length : filtered.length) / (view === 'plot' ? UNIVERSITY_PAGE : ROW_PAGE)));
   const current = Math.min(page, pages - 1), bounds = placementBounds(filters);
@@ -169,7 +178,7 @@ export function NationalPlacement() {
                 : !filtered.length ? <div className="empty-state"><h4 className="t-heading-3">조건에 맞는 입결 좌표가 없어요</h4><p>대학·학과 검색이나 학년도·지표·컷 기준을 바꿔 보세요. 9등급제와 선택한 컷 수치가 명시된 자료만 표시해요.</p></div> : <>
                   <div className="np-order-row">{view === 'plot' ? <p className="np-caption">가로 = 발표 등급 · 1이 왼쪽 · 세로 위치는 {order === 'name' ? '대학 가나다순' : orderLabel}</p> : <span />}{orderChip}</div>
                   {view === 'plot' ? <>
-                    <NationalPlot key={JSON.stringify([year, current, filters])} groups={groups.slice(current * UNIVERSITY_PAGE, (current + 1) * UNIVERSITY_PAGE)} cut={filters.cut} mine={mine} onSelect={setSelected} />
+                    <NationalPlot key={JSON.stringify([year, current, filters])} groups={groups.slice(current * UNIVERSITY_PAGE, (current + 1) * UNIVERSITY_PAGE)} cut={filters.cut} mine={mine} rangeOf={rangeOf} ownRanges={ownRanges} onSelect={setSelected} />
                   </> : <div className="table-scroll"><table className="data-table national-table"><caption className="sr-only">전국 대학 수집 입결 목록</caption><thead><tr>{tableColumns.map(([key, label]) => <SortableHeader key={key} column={key} label={label} sort={sort} onSort={key => { setSort(s => nextTableSort(s, key)); setPage(0); }} />)}<th scope="col">상세</th></tr></thead>
                     <tbody>{sorted.slice(current * ROW_PAGE, (current + 1) * ROW_PAGE).map(r => <tr key={r.id}>{tableColumns.map(([key]) => <td key={key}>{tableValue(r, key) || '—'}{key === filters.cut && <PartialSubjectBadge basis={r.basis} program={partialFor(partials.get(`${r.university}|${r.program}`), r)} />}</td>)}<td><button className="text-button" onClick={() => setSelected([r])} aria-label={`${r.university} ${r.program} ${r.recruit_unit} 원문 상세`}>원문·상세</button></td></tr>)}</tbody></table></div>}
                   <nav className="np-pagination" aria-label="배치표 페이지"><button className="button-outline" disabled={!current} onClick={() => setPage(p => p - 1)}>이전</button><span>{current + 1} / {pages}</span><button className="button-outline" disabled={current + 1 >= pages} onClick={() => setPage(p => p + 1)}>다음</button></nav>
@@ -212,7 +221,7 @@ function plotPoints(points: ReturnType<typeof universityPoints>[number]['points'
   });
 }
 
-function NationalPlot({ groups, cut, mine, onSelect }: { groups: ReturnType<typeof universityPoints>; cut: CutField; mine: { lo: number; hi: number } | null; onSelect: (rows: NationalPlacementRow[]) => void }) {
+function NationalPlot({ groups, cut, mine, rangeOf, ownRanges, onSelect }: { groups: ReturnType<typeof universityPoints>; cut: CutField; mine: { lo: number; hi: number } | null; rangeOf: (r: NationalPlacementRow) => { lo: number; hi: number } | null; ownRanges: Map<string, { lo: number; hi: number; label: string }>; onSelect: (rows: NationalPlacementRow[]) => void }) {
   const axis = useRef<HTMLDivElement>(null), [width, setWidth] = useState(848);
   useLayoutEffect(() => {
     const element = axis.current;
@@ -227,15 +236,18 @@ function NationalPlot({ groups, cut, mine, onSelect }: { groups: ReturnType<type
   const grid = Array.from({ length: 17 }, (_, i) => <i key={i} className="np-gridline" style={{ left: `${i / 16 * 100}%` }} aria-hidden="true" />);
   const pct = (v: number) => `${(Math.min(9, Math.max(1, v)) - 1) / 8 * 100}%`, mid = mine && (mine.lo + mine.hi) / 2;
   // 수시 입결과 같은 모양: 범위 띠(accent-soft) + 가운데 선(accent), 점보다 아래 층
-  const band = mine && <><i className="np-band" aria-hidden="true" style={{ left: pct(mine.lo), width: `calc(${pct(mine.hi)} - ${pct(mine.lo)})` }} /><i className="np-mine-line" aria-hidden="true" style={{ left: pct(mid!) }} /></>;
+  const bandOf = (m: { lo: number; hi: number } | null | undefined) => m && <><i className="np-band" aria-hidden="true" style={{ left: pct(m.lo), width: `calc(${pct(m.hi)} - ${pct(m.lo)})` }} /><i className="np-mine-line" aria-hidden="true" style={{ left: pct((m.lo + m.hi) / 2) }} /></>;
+  const band = bandOf(mine);
   return <div className="result-plot np-plot">
     <div className="np-legend" aria-hidden="true">{['교과', '종합', '논술', '기타'].map(t => <span key={t}><Mark type={t} />{t}</span>)}</div>
     <div className="np-rows">
       {mine && <div className="np-row np-bubble-row" aria-hidden="true"><div /><div className="np-row__cell"><span className="np-bubble" style={{ left: pct(mid!) }}>내 환산 범위 약 {mine.lo.toFixed(1)}~{mine.hi.toFixed(1)}</span></div></div>}
       {groups.map(group => { const points = plotPoints(group.points, width), lanes = Math.max(...points.map(p => p.lane)) + 1, logo = universityLogoFile(group.university), name = currentUniversityName(group.university);
+        // 줄 띠: 그 대학 방식 범위가 있으면 그것, 줄의 모든 점이 일부 과목인데 범위가 없으면 띠 없음, 아니면 전 과목 범위
+        const own = ownRanges.get(name), allPartial = group.points.every(p => p.records.every(r => rangeOf(r) !== mine)), rowBand = own ? bandOf(own) : allPartial ? null : band;
         return <div className="np-row" key={group.university} style={{ '--np-lanes': lanes - 1 } as CSSProperties}>
-          <div className="np-row__head">{logo ? <img className="np-logo" src={`${import.meta.env.BASE_URL}assets/universities/${logo}`} alt="" width={20} height={20} loading="lazy" /> : <span className="np-monogram" aria-hidden="true">{name.slice(0, 1)}</span>}<span>{name}</span></div>
-          <div className="np-row__cell">{grid}{band}
+          <div className="np-row__head">{logo ? <img className="np-logo" src={`${import.meta.env.BASE_URL}assets/universities/${logo}`} alt="" width={20} height={20} loading="lazy" /> : <span className="np-monogram" aria-hidden="true">{name.slice(0, 1)}</span>}<span>{name}{own && <span className="t-caption text-muted"> · 내 {own.label} 약 {own.lo.toFixed(1)}~{own.hi.toFixed(1)}</span>}</span></div>
+          <div className="np-row__cell">{grid}{rowBand}
             {points.map(point => <button type="button" key={`${point.value}-${point.bucket}`} className="np-dot" style={{ left: point.x, '--np-lane': point.lane } as CSSProperties} onClick={() => onSelect(point.records)}
               title={`${group.university} · ${point.bucket} · ${point.value}등급 · ${point.records.length}행`}
               aria-label={`${group.university} ${STATISTIC_LABELS[cut]} ${point.value}등급, ${point.bucket}, 원문 ${point.records.length}행 상세`}><Mark type={point.bucket} />{point.records.length > 1 && <span className="np-count" aria-hidden="true">{point.records.length}</span>}</button>)}
