@@ -18,6 +18,8 @@ import { SegmentedControl } from '../components/SegmentedControl';
 import { UniversityLogo } from '../components/UniversityLogo';
 import { InterestButton } from '../components/InterestButton';
 import { AddToSusiro } from '../components/AddToSusiro';
+import { useSelectionProfiles } from '../data/selectionProfiles';
+import { methodFor } from '../domain/partialSubjects';
 import { Modal } from '../components/Modal';
 import { Icon } from '../components/Icon';
 import { combinations, conversionFor, currentComparisonBasis } from '../domain/results';
@@ -105,6 +107,7 @@ function InterestReference({ data }: { data: StudentBackup }) {
   const interests = useMemo(() => [...(data.interests ?? [])].sort((a, b) => a.created_at.localeCompare(b.created_at)), [data.interests]);
   const released = useReleasedRulesState();
   const coverage = useScoringCoverage();
+  const selection = useSelectionProfiles();
   const all = withReleasedRules(programs, released.rules);
   const { cuts, rowsOf, error: indexError } = useReferenceCuts(interests);
   const [pickError, setPickError] = useState('');
@@ -127,7 +130,8 @@ function InterestReference({ data }: { data: StudentBackup }) {
       const rule = matched.program?.rule;
       const score = rule && data.grades.length ? scoreUniversity(data.grades, data.attendance, rule, i.department, { keepCurrent: true }) : null;
       const value = score?.status === 'ready' ? score.value : null;
-      const assessment = referenceAssessment(data.grades, i, ref, rule, score);
+      const method = methodFor(i, released.rules, selection);
+      const assessment = referenceAssessment(data.grades, i, ref, rule, score, method && { label: method.label, rule: method });
       const reason = released.loading ? '대학별 환산 규칙을 불러오는 중이에요.' : !rule && released.failed ? '환산 규칙을 불러오지 못해 계산할 수 없어요.' : !rule ? coverageReason(coverage, i, admissionYear) ?? matched.reason
         : !data.grades.length ? '성적을 입력하면 계산해요.' : score?.status !== 'ready' ? score?.reason : '';
       return <article className="univ-card dg-card" key={i.id}>

@@ -126,3 +126,11 @@ export function methodProfiles<R extends RangeRule & { label: string }>(released
   for (const p of profiles) { const u = currentUniversityName(p.university); if (!has.has(u)) (by.get(u) ?? by.set(u, []).get(u)!).push(p); }
   return new Map([...by].filter(([, ps]) => new Set(ps.map(p => p.label)).size === 1).map(([u, ps]) => [u, ps[0]]));
 }
+
+/** 될각: 관심 전형에 맞는 반영 범위 — 같은 대학 같은 전형 이름이 먼저, 없으면 대학 안 범위가 하나일 때만. 환산 규칙이 있는 대학은 null. */
+export function methodFor<R extends RangeRule & { label: string; program: string }>(i: { university: string; program: string }, released: readonly RangeRule[], profiles: readonly R[]): R | null {
+  const u = currentUniversityName(i.university);
+  if (released.some(r => currentUniversityName(r.university) === u)) return null;
+  const mine = profiles.filter(p => currentUniversityName(p.university) === u);
+  return mine.find(p => p.program.replace(/\s/g, '') === i.program.replace(/\s/g, '')) ?? (new Set(mine.map(p => p.label)).size === 1 ? mine[0] : null);
+}

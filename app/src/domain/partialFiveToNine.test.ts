@@ -27,3 +27,12 @@ test('① 대학 방식 참고 등급: 전 과목이면 그 대학 반영 학기
   const extra = [...grades, g('1-1', '정보', 5), g('3-2', '국어', 5)];
   expect(partialFiveToNine(extra, rule({ mode: 'all' }))!.count).toBe(10);
 });
+
+test('될각 참고 판정: 환산 규칙이 없으면 반영 범위(상위 3과목)로 고른 과목으로 비교해요', async () => {
+  const { referenceAssessment } = await import('./doelgakAssessment');
+  const ref = { year: '2026', cut: 'cut_70', value: 2.5, row: { grade_system: '9', metric: '교과등급', round: '수시', admission_type: '교과', program: '교과' } } as never;
+  const i = { id: 'x', university: '가대학교', program: '교과', created_at: '' };
+  const plain = referenceAssessment(grades, i, ref), method = referenceAssessment(grades, i, ref, null, null, { label: '상위 3과목', rule: { ...rule({ mode: 'top_n_total', n: 3 }) as object, university: '가대학교' } as never });
+  expect(plain.status === 'ready' && method.status === 'ready').toBe(true);
+  if (plain.status === 'ready' && method.status === 'ready') { expect(method.subjects).toBe(3); expect(method.max).toBeLessThan(plain.min); expect(method.scope).toContain('상위 3과목'); }
+});

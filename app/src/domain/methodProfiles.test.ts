@@ -15,3 +15,12 @@ test('상위 N과목 반영 범위는 추정 꼬리표가 되고, 전 과목은 
   expect(tags.get('라대학교')).toEqual({ label: '상위 5과목', inferred: true, source: 'rule' });
   expect(tags.has('나대학교')).toBe(false);
 });
+
+test('될각: 같은 전형 이름의 반영 범위가 먼저, 환산 규칙이 있는 대학은 쓰지 않아요', async () => {
+  const { methodFor } = await import('./partialSubjects');
+  const a = { ...p('가대학교', '상위 5과목', { mode: 'top_n_total', n: 5 }) as object, program: '교과우수' } as never;
+  const b = { ...p('가대학교', '전 과목', { mode: 'all' }) as object, program: '지역인재' } as never;
+  expect(methodFor({ university: '가대학교', program: '지역인재' }, [], [a, b])).toBe(b);
+  expect(methodFor({ university: '가대학교', program: '종합' }, [], [a, b])).toBeNull();
+  expect(methodFor({ university: '가대학교', program: '교과우수' }, [{ university: '가대학교' } as never], [a, b])).toBeNull();
+});

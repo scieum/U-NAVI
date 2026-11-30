@@ -8,6 +8,8 @@ import { scoreUniversity, type ScoringRule } from '../engine/scoring';
 import { newApplication } from '../domain/planner';
 import { studentDb } from '../store/studentDb';
 import { withReleasedRules } from '../screens/Results';
+import { useSelectionProfiles } from './selectionProfiles';
+import { methodFor } from '../domain/partialSubjects';
 import type { Interest } from '../domain/interests';
 import type { StudentBackup } from '../domain/student';
 
@@ -25,12 +27,14 @@ export type DoelgakResult = { rule: ScoringRule | null; assessment: ReferenceAss
 export function useDoelgakResults(grades: StudentBackup['grades'], attendance: StudentBackup['attendance'], interests: readonly Interest[]): Map<string, DoelgakResult> {
   const released = useReleasedRulesState();
   const { cuts } = useReferenceCuts(interests);
+  const selection = useSelectionProfiles();
   return useMemo(() => {
     const all = withReleasedRules(programs, released.rules);
     return new Map(interests.map(i => {
       const rule = scoringProgramFor(i, all, admissionYear).program?.rule ?? null;
       const score = rule && grades.length ? scoreUniversity(grades, attendance, rule, i.department, { keepCurrent: true }) : null;
-      return [i.id, { rule, assessment: referenceAssessment(grades, i, cuts[i.id], rule, score) }];
+      const method = methodFor(i, released.rules, selection);
+      return [i.id, { rule, assessment: referenceAssessment(grades, i, cuts[i.id], rule, score, method && { label: method.label, rule: method }) }];
     }));
-  }, [interests, released.rules, cuts, grades, attendance]);
+  }, [interests, released.rules, cuts, grades, attendance, selection]);
 }

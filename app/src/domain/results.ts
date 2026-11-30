@@ -108,7 +108,17 @@ export function judgeUniversity(grades: readonly GradeRecord[], university: stri
  * 같은 5→9 참고 범위로 다시 내요(전국 배치표에서 그 대학 줄에만 띠). 규칙에 없는 계산은 하지 않아요(NEVER-1):
  * 과목 선택이 상위 N(전체·교과별) 또는 묶음 하나뿐일 때만 계산하고, 그 밖(상위 교과 선택·묶음 여러 개)은 null.
  */
-export function partialFiveToNine(grades: readonly GradeRecord[], rule: Pick<ScoringRule, 'semesters' | 'subject_groups' | 'selection' | 'credit_weighted' | 'advanced'>): { lo: number; hi: number; count: number } | null {
+type MethodRule = Pick<ScoringRule, 'semesters' | 'subject_groups' | 'selection' | 'credit_weighted' | 'advanced'>;
+export function partialFiveToNine(grades: readonly GradeRecord[], rule: MethodRule): { lo: number; hi: number; count: number } | null {
+  const chosen = methodSubjects(grades, rule);
+  if (!chosen?.length) return null;
+  const w = (g: GradeRecord) => rule.credit_weighted ? g.credits : 1;
+  const g5 = chosen.reduce((s, g) => s + g.rank_grade! * w(g), 0) / chosen.reduce((s, g) => s + w(g), 0);
+  const range = referenceConversion(g5, chosen.every(g => g.rank_grade === 1) ? 'exact_all_one' : 'rounded_average')?.grade9Range;
+  return range ? { lo: floor1(range[0]), hi: ceil1(range[1]), count: chosen.length } : null;
+}
+/** 그 대학 반영 범위대로 고른 석차등급 과목(id는 원래 과목 그대로). 표현 못 하는 선택이면 null. */
+export function methodSubjects(grades: readonly GradeRecord[], rule: MethodRule): GradeRecord[] | null {
   const adv = rule.advanced ?? {}, alias = adv.group_alias ?? {};
   const buckets = [...(adv.buckets ?? []), ...(adv.tracks ?? []).flatMap(t => t.buckets ?? [])].filter(b => b.n);
   if (buckets.length > 1 || adv.top_groups || adv.tracks?.some(t => t.top_groups)) return null;
@@ -123,9 +133,5 @@ export function partialFiveToNine(grades: readonly GradeRecord[], rule: Pick<Sco
     : rule.selection.mode === 'top_n_per_group' ? ranked.filter(g => { const n = counts.get(g.subject_group) ?? 0; counts.set(g.subject_group, n + 1); return n < rule.selection.n!; })
     // 11-30 ① 대학 방식 참고 등급: 전 과목이면 그 대학 반영 학기·교과의 석차등급 과목 모두
     : rule.selection.mode === 'all' ? ranked : null;
-  if (!chosen?.length) return null;
-  const w = (g: GradeRecord) => rule.credit_weighted ? g.credits : 1;
-  const g5 = chosen.reduce((s, g) => s + g.rank_grade! * w(g), 0) / chosen.reduce((s, g) => s + w(g), 0);
-  const range = referenceConversion(g5, chosen.every(g => g.rank_grade === 1) ? 'exact_all_one' : 'rounded_average')?.grade9Range;
-  return range ? { lo: floor1(range[0]), hi: ceil1(range[1]), count: chosen.length } : null;
+  return chosen;
 }
