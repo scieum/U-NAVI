@@ -1,0 +1,98 @@
+{
+ "entry": "plan-0000036",
+ "university": "서울과학기술대학교",
+ "found": true,
+ "queries": [
+  "adiga.kr 대학 상세(searchSyr=2027) '수시모집요강' 파일",
+  "서울과학기술대학교 2027학년도 수시모집요강"
+ ],
+ "source": {
+  "url": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000243124&fileSn=1",
+  "file": "work/_data/admission-plans/scoring-rules-work/files/plan-0000036/y2027-1.pdf",
+  "sha256": "82f9506ec9229d9e02fe3817ee8c50a9ec8f2f689175815d3ebba2819480ed4e",
+  "title": "2027학년도 수시모집요강",
+  "listed_at": "https://www.adiga.kr/ucp/uvt/uni/univDetail.do?menuId=PCUVTINF2000&searchSyr=2027&unvCd=0000036"
+ },
+ "programs": [
+  {
+   "index": 1,
+   "program": "학생부교과(특성화고졸재직자전형) (수시)",
+   "program2027": "학생부교과(기회균형전형_특성화고졸재직자전형)",
+   "decision": "publish",
+   "rule": {
+    "semesters": [
+     "1-1",
+     "1-2",
+     "2-1",
+     "2-2"
+    ],
+    "subject_groups": [
+     "국어",
+     "수학",
+     "영어",
+     "사회",
+     "한국사",
+     "과학",
+     "기술·가정",
+     "제2외국어",
+     "한문",
+     "정보",
+     "교양",
+     "체육",
+     "예술"
+    ],
+    "selection": {
+     "mode": "all"
+    },
+    "credit_weighted": true,
+    "rank_grade_points_9": {
+     "1": 1000,
+     "2": 990,
+     "3": 980,
+     "4": 970,
+     "5": 960,
+     "6": 800,
+     "7": 500,
+     "8": 250,
+     "9": 0
+    },
+    "grade_max_score": 1000,
+    "base_score": 0
+   },
+   "label": "전 교과 석차등급 전 과목(1·2학년, 학점 가중) · 교과 1000점",
+   "pages": [
+    32,
+    58,
+    59
+   ],
+   "evidence": [
+    {
+     "page": 32,
+     "quote": "※ 특성화고졸재직자전형은 1,2학년 성적만 반영함"
+    },
+    {
+     "page": 32,
+     "quote": "1,000점(100%) (최고점: 1,000점, 최저점: 0점)"
+    },
+    {
+     "page": 58,
+     "quote": "학생부교과 (특성화고졸재직자전형) 미래융합대학 전과목"
+    },
+    {
+     "page": 59,
+     "quote": "학생부교과(특성화고졸재직자전형) 미래융합대학 없음 미반영 2-2학기까지"
+    },
+    {
+     "page": 59,
+     "quote": "학생부교과 (특성화고졸재직자전형) 1,000 990 980 970 960 800 500 250 0"
+    },
+    {
+     "page": 59,
+     "quote": "∑(반영 과목 석차 등급 반영점수 및 ※성취도 반영점수 × 이수 단위)"
+    }
+   ],
+   "reason": "일괄합산 학생부(교과) 100%(1,000점). 석차등급 과목 등급점수의 이수단위 가중평균. 진로선택은 상위 3과목 성취도(A1000/B980/C800), 전문교과 성취도(A~E)도 섞어 평균함 — 앱 추정은 석차등급 과목만 사용."
+  }
+ ],
+ "note": ""
+}

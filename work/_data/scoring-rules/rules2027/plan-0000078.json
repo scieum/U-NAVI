@@ -1,0 +1,85 @@
+{
+  "entry": "plan-0000078",
+  "university": "국민대학교",
+  "found": true,
+  "queries": [
+    "국민대학교 2027학년도 수시모집요강 pdf admission.kookmin.ac.kr",
+    "admission.kookmin.ac.kr/nonschedule/application.php"
+  ],
+  "source": {
+    "url": "https://admission.kookmin.ac.kr/common/file_download.php?id=contents&no=180&col=1",
+    "file": "work/_data/admission-plans/scoring-rules-work/files/plan-0000078/y2027-1.pdf",
+    "sha256": "d1bb1fb58e2090f3691085327f022946835b2822292a95b34e99cfd57fea1d03",
+    "title": "국민대학교 2027학년도 수시 신입생모집요강(2026.09.09)"
+  },
+  "programs": [
+    {
+      "index": 1,
+      "program": "교과우수자(학교장추천)Ⅱ전형",
+      "program2027": "교과우수자(학교장추천)전형",
+      "decision": "publish",
+      "rule": {
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "영어",
+          "수학",
+          "과학"
+        ],
+        "selection": {
+          "mode": "all"
+        },
+        "credit_weighted": true,
+        "rank_grade_points_9": {
+          "1": 100,
+          "2": 99,
+          "3": 98,
+          "4": 95,
+          "5": 90,
+          "6": 70,
+          "7": 50,
+          "8": 30,
+          "9": 0
+        },
+        "grade_max_score": 1000,
+        "base_score": 0
+      },
+      "label": "국·영·수·과 전과목 · 교과 1000점 (자연계 기준, 인문계는 국·영·수·사)",
+      "pages": [
+        18,
+        69,
+        70
+      ],
+      "evidence": [
+        {
+          "page": 70,
+          "quote": "배점 100 99 98 95 90 70 50 30 0"
+        },
+        {
+          "page": 69,
+          "quote": "자연계 자유전공(B) 미래융합전공(B) 국어 / 영어 / 수학 / 과학"
+        },
+        {
+          "page": 69,
+          "quote": "인문계 자유전공(A) 미래융합전공(A) 국어 / 영어 / 수학 / 사회 석차 등급 이수한 모든 과목"
+        },
+        {
+          "page": 69,
+          "quote": "※ 본교에서 지정한 ‘반영 교과영역’의 ‘지정 교과목’ 중 학생이 이수한 모든 교과목 반영"
+        },
+        {
+          "page": 18,
+          "quote": "반영점수 최고점 1,000점 최저점 0점"
+        }
+      ],
+      "reason": "2028 Ⅱ전형은 2027년 2월 이전 졸업자(9등급제) 전용이라 2027 교과우수자(학교장추천) 규칙과 대상이 같음. 2027 요강 p.69~70: 공통·일반선택 석차등급 이수학점 가중(85%) + 진로선택 상위 3과목 성취도 A100·B98·C90(15%), 진로선택 없으면 석차등급 과목만 100%. 앱 추정은 석차등급 과목만. 계열별 반영교과가 달라(인문 국·영·수·사, 자연 국·영·수·과, 예체능 국·영) 자연계 기준 하나로 넣음(인문계 지원자는 사회로 바꿔 봐야 함). 전문교과·제2외국어 미반영. 3학년 1학기까지."
+    }
+  ],
+  "note": "2028 index 0(Ⅰ전형)은 targets 대상 아님."
+}

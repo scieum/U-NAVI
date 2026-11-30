@@ -1,0 +1,43 @@
+{
+ "entry": "plan-0000063",
+ "university": "가천대학교",
+ "found": true,
+ "queries": [
+  "adiga.kr 대학 상세(searchSyr=2027) '수시모집요강' 파일",
+  "가천대학교 2027학년도 수시모집요강"
+ ],
+ "source": {
+  "url": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000242952&fileSn=1",
+  "file": "work/_data/admission-plans/scoring-rules-work/files/plan-0000063/y2027-1.pdf",
+  "sha256": "e1141b707380d0544edfdaf6ee3c6f80da63d7e01cdf0a9a83a83362ade81de8",
+  "title": "2027학년도 수시모집요강",
+  "listed_at": "https://www.adiga.kr/ucp/uvt/uni/univDetail.do?menuId=PCUVTINF2000&searchSyr=2027&unvCd=0000063"
+ },
+ "programs": [
+  {
+   "index": 1,
+   "program": "지역균형 전형",
+   "program2027": "지역균형 전형",
+   "decision": "hold",
+   "pages": [
+    85
+   ],
+   "evidence": [
+    {
+     "page": 85,
+     "quote": "·공통과목(국어, 수학, 영어, 통합사회, 통합과학, 한국사) 반영하지 않음"
+    },
+    {
+     "page": 85,
+     "quote": "진로선택과목의 원점수와 일반선택과목의 석차등급을 변환등급으로"
+    },
+    {
+     "page": 85,
+     "quote": "·반영비율 : 진로선택과목 60% + 일반선택과목 40%"
+    }
+   ],
+   "reason": "2027 지역균형은 공통과목 미반영, 진로선택과목 원점수(60%) + 일반선택과목 석차등급(40%)을 A/B/E 변환등급으로 반영. 석차등급 과목만 쓰는 앱 추정으로는 60% 몫을 만들 수 없어 hold."
+  }
+ ],
+ "note": ""
+}

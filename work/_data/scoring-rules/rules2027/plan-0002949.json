@@ -1,0 +1,47 @@
+{
+ "entry": "plan-0002949",
+ "university": "홍익대학교",
+ "found": true,
+ "queries": [
+  "adiga.kr 대학별 정보 univDetail.do?searchSyr=2027&unvCd=0002949 → 수시 모집요강"
+ ],
+ "source": {
+  "url": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000257512&fileSn=1",
+  "file": "work/_data/admission-plans/scoring-rules-work/files/plan-0002949/y2027-1.pdf",
+  "sha256": "f7f564f32c23b4f2e3f0268ffa255cab2303ae4c8ecf60ff14417995228a02e0",
+  "title": "홍익대학교 2027학년도 수시 모집요강(세종캠퍼스)"
+ },
+ "programs": [
+  {
+   "index": 0,
+   "program": "교과우수자",
+   "program2027": "학생부위주(교과) 교과우수자(세종캠퍼스)",
+   "decision": "hold",
+   "pages": [
+    74,
+    112
+   ],
+   "evidence": [
+    {
+     "page": 74,
+     "quote": "교과우수자 인문계열/자연계열/ 캠퍼스자율전공(인문·예능)/ 캠퍼스자율전공(자연·예능) - 1배수 교과 100"
+    },
+    {
+     "page": 112,
+     "quote": "석차등급 1 2 3 4 5 6 7 8 9 환산점수 100 96 89 77 60 40 23 11 0"
+    },
+    {
+     "page": 112,
+     "quote": "반영교과 이수학점(이수단위)의 최대값: 100(0~100)"
+    },
+    {
+     "page": 112,
+     "quote": "교과점수 = [공통·일반 가중평균 × 0.9 + 진로선택 가중평균] × [반영교과 이수학점 합 / 1000 + 0.9]",
+     "from_image": true
+    }
+   ],
+   "reason": "교과점수에 반영교과 이수학점 합에 따른 배율(학점/1000+0.9, 학점 최대 100)이 곱해지고, 진로선택 10%가 따로 더해지며, 계열별(인문 국영수사·자연 국영수과) 반영교과가 달라 이 스키마로 표현 못 함. 교과점수 최종 배점(전형 총점)도 원문에서 확인 못 함."
+  }
+ ],
+ "note": ""
+}

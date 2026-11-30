@@ -1,0 +1,96 @@
+{
+ "entry": "plan-0000203",
+ "university": "한양대학교",
+ "found": true,
+ "queries": [
+  "adiga.kr 대학 상세(searchSyr=2027) '수시모집요강' 파일",
+  "한양대학교 2027학년도 수시모집요강"
+ ],
+ "source": {
+  "url": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000257097&fileSn=1",
+  "file": "work/_data/admission-plans/scoring-rules-work/files/plan-0000203/y2027-1.pdf",
+  "sha256": "1579535cb1a63d2cf7a73e924f804cbfdd4161b488cfde6fbbe237df85e2bdb1",
+  "title": "2027학년도 수시모집요강",
+  "listed_at": "https://www.adiga.kr/ucp/uvt/uni/univDetail.do?menuId=PCUVTINF2000&searchSyr=2027&unvCd=0000203"
+ },
+ "programs": [
+  {
+   "index": 0,
+   "program": "추천형",
+   "program2027": "학생부교과(추천형)",
+   "decision": "publish",
+   "rule": {
+    "semesters": [
+     "1-1",
+     "1-2",
+     "2-1",
+     "2-2",
+     "3-1"
+    ],
+    "subject_groups": [
+     "국어",
+     "영어",
+     "수학",
+     "사회",
+     "과학",
+     "한국사"
+    ],
+    "selection": {
+     "mode": "all"
+    },
+    "credit_weighted": true,
+    "rank_grade_points_9": {
+     "1": 100,
+     "2": 96,
+     "3": 89,
+     "4": 77,
+     "5": 60,
+     "6": 40,
+     "7": 23,
+     "8": 11,
+     "9": 0
+    },
+    "grade_max_score": 100,
+    "base_score": 0
+   },
+   "label": "국·영·수·사·과·한국사 석차등급 전 과목(학점 가중) · 교과성적 100점 만점",
+   "pages": [
+    29,
+    60,
+    61
+   ],
+   "evidence": [
+    {
+     "page": 60,
+     "quote": "석차 등급이 기재된 이수한 전 과목"
+    },
+    {
+     "page": 60,
+     "quote": "없음 수학 사회 과학 한국사"
+    },
+    {
+     "page": 60,
+     "quote": "※ 반영학기 : 졸업예정자는 3학년 1학기, 졸업자는 3학년 2학기까지 반영"
+    },
+    {
+     "page": 60,
+     "quote": "※ 석차등급 없이 성취도가 기재된 과목(진로선택과목 등)은 정량평가 성적 산출 시 미반영"
+    },
+    {
+     "page": 60,
+     "quote": "※ 100점 만점으로 산출한 교과성적을 전형별 반영비율에 따른 총점으로 환산함."
+    },
+    {
+     "page": 61,
+     "quote": "[별표 1] 등급 점수표 등 급 1 2 3 4 5 6 7 8 9 점 수 100 96 89 77 60 40 23 11 0"
+    },
+    {
+     "page": 29,
+     "quote": "5. 전형방법 : 학생부교과 90 + 교과 정성평가 10"
+    }
+   ],
+   "reason": "2027 학생부교과(추천형)은 학생부교과 90 + 교과 정성평가 10(총 1,000점). 교과성적은 [별표1] 등급점수의 이수단위 가중평균(100점 만점)이라 grade_max_score 100으로 둠. 2028 추천형은 학생부교과 60 + 학생부종합평가 40으로 비율이 바뀌므로 비율 환산은 하지 않음. 정성평가·출결 제외."
+  }
+ ],
+ "note": ""
+}

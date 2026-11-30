@@ -1,0 +1,85 @@
+{
+ "entry": "plan-0000133",
+ "university": "성균관대학교",
+ "found": true,
+ "queries": [
+  "adiga.kr 대학별 정보 univDetail.do?searchSyr=2027&unvCd=0000133 → 수시 모집요강"
+ ],
+ "source": {
+  "url": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000256732&fileSn=1",
+  "file": "work/_data/admission-plans/scoring-rules-work/files/plan-0000133/y2027-1.pdf",
+  "sha256": "9e18aba3d8d524922e339b47d8d03801268ae65c4ccde4c4c225880bce05ce9d",
+  "title": "성균관대학교 2027학년도 수시모집요강"
+ },
+ "programs": [
+  {
+   "index": 0,
+   "program": "학생부교과(추천인재)",
+   "program2027": "학생부교과(추천인재)",
+   "decision": "publish",
+   "rule": {
+    "semesters": [
+     "1-1",
+     "1-2",
+     "2-1",
+     "2-2",
+     "3-1"
+    ],
+    "subject_groups": [
+     "국어",
+     "수학",
+     "영어",
+     "사회",
+     "과학",
+     "한국사"
+    ],
+    "selection": {
+     "mode": "all"
+    },
+    "credit_weighted": true,
+    "rank_grade_points_9": {
+     "1": 100,
+     "2": 96,
+     "3": 90,
+     "4": 80,
+     "5": 65,
+     "6": 45,
+     "7": 20,
+     "8": 10,
+     "9": 0
+    },
+    "grade_max_score": 700,
+    "base_score": 0
+   },
+   "label": "정량 A군: 국·수·영·한국사·사·과 공통·일반 전과목 · 700점(B군 100·정성 200 별도)",
+   "pages": [
+    41,
+    42
+   ],
+   "evidence": [
+    {
+     "page": 41,
+     "quote": "학생부 100 정량평가(공통과목 및 일반선택과목) 정성평가 (전체 과목 및 출결 상황) A군 B군 70 10 20"
+    },
+    {
+     "page": 42,
+     "quote": "국어, 수학, 영어, 한국사, 사회(역사/도덕포함), 과학 교과(군)의 공통과목 및 일반선택과목"
+    },
+    {
+     "page": 42,
+     "quote": "- 반영 점수 총점(만점) : 700점"
+    },
+    {
+     "page": 42,
+     "quote": "석차등급 1 2 3 4 5 6 7 8 9 반영점수 100 96 90 80 65 45 20 10 0"
+    },
+    {
+     "page": 42,
+     "quote": "② A군 최종점수 = (1차 점수) x 7(반영비)"
+    }
+   ],
+   "reason": "학생부 1000 = 정량 A군 700(국·수·영·한국사·사·과, 이수학점 가중) + 정량 B군 100(기술·가정·제2외국어·한문, 다른 등급표) + 정성평가 200. 앱은 A군만 추정. 진로선택·전문교과 미반영."
+  }
+ ],
+ "note": ""
+}

@@ -1,0 +1,81 @@
+{
+  "entry": "plan-0000141",
+  "university": "숙명여자대학교",
+  "found": true,
+  "queries": [
+    "숙명여자대학교 2027학년도 수시모집요강 pdf 지역균형선발전형 교과 반영",
+    "admission.sookmyung.ac.kr rolling guide.asp"
+  ],
+  "source": {
+    "url": "https://admission.sookmyung.ac.kr/upload/BBS0021/20260907095555QDLVUJ.PDF",
+    "file": "work/_data/admission-plans/scoring-rules-work/files/plan-0000141/y2027-1.pdf",
+    "sha256": "ec8b0e67063593429effb27e9d2f2093b8382e5ae161c5a903dc53f45a4d0bca",
+    "title": "2027학년도 숙명여자대학교 수시모집 모집요강"
+  },
+  "programs": [
+    {
+      "index": 0,
+      "program": "지역균형선발전형",
+      "program2027": "학생부교과(지역균형선발전형)",
+      "decision": "publish",
+      "rule": {
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "사회",
+          "한국사",
+          "과학"
+        ],
+        "selection": {
+          "mode": "all"
+        },
+        "credit_weighted": true,
+        "rank_grade_points_9": {
+          "1": 700,
+          "2": 630,
+          "3": 560,
+          "4": 490,
+          "5": 420,
+          "6": 350,
+          "7": 280,
+          "8": 210,
+          "9": 140
+        },
+        "grade_max_score": 700,
+        "base_score": 0
+      },
+      "label": "국·수·영·사(한국사)·과 전과목 · 교과 700점 (인문·자연 기준)",
+      "pages": [
+        48
+      ],
+      "evidence": [
+        {
+          "page": 48,
+          "quote": "반영교과목 석차등급을 이수단위(학점)로 가중 평균한 환산석차등급"
+        },
+        {
+          "page": 48,
+          "quote": "국어, 수학, 외국어(영어), 사회(역사/도덕, 한국사 포함), 과학"
+        },
+        {
+          "page": 48,
+          "quote": "학생부교과(지역균형선발전형) 70% 700점 (11−환산석차등급) × 70"
+        },
+        {
+          "page": 48,
+          "quote": "교과에 석차등급이 있는 전 과목 반영"
+        }
+      ],
+      "reason": "2027 요강 p.48: 환산석차등급(이수단위 가중 평균) → (11−등급)×70, 700점. 등급 선형이라 과목당 (11−g)×70(1등급 700~9등급 140)으로 펼침. 진로선택은 성취도 A1·B3·C5등급 환산해 20% 섞음(앱 추정은 석차등급 과목만). 예·체능계는 국·영·사만(예외). 전문교과 포함. 교과 외 전형요소(서류평가 등) 제외. 2028은 과목 유형 혼합 비율이 바뀔 수 있어 추정치."
+    }
+  ],
+  "note": ""
+}

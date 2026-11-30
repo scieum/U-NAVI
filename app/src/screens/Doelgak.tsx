@@ -19,6 +19,8 @@ import { UniversityLogo } from '../components/UniversityLogo';
 import { InterestButton } from '../components/InterestButton';
 import { AddToSusiro } from '../components/AddToSusiro';
 import { useSelectionProfiles } from '../data/selectionProfiles';
+import { useRules2027 } from '../data/estimates2027';
+import { estimate2027 } from '../domain/estimate2027';
 import { methodFor } from '../domain/partialSubjects';
 import { Modal } from '../components/Modal';
 import { Icon } from '../components/Icon';
@@ -107,7 +109,7 @@ function InterestReference({ data }: { data: StudentBackup }) {
   const interests = useMemo(() => [...(data.interests ?? [])].sort((a, b) => a.created_at.localeCompare(b.created_at)), [data.interests]);
   const released = useReleasedRulesState();
   const coverage = useScoringCoverage();
-  const selection = useSelectionProfiles();
+  const selection = useSelectionProfiles(), rules2027 = useRules2027();
   const all = withReleasedRules(programs, released.rules);
   const { cuts, rowsOf, error: indexError } = useReferenceCuts(interests);
   const [pickError, setPickError] = useState('');
@@ -132,6 +134,9 @@ function InterestReference({ data }: { data: StudentBackup }) {
       const value = score?.status === 'ready' ? score.value : null;
       const method = methodFor(i, released.rules, selection);
       const assessment = referenceAssessment(data.grades, i, ref, rule, score, method && { label: method.label, rule: method });
+      // 2026-11-30 사용자 결정: 2028 규칙이 없으면 2027 모집요강 교과 점수표로 추정 범위(2028 환산점수 아님)
+      const r27 = !rule && data.grades.length ? methodFor(i, released.rules, rules2027) : null, est = r27 ? estimate2027(data.grades, r27, method) : null;
+      const pts = (v: number) => v.toLocaleString('ko-KR', { maximumFractionDigits: 1 });
       const reason = released.loading ? '대학별 환산 규칙을 불러오는 중이에요.' : !rule && released.failed ? '환산 규칙을 불러오지 못해 계산할 수 없어요.' : !rule ? coverageReason(coverage, i, admissionYear) ?? matched.reason
         : !data.grades.length ? '성적을 입력하면 계산해요.' : score?.status !== 'ready' ? score?.reason : '';
       return <article className="univ-card dg-card" key={i.id}>
@@ -139,8 +144,10 @@ function InterestReference({ data }: { data: StudentBackup }) {
         <h3 className="t-heading-4">{i.university}</h3>
         <p className="dg-card__program">{[i.department, i.program].filter(Boolean).join(' · ')}</p>
         <div className="dg-card__numbers"><span className="t-caption text-muted">{admissionYear}학년도 {rule?.publication?.scope === 'grade_component' ? '교과 정량 부분' : '대학별 환산점수'}</span>
-          <div className="dg-card__range"><strong className="num">{value ? `${value.total.toFixed(rule!.publication?.rounding === 'display_only' ? 2 : rule!.rounding.digits)} / ${value.max}점` : '계산 대기'}</strong></div>
+          <div className="dg-card__range"><strong className="num">{value ? `${value.total.toFixed(rule!.publication?.rounding === 'display_only' ? 2 : rule!.rounding.digits)} / ${value.max}점` : est ? `약 ${pts(est.lo)}~${pts(est.hi)} / ${pts(est.max)}점` : '계산 대기'}</strong>{!value && est && <span className="data-status-badge">2027 규칙 추정</span>}</div>
           {value ? <span className="t-caption text-muted num">{rule?.publication?.scope === 'grade_component' ? '출결·서류·면접을 포함한 최종 총점이 아니에요.' : `교과 ${value.grade.toFixed(2)} · 출결 ${value.attendance.toFixed(2)}`}</span>
+            : est ? <><span className="t-caption text-muted">2028 점수표 공개 전이라 2027 모집요강 교과 점수표로 추정한 범위예요. 2028 환산점수가 아니에요.</span>
+              <span className="t-caption text-muted num">{r27!.label} · 내 {est.count}과목 9등급 참고 약 {est.g9[0].toFixed(1)}~{est.g9[1].toFixed(1)} · 출결 제외</span></>
             : <p className="t-caption text-muted">{reason}</p>}
           {value?.assumptions?.map(a => <span key={a} className="t-caption text-muted">{a}</span>)}
           {rule?.publication && <span className="t-caption text-muted">AI 원문 대조 · 관리자 승인 전 · {rule.publication.checked_at}{rule.publication.rounding === 'display_only' ? ' · 소수점은 표시용' : ''}</span>}

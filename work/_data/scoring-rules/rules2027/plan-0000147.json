@@ -1,0 +1,44 @@
+{
+ "entry": "plan-0000147",
+ "university": "안양대학교",
+ "found": true,
+ "queries": [
+  "adiga.kr 대학 상세(searchSyr=2027) '수시모집요강' 파일",
+  "안양대학교 2027학년도 수시모집요강"
+ ],
+ "source": {
+  "url": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000257836&fileSn=1",
+  "file": "work/_data/admission-plans/scoring-rules-work/files/plan-0000147/y2027-1.pdf",
+  "sha256": "7167726ba2b2888ac37c2a61b5e5785c77955753bc49f49c2a3cd5f82974ec51",
+  "title": "2027학년도 수시모집요강",
+  "listed_at": "https://www.adiga.kr/ucp/uvt/uni/univDetail.do?menuId=PCUVTINF2000&searchSyr=2027&unvCd=0000147"
+ },
+ "programs": [
+  {
+   "index": 1,
+   "program": "교과면접전형",
+   "program2027": "아리학생부면접 전형(2028 '교과면접전형'으로 명칭 변경)",
+   "decision": "hold",
+   "pages": [
+    12,
+    29
+   ],
+   "evidence": [
+    {
+     "page": 12,
+     "quote": "학생부교과  아리학생부면접 전형"
+    },
+    {
+     "page": 29,
+     "quote": "※ 등급이 있는 교과목만을 반영하며, 진로선택과목의 성취도는 반영하지 않음"
+    },
+    {
+     "page": 29,
+     "quote": "반영점수 100 95 90 85 80 65 50 30 0"
+    }
+   ],
+   "reason": "2027 아리학생부면접은 계열별 국수영사/국수영과 상위 12과목 석차등급(100/95/90/85/80/65/50/30/0). 그러나 2028 교과면접전형은 석차등급이 아닌 '원점수 또는 성취도' 상위 12과목으로 지표 자체가 바뀜(2028 시행계획 p.12, selection-audit 참조). 2027 석차등급 규칙으로 추정하면 2028 방식과 성격이 달라 hold."
+  }
+ ],
+ "note": ""
+}

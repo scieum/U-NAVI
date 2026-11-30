@@ -1,0 +1,117 @@
+{
+  "entry": "plan-0000235",
+  "university": "동명대학교",
+  "found": true,
+  "queries": [
+    "adiga.kr 대학별 정보 univDetail.do?searchSyr=2027&unvCd=0000235 → 수시 모집요강",
+    "tu.ac.kr/iphak 수시모집 모집요강 → 입시요강 PDF 다운(iphak_20260528_susi.pdf, sha256 77d8d7bf…, 텍스트 0자)"
+  ],
+  "source": {
+    "url": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000255198&fileSn=1",
+    "file": "work/_data/admission-plans/scoring-rules-work/files/plan-0000235/y2027-1.pdf",
+    "sha256": "7311273f404cb25675a7fb07d37b4bbaf632b255e906ba8dbb3c67b5e25f49ce",
+    "title": "동명대학교 2027학년도 수시모집요강"
+  },
+  "programs": [
+    {
+      "index": 0,
+      "program": "일반고면접전형",
+      "program2027": null,
+      "decision": "hold",
+      "rule": null,
+      "label": "",
+      "pages": [],
+      "evidence": [],
+      "reason": "2027 수시모집요강 PDF(adiga·입학처 iphak_20260528_susi.pdf 둘 다)가 스캔 이미지라 텍스트가 없음(40쪽, 추출 1031자) — quote를 text 파일로 대조할 수 없어 hold. OCR 도구 없음."
+    },
+    {
+      "index": 1,
+      "program": "일반고교과전형",
+      "program2027": null,
+      "decision": "hold",
+      "rule": null,
+      "label": "",
+      "pages": [],
+      "evidence": [],
+      "reason": "2027 수시모집요강 PDF(adiga·입학처 iphak_20260528_susi.pdf 둘 다)가 스캔 이미지라 텍스트가 없음(40쪽, 추출 1031자) — quote를 text 파일로 대조할 수 없어 hold. OCR 도구 없음."
+    },
+    {
+      "index": 2,
+      "program": "특성화고교과전형",
+      "program2027": null,
+      "decision": "hold",
+      "rule": null,
+      "label": "",
+      "pages": [],
+      "evidence": [],
+      "reason": "2027 수시모집요강 PDF(adiga·입학처 iphak_20260528_susi.pdf 둘 다)가 스캔 이미지라 텍스트가 없음(40쪽, 추출 1031자) — quote를 text 파일로 대조할 수 없어 hold. OCR 도구 없음."
+    },
+    {
+      "index": 3,
+      "program": "지역인재전형",
+      "program2027": null,
+      "decision": "hold",
+      "rule": null,
+      "label": "",
+      "pages": [],
+      "evidence": [],
+      "reason": "2027 수시모집요강 PDF(adiga·입학처 iphak_20260528_susi.pdf 둘 다)가 스캔 이미지라 텍스트가 없음(40쪽, 추출 1031자) — quote를 text 파일로 대조할 수 없어 hold. OCR 도구 없음."
+    },
+    {
+      "index": 4,
+      "program": "평생학습자전형Ⅰ",
+      "program2027": null,
+      "decision": "hold",
+      "rule": null,
+      "label": "",
+      "pages": [],
+      "evidence": [],
+      "reason": "2027 수시모집요강 PDF(adiga·입학처 iphak_20260528_susi.pdf 둘 다)가 스캔 이미지라 텍스트가 없음(40쪽, 추출 1031자) — quote를 text 파일로 대조할 수 없어 hold. OCR 도구 없음."
+    },
+    {
+      "index": 5,
+      "program": "평생학습자전형Ⅱ",
+      "program2027": null,
+      "decision": "hold",
+      "rule": null,
+      "label": "",
+      "pages": [],
+      "evidence": [],
+      "reason": "2027 수시모집요강 PDF(adiga·입학처 iphak_20260528_susi.pdf 둘 다)가 스캔 이미지라 텍스트가 없음(40쪽, 추출 1031자) — quote를 text 파일로 대조할 수 없어 hold. OCR 도구 없음."
+    },
+    {
+      "index": 6,
+      "program": "특성화고동일계전형",
+      "program2027": null,
+      "decision": "hold",
+      "rule": null,
+      "label": "",
+      "pages": [],
+      "evidence": [],
+      "reason": "2027 수시모집요강 PDF(adiga·입학처 iphak_20260528_susi.pdf 둘 다)가 스캔 이미지라 텍스트가 없음(40쪽, 추출 1031자) — quote를 text 파일로 대조할 수 없어 hold. OCR 도구 없음."
+    },
+    {
+      "index": 7,
+      "program": "농어촌학생전형",
+      "program2027": null,
+      "decision": "hold",
+      "rule": null,
+      "label": "",
+      "pages": [],
+      "evidence": [],
+      "reason": "2027 수시모집요강 PDF(adiga·입학처 iphak_20260528_susi.pdf 둘 다)가 스캔 이미지라 텍스트가 없음(40쪽, 추출 1031자) — quote를 text 파일로 대조할 수 없어 hold. OCR 도구 없음."
+    },
+    {
+      "index": 8,
+      "program": "기회균형전형",
+      "program2027": null,
+      "decision": "hold",
+      "rule": null,
+      "label": "",
+      "pages": [],
+      "evidence": [],
+      "reason": "2027 수시모집요강 PDF(adiga·입학처 iphak_20260528_susi.pdf 둘 다)가 스캔 이미지라 텍스트가 없음(40쪽, 추출 1031자) — quote를 text 파일로 대조할 수 없어 hold. OCR 도구 없음."
+    }
+  ],
+  "note": "2027 수시모집요강 PDF(adiga·입학처 iphak_20260528_susi.pdf 둘 다)가 스캔 이미지라 텍스트가 없음(40쪽, 추출 1031자) — quote를 text 파일로 대조할 수 없어 hold. OCR 도구 없음. 입학처 한글 파일은 2023학년도 자료라 사용 안 함."
+}

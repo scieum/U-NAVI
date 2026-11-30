@@ -1,0 +1,77 @@
+{
+  "entry": "plan-0000182",
+  "university": "한국침례신학대학교",
+  "found": true,
+  "queries": [
+    "ipsi.kbtus.ac.kr 수시모집요강(mCode=MN020) PDF 뷰어 원본"
+  ],
+  "source": {
+    "url": "https://ipsi.kbtus.ac.kr/attach/CONTENTS/PDF/ContentMgr/PDFViewer/2026/7/7qKgNRa1IqbOKkU7.PDF",
+    "file": "work/_data/admission-plans/scoring-rules-work/files/plan-0000182/y2027-1.pdf",
+    "sha256": "998e41f096fce18a8f6f5f06c503fafefc3304c4592a39c65f3737cddc3c5a7e",
+    "title": "한국침례신학대학교 2027학년도 수시 신입생 모집요강"
+  },
+  "programs": [
+    {
+      "index": 0,
+      "program": "기독교인전형 (수시 · 학생부교과)",
+      "program2027": "기독교인전형",
+      "decision": "hold",
+      "pages": [
+        12
+      ],
+      "evidence": [
+        {
+          "page": 12,
+          "quote": "1) 학교생활기록부에 체육·예술 교과를 제외한 원점수가 표기된 높은점수 3과목 반영한다."
+        },
+        {
+          "page": 12,
+          "quote": "1) 산출식: 〔(A과목+B과목+C과목)/3〕×8=실질점수"
+        }
+      ],
+      "reason": "2027 요강 p.12: 체육·예술 제외 원점수가 높은 3과목 평균 × 8 = 실질점수(원점수 활용). 석차등급 점수표가 아니라 원점수 기반이라 9등급 표·평균등급으로 추정할 수 없어 hold."
+    },
+    {
+      "index": 1,
+      "program": "농어촌학생 (학생부교과)",
+      "program2027": "농어촌학생전형",
+      "decision": "hold",
+      "pages": [
+        12
+      ],
+      "evidence": [
+        {
+          "page": 12,
+          "quote": "1) 학교생활기록부에 체육·예술 교과를 제외한 원점수가 표기된 높은점수 3과목 반영한다."
+        },
+        {
+          "page": 12,
+          "quote": "1) 산출식: 〔(A과목+B과목+C과목)/3〕×8=실질점수"
+        }
+      ],
+      "reason": "2027 요강 p.12: 체육·예술 제외 원점수가 높은 3과목 평균 × 8 = 실질점수(원점수 활용). 석차등급 점수표가 아니라 원점수 기반이라 9등급 표·평균등급으로 추정할 수 없어 hold."
+    },
+    {
+      "index": 2,
+      "program": "장애인등대상자 (학생부교과)",
+      "program2027": "장애인등대상자전형",
+      "decision": "hold",
+      "pages": [
+        12
+      ],
+      "evidence": [
+        {
+          "page": 12,
+          "quote": "1) 학교생활기록부에 체육·예술 교과를 제외한 원점수가 표기된 높은점수 3과목 반영한다."
+        },
+        {
+          "page": 12,
+          "quote": "1) 산출식: 〔(A과목+B과목+C과목)/3〕×8=실질점수"
+        }
+      ],
+      "reason": "2027 요강 p.12: 체육·예술 제외 원점수가 높은 3과목 평균 × 8 = 실질점수(원점수 활용). 석차등급 점수표가 아니라 원점수 기반이라 9등급 표·평균등급으로 추정할 수 없어 hold."
+    }
+  ],
+  "note": "2027 요강은 찾았으나 원점수 상위 3과목 방식이라 석차등급 추정 불가 → 전부 hold."
+}

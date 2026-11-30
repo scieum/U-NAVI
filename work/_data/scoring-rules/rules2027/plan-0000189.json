@@ -1,0 +1,85 @@
+{
+  "entry": "plan-0000189",
+  "university": "한국기술교육대학교",
+  "found": true,
+  "queries": [
+    "한국기술교육대학교 2027학년도 수시모집요강 pdf 지역인재 교과",
+    "koreatech.ac.kr/ipsi 모집요강"
+  ],
+  "source": {
+    "url": "https://www.koreatech.ac.kr/menuDownload.es?sid=a4&mid=0101010100&file_seq=248",
+    "file": "work/_data/admission-plans/scoring-rules-work/files/plan-0000189/y2027-1.pdf",
+    "sha256": "12e847929529e647f0ece399fb8b072cc558b8df499de44f746d4978bfe2e746",
+    "title": "2027학년도 한국기술교육대학교 수시모집요강"
+  },
+  "programs": [
+    {
+      "index": 1,
+      "program": "지역인재",
+      "program2027": "학생부교과(지역인재전형)",
+      "decision": "publish",
+      "rule": {
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "과학"
+        ],
+        "selection": {
+          "mode": "all"
+        },
+        "credit_weighted": true,
+        "rank_grade_points_9": {
+          "1": 100,
+          "2": 99,
+          "3": 98,
+          "4": 95.5,
+          "5": 93,
+          "6": 90.5,
+          "7": 61.5,
+          "8": 32.5,
+          "9": 3.5
+        },
+        "grade_max_score": 100,
+        "base_score": 0
+      },
+      "label": "국·수·영·과 전과목 · 교과 100점 (공학·ICT계열 기준, 사회계열은 국·수·영·사)",
+      "pages": [
+        22,
+        30,
+        31
+      ],
+      "evidence": [
+        {
+          "page": 30,
+          "quote": "점수 100 99 98 95.5 93 90.5 61.5 32.5 3.5"
+        },
+        {
+          "page": 30,
+          "quote": "∑(과목별 등급점수 × 과목이수단위 수) ÷ ∑과목 이수단위 수"
+        },
+        {
+          "page": 30,
+          "quote": "가. 반영총점 : 100점"
+        },
+        {
+          "page": 22,
+          "quote": "공학·ICT계열 국어, 수학, 영어, 과학 교과 전 과목"
+        },
+        {
+          "page": 22,
+          "quote": "1) 학생부 교과 성적 100%로 전형 총점을 부여한 후, 수능 최저학력기준을 충족한 자를 합격자로 선발함"
+        }
+      ],
+      "reason": "2027 요강 p.22·30: 지역인재도 교과 100%, 계열별 반영교과 전 과목 석차등급×이수단위 가중 평균, 100점. 사회계열·자율전공(인문)은 국·수·영·사(한국사 미포함)라 예외. 진로선택 상위 3과목 A3·B2·C1로 교과점수의 최대 3% 가산(앱 추정에서 뺌). 성취도·P 과목 제외."
+    }
+  ],
+  "note": "index 0(일반)은 targets 대상 아님."
+}

@@ -1,0 +1,86 @@
+{
+  "entry": "plan-0000052",
+  "university": "건국대학교",
+  "found": true,
+  "queries": [
+    "adiga.kr 대학별 정보 univDetail.do?searchSyr=2027&unvCd=0000052 → 수시 모집요강"
+  ],
+  "source": {
+    "url": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000243061&fileSn=1",
+    "file": "work/_data/admission-plans/scoring-rules-work/files/plan-0000052/y2027-1.pdf",
+    "sha256": "b22320e5500ff9c0ef3f941c10a6dedf1caffb0380a8c551802ff0aed477e8e2",
+    "title": "건국대학교 2027학년도 수시모집요강"
+  },
+  "programs": [
+    {
+      "index": 0,
+      "program": "KU지역균형",
+      "program2027": "학생부교과(KU지역균형)",
+      "decision": "publish",
+      "rule": {
+        "semesters": [
+          "1-1",
+          "1-2",
+          "2-1",
+          "2-2",
+          "3-1"
+        ],
+        "subject_groups": [
+          "국어",
+          "수학",
+          "영어",
+          "과학",
+          "사회",
+          "한국사"
+        ],
+        "selection": {
+          "mode": "all"
+        },
+        "credit_weighted": true,
+        "rank_grade_points_9": {
+          "1": 10,
+          "2": 9.97,
+          "3": 9.94,
+          "4": 9.9,
+          "5": 9.86,
+          "6": 9.8,
+          "7": 8,
+          "8": 6,
+          "9": 0
+        },
+        "grade_max_score": 700,
+        "base_score": 0
+      },
+      "label": "국·수·영·사·과·한국사 전 과목(학점 가중) · 교과정량 700점(총점 1000 중)",
+      "pages": [
+        27,
+        67,
+        68
+      ],
+      "evidence": [
+        {
+          "page": 27,
+          "quote": "학생부(교과정량)과 학생부(교과정성)의 점수를 합산하여 총점 석차순으로 모집단위별 모집인원 선발"
+        },
+        {
+          "page": 27,
+          "quote": "학생부(교과정량) 700 0 700 70%"
+        },
+        {
+          "page": 67,
+          "quote": "국어, 수학, 영어, 과학, 사회, 한국사 전 과목"
+        },
+        {
+          "page": 67,
+          "quote": "∑ (기준점수 × 과목별 이수학점(단위)) 반영교과 전과목 이수학점(단위)의 합"
+        },
+        {
+          "page": 68,
+          "quote": "기준점수 10 9.97 9.94 9.9 9.86 9.8 8 6 0"
+        }
+      ],
+      "reason": "전형방법 교과정량 700(최저 0)+교과정성 300. 10점 만점 기준점수 학점가중평균을 700점으로 환산. 진로선택과목은 정성평가로만 반영(정량 제외). 반영 3-1까지(졸업예정자). 교과정성 300·학폭 감점은 넣지 않음."
+    }
+  ],
+  "note": ""
+}
