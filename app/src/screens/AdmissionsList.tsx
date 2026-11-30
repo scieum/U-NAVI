@@ -81,12 +81,13 @@ const FILTERS = {
   sido: [] as string[], // 묶음 칩을 고르면 그 아래 나오는 세부 시·도(2026-11-26 사용자 결정). 칩 목록은 SUBS에서 만들어요
   founding: ['국립', '공립', '사립', '그 밖'],
   campus: ['본교', '분교', '제2캠퍼스 이상'],
+  women: ['여대'], // 2026-12-01 사용자 요청: 여대만 따로 보기(대학 이름이 '여자대학교'인 곳)
   field: [...PLAN_FIELDS],
   cond: ['수능최저 있음', '수능최저 없음', '면접 없음', '재학생만'], // 2026-11-30 사용자 결정: 면접 있음 → 면접 없음(면접 부담 없는 전형 찾기)
 };
 type FilterKey = keyof typeof FILTERS;
 type Filters = Record<FilterKey, string[]>;
-const NO_FILTERS: Filters = { region: [], sido: [], founding: [], campus: [], field: [], cond: [] };
+const NO_FILTERS: Filters = { region: [], sido: [], founding: [], campus: [], women: [], field: [], cond: [] };
 const SORTS = ['가나다순', '모집인원 많은 순', '지역순', '최근 변경순'] as const;
 type Sort = typeof SORTS[number];
 interface Row {
@@ -113,6 +114,7 @@ const NOT_READY = '자격 자료 준비 중', pending = (v: string) => v === '�
 const facet = (row: Row, key: FilterKey, value: string) => key === 'region' ? row.group === value
   : key === 'founding' ? row.plan.founding === value
   : key === 'campus' ? planCampusCategory(row.plan.campus) === value
+  : key === 'women' ? /여자대학교/.test(row.plan.university)
   : key === 'field' ? !!row.program?.fields?.some(f => f === value)
   : key === 'cond' ? (value === '수능최저 있음' ? row.minimum === '있음' : value === '수능최저 없음' ? row.minimum === '없음' : value === '면접 없음' ? row.interview === '없음' : false)
   : false;
@@ -172,7 +174,7 @@ export function AdmissionsList() {
   const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE)), current = Math.min(page, pages - 1), shown = filtered.slice(current * PAGE_SIZE, (current + 1) * PAGE_SIZE);
   const selected = catalog?.entries.find(p => p.id === selectedId);
   const anyFilter = !!type || filterCount(filters) > 0;
-  const chosen = [...filters.region, ...filters.sido, ...filters.founding, ...filters.campus, ...(type ? [type] : []), ...filters.field, ...filters.cond];
+  const chosen = [...filters.region, ...filters.sido, ...filters.founding, ...filters.campus, ...filters.women, ...(type ? [type] : []), ...filters.field, ...filters.cond];
   // 원문 확인(수능최저·면접)이나 계열 미연결 전형은 그 조건을 고르면 빠져요. 몇 개가 빠졌는지 결과 위에 알려요.
   const dropped = (f: Filters, t: string) => {
     const left = (g: Filters, unknown: (r: Row) => boolean) => base(g).filter(r => r.program && (!t || r.type === t) && unknown(r)).length;
@@ -249,7 +251,7 @@ export function AdmissionsList() {
         <section className="al-filters" aria-label="전형계획 조회 조건">
           {anyFilter && <button type="button" className="al-reset" onClick={reset}>초기화</button>}
           <span className="al-filters__label">지역</span><div className="al-chips">{chip('전체', !filters.region.length, () => setFilters({ ...filters, region: [] }))}{FILTERS.region.map(v => chip(v, filters.region.includes(v), () => setFilters(flipRegion(filters, v))))}{subChips(filters, setFilters)}</div>
-          <span className="al-filters__label">설립·캠퍼스</span><div className="al-chips">{FILTERS.founding.map(v => chip(v, filters.founding.includes(v), () => setFilters(flip(filters, 'founding', v)), undefined, !hasFounding))}<span className="al-chips__divider" aria-hidden="true" />{FILTERS.campus.map(v => chip(v, filters.campus.includes(v), () => setFilters(flip(filters, 'campus', v))))}</div>
+          <span className="al-filters__label">설립·캠퍼스</span><div className="al-chips">{FILTERS.founding.map(v => chip(v, filters.founding.includes(v), () => setFilters(flip(filters, 'founding', v)), undefined, !hasFounding))}<span className="al-chips__divider" aria-hidden="true" />{FILTERS.campus.map(v => chip(v, filters.campus.includes(v), () => setFilters(flip(filters, 'campus', v))))}<span className="al-chips__divider" aria-hidden="true" />{FILTERS.women.map(v => chip(v, filters.women.includes(v), () => setFilters(flip(filters, 'women', v))))}</div>
           <span className="al-filters__label">전형 유형</span><div className="al-chips">{typeChips}</div>
           <span className="al-filters__label">계열</span><div className="al-chips">{FILTERS.field.map(v => chip(v, filters.field.includes(v), () => setFilters(flip(filters, 'field', v))))}</div>
           <span className="al-filters__label">조건</span><div className="al-chips">{FILTERS.cond.map(v => condChip(v, filters.cond.includes(v), () => setFilters(flip(filters, 'cond', v))))}</div>
@@ -301,7 +303,7 @@ export function AdmissionsList() {
       <div className="al-sheet"><div className="al-sheet__head"><h3 className="t-heading-4">필터</h3><button type="button" className="al-sheet__close" aria-label="닫기" onClick={() => setSheet('')}><Icon name="x" size={24} /></button></div>
         {([['region', '지역'], ['founding', '설립·캠퍼스'], ['type', '전형 유형'], ['field', '계열'], ['cond', '조건']] as const).map(([k, title]) => <section key={k} className="al-sheet__section"><h4 className="t-heading-4">{title}</h4><div className="al-chips">
           {k === 'type' ? TYPES.map(t => chip(t, draftType === t, () => setDraftType(draftType === t ? '' : t)))
-            : (k === 'founding' ? [...FILTERS.founding.map(v => ['founding', v] as const), ...FILTERS.campus.map(v => ['campus', v] as const)] : FILTERS[k].map(v => [k, v] as const)).map(([key, v]) => key === 'region' ? chip(v, draft.region.includes(v), () => setDraft(flipRegion(draft, v))) : key === 'cond' ? condChip(v, draft.cond.includes(v), () => setDraft(flip(draft, key, v))) : chip(v, draft[key].includes(v), () => setDraft(flip(draft, key, v)), undefined, key === 'founding' && !hasFounding))}{k === 'region' && subChips(draft, setDraft)}</div></section>)}
+            : (k === 'founding' ? [...FILTERS.founding.map(v => ['founding', v] as const), ...FILTERS.campus.map(v => ['campus', v] as const), ...FILTERS.women.map(v => ['women', v] as const)] : FILTERS[k].map(v => [k, v] as const)).map(([key, v]) => key === 'region' ? chip(v, draft.region.includes(v), () => setDraft(flipRegion(draft, v))) : key === 'cond' ? condChip(v, draft.cond.includes(v), () => setDraft(flip(draft, key, v))) : chip(v, draft[key].includes(v), () => setDraft(flip(draft, key, v)), undefined, key === 'founding' && !hasFounding))}{k === 'region' && subChips(draft, setDraft)}</div></section>)}
         {dropped(draft, draftType)}
         <div className="al-sheet__actions"><button type="button" className="button-outline" onClick={() => { setDraft(NO_FILTERS); setDraftType(''); }}>초기화</button><button type="button" className="button-primary" onClick={() => { setFilters(draft); setType(draftType); setSheet(''); }}>전형 {base(draft).filter(r => r.program && (!draftType || r.type === draftType)).length}개 보기</button></div></div>
     </Modal>}

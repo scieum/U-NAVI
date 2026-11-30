@@ -400,3 +400,13 @@ test('대학과 학과를 섞어 찾을 수 있어요(연세 의예)', () => {
   expect(matchedUnits(yonsei, program, '연세')).toEqual([]); // 대학 이름으로만 찾으면 학과 링크 대신 원래 모집단위 표시
   expect(matchesProgram(yonsei, program, '연세 수의예')).toBe(false);
 });
+
+test('2026-12-01: 설립·캠퍼스 줄의 여대 칩은 이름이 여자대학교인 대학만 남긴다', async () => {
+  serve(); at();
+  await screen.findByText('전형 3107개');
+  fireEvent.click(first('여대'));
+  const names = new Set(rowsShown().map(a => a.textContent ?? ''));
+  expect(names.size).toBeGreaterThan(0);
+  expect([...names].every(n => /여자대학교/.test(n))).toBe(true);
+  expect(screen.getByText(/대학 7곳/)).toBeTruthy();
+});
