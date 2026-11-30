@@ -4,8 +4,8 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { loadNationalCatalog, loadNationalYear, loadPlacementSource } from '../data/nationalPlacement';
 import { dataAsOf } from '../data/catalog';
 import { PartialSubjectBadge } from '../components/PartialSubjectBadge';
-import { partialFor, programPartials, ruleProfiles, type ProgramPartial } from '../domain/partialSubjects';
-import { useReleasedRules } from '../data/releasedRules';
+import { partialFor, programPartials, type ProgramPartial } from '../domain/partialSubjects';
+import { usePartialProfiles } from '../data/partialReviews';
 import { defaultPlacementFilters, filterNationalRows, gradeCoordinate, matchesUniversity, orderRows, orderUniversities, placementBounds, PLACEMENT_ORDERS, type PlacementOrder, statisticValue, statisticDetail, STATISTIC_LABELS, typeBucket, universityPoints, type CutField, type NationalPlacementRow, type PlacementFilters } from '../domain/nationalPlacement';
 import { currentUniversityName } from '../domain/universityIdentity';
 import { fiveToNineFor } from '../domain/results';
@@ -66,7 +66,7 @@ export function NationalPlacement() {
   }, [catalog, year, attempt]);
   const filtered = useMemo(() => filterNationalRows(rows ?? [], filters), [rows, filters]);
   // 2026-11-30 사용자 요청: 같은 대학·전형 원문의 '상위 N과목'을 그 전형의 다른 행에도 꼬리표로 물려줘요
-  const released = useReleasedRules(), ruleMap = useMemo(() => ruleProfiles(released), [released]);
+  const ruleMap = usePartialProfiles();
   const partials = useMemo(() => programPartials(rows ?? [], ruleMap), [rows, ruleMap]);
   // 대학·학과를 검색하면(성적이 있을 때) 내 위치에 가까운 대학이 먼저 와요. 사용자가 고른 정렬이 있으면 그걸 써요.
   const [chosenOrder, setChosenOrder] = useState<PlacementOrder | null>(null);

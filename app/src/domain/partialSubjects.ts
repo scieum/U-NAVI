@@ -30,23 +30,23 @@ export function partialSubjectLabel(basis: string, note = ''): string | null {
 
 type Row = { university: string; program: string; basis: string; note?: string };
 /** inferred = 이 행에 안 적혀 있어 물려받은 것(관리자 확인 전). source 'rule' = 2028 환산 규칙에서 추정. except = 원문이 전 과목으로 따로 적은 모집단위·전형. */
-export type ProgramPartial = { label: string; inferred: boolean; source?: 'result' | 'rule'; except?: string[] };
+export type ProgramPartial = { label: string; inferred: boolean; source?: 'result' | 'rule' | 'review'; except?: string[] };
 /**
  * 2026-11-30 사용자 결정(같은 전형 문구 물려받기 + 관리자 확인): 어디가 70% 컷 행에는 산출 범위가 안 적혀 있어요.
  * 같은 대학·전형의 다른 행(입학처 원문)에 "상위 N과목"이 있으면 그 전형 전체를 일부 과목 반영으로 보고 inferred로 표시해요.
  */
-export function programPartial(rows: readonly Row[], university: string, program: string, rules?: Map<string, string>): ProgramPartial | null {
-  return programPartials(rows.filter(r => r.university === university && r.program === program), rules).get(`${university}|${program}`) ?? null;
+export function programPartial(rows: readonly Row[], university: string, program: string, profiles?: Map<string, ProgramPartial | null>): ProgramPartial | null {
+  return programPartials(rows.filter(r => r.university === university && r.program === program), profiles).get(`${university}|${program}`) ?? null;
 }
-/** 전국 배치표처럼 행이 많을 때: 대학|전형마다 한 번만 판단해요. rules = ruleProfiles() 결과(원문에 범위가 없는 대학만 씀). */
-export function programPartials(rows: readonly Row[], rules?: Map<string, string>): Map<string, ProgramPartial> {
+/** 전국 배치표처럼 행이 많을 때: 대학|전형마다 한 번만 판단해요. profiles = universityProfiles() 결과(행 원문에 범위가 없을 때 씀). */
+export function programPartials(rows: readonly Row[], profiles?: Map<string, ProgramPartial | null>): Map<string, ProgramPartial> {
   const own = new Map<string, string>(), inherited = new Map<string, Set<string>>(), except = new Map<string, string[]>();
   const out = new Map<string, ProgramPartial>();
   for (const r of rows) {
     const key = `${r.university}|${r.program}`, text = `${r.basis} ${r.note ?? ''}`;
     if (!TOP_HINT.test(text)) {
-      const rule = rules?.get(currentUniversityName(r.university));
-      if (rule && !out.has(key)) out.set(key, { label: rule, inferred: true, source: 'rule' });
+      const profile = profiles?.get(currentUniversityName(r.university));
+      if (profile && !out.has(key)) out.set(key, profile);
       continue;
     }
     const label = partialSubjectLabel(r.basis, r.note);
@@ -57,8 +57,12 @@ export function programPartials(rows: readonly Row[], rules?: Map<string, string
   for (const [key, labels] of inherited) {
     const units = except.get(key);
     // 울산대처럼 "전 모집단위 상위 10과목 / 자율전공학부·의예과·간호학과는 전 과목"이 원문에 함께 적혀 있으면 원문 기준(추정 아님)이에요
-    out.set(key, own.has(key) ? { label: own.get(key)!, inferred: false, source: 'result' } : units ? { label: [...labels].join(' · '), inferred: false, source: 'result', except: units } : { label: [...labels].join(' · '), inferred: true, source: 'result' });
+    const profile = profiles?.get(currentUniversityName(key.slice(0, key.indexOf('|'))));
+    out.set(key, own.has(key) ? { label: own.get(key)!, inferred: false, source: 'result' } : units ? { label: [...labels].join(' · '), inferred: false, source: 'result', except: units }
+      : profile?.source === 'review' ? profile : { label: [...labels].join(' · '), inferred: true, source: 'result' });
   }
+  // 관리자가 '전 과목'으로 확인한 대학은 물려받은·규칙 추정 꼬리표를 지워요
+  if (profiles) for (const [key, p] of out) if (p.inferred && profiles.get(currentUniversityName(key.slice(0, key.indexOf('|')))) === null) out.delete(key);
   return out;
 }
 const TOP_HINT = /상위/;
@@ -87,6 +91,15 @@ export function ruleSelectionLabel(rule: ScoringRule): string | null {
   if (buckets.length) return '일부 과목';
   if (adv.top_groups || adv.tracks?.some(t => t.top_groups)) return `상위 ${adv.top_groups ?? adv.tracks!.find(t => t.top_groups)!.top_groups}개 교과`;
   return null;
+}
+/**
+ * 대학별 판단: 관리자 확인(partial-subjects.json)이 2028 규칙 추정보다 먼저예요.
+ * 값이 null이면 관리자가 '전 과목'으로 확인한 대학이라 추정 꼬리표를 지워요(행 원문에 적힌 것은 그대로).
+ */
+export function universityProfiles(rules: readonly ScoringRule[], reviewed: readonly { university: string; decision: '일부 과목' | '전 과목'; label: string }[] = []): Map<string, ProgramPartial | null> {
+  const out = new Map<string, ProgramPartial | null>([...ruleProfiles(rules)].map(([u, label]) => [u, { label, inferred: true, source: 'rule' as const }]));
+  for (const r of reviewed) out.set(currentUniversityName(r.university), r.decision === '전 과목' ? null : { label: r.label, inferred: false, source: 'review' });
+  return out;
 }
 export function ruleProfiles(rules: readonly ScoringRule[]): Map<string, string> {
   const by = new Map<string, Set<string>>();

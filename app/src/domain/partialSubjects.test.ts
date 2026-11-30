@@ -42,7 +42,7 @@ test('울산대처럼 원문이 일부 학과·전형만 전 과목으로 적으
 });
 
 test('입결 원문에 범위가 없으면 2028 환산 규칙의 상위 N과목을 추정으로 물려받아요', async () => {
-  const { programPartials, ruleProfiles, ruleSelectionLabel } = await import('./partialSubjects');
+  const { programPartials, ruleProfiles, ruleSelectionLabel, universityProfiles } = await import('./partialSubjects');
   const rule = (university: string, selection: object, advanced?: object) => ({ university, selection, advanced }) as never;
   expect(ruleSelectionLabel(rule('선문대학교', { mode: 'top_n_total', n: 15 }))).toBe('상위 15과목');
   expect(ruleSelectionLabel(rule('상지대학교', { mode: 'top_n_per_group', n: 3 }))).toBe('교과별 상위 3과목');
@@ -50,7 +50,13 @@ test('입결 원문에 범위가 없으면 2028 환산 규칙의 상위 N과목�
   expect(ruleSelectionLabel(rule('고려대학교', { mode: 'all' }))).toBeNull();
   const map = ruleProfiles([rule('선문대학교', { mode: 'top_n_total', n: 15 }), rule('동서대학교', { mode: 'top_n_total', n: 10 }), rule('동서대학교', { mode: 'top_n_total', n: 14 })]);
   expect(map.get('동서대학교')).toBe('일부 과목');
-  const out = programPartials([{ university: '선문대학교', program: '일반학생', basis: '최종등록자' }, { university: '고려대학교', program: '학교추천', basis: '최종등록자' }], map);
+  const rules = [rule('선문대학교', { mode: 'top_n_total', n: 15 }), rule('경남대학교', { mode: 'top_n_total', n: 15 })];
+  const rows = [{ university: '선문대학교', program: '일반학생', basis: '최종등록자' }, { university: '고려대학교', program: '학교추천', basis: '최종등록자' }, { university: '경남대학교', program: '교과', basis: '최종등록자' }];
+  const out = programPartials(rows, universityProfiles(rules));
   expect(out.get('선문대학교|일반학생')).toEqual({ label: '상위 15과목', inferred: true, source: 'rule' });
   expect(out.get('고려대학교|학교추천')).toBeUndefined();
+  // 관리자 확인이 추정보다 먼저: 일부 과목 확인은 확정, 전 과목 확인은 꼬리표를 지워요
+  const reviewed = programPartials(rows, universityProfiles(rules, [{ university: '선문대학교', decision: '일부 과목', label: '상위 15과목' }, { university: '경남대학교', decision: '전 과목', label: '' }]));
+  expect(reviewed.get('선문대학교|일반학생')).toEqual({ label: '상위 15과목', inferred: false, source: 'review' });
+  expect(reviewed.get('경남대학교|교과')).toBeUndefined();
 });

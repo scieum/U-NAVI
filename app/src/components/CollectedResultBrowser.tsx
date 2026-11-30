@@ -1,6 +1,6 @@
 import { PartialSubjectBadge } from './PartialSubjectBadge';
-import { partialFor, programPartials, ruleProfiles } from '../domain/partialSubjects';
-import { useReleasedRules } from '../data/releasedRules';
+import { partialFor, programPartials } from '../domain/partialSubjects';
+import { usePartialProfiles } from '../data/partialReviews';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { ButtonOutline, ButtonPrimary } from './Buttons';
 import { Modal } from './Modal';
@@ -50,7 +50,7 @@ export function CollectedResultBrowser({ tabs, initialUniversity = '', initialPr
   }, [index, university, dataAttempt, susiOnly]);
   const scopedRows = useMemo(() => selectedInterest ? (rows ?? []).filter(r => r.program.trim() === selectedInterest.program.trim() && r.recruit_unit.trim() === selectedInterest.department.trim()) : rows ?? [], [rows, selectedInterest]);
   const filtered = useMemo(() => mergeResultRows(filterCollectedRows(scopedRows, filters)), [scopedRows, filters]);
-  const released = useReleasedRules(), ruleMap = useMemo(() => ruleProfiles(released), [released]);
+  const ruleMap = usePartialProfiles();
   const partials = useMemo(() => programPartials(rows ?? [], ruleMap), [rows, ruleMap]);
   const sorted = useMemo(() => sortTableRows(filtered, sort, (r, key) => key === 'sources' ? '' : r[key], key => ['result_year', 'quota', 'competition_rate', 'cut_50', 'cut_70', 'meanFirst', 'meanFinal'].includes(key)), [filtered, sort]);
   const sortBy = (key: keyof MergedResultRow) => { setSort(current => nextTableSort(current, key)); setPage(0); };
