@@ -58,6 +58,12 @@ def audited_release(entries, audits, plan_of, campuses):
     for path in sorted(AUDIT_DIR.glob('*.json')):
         a = json.loads(path.read_text(encoding='utf-8'))
         digest = hashlib.sha256((ROOT / a['source_file']).read_bytes()).hexdigest()
+        # 2026-11-30: 시행계획에 없던 5등급 점수표를 대학 공식 자료에서 보충(supplement/) → 파일 해시가 기록과 같아야 공개
+        supp = []
+        for s in a.get('supplement_files', []):
+            h = hashlib.sha256((ROOT / s['file']).read_bytes()).hexdigest()
+            assert h == s['sha256'], (a['entry'], s['file'])
+            supp.append({'url': s['url'], 'sha256': h, 'pages': s.get('pages') or []})
         for p in a['programs']:
             if p.get('decision') != 'publish':
                 continue
@@ -69,7 +75,8 @@ def audited_release(entries, audits, plan_of, campuses):
             rule['publication'] = {'checked_by': 'Claude · 원문 표·산식 대조(AI, 관리자 승인 전)', 'checked_at': DATE, 'source_sha256': digest,
                                    'pages': pub['pages'], 'scope': pub['scope'], 'applicant': pub['applicant'], 'notes': pub['notes'],
                                    'rounding': pub['rounding'], 'block_joint': pub.get('block_joint', True),
-                                   **{k: pub[k] for k in PUB_OPTIONAL if pub.get(k)}}
+                                   **{k: pub[k] for k in PUB_OPTIONAL if pub.get(k)},
+                                   **({'supplement_sources': supp} if supp else {})}
             link_campus(rule['publication'], plan_of.get(a['entry']), a['university'], campuses)
             out.append(rule)
             audits.append({'id': rule['id'], 'university': rule['university'], 'program': rule['program'], 'source_file': a['source_file'],
@@ -84,14 +91,17 @@ def build():
     plan_of, campuses = {p['id']: p for p in plans}, {}
     for p in plans:
         campuses[p['university']] = campuses.get(p['university'], 0) + 1
-    for entry in entries:
-        draft = json.loads((WORK / 'drafts' / (entry['entry'] + '.json')).read_text(encoding='utf-8'))
-        for item in draft['programs']:
-            coverage.append({'university': entry['university'], 'program': item['program'], 'admission_year': 2028,
-                             'status': item['status'], 'missing': item.get('missing', []),
-                             'source': entry['files'][0]['source']})
     # 2026-11-29 사용자 결정: Codex 규칙(강원 춘천·공주·부산)은 원문을 다시 대조한 audit 결과로 교체(한국사→사회, 공주 90학점 ×0.9)
     published += audited_release(entries, audits, plan_of, campuses)
+    pub_ids = {r['id'] for r in published}
+    for entry in entries:
+        draft = json.loads((WORK / 'drafts' / (entry['entry'] + '.json')).read_text(encoding='utf-8'))
+        for i, item in enumerate(draft['programs']):
+            # 공개된 전형은 원문(+보충 자료) 대조가 끝난 것 → complete
+            done = f"source-audit-2028-{entry['entry']}-{i}" in pub_ids
+            coverage.append({'university': entry['university'], 'program': item['program'], 'admission_year': 2028,
+                             'status': 'complete' if done else item['status'], 'missing': [] if done else item.get('missing', []),
+                             'source': entry['files'][0]['source']})
     target = OUT / 'scoring-rules.json'
     existing = json.loads(target.read_text(encoding='utf-8'))['rules'] if target.exists() else []
     keep = [r for r in existing if not r['id'].startswith('source-audit-2028-')]

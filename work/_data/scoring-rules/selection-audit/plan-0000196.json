@@ -1,0 +1,38 @@
+{
+ "entry": "plan-0000196",
+ "university": "한동대학교",
+ "programs": [
+  {
+   "index": 0,
+   "program": "G-Impact (학생부교과)",
+   "decision": "hold",
+   "label": "",
+   "pages": [
+    9
+   ],
+   "evidence": [
+    {
+     "page": 9,
+     "quote": "활용지표원점수, 석차등급, 성취도 중 높은 점수 택 1"
+    }
+   ],
+   "reason": "과목마다 원점수·석차등급·성취도 중 높은 점수를 택해 상위 과목을 고르므로 석차등급 평균으로 고르는 범위와 다름(G-Impact는 융합선택 최대 2과목도 포함)."
+  },
+  {
+   "index": 1,
+   "program": "G-Challenge (학생부교과)",
+   "decision": "hold",
+   "label": "",
+   "pages": [
+    9
+   ],
+   "evidence": [
+    {
+     "page": 9,
+     "quote": "활용지표원점수, 석차등급, 성취도 중 높은 점수 택 1"
+    }
+   ],
+   "reason": "과목마다 원점수·석차등급·성취도 중 높은 점수를 택해 상위 과목을 고르므로 석차등급 평균으로 고르는 범위와 다름(G-Impact는 융합선택 최대 2과목도 포함)."
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "entry": "plan-0000169",
+ "university": "인하대학교",
+ "programs": [
+  {
+   "index": 0,
+   "program": "지역균형",
+   "decision": "hold",
+   "label": "",
+   "pages": [
+    35
+   ],
+   "evidence": [
+    {
+     "page": 35,
+     "quote": "사회 사회 역사 도덕 포함 교과를 반영함 한국사 포함"
+    }
+   ],
+   "reason": "text 파일 글꼴이 깨져 반영 학기·선택 방식(진로·융합선택 상위 3과목 등) 문장을 원문 그대로 인용할 수 없음. PDF 확인 후 다시."
+  }
+ ]
+}

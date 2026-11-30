@@ -10,6 +10,8 @@ export interface ScoringRule extends Provenance {
     require_department?: boolean; excluded_departments?: string[]; previous_programs?: string[];
     /** 같은 대학으로 볼 다른 이름(전형계획의 캠퍼스 없는 이름 등) · 이름만으로 캠퍼스를 모를 때 학과로 가릴 이 캠퍼스 모집단위 */
     university_aliases?: string[]; units?: string[];
+    /** 시행계획에 없던 값(5등급 점수표 등)을 확인한 대학 공식 자료 */
+    supplement_sources?: { url: string; sha256: string; pages: number[] }[];
   };
   admission_year: number;
   university: string;
@@ -69,6 +71,8 @@ export interface AdvancedRule {
 export interface ScoreResult {
   grade: number; attendance: number; bonus: number; total: number; max: number;
   selected_ids: string[]; average_rank: number | null; attendance_deduction: number;
+  /** 2026-11-30 사용자 결정: 아직 없는 학기·학년(고1·2의 3학년)은 지금 성적·출결이 그대로 이어진다고 보고 계산해요 */
+  assumptions?: string[];
 }
 const finitePositive = (n: number) => Number.isFinite(n) && n > 0;
 const nonnegative = (n: number) => Number.isFinite(n) && n >= 0;
@@ -139,7 +143,8 @@ function validateAdvanced(r: ScoringRule): string[] {
 const roundTo = (v: number, digits: number, mode: Rounding) => Math[mode](Number((v * 10 ** digits).toPrecision(15))) / 10 ** digits;
 const LEVEL: Record<string, number> = { A: 1, B: 2, C: 3, D: 4, E: 5 };
 /** department: 학생이 고른 학과(계열별 규칙이 있을 때 계열을 고르는 데만 써요). */
-export function scoreUniversity(grades: readonly GradeRecord[], attendance: readonly AttendanceRecord[], rule: ScoringRule, department?: string): Calculation<ScoreResult> {
+/** opts.keepCurrent: 학생 화면용 — 아직 없는 끝쪽 학기·학년을 '지금 성적 유지'로 가정해요(손계산 검증·규칙 편집기는 끔) */
+export function scoreUniversity(grades: readonly GradeRecord[], attendance: readonly AttendanceRecord[], rule: ScoringRule, department?: string, opts: { keepCurrent?: boolean } = {}): Calculation<ScoreResult> {
   if (!reviewed(rule)) return pending('환산 규칙 준비 중');
   const errors = validateScoringRule(rule);
   if (errors.length) return invalid(errors.join(' '));
@@ -162,7 +167,7 @@ export function scoreUniversity(grades: readonly GradeRecord[], attendance: read
       // 나열한 계열로 각각 계산해 총점이 가장 높은 결과(같으면 앞 계열)를 써요
       const runs = track.best_of.map(name => {
         const other = adv.tracks!.find(x => x.name === name)!;
-        return { name, r: scoreUniversity(grades, attendance, { ...rule, advanced: { ...adv, tracks: [other] } }, '*' + other.units.find(u => u !== '*')) };
+        return { name, r: scoreUniversity(grades, attendance, { ...rule, advanced: { ...adv, tracks: [other] } }, '*' + other.units.find(u => u !== '*'), opts) };
       });
       const ok = runs.filter(x => x.r.status === 'ready') as { name: string; r: Extract<Calculation<ScoreResult>, { status: 'ready' }> }[];
       if (!ok.length) return runs[0].r;
@@ -173,6 +178,13 @@ export function scoreUniversity(grades: readonly GradeRecord[], attendance: read
     rankPoints = track.rank_grade_points ?? rankPoints; achPoints = track.achievement_points ?? achPoints;
     trace.push({ rule: rule.id, detail: `계열 ${track.name}: ${groups.join('·')}` });
   }
+  // 반영 학기 중 성적이 하나도 없는 학기 = 아직 안 다닌 학기로 보고 '지금 성적 유지'를 가정해요(평균 방식은 그대로, 학년 비율·학점 기준·출결만 보정)
+  const missingSems = rule.semesters.filter(s => !grades.some(g => g.semester === s));
+  // 1학년 반영 학기를 모두 입력했고 빠진 학기가 끝쪽(아직 안 온 학기)일 때만 — 중간이 빈 입력은 가정하지 않아요
+  const sortedSems = [...rule.semesters].sort();
+  const assumeKeep = !!opts.keepCurrent && missingSems.length > 0 && sortedSems.filter(s => s[0] === '1').every(s => !missingSems.includes(s))
+    && sortedSems.slice(sortedSems.length - missingSems.length).every(s => missingSems.includes(s));
+  const assumptions: string[] = assumeKeep ? [`${missingSems.join('·')} 성적은 지금 성적이 그대로 이어진다고 가정했어요`] : [];
   const selectedScope = grades.filter(g => rule.semesters.includes(g.semester) && groups.includes(g.subject_group));
   const valid = selectedScope.filter(g => {
     const error = validateGrade(g);
@@ -281,13 +293,18 @@ export function scoreUniversity(grades: readonly GradeRecord[], attendance: read
       }
     } else if (rule.year_weights) {
       ratio = 0;
+      let wSum = 0;
       for (const [year, w] of Object.entries(rule.year_weights)) {
         if (!w) continue;
         const items = chosen.filter(r => r.g.semester[0] === year);
+        // 그 학년 반영 학기가 모두 아직 없으면 나머지 학년 비율로 나눠요(= 그 학년도 지금 성적 유지)
+        if (!items.length && assumeKeep && rule.semesters.filter(s => s[0] === year).every(s => missingSems.includes(s))) continue;
         if (!items.length) return pending(`${year}학년 반영 과목이 필요해요.`, trace);
-        ratio += mean(items) * w;
+        ratio += mean(items) * w; wSum += w;
         trace.push({ rule: rule.id, detail: `${year}학년 점수 비율 × 가중치 ${w}`, value: mean(items) * w });
       }
+      if (!wSum) return pending('반영 학년 과목이 필요해요.', trace);
+      ratio /= wSum;
     }
     grade = rule.base_score + ratio * (rule.grade_max_score - rule.base_score) + bonus;
   }
@@ -302,7 +319,10 @@ export function scoreUniversity(grades: readonly GradeRecord[], attendance: read
   if (adv.credits) {
     const c = adv.credits;
     const counted = c.count === 'chosen' ? chosen.map(r => r.g).filter(g => !g.id.startsWith('fill-')) : c.count === 'ranked' ? valid.filter(g => hasRank(g) && g.rank_grade !== null) : valid;
-    const credits = counted.reduce((n, g) => n + g.credits, 0);
+    const taken = counted.reduce((n, g) => n + g.credits, 0);
+    // 아직 없는 학기는 지금까지 학기당 평균 학점을 들을 것으로 보고 늘려요
+    const credits = assumeKeep ? Math.round(taken * rule.semesters.length / (rule.semesters.length - missingSems.length)) : taken;
+    if (assumeKeep && c.minimum !== undefined) trace.push({ rule: rule.id, detail: `이수학점 ${taken} → 남은 학기 포함 예상 ${credits}` });
     if (c.minimum !== undefined && credits < c.minimum) return pending(`반영 과목 이수학점이 ${c.minimum}학점보다 적어요(지금 ${credits}학점) — 원문 지원 기준을 확인해 주세요.`, trace);
     creditFactor = [...(c.tiers ?? [])].sort((a, b) => b.min - a.min).find(x => credits >= x.min)?.factor ?? 1;
     if (c.shortfall && credits <= c.shortfall.below) creditFactor *= c.shortfall.base - (c.shortfall.below - credits) * c.shortfall.per_credit;
@@ -315,8 +335,18 @@ export function scoreUniversity(grades: readonly GradeRecord[], attendance: read
   let attendanceScore = 0, deduction = 0, perfect = 0;
   if (rule.attendance_rule) {
     const a = rule.attendance_rule;
-    const records = attendance.filter(r => a.years.includes(r.year));
+    let records = attendance.filter(r => a.years.includes(r.year));
     if (new Set(records.map(r => r.year)).size !== records.length) return invalid('학년별 출결이 중복됐어요.');
+    // 아직 안 다닌 학년(그 학년 반영 학기 성적이 모두 없음)의 출결은 입력한 학년 평균으로 채워요
+    // (학년 평균은 정수로 반올림 — 출결 입력 규칙이 정수)
+    const known = records.filter(r => r.school_days);
+    const future = a.years.filter(y => !known.some(r => r.year === y) && assumeKeep && rule.semesters.filter(s => s[0] === String(y)).every(s => missingSems.includes(s)));
+    if (future.length && known.length) {
+      const avg = (f: (r: AttendanceRecord) => number) => Math.round(known.reduce((n, r) => n + f(r), 0) / known.length);
+      const kind = (k: 'absence' | 'tardy' | 'early_leave' | 'class_absence') => ({ ...known[0][k], unexcused: avg(r => r[k].unexcused) });
+      records = [...known, ...future.map(y => ({ ...known[0], year: y as AttendanceRecord['year'], absence: kind('absence'), tardy: kind('tardy'), early_leave: kind('early_leave'), class_absence: kind('class_absence') }))];
+      assumptions.push(`${future.join('·')}학년 출결은 입력한 학년 평균으로 가정했어요`);
+    }
     if (records.length !== a.years.length || records.some(r => !r.school_days)) return pending('반영 학년의 출결을 입력해 주세요.', trace);
     if (records.some(r => validateAttendance(r).length)) return invalid('출결 입력을 확인해 주세요.');
     const absence = records.reduce((n, r) => n + r.absence.unexcused, 0);
@@ -353,5 +383,5 @@ export function scoreUniversity(grades: readonly GradeRecord[], attendance: read
   const ranked = chosen.filter(r => r.g.rank_grade !== null);
   return ready({ grade, attendance: attendanceScore, bonus: bonus + perfect, total, max: rule.max_score, selected_ids: chosen.map(r => r.g.id),
     average_rank: ranked.length ? ranked.reduce((n, r) => n + r.g.rank_grade! * weight(r.g), 0) / ranked.reduce((n, r) => n + weight(r.g), 0) : null,
-    attendance_deduction: deduction }, trace);
+    attendance_deduction: deduction, ...(assumptions.length ? { assumptions } : {}) }, trace);
 }

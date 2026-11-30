@@ -1,0 +1,1865 @@
+[
+ {
+  "entry": "plan-0002748",
+  "university": "가야대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252807&fileSn=1",
+  "blocked_programs": [
+   "일반 (수시 · 학생부교과)",
+   "가야인재",
+   "지역인재",
+   "지역인재(기초)",
+   "농어촌",
+   "특성화고교졸업자",
+   "기초생활수급자"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000063",
+  "university": "가천대학교",
+  "campus": "본교",
+  "source": "https://admission.gachon.ac.kr/common/downLoad.asp?strFileName=2028%ED%95%99%EB%85%84%EB%8F%84%20%EB%8C%80%ED%95%99%EC%9E%85%ED%95%99%EC%A0%84%ED%98%95%EC%8B%9C%ED%96%89%EA%B3%84%ED%9A%8D.pdf&strRealFileName=/upload/BBS0004/20261019125401RX4UF4.PDF",
+  "blocked_programs": [
+   "지역균형 전형"
+  ],
+  "blocked_index": [
+   1
+  ],
+  "has_audit": true
+ },
+ {
+  "entry": "plan-0000072",
+  "university": "가톨릭관동대학교",
+  "campus": "본교",
+  "source": "https://ipsi.cku.ac.kr/bbs/iphak/1005/152140/download.do",
+  "blocked_programs": [
+   "학생부교과(일반)",
+   "학생부교과(지역인재)"
+  ],
+  "blocked_index": [
+   0,
+   1
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000050",
+  "university": "감리교신학대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252949&fileSn=1",
+  "blocked_programs": [
+   "일반전형 (수시 · 교과)",
+   "추천자전형(담임교역자,교목,교사)",
+   "사회적배려대상자및자녀",
+   "농어촌학생 (수시 · 교과)",
+   "기초생활수급권자및차상위계층 (수시 · 교과)",
+   "특수교육대상자전형"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   4,
+   5,
+   6
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000051",
+  "university": "강남대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252870&fileSn=1",
+  "blocked_programs": [
+   "지역균형전형",
+   "농어촌학생전형",
+   "국가보훈대상자전형",
+   "기초차상위전형 (수시 · 학생부교과)",
+   "특성화고교졸업자전형 (수시 · 학생부교과)"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000052",
+  "university": "건국대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252912&fileSn=1",
+  "blocked_programs": [
+   "KU지역균형"
+  ],
+  "blocked_index": [
+   0
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0002574",
+  "university": "경동대학교",
+  "campus": "제3캠퍼스",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000254590&fileSn=1",
+  "blocked_programs": [
+   "자기추천",
+   "일반학생 (수시 · 교과)",
+   "지역인재",
+   "농어촌학생 (수시 · 교과)",
+   "특성화고교졸업자 (수시 · 교과)",
+   "기초생활수급자·차상위계층·한부모가족지원대상자 (수시 · 교과)"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0002744",
+  "university": "경동대학교",
+  "campus": "제4캠퍼스",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000254594&fileSn=1",
+  "blocked_programs": [
+   "자기추천",
+   "일반학생 (수시 · 교과)",
+   "농어촌학생 (수시 · 교과)",
+   "특성화고교졸업자 (수시 · 교과)",
+   "기초생활수급자·차상위계층·한부모가족지원대상자 (수시 · 교과)"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000244",
+  "university": "경운대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252975&fileSn=1",
+  "blocked_programs": [
+   "교과1",
+   "교과2",
+   "지역교과",
+   "기회균형1",
+   "평생학습자",
+   "농어촌학생 (수시 · 학생부교과)",
+   "기회균형2 (수시 · 학생부교과)",
+   "특성화고교졸업자 (수시 · 학생부교과)"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000064",
+  "university": "경일대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000253223&fileSn=1",
+  "blocked_programs": [
+   "일반 (수시 · 학생부교과)",
+   "지역인재교과",
+   "면접",
+   "기회균형 (정원내)",
+   "특성화고교졸업자",
+   "농어촌학생",
+   "기회균형 (정원외)"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000066",
+  "university": "경희대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252503&fileSn=1",
+  "blocked_programs": [
+   "지역균형전형"
+  ],
+  "blocked_index": [
+   0
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000071",
+  "university": "고신대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000254900&fileSn=1",
+  "blocked_programs": [
+   "일반고교과",
+   "특성화고",
+   "지역인재교과",
+   "성인학습자",
+   "포용인재",
+   "일반고서류면접",
+   "일반고성장인재",
+   "지역인재서류면접",
+   "지역의사선발(1)",
+   "지역의사선발(2)",
+   "지역의사선발(3)",
+   "지역의사선발(4)",
+   "지역의사선발(5)",
+   "지역의사선발(6)",
+   "지역인재기회균형 (학생부교과)",
+   "농어촌",
+   "사회배려자",
+   "특수교육대상자"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000074",
+  "university": "광운대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000253438&fileSn=1",
+  "blocked_programs": [
+   "지역균형전형"
+  ],
+  "blocked_index": [
+   0
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000075",
+  "university": "광주가톨릭대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252818&fileSn=1",
+  "blocked_programs": [
+   "학생부전형",
+   "교구장(수도회장상)추천전형",
+   "기회균형II전형",
+   "기회균형III전형"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000231",
+  "university": "광주대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000253786&fileSn=1",
+  "blocked_programs": [
+   "일반학생 (수시 · 학생부교과)",
+   "나눔인재",
+   "지역학생",
+   "수급자·차상위(학과)",
+   "수급자·차상위(그룹)"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000009",
+  "university": "국립군산대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000254119&fileSn=1",
+  "blocked_programs": [
+   "일반전형 (수시 · 학생부교과)",
+   "지역인재Ⅰ",
+   "지역인재Ⅱ",
+   "저소득층학생",
+   "농어촌학생",
+   "특성화고교졸업자",
+   "특성화고졸재직자"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000011",
+  "university": "국립목포대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000254182&fileSn=1",
+  "blocked_programs": [
+   "교과일반",
+   "지역인재(일반) (수시 · 학생부교과)",
+   "지역인재(기초및차상위) (수시 · 학생부교과)",
+   "기회균형",
+   "기초및차상위계층자",
+   "농어촌학생"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000033",
+  "university": "국립한국해양대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252649&fileSn=1",
+  "blocked_programs": [
+   "일반전형",
+   "지역인재",
+   "농·어촌학생",
+   "특성화고교졸업자",
+   "기회균형선발",
+   "교과성적우수자(남)",
+   "교과성적우수자(여)",
+   "교과성적우수자"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000078",
+  "university": "국민대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000253670&fileSn=1",
+  "blocked_programs": [
+   "교과우수자(학교장추천)Ⅱ전형"
+  ],
+  "blocked_index": [
+   1
+  ],
+  "has_audit": true
+ },
+ {
+  "entry": "plan-0000080",
+  "university": "극동대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252281&fileSn=1",
+  "blocked_programs": [
+   "일반학생(면접)",
+   "교과우수자",
+   "지역인재1",
+   "지역인재2",
+   "특성화고(동일계)",
+   "농어촌학생",
+   "기회균형선발"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000224",
+  "university": "금강대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000255063&fileSn=1",
+  "blocked_programs": [
+   "일반전형 (수시 · 학생부교과)",
+   "금강인재추천전형",
+   "기회균형특별전형 (수시 · 학생부교과)"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000081",
+  "university": "나사렛대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000253246&fileSn=1",
+  "blocked_programs": [
+   "일반전형 (수시 · 학생부교과)",
+   "지역인재Ⅰ",
+   "특성화고졸업자",
+   "농어촌학생 (학생부교과)",
+   "기초생활수급자등 (학생부교과)"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000216",
+  "university": "남부대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000254712&fileSn=1",
+  "blocked_programs": [
+   "일반학생Ⅰ",
+   "일반학생Ⅱ",
+   "지역인재",
+   "지역인재기회균형",
+   "장애인등대상자 (정원내)",
+   "성인학습자 (수시 · 학생부교과 · 정원내)",
+   "농어촌학생 (수시 · 학생부교과)",
+   "기초/차상위/한부모 (수시 · 학생부교과)",
+   "장애인등대상자 (정원외)"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000245",
+  "university": "남서울대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000253474&fileSn=1",
+  "blocked_programs": [
+   "일반 (수시 · 학생부교과)",
+   "지역인재 (학생부교과)",
+   "기회균형",
+   "사회배려자",
+   "교과+면접",
+   "지역인재기초",
+   "농어촌학생",
+   "특성화고교졸업자",
+   "기초생활/차상위계층",
+   "장애인등대상자",
+   "계약학과채용조건형"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000088",
+  "university": "대구가톨릭대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000254820&fileSn=1",
+  "blocked_programs": [
+   "교과",
+   "지역교과",
+   "지역의사선발(광역권)",
+   "특성화고",
+   "기회균형",
+   "지역기회균형",
+   "라이프융합",
+   "농어촌학생",
+   "기회균형선발",
+   "성인학습자",
+   "특성화고졸재직자"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000061",
+  "university": "대구한의대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000255035&fileSn=1",
+  "blocked_programs": [
+   "일반 (수시 · 학생부교과)",
+   "면접",
+   "기회균형",
+   "지역인재 (학생부교과)",
+   "지역기회균형",
+   "특성화고졸업자 (수시 · 학생부교과)"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000095",
+  "university": "대전대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000253324&fileSn=1",
+  "blocked_programs": [
+   "교과중점전형",
+   "지역인재Ⅰ전형",
+   "지역인재Ⅱ전형",
+   "군사학과전형",
+   "사회통합전형",
+   "기회균형전형",
+   "농어촌학생전형 (수시 · 학생부교과)",
+   "특성화고교졸업자전형"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000097",
+  "university": "대진대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000254620&fileSn=1",
+  "blocked_programs": [
+   "종단추천자 (수시 · 학생부교과)",
+   "학생부우수자",
+   "고른기회",
+   "학교장추천",
+   "농어촌학생",
+   "특성화고교졸업자",
+   "기초생활수급자·차상위계층",
+   "밝은사회",
+   "취업자",
+   "특성화고졸재직자",
+   "군위탁"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000100",
+  "university": "동국대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252380&fileSn=1",
+  "blocked_programs": [
+   "기회균형통합",
+   "학교장추천인재"
+  ],
+  "blocked_index": [
+   0,
+   1
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000101",
+  "university": "동국대학교(WISE)",
+  "campus": "분교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000253210&fileSn=1",
+  "blocked_programs": [
+   "학업성적우수자 (수시)",
+   "학교생활우수자",
+   "면접",
+   "불교추천인재",
+   "농어촌",
+   "특성화고교졸업자",
+   "특성화고교졸업자(경북)",
+   "기회균형Ⅱ",
+   "지역인재(교과)",
+   "기회균형Ⅰ(지역인재) (수시 · 학생부교과)"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000235",
+  "university": "동명대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252523&fileSn=1",
+  "blocked_programs": [
+   "일반고면접전형",
+   "일반고교과전형",
+   "특성화고교과전형",
+   "지역인재전형",
+   "평생학습자전형Ⅰ",
+   "평생학습자전형Ⅱ",
+   "특성화고동일계전형",
+   "농어촌학생전형",
+   "기회균형전형"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000106",
+  "university": "동양대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000254352&fileSn=1",
+  "blocked_programs": [
+   "일반Ⅰ (수시)",
+   "일반Ⅱ",
+   "면접",
+   "지역인재",
+   "고른기회",
+   "사회공헌자",
+   "특성화고교졸업자",
+   "농어촌학생",
+   "사회적배려자"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000108",
+  "university": "루터대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252472&fileSn=1",
+  "blocked_programs": [
+   "일반전형 (수시 · 학생부위주(교과))",
+   "지역균형전형",
+   "농어촌학생 (수시)"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000112",
+  "university": "목원대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252437&fileSn=1",
+  "blocked_programs": [
+   "교과면접"
+  ],
+  "blocked_index": [
+   1
+  ],
+  "has_audit": true
+ },
+ {
+  "entry": "plan-0000114",
+  "university": "부산가톨릭대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252742&fileSn=1",
+  "blocked_programs": [
+   "교과일반전형",
+   "교과공동체전형",
+   "교과진로전형",
+   "농어촌학생전형",
+   "사회배려대상자전형"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000222",
+  "university": "부산장신대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000253301&fileSn=1",
+  "blocked_programs": [
+   "일반전형",
+   "추천제전형",
+   "저소득층(기회균형선발)",
+   "장애인등대상자전형"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000121",
+  "university": "서경대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252464&fileSn=1",
+  "blocked_programs": [
+   "교과우수자(언어위주)",
+   "교과우수자(수리위주)",
+   "미래인재",
+   "사회기여자",
+   "기회균형① (수시 · 교과)",
+   "기회균형②(농어촌학생) (수시 · 교과)",
+   "기회균형②(서해5도)",
+   "기회균형②(특성화고교졸업자) (수시 · 교과)",
+   "기회균형②(특성화고등을졸업한재직자) (수시 · 교과)"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000036",
+  "university": "서울과학기술대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000254362&fileSn=1",
+  "blocked_programs": [
+   "학생부교과(특성화고졸재직자전형) (수시)"
+  ],
+  "blocked_index": [
+   1
+  ],
+  "has_audit": true
+ },
+ {
+  "entry": "plan-0000255",
+  "university": "서울교육대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252300&fileSn=1",
+  "blocked_programs": [
+   "학교장추천전형"
+  ],
+  "blocked_index": [
+   0
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000040",
+  "university": "서울시립대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000253084&fileSn=1",
+  "blocked_programs": [
+   "지역균형선발전형"
+  ],
+  "blocked_index": [
+   0
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000125",
+  "university": "서울신학대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252476&fileSn=1",
+  "blocked_programs": [
+   "기독교전형",
+   "교과성적전형",
+   "일반전형 (수시 · 학생부교과)",
+   "농어촌학생",
+   "기회균형선발",
+   "특수교육대상자",
+   "특성화고교졸업자"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000205",
+  "university": "서울한영대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000253258&fileSn=1",
+  "blocked_programs": [
+   "일반전형 (수시 · 교과)",
+   "만학도 전형",
+   "국가보훈대상자 전형",
+   "농어촌학생 특별전형 (수시 · 교과)",
+   "기초생활수급자,차상위계층,한부모가족지원대상자 전형 (수시 · 교과)",
+   "장애인등 대상자전형"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000133",
+  "university": "성균관대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000254993&fileSn=1",
+  "blocked_programs": [
+   "학생부교과(추천인재)"
+  ],
+  "blocked_index": [
+   0
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000136",
+  "university": "성신여자대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000253580&fileSn=1",
+  "blocked_programs": [
+   "지역균형Ⅰ",
+   "지역균형Ⅱ"
+  ],
+  "blocked_index": [
+   0,
+   1
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000137",
+  "university": "세명대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252847&fileSn=1",
+  "blocked_programs": [
+   "일반 (수시 · 학생부교과)",
+   "인문계고교",
+   "사회배려/봉사",
+   "지역인재(일반)",
+   "지역인재(기회균형)",
+   "특성화고교인재",
+   "면접우수자"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000138",
+  "university": "세종대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000254082&fileSn=1",
+  "blocked_programs": [
+   "지역균형 전형",
+   "항공시스템공학 특별전형 (수시 · 교과)"
+  ],
+  "blocked_index": [
+   0,
+   1
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000092",
+  "university": "세한대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252231&fileSn=1",
+  "blocked_programs": [
+   "일반학생 (수시 · 학생부교과)",
+   "성인학습자",
+   "농어촌학생",
+   "특성화고졸업자",
+   "기초/차상위/한부모"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000139",
+  "university": "수원가톨릭대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252668&fileSn=1",
+  "blocked_programs": [
+   "학생부교과일반학생",
+   "학생부교과하상바오로",
+   "학생부교과하상바오로교구장추천자",
+   "학생부교과하상바오로수도회총(원)장추천자",
+   "학생부교과수도자",
+   "학생부교과성직지망고교졸업(예정)자",
+   "학생부교과성직지망고교졸업(예정)교구장추천자"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000140",
+  "university": "수원대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000253540&fileSn=1",
+  "blocked_programs": [
+   "면접위주교과전형",
+   "고교추천전형",
+   "교과우수전형",
+   "기회균형특별전형",
+   "고운사회전형",
+   "농어촌학생전형",
+   "특성화고졸업자전형",
+   "특성화고재직자전형"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000141",
+  "university": "숙명여자대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000253119&fileSn=1",
+  "blocked_programs": [
+   "지역균형선발전형"
+  ],
+  "blocked_index": [
+   0
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000142",
+  "university": "순천향대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000253347&fileSn=1",
+  "blocked_programs": [
+   "교과우수",
+   "지역인재 (학생부교과)",
+   "지역의사선발-천안",
+   "지역의사선발-공주",
+   "지역의사선발-서산",
+   "지역의사선발-논산",
+   "지역의사선발-홍성",
+   "지역의사선발-광역",
+   "기회균형",
+   "기초차상위 (학생부교과)",
+   "농어촌 (학생부교과)",
+   "특성화"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000143",
+  "university": "숭실대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000253666&fileSn=1",
+  "blocked_programs": [
+   "교과우수자전형"
+  ],
+  "blocked_index": [
+   0
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000065",
+  "university": "신경주대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252958&fileSn=1",
+  "blocked_programs": [
+   "일반전형 (수시 · 학생부교과)",
+   "면접전형 (수시 · 학생부교과)",
+   "지역인재",
+   "농어촌학생",
+   "기회균형"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000145",
+  "university": "아신대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000254192&fileSn=1",
+  "blocked_programs": [
+   "기독학생 (수시)",
+   "성인학습자",
+   "일반전형 (수시)",
+   "기회균형선발 (수시)"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000147",
+  "university": "안양대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252933&fileSn=1",
+  "blocked_programs": [
+   "교과면접전형"
+  ],
+  "blocked_index": [
+   1
+  ],
+  "has_audit": true
+ },
+ {
+  "entry": "plan-0000148",
+  "university": "안양대학교",
+  "campus": "제2캠퍼스",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252941&fileSn=1",
+  "blocked_programs": [
+   "교과면접전형"
+  ],
+  "blocked_index": [
+   1
+  ],
+  "has_audit": true
+ },
+ {
+  "entry": "plan-c53c4034e7a6",
+  "university": "영남신학대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000256178&fileSn=1",
+  "blocked_programs": [
+   "담임목사추천자 (수시)",
+   "교역자자녀",
+   "국가보훈대상자",
+   "농어촌학생",
+   "기초생활수급자"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-cbccda9d44dd",
+  "university": "영산대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000256178&fileSn=1",
+  "blocked_programs": [
+   "일반계고",
+   "교과",
+   "면접",
+   "사회배려자",
+   "성인학습자",
+   "만학도",
+   "농어촌",
+   "특성화고동일계",
+   "이웃사랑"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-f65db9538176",
+  "university": "영산대학교",
+  "campus": "제2캠퍼스",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000256178&fileSn=1",
+  "blocked_programs": [
+   "일반계고",
+   "면접",
+   "교과",
+   "사회배려자",
+   "성인학습자",
+   "만학도",
+   "농어촌",
+   "특성화고동일계",
+   "이웃사랑"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000155",
+  "university": "영산선학대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252638&fileSn=1",
+  "blocked_programs": [
+   "영산선학대학교인재전형 (수시)",
+   "농어촌학생전형 (수시)"
+  ],
+  "blocked_index": [
+   0,
+   1
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000240",
+  "university": "우송대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000254295&fileSn=1",
+  "blocked_programs": [
+   "교과중심",
+   "지역인재",
+   "자기추천",
+   "교과면접",
+   "농어촌학생",
+   "특성화고교졸업자",
+   "기초생활수급자및차상위계층"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "has_audit": true
+ },
+ {
+  "entry": "plan-0000158",
+  "university": "울산대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252962&fileSn=1",
+  "blocked_programs": [
+   "일반교과",
+   "지역교과",
+   "학교장추천",
+   "기회균형",
+   "농어촌학생",
+   "기초생활/차상위",
+   "특성화고교졸업자"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000160",
+  "university": "위덕대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252376&fileSn=1",
+  "blocked_programs": [
+   "면접전형",
+   "일반전형 (수시 · 학생부교과)",
+   "건학인재우수",
+   "성인학습자면접",
+   "성인학습자일반 (수시)",
+   "지역인재특별(일반·기회균형합산)",
+   "농어촌학생 (학생부교과)",
+   "특성화고교졸업자",
+   "기회균형선발제",
+   "특성화고등을졸업한재직자"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000154",
+  "university": "유원대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000253198&fileSn=1",
+  "blocked_programs": [
+   "유원교과",
+   "국가보훈대상자",
+   "장애인등대상자",
+   "유원면접",
+   "지역인재Ⅰ",
+   "지역인재Ⅱ",
+   "농어촌학생",
+   "특성화고교졸업자",
+   "기초생활수급자·차상위계층·한부모가족지원대상자",
+   "학생부우수자"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000164",
+  "university": "인제대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000254624&fileSn=1",
+  "blocked_programs": [
+   "학생부교과",
+   "면접",
+   "지역인재Ⅰ",
+   "지역인재Ⅱ",
+   "기초생활수급권자 (수시 · 학생부교과 · 정원내)",
+   "의예약학",
+   "지역의사",
+   "특성화고교",
+   "사회배려대상자",
+   "농어촌학생",
+   "기초생활수급권자 (수시 · 학생부교과 · 정원외)"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000167",
+  "university": "인천가톨릭대학교",
+  "campus": "제2캠퍼스",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252539&fileSn=1",
+  "blocked_programs": [
+   "ICCU미래인재",
+   "기회균형",
+   "학교생활우수자",
+   "수도자",
+   "농어촌학생"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000169",
+  "university": "인하대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000254720&fileSn=1",
+  "blocked_programs": [
+   "지역균형"
+  ],
+  "blocked_index": [
+   0
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000171",
+  "university": "전주대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000254806&fileSn=1",
+  "blocked_programs": [
+   "일반학생 (수시 · 학생부교과)",
+   "달란트",
+   "미래인재",
+   "지역인재1",
+   "지역인재2 (수시)",
+   "재직자 (수시)",
+   "농어촌학생 (수시)",
+   "특성화고졸업자 (수시)",
+   "장애인등대상자"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000187",
+  "university": "차의과학대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000254348&fileSn=1",
+  "blocked_programs": [
+   "지역균형선발전형",
+   "CHA학생부교과전형"
+  ],
+  "blocked_index": [
+   0,
+   1
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000284",
+  "university": "청운대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000253123&fileSn=1",
+  "blocked_programs": [
+   "일반전형 (수시 · 학생부교과)",
+   "청운인재",
+   "지역인재",
+   "농어촌학생",
+   "특성화고교졸업자",
+   "특수교육대상자",
+   "서해5도",
+   "기초생활수급자",
+   "조기취업형계약학과"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   4,
+   5,
+   6,
+   7,
+   8,
+   11
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000246",
+  "university": "초당대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000253645&fileSn=1",
+  "blocked_programs": [
+   "일반학생 (수시 · 학생부교과)",
+   "지역인재",
+   "일반고",
+   "만학도",
+   "농어촌",
+   "기초생활차상위"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000186",
+  "university": "평택대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000254258&fileSn=1",
+  "blocked_programs": [
+   "PTU교과",
+   "PTU기회균형",
+   "PTU자율전공",
+   "PTU지역균형",
+   "농어촌학생",
+   "특성화고교졸업자",
+   "기초생활수급자등"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000247",
+  "university": "한국공학대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000254702&fileSn=1",
+  "blocked_programs": [
+   "특성화고교졸업자"
+  ],
+  "blocked_index": [
+   2
+  ],
+  "has_audit": true
+ },
+ {
+  "entry": "plan-0000189",
+  "university": "한국기술교육대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252285&fileSn=1",
+  "blocked_programs": [
+   "지역인재"
+  ],
+  "blocked_index": [
+   1
+  ],
+  "has_audit": true
+ },
+ {
+  "entry": "plan-0000192",
+  "university": "한국외국어대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252446&fileSn=1",
+  "blocked_programs": [
+   "학교장추천전형 (글로벌)",
+   "학교장추천전형 (서울)"
+  ],
+  "blocked_index": [
+   0,
+   1
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000032",
+  "university": "한국체육대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000254254&fileSn=1",
+  "blocked_programs": [
+   "교과성적우수자전형",
+   "국가보훈대상자 특별전형 (교과)"
+  ],
+  "blocked_index": [
+   0,
+   1
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000182",
+  "university": "한국침례신학대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252515&fileSn=1",
+  "blocked_programs": [
+   "기독교인전형 (수시 · 학생부교과)",
+   "농어촌학생 (학생부교과)",
+   "장애인등대상자 (학생부교과)"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000194",
+  "university": "한국항공대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000254489&fileSn=1",
+  "blocked_programs": [
+   "교과성적우수자유형Ⅱ"
+  ],
+  "blocked_index": [
+   1
+  ],
+  "has_audit": true
+ },
+ {
+  "entry": "plan-0000196",
+  "university": "한동대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252154&fileSn=1",
+  "blocked_programs": [
+   "G-Impact (학생부교과)",
+   "G-Challenge (학생부교과)"
+  ],
+  "blocked_index": [
+   0,
+   1
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000199",
+  "university": "한서대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000253242&fileSn=1",
+  "blocked_programs": [
+   "학생부교과",
+   "지역인재",
+   "사회기여(배려)자",
+   "한서인재",
+   "지역인재기회균형",
+   "충남형계약학과",
+   "성인학습자",
+   "농·어촌학생",
+   "특성화고교출신자",
+   "기회균형선발",
+   "서해5도"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000203",
+  "university": "한양대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000253276&fileSn=1",
+  "blocked_programs": [
+   "추천형"
+  ],
+  "blocked_index": [
+   0
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000204",
+  "university": "한양대학교(ERICA)",
+  "campus": "분교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000254757&fileSn=1",
+  "blocked_programs": [
+   "지역균형선발"
+  ],
+  "blocked_index": [
+   0
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-f031812390ab",
+  "university": "한일장신대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000256181&fileSn=2",
+  "blocked_programs": [
+   "일반학생 (수시 · 학생부교과)",
+   "특수교육대상자",
+   "농어촌학생",
+   "지역인재",
+   "지역인재수급자",
+   "기초생활수급권자및차상위계층"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000207",
+  "university": "협성대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252296&fileSn=1",
+  "blocked_programs": [
+   "교과성적우수자",
+   "웨슬리",
+   "미래창의인재",
+   "기회균형",
+   "사회배려자",
+   "농어촌학생",
+   "기초생활수급자·차상위계층·한부모",
+   "특성화고교졸업자"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000282",
+  "university": "호원대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000253307&fileSn=1",
+  "blocked_programs": [
+   "일반전형 (수시 · 학생부교과)",
+   "지역인재",
+   "지역인재(기초생활수급자)",
+   "사회적배려",
+   "성인학습자 (수시)",
+   "농어촌",
+   "기초수급",
+   "만학도"
+  ],
+  "blocked_index": [
+   0,
+   1,
+   2,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0000212",
+  "university": "홍익대학교",
+  "campus": "본교",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000253202&fileSn=1",
+  "blocked_programs": [
+   "학교장추천자"
+  ],
+  "blocked_index": [
+   0
+  ],
+  "has_audit": false
+ },
+ {
+  "entry": "plan-0002949",
+  "university": "홍익대학교",
+  "campus": "제2캠퍼스",
+  "source": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000253206&fileSn=1",
+  "blocked_programs": [
+   "교과우수자"
+  ],
+  "blocked_index": [
+   0
+  ],
+  "has_audit": false
+ }
+]

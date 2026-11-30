@@ -22,3 +22,8 @@ test('규칙이 나타내지 못하는 선택(상위 교과·묶음 여러 개)�
   expect(partialFiveToNine(grades, rule({ mode: 'all' }, { buckets: [{ groups: ['국어'], n: 2 }, { groups: ['수학'], n: 2 }] }))).toBeNull();
   expect(partialFiveToNine([], rule({ mode: 'top_n_total', n: 3 }))).toBeNull();
 });
+
+test('① 대학 방식 참고 등급: 전 과목이면 그 대학 반영 학기·교과의 석차등급 과목 모두(반영 밖 교과·학기는 빠져요)', () => {
+  const extra = [...grades, g('1-1', '정보', 5), g('3-2', '국어', 5)];
+  expect(partialFiveToNine(extra, rule({ mode: 'all' }))!.count).toBe(10);
+});

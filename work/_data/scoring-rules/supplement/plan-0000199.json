@@ -1,0 +1,13 @@
+{
+  "entry": "plan-0000199",
+  "university": "한서대학교",
+  "found": false,
+  "queries": [
+    "한서대학교 2028학년도 학생부교과 등급별 환산점수 5등급",
+    "한서대학교 2028학년도 학생부 성적 산출 등급점수 site:hanseo.ac.kr"
+  ],
+  "sources": [],
+  "tables": [],
+  "filled": {},
+  "note": "검색 도구: WebSearch·Firecrawl 검색(2026-11-30). 한서대 입학도우미 2028 시행계획(helper.hanseo.ac.kr/Upl/kr/hdbook/admission2028.pdf)을 받아 원문과 대조 — 정시 군 문구 등만 다르고 등급점수표 없음('산출 방법은 추후 모집요강 참조'). 2028 페이지(sub6_060101)는 PDF 링크뿐. 성적산출 프로그램은 2027용."
+}

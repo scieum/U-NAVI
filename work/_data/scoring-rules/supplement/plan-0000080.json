@@ -1,0 +1,13 @@
+{
+  "entry": "plan-0000080",
+  "university": "극동대학교",
+  "found": false,
+  "queries": [
+    "극동대학교 2028학년도 입학전형 학생부 등급별 점수 5등급제",
+    "극동대학교 2028학년도 대학입학전형 시행계획 학생부 등급 점수 site:kdu.ac.kr"
+  ],
+  "sources": [],
+  "tables": [],
+  "filled": {},
+  "note": "검색 도구: WebSearch·Firecrawl 검색(2026-11-30). 극동대 입학처 게시 2028 시행계획(kdu.ac.kr/ipsi download did=00052628)을 받아 adiga 원문과 텍스트 대조 — 수치 몇 개(모집인원)만 다르고 5등급 점수표 없음(9등급 점수만 있음). 다른 2028 자료 없음."
+}

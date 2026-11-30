@@ -32,7 +32,7 @@ const ONE_NOTE = '대학을 2개 이상 담으면 유불리를 비교할 수 있
 const PICK_PATH = '/admissions-list';
 const SHOWN_SUBJECTS = 3;
 
-type Ready = { grade: number; attendance: number; total: number; max: number; attendance_deduction: number; average_rank: number | null };
+type Ready = { grade: number; attendance: number; total: number; max: number; attendance_deduction: number; average_rank: number | null; assumptions?: string[] };
 type Row = {
   id: string; university: string; program: string; p?: ProgramData; trace: readonly Trace[];
   kind: 'ready' | 'input' | 'pending'; value?: Ready; reason?: string;
@@ -179,7 +179,8 @@ function Detail({ row, single, desktop, onRemove, grades, attendance }: { row: R
         {pub && <p className="t-caption text-muted">{pub.scope === 'grade_component' ? '전형 전체 총점이 아니에요. ' : ''}{pub.notes[0]}{pub.rounding === 'display_only' ? ' 소수점은 표시용이에요.' : ''}</p>}
         {desktop ? <p className="t-body-sm num">교과 {two(v.grade)} · 출결 {two(v.attendance)}</p>
           : <dl className="us-detail__facts"><div><dt>교과</dt><dd className="num">{two(v.grade)}</dd></div><div><dt>출결</dt><dd className="num">{two(v.attendance)}</dd></div></dl>}
-        {v.attendance_deduction > 0 && <p className="t-body-sm">출결 감점 {v.attendance_deduction}점이 있어요.</p>}</div>
+        {v.attendance_deduction > 0 && <p className="t-body-sm">출결 감점 {v.attendance_deduction}점이 있어요.</p>}
+        {v.assumptions?.map(a => <p key={a} className="t-caption text-muted">{a}</p>)}</div>
       <p className="us-detail__rank">{single ? ONE_NOTE : rankLine(row)}</p>
       {!desktop && !single && <p className="t-caption text-muted">환산 기준 순위는 대학 만점 대비 내 합계 비율로 줄 세운 순서예요. 대학 선호도나 지원 결과를 뜻하지 않아요.</p>}
     </> : <div className="us-detail__total"><p>{isAttendance(row.reason) ? '합계는 출결을 입력하면 계산해요' : row.reason}</p>{isAttendance(row.reason) && <p className="t-body-sm text-muted">출결 입력 필요</p>}</div>}
@@ -211,7 +212,7 @@ export function UniversityScores() {
   const interests = [...(data?.interests ?? [])].sort((a, b) => a.created_at.localeCompare(b.created_at));
   const all = withReleasedRules(programs, released.rules).filter(p => p.admission_year === admissionYear);
   const hasGrades = !!data?.grades.length;
-  const rows = data ? sortRows(buildRows(interests, all, (p, department) => hasGrades ? scoreUniversity(data.grades, data.attendance, p.rule!, department) : null), sort) : [];
+  const rows = data ? sortRows(buildRows(interests, all, (p, department) => hasGrades ? scoreUniversity(data.grades, data.attendance, p.rule!, department, { keepCurrent: true }) : null), sort) : [];
   const ready = rows.filter(r => r.kind === 'ready'), inputs = rows.filter(r => r.kind === 'input'), pendings = rows.filter(r => r.kind === 'pending');
   const universities = rows.length, single = universities === 1 || ready.length < 2, grouped = pendings.length >= 3;
   const selectable = rows.filter(r => r.kind !== 'pending');

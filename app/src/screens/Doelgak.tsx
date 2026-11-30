@@ -124,7 +124,7 @@ function InterestReference({ data }: { data: StudentBackup }) {
       const cut = ref && 'value' in ref ? ref : null;
       const matched = scoringProgramFor(i, all, admissionYear);
       const rule = matched.program?.rule;
-      const score = rule && data.grades.length ? scoreUniversity(data.grades, data.attendance, rule, i.department) : null;
+      const score = rule && data.grades.length ? scoreUniversity(data.grades, data.attendance, rule, i.department, { keepCurrent: true }) : null;
       const value = score?.status === 'ready' ? score.value : null;
       const assessment = referenceAssessment(data.grades, i, ref, rule, score);
       const reason = released.loading ? '대학별 환산 규칙을 불러오는 중이에요.' : !rule && released.failed ? '환산 규칙을 불러오지 못해 계산할 수 없어요.' : !rule ? coverageReason(coverage, i, admissionYear) ?? matched.reason
@@ -137,6 +137,7 @@ function InterestReference({ data }: { data: StudentBackup }) {
           <div className="dg-card__range"><strong className="num">{value ? `${value.total.toFixed(rule!.publication?.rounding === 'display_only' ? 2 : rule!.rounding.digits)} / ${value.max}점` : '계산 대기'}</strong></div>
           {value ? <span className="t-caption text-muted num">{rule?.publication?.scope === 'grade_component' ? '출결·서류·면접을 포함한 최종 총점이 아니에요.' : `교과 ${value.grade.toFixed(2)} · 출결 ${value.attendance.toFixed(2)}`}</span>
             : <p className="t-caption text-muted">{reason}</p>}
+          {value?.assumptions?.map(a => <span key={a} className="t-caption text-muted">{a}</span>)}
           {rule?.publication && <span className="t-caption text-muted">AI 원문 대조 · 관리자 승인 전 · {rule.publication.checked_at}{rule.publication.rounding === 'display_only' ? ' · 소수점은 표시용' : ''}</span>}
           {rule && rule.program !== i.program && <span className="t-caption text-muted">적용 전형: {rule.program}</span>}
         </div>

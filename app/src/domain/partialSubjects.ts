@@ -1,4 +1,6 @@
 import type { ScoringRule } from '../engine/scoring';
+/** 반영 범위만 담은 규칙(환산 규칙 또는 원문 대조한 반영 범위 selection-profiles) */
+export type RangeRule = Pick<ScoringRule, 'university' | 'semesters' | 'subject_groups' | 'selection' | 'credit_weighted' | 'advanced'>;
 import { currentUniversityName } from './universityIdentity';
 /**
  * 2026-11-30 사용자 요청: 일부 과목만 반영한 입결 등급(예: 동국대 "반영교과 상위 10과목 평균")은
@@ -82,7 +84,7 @@ export function partialFor(p: ProgramPartial | null | undefined, row: { program:
  * 2026-11-30 사용자 결정: 지난 입결 원문에 범위가 없어도 2028 환산 규칙(검수 완료)이 '상위 N과목'이면 그 대학 입결에 '추정' 꼬리표를 달아요.
  * 연도마다 방식이 바뀌었을 수 있어 확정으로 쓰지 않아요(관리자 확인 전). 대학 안에서 전형마다 다르면 '일부 과목'으로만 적어요.
  */
-export function ruleSelectionLabel(rule: ScoringRule): string | null {
+export function ruleSelectionLabel(rule: Pick<ScoringRule, 'selection' | 'advanced'>): string | null {
   const adv = rule.advanced ?? {}, s = rule.selection;
   if (s.mode === 'top_n_total') return `상위 ${s.n}과목`;
   if (s.mode === 'top_n_per_group') return `교과별 상위 ${s.n}과목`;
@@ -96,12 +98,12 @@ export function ruleSelectionLabel(rule: ScoringRule): string | null {
  * 대학별 판단: 관리자 확인(partial-subjects.json)이 2028 규칙 추정보다 먼저예요.
  * 값이 null이면 관리자가 '전 과목'으로 확인한 대학이라 추정 꼬리표를 지워요(행 원문에 적힌 것은 그대로).
  */
-export function universityProfiles(rules: readonly ScoringRule[], reviewed: readonly { university: string; decision: '일부 과목' | '전 과목'; label: string }[] = []): Map<string, ProgramPartial | null> {
+export function universityProfiles(rules: readonly RangeRule[], reviewed: readonly { university: string; decision: '일부 과목' | '전 과목'; label: string }[] = []): Map<string, ProgramPartial | null> {
   const out = new Map<string, ProgramPartial | null>([...ruleProfiles(rules)].map(([u, label]) => [u, { label, inferred: true, source: 'rule' as const }]));
   for (const r of reviewed) out.set(currentUniversityName(r.university), r.decision === '전 과목' ? null : { label: r.label, inferred: false, source: 'review' });
   return out;
 }
-export function ruleProfiles(rules: readonly ScoringRule[]): Map<string, string> {
+export function ruleProfiles(rules: readonly RangeRule[]): Map<string, string> {
   const by = new Map<string, Set<string>>();
   for (const r of rules) { const l = ruleSelectionLabel(r); if (l) { const u = currentUniversityName(r.university); (by.get(u) ?? by.set(u, new Set()).get(u)!).add(l); } }
   return new Map([...by].map(([u, ls]) => [u, ls.size === 1 ? [...ls][0] : '일부 과목']));
@@ -109,8 +111,18 @@ export function ruleProfiles(rules: readonly ScoringRule[]): Map<string, string>
 
 export const PARTIAL_SUBJECT_NOTE = '일부 과목만 반영한 평균이라 전 과목 평균보다 높게 보일 수 있어요.';
 /** 대학마다 다시 계산에 쓸 규칙 하나(대학 안 '상위 N과목' 규칙이 모두 같은 범위일 때만). */
-export function partialRules(rules: readonly ScoringRule[]): Map<string, ScoringRule> {
-  const profiles = ruleProfiles(rules), out = new Map<string, ScoringRule>();
+export function partialRules<R extends RangeRule>(rules: readonly R[]): Map<string, R> {
+  const profiles = ruleProfiles(rules), out = new Map<string, R>();
   for (const r of rules) { const u = currentUniversityName(r.university), l = ruleSelectionLabel(r); if (l && l === profiles.get(u) && !out.has(u)) out.set(u, r); }
   return out;
+}
+
+/**
+ * 2026-11-30 ① 대학 방식 참고 등급: 환산 규칙이 없는 대학의 원문 반영 범위(selection-profiles) 중
+ * 대학 안 전형들이 모두 같은 범위일 때만 대학 하나의 범위로 써요(다르면 어느 전형인지 몰라 쓰지 않아요).
+ */
+export function methodProfiles<R extends RangeRule & { label: string }>(released: readonly RangeRule[], profiles: readonly R[]): Map<string, R> {
+  const has = new Set(released.map(r => currentUniversityName(r.university))), by = new Map<string, R[]>();
+  for (const p of profiles) { const u = currentUniversityName(p.university); if (!has.has(u)) (by.get(u) ?? by.set(u, []).get(u)!).push(p); }
+  return new Map([...by].filter(([, ps]) => new Set(ps.map(p => p.label)).size === 1).map(([u, ps]) => [u, ps[0]]));
 }

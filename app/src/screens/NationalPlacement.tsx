@@ -4,7 +4,8 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { loadNationalCatalog, loadNationalYear, loadPlacementSource } from '../data/nationalPlacement';
 import { dataAsOf } from '../data/catalog';
 import { PartialSubjectBadge } from '../components/PartialSubjectBadge';
-import { partialFor, partialRules, programPartials, ruleSelectionLabel, type ProgramPartial } from '../domain/partialSubjects';
+import { methodProfiles, partialFor, partialRules, programPartials, ruleSelectionLabel, type ProgramPartial } from '../domain/partialSubjects';
+import { useSelectionProfiles } from '../data/selectionProfiles';
 import { useReleasedRules } from '../data/releasedRules';
 import { usePartialProfiles } from '../data/partialReviews';
 import { defaultPlacementFilters, filterNationalRows, gradeCoordinate, matchesUniversity, orderRows, orderUniversities, placementBounds, PLACEMENT_ORDERS, type PlacementOrder, statisticValue, statisticDetail, STATISTIC_LABELS, typeBucket, universityPoints, type CutField, type NationalPlacementRow, type PlacementFilters } from '../domain/nationalPlacement';
@@ -75,13 +76,19 @@ export function NationalPlacement() {
   const order: PlacementOrder = chosenOrder === 'near' && !mine ? 'name' : chosenOrder ?? autoOrder;
   // 2026-11-30 사용자 결정(2안): 규칙이 있는 '상위 N과목' 대학은 내 과목을 그 대학 방식으로 골라 다시 낸 범위를 그 대학 줄에만 보여 줘요
   // 관리자가 '전 과목'으로 확인했거나 범위를 다르게 확인한 대학은 규칙 범위로 다시 계산하지 않아요
-  const released = useReleasedRules();
+  const released = useReleasedRules(), selection = useSelectionProfiles();
   const ownRanges = useMemo(() => { const g = student?.data?.grades, out = new Map<string, { lo: number; hi: number; label: string }>();
     if (!g?.length) return out;
     for (const [u, rule] of partialRules(released)) { const p = ruleMap.get(u), r = p && (p.source === 'rule' || (p.source === 'review' && p.label === ruleSelectionLabel(rule))) ? partialFiveToNine(g, rule) : null; if (r && p) out.set(u, { lo: r.lo, hi: r.hi, label: p.label }); }
-    return out; }, [student?.data?.grades, released, ruleMap]);
-  // 행마다 비교할 내 범위: 일부 과목 행은 그 대학 방식 범위(없으면 null = 비교 안 함), 나머지는 전 과목 범위
-  const rangeOf = useCallback((r: NationalPlacementRow) => partialFor(partials.get(`${r.university}|${r.program}`), r) ? ownRanges.get(currentUniversityName(r.university)) ?? null : mine, [partials, ownRanges, mine]);
+    // 11-30 사용자 결정(①): 환산 규칙이 없는 대학도 원문 반영 범위대로 내 과목을 골라 9등급 참고 범위로(관리자가 '전 과목'으로 확인한 상위 N과목 추정은 빼요)
+    for (const [u, prof] of methodProfiles(released, selection)) {
+      if (out.has(u) || (ruleMap.get(u) === null && ruleSelectionLabel(prof))) continue;
+      // 내 전 과목 범위와 같으면 따로 그리지 않아요(같은 띠 반복). 문구는 상위 N과목이면 짧게
+      const r = partialFiveToNine(g, prof); if (r && !(mine && r.lo === mine.lo && r.hi === mine.hi)) out.set(u, { lo: r.lo, hi: r.hi, label: ruleSelectionLabel(prof) ?? prof.label });
+    }
+    return out; }, [student?.data?.grades, released, ruleMap, selection, mine]);
+  // 행마다 비교할 내 범위: 그 대학 방식 범위가 있으면 그것, 없으면 일부 과목 행은 null(비교 안 함), 나머지는 전 과목 범위
+  const rangeOf = useCallback((r: NationalPlacementRow) => ownRanges.get(currentUniversityName(r.university)) ?? (partialFor(partials.get(`${r.university}|${r.program}`), r) ? null : mine), [partials, ownRanges, mine]);
   const groups = useMemo(() => orderUniversities(universityPoints(filtered, filters.cut), order, mine, rangeOf), [filtered, filters.cut, order, mine, rangeOf]);
   const searching = !!(filters.university.trim() || filters.query.trim());
   const alternatives = useMemo(() => {
