@@ -243,7 +243,8 @@ function NationalPlot({ groups, cut, mine, rangeOf, ownRanges, onSelect }: { gro
   const grid = Array.from({ length: 17 }, (_, i) => <i key={i} className="np-gridline" style={{ left: `${i / 16 * 100}%` }} aria-hidden="true" />);
   const pct = (v: number) => `${(Math.min(9, Math.max(1, v)) - 1) / 8 * 100}%`, mid = mine && (mine.lo + mine.hi) / 2;
   // 수시 입결과 같은 모양: 범위 띠(accent-soft) + 가운데 선(accent), 점보다 아래 층
-  const bandOf = (m: { lo: number; hi: number } | null | undefined) => m && <><i className="np-band" aria-hidden="true" style={{ left: pct(m.lo), width: `calc(${pct(m.hi)} - ${pct(m.lo)})` }} /><i className="np-mine-line" aria-hidden="true" style={{ left: pct((m.lo + m.hi) / 2) }} /></>;
+  // 2026-12-01 사용자 결정(②): 그 대학 방식 범위(own)는 빗금 + 점선 테두리 · 점선 가운데 선으로 그려 공통 범위 띠와 구분해요
+  const bandOf = (m: { lo: number; hi: number } | null | undefined, own = false) => m && <><i className={own ? 'np-band np-band--own' : 'np-band'} aria-hidden="true" style={{ left: pct(m.lo), width: `calc(${pct(m.hi)} - ${pct(m.lo)})` }} /><i className={own ? 'np-mine-line np-mine-line--own' : 'np-mine-line'} aria-hidden="true" style={{ left: pct((m.lo + m.hi) / 2) }} /></>;
   const band = bandOf(mine);
   return <div className="result-plot np-plot">
     <div className="np-legend" aria-hidden="true">{['교과', '종합', '논술', '기타'].map(t => <span key={t}><Mark type={t} />{t}</span>)}</div>
@@ -251,7 +252,7 @@ function NationalPlot({ groups, cut, mine, rangeOf, ownRanges, onSelect }: { gro
       {mine && <div className="np-row np-bubble-row" aria-hidden="true"><div /><div className="np-row__cell"><span className="np-bubble" style={{ left: pct(mid!) }}>내 환산 범위 약 {mine.lo.toFixed(1)}~{mine.hi.toFixed(1)}</span></div></div>}
       {groups.map(group => { const points = plotPoints(group.points, width), lanes = Math.max(...points.map(p => p.lane)) + 1, logo = universityLogoFile(group.university), name = currentUniversityName(group.university);
         // 줄 띠: 그 대학 방식 범위가 있으면 그것, 줄의 모든 점이 일부 과목인데 범위가 없으면 띠 없음, 아니면 전 과목 범위
-        const own = ownRanges.get(name), allPartial = group.points.every(p => p.records.every(r => rangeOf(r) !== mine)), rowBand = own ? bandOf(own) : allPartial ? null : band;
+        const own = ownRanges.get(name), allPartial = group.points.every(p => p.records.every(r => rangeOf(r) !== mine)), rowBand = own ? bandOf(own, true) : allPartial ? null : band;
         return <div className="np-row" key={group.university} style={{ '--np-lanes': lanes - 1 } as CSSProperties}>
           <div className="np-row__head">{logo ? <img className="np-logo" src={`${import.meta.env.BASE_URL}assets/universities/${logo}`} alt="" width={20} height={20} loading="lazy" /> : <span className="np-monogram" aria-hidden="true">{name.slice(0, 1)}</span>}<span>{name}{own && <span className="t-caption text-muted"> · 내 {own.label} 약 {own.lo.toFixed(1)}~{own.hi.toFixed(1)}</span>}</span></div>
           <div className="np-row__cell">{grid}{rowBand}
