@@ -137,16 +137,18 @@ export const PLACEMENT_ORDERS: [PlacementOrder, string][] = [['near', '내 위�
 export type MyRange = { lo: number; hi: number };
 export const rangeDistance = (value: number, mine: MyRange) => value < mine.lo ? mine.lo - value : value > mine.hi ? value - mine.hi : 0;
 /** 대학 묶음 정렬: 가까운 순 = 가장 가까운 점의 거리, 높은순 = 가장 좋은(작은) 등급, 낮은순 = 가장 큰 등급. 같으면 가나다순. */
-export function orderUniversities<T extends { university: string; points: { value: number }[] }>(groups: readonly T[], order: PlacementOrder, mine: MyRange | null): T[] {
+// 2026-11-30: 일부 과목 반영(partial) 행은 내 전 과목 평균과 잣대가 달라 '가까운 순' 거리에 넣지 않고 뒤로 보내요.
+export function orderUniversities<T extends { university: string; points: { value: number; records?: NationalPlacementRow[] }[] }>(groups: readonly T[], order: PlacementOrder, mine: MyRange | null, partial: (r: NationalPlacementRow) => boolean = () => false): T[] {
   const key = (g: T) => { const v = g.points.map(p => p.value);
-    return order === 'near' && mine ? Math.min(...v.map(x => rangeDistance(x, mine))) : order === 'high' ? Math.min(...v) : order === 'low' ? -Math.max(...v) : 0; };
+    if (order === 'near' && mine) { const near = g.points.filter(p => !p.records?.length || p.records.some(r => !partial(r))).map(p => rangeDistance(p.value, mine)); return near.length ? Math.min(...near) : Infinity; }
+    return order === 'high' ? Math.min(...v) : order === 'low' ? -Math.max(...v) : 0; };
   return [...groups].sort((a, b) => key(a) - key(b) || a.university.localeCompare(b.university, 'ko'));
 }
 /** 목록 행 정렬(좌표 없는 행은 뒤로). */
-export function orderRows(rows: readonly NationalPlacementRow[], order: PlacementOrder, mine: MyRange | null, cut: CutField): NationalPlacementRow[] {
+export function orderRows(rows: readonly NationalPlacementRow[], order: PlacementOrder, mine: MyRange | null, cut: CutField, partial: (r: NationalPlacementRow) => boolean = () => false): NationalPlacementRow[] {
   if (order === 'name' || (order === 'near' && !mine)) return [...rows];
   const key = (r: NationalPlacementRow) => { const v = gradeCoordinate(statisticValue(r, cut)); if (v === null) return Infinity;
-    return order === 'near' ? rangeDistance(v, mine!) : order === 'high' ? v : -v; };
+    return order === 'near' ? (partial(r) ? Number.MAX_VALUE : rangeDistance(v, mine!)) : order === 'high' ? v : -v; };
   return [...rows].sort((a, b) => key(a) - key(b));
 }
 

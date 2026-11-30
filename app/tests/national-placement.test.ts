@@ -119,4 +119,10 @@ test('정렬: 내 위치 가까운 순 · 등급 높은순 · 낮은순', () => 
   expect(orderUniversities(groups, 'name', null).map(x => x.university)).toEqual(['가대', '나대', '다대']);
   const row = (id: string, cut_70: string) => ({ id, cut_70 }) as never;
   expect(orderRows([row('a', '3.0'), row('b', ''), row('c', '1.5')], 'high', null, 'cut_70').map((r: { id: string }) => r.id)).toEqual(['c', 'a', 'b']);
+
+  // 일부 과목 반영 행은 잣대가 달라 가까운 순에서 비교 가능한 행 뒤로 가요
+  const part = (r: { id: string }) => r.id === 'p';
+  expect(orderRows([row('p', '2.2'), row('a', '3.0')], 'near', mine, 'cut_70', part).map((r: { id: string }) => r.id)).toEqual(['a', 'p']);
+  const pg = (university: string, value: number, id: string) => ({ university, points: [{ value, records: [row(id, String(value))] }] });
+  expect(orderUniversities([pg('가대', 2.2, 'p'), pg('나대', 3.0, 'a')], 'near', mine, part).map(x => x.university)).toEqual(['나대', '가대']);
 });

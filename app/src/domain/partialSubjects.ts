@@ -26,18 +26,29 @@ export function partialSubjectLabel(basis: string, note = ''): string | null {
   return found.length ? found.join(' · ') : null;
 }
 
-type Row = { university: string; program: string; basis: string; note: string };
+type Row = { university: string; program: string; basis: string; note?: string };
 export type ProgramPartial = { label: string; inferred: boolean };
 /**
  * 2026-11-30 사용자 결정(같은 전형 문구 물려받기 + 관리자 확인): 어디가 70% 컷 행에는 산출 범위가 안 적혀 있어요.
  * 같은 대학·전형의 다른 행(입학처 원문)에 "상위 N과목"이 있으면 그 전형 전체를 일부 과목 반영으로 보고 inferred로 표시해요.
  */
 export function programPartial(rows: readonly Row[], university: string, program: string): ProgramPartial | null {
-  const same = rows.filter(r => r.university === university && r.program === program);
-  const own = same.map(r => partialSubjectLabel(r.basis, r.note)).find(Boolean);
-  if (own) return { label: own, inferred: false };
-  const inherited = [...new Set(same.flatMap(r => topLabels(`${r.basis} ${r.note}`)))];
-  return inherited.length ? { label: inherited.join(' · '), inferred: true } : null;
+  return programPartials(rows.filter(r => r.university === university && r.program === program)).get(`${university}|${program}`) ?? null;
 }
+/** 전국 배치표처럼 행이 많을 때: 대학|전형마다 한 번만 판단해요. */
+export function programPartials(rows: readonly Row[]): Map<string, ProgramPartial> {
+  const own = new Map<string, string>(), inherited = new Map<string, Set<string>>();
+  for (const r of rows) {
+    const key = `${r.university}|${r.program}`, text = `${r.basis} ${r.note ?? ''}`;
+    if (!TOP_HINT.test(text)) continue;
+    const label = partialSubjectLabel(r.basis, r.note);
+    if (label && !own.has(key)) own.set(key, label);
+    for (const l of topLabels(text)) (inherited.get(key) ?? inherited.set(key, new Set()).get(key)!).add(l);
+  }
+  const out = new Map<string, ProgramPartial>();
+  for (const [key, labels] of inherited) out.set(key, own.has(key) ? { label: own.get(key)!, inferred: false } : { label: [...labels].join(' · '), inferred: true });
+  return out;
+}
+const TOP_HINT = /상위/;
 
 export const PARTIAL_SUBJECT_NOTE = '일부 과목만 반영한 평균이라 전 과목 평균보다 높게 보일 수 있어요.';
