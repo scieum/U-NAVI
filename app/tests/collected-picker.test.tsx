@@ -50,5 +50,5 @@ test('수집본은 검수 대기로 열리고 잘못된 원문 링크는 클릭�
   fireEvent.click(screen.getByRole('button', { name: '가온대' }));
   await screen.findByRole('dialog');
   expect(screen.queryByRole('link', { name: '원문 보기 ↗' })).toBeNull();
-  expect(screen.getByRole('button', { name: '승인' })).toHaveProperty('disabled', true);
+  expect(screen.getByRole('button', { name: /대조 후 승인/ })).toHaveProperty('disabled', true); // 2026-12-01 묶음 승인: 표본 대조 전엔 못 눌러요
 });

@@ -68,3 +68,25 @@ describe('parseCsv', () => {
     expect(() => parseCsv('"a')).toThrow('따옴표');
   });
 });
+
+describe('2026-12-01 묶음 승인(표본 대조)', () => {
+  const many = groupUnits(parseResultCsv(csv(...Array.from({ length: 30 }, (_, i) => ({ ...base, recruit_unit: `학과${i}` })))))[0];
+  it('검수자마다 정해진 5행, 같은 사람은 늘 같은 행, 두 번째 검수자는 앞 사람 행을 피한다', async () => {
+    const { sampleRows, takenRows } = await import('../src/domain/resultReview');
+    const a = sampleRows(many, '관리자 A');
+    expect(a).toHaveLength(5);
+    expect(sampleRows(many, ' 관리자 A ')).toEqual(a);
+    const rec = approve(many, emptyRecord(many.key), '관리자 A', new Date(), a);
+    expect(rec.approvals[0].sample).toEqual(a);
+    const b = sampleRows(many, '관리자 B', takenRows(rec));
+    expect(b.some(i => a.includes(i))).toBe(false);
+    expect(reviewStatus(approve(many, rec, '관리자 B', new Date(), b))).toBe('검수 완료');
+  });
+  it('표본을 모두 확인하지 않으면 승인하지 않아요 · 행이 5개 이하면 전부', async () => {
+    const { sampleRows } = await import('../src/domain/resultReview');
+    const a = sampleRows(many, '관리자 A');
+    expect(() => approve(many, emptyRecord(many.key), '관리자 A', new Date(), a.slice(1))).toThrow('표본');
+    const small = groupUnits(parseResultCsv(csv(base)))[0];
+    expect(sampleRows(small, 'A')).toEqual([0]);
+  });
+});

@@ -5,7 +5,8 @@ export const RESULT_COLUMNS = ['university', 'result_year', 'round', 'admission_
   'fill_count', 'fill_rate', 'cut_50', 'cut_70', 'cut_other', 'metric', 'basis', 'grade_system', 'source_url', 'source_page', 'note'] as const;
 export type ResultRow = Record<typeof RESULT_COLUMNS[number], string>;
 export interface ReviewUnit { key: string; university: string; year: string; source_url: string; rows: ResultRow[]; errors: string[]; warnings: string[] }
-export interface Approval { reviewer: string; at: string }
+/** sample = 이 검수자가 원문과 대조한 행 번호(0부터). 2026-12-01 묶음 승인: 원문 파일 하나를 표본 대조로 통째로 승인해요. */
+export interface Approval { reviewer: string; at: string; sample?: number[] }
 export interface ReviewRecord {
   key: string;
   approvals: Approval[];
@@ -76,11 +77,32 @@ const cleanName = (reviewer: string) => {
   if (!name) throw new Error('검수자 이름을 먼저 적어 주세요.');
   return name;
 };
-export function approve(unit: ReviewUnit, rec: ReviewRecord, reviewer: string, now = new Date()): ReviewRecord {
+export const SAMPLE_SIZE = 5;
+/**
+ * 2026-12-01 사용자 요청(검수 자료 ③ 묶음 승인): 원문 파일마다 검수자별로 정해지는 무작위 행(기본 5행).
+ * 같은 검수자는 늘 같은 행을 받고, 앞 검수자가 본 행은 되도록 피해요(행이 모자라면 겹칠 수 있어요).
+ */
+export function sampleRows(unit: Pick<ReviewUnit, 'key' | 'rows'>, reviewer: string, taken: readonly number[] = [], n = SAMPLE_SIZE): number[] {
+  const total = unit.rows.length;
+  if (total <= n) return [...Array(total).keys()];
+  let seed = 2166136261;
+  for (const ch of `${unit.key}|${reviewer.trim()}`) seed = Math.imul(seed ^ ch.charCodeAt(0), 16777619) >>> 0;
+  const rand = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 2 ** 32; };
+  const order = [...Array(total).keys()];
+  for (let i = total - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  const fresh = order.filter(i => !taken.includes(i));
+  return [...fresh, ...order.filter(i => taken.includes(i))].slice(0, n).sort((a, b) => a - b);
+}
+/** 앞 승인자들이 대조한 행 — 다음 검수자 표본에서 되도록 빼요(반려된 기록의 승인은 다시 시작이라 빼지 않아요). */
+export const takenRows = (rec: ReviewRecord | undefined) => rec?.rejection ? [] : (rec?.approvals ?? []).flatMap(a => a.sample ?? []);
+export function approve(unit: ReviewUnit, rec: ReviewRecord, reviewer: string, now = new Date(), checked?: readonly number[]): ReviewRecord {
   const name = cleanName(reviewer);
+  // 표본 대조: 이 검수자에게 정해진 행을 모두 '원문과 같아요'로 확인해야 승인돼요
+  const sample = sampleRows(unit, name, takenRows(rec));
+  if (checked && sample.some(i => !checked.includes(i))) throw new Error(`표본 ${sample.length}행을 모두 원문과 대조해 주세요.`);
   if (unit.errors.length) throw new Error('오류가 있는 자료는 승인할 수 없어요. 원문 대조 후 CSV를 고쳐 주세요.');
   if (rec.approvals.some(a => a.reviewer === name)) throw new Error('이미 승인했어요. 다른 검수자가 확인해야 해요.');
-  return { ...rec, rejection: null, approvals: [...(rec.rejection ? [] : rec.approvals), { reviewer: name, at: now.toISOString() }], updated_at: now.toISOString() };
+  return { ...rec, rejection: null, approvals: [...(rec.rejection ? [] : rec.approvals), { reviewer: name, at: now.toISOString(), ...(checked ? { sample } : {}) }], updated_at: now.toISOString() };
 }
 export function reject(rec: ReviewRecord, reviewer: string, reason: string, now = new Date()): ReviewRecord {
   const name = cleanName(reviewer), text = reason.trim();
@@ -103,7 +125,7 @@ export function parseRecords(value: unknown): ReviewRecord[] {
       && ['unknown', 'allowed', 'denied'].includes(r.license) && typeof r.updated_at === 'string'
       && (r.rejection === null || typeof r.rejection?.reason === 'string' && typeof r.rejection.reviewer === 'string');
     if (!ok) throw new Error('검수 기록에 잘못된 항목이 있어요.');
-    return { key: r.key, approvals: r.approvals.map(a => ({ reviewer: a.reviewer.trim(), at: a.at })), rejection: r.rejection, license: r.license, updated_at: r.updated_at };
+    return { key: r.key, approvals: r.approvals.map(a => ({ reviewer: a.reviewer.trim(), at: a.at, ...(Array.isArray(a.sample) && a.sample.every(n => Number.isInteger(n) && n >= 0) ? { sample: a.sample } : {}) })), rejection: r.rejection, license: r.license, updated_at: r.updated_at };
   });
 }
 export function mergeRecord(a: ReviewRecord | undefined, b: ReviewRecord): ReviewRecord {

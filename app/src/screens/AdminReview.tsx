@@ -6,7 +6,7 @@ import { SegmentedControl } from '../components/SegmentedControl';
 import { CollectedResultPicker } from '../components/CollectedResultPicker';
 import { adminDb } from '../store/adminDb';
 import { downloadFile } from '../io/backup';
-import { approve, buildRelease, emptyRecord, groupUnits, mergeRecord, parseRecords, parseResultCsv, reject, reviewStatus, setLicense, httpsUrl,
+import { approve, buildRelease, sampleRows, takenRows, SAMPLE_SIZE, emptyRecord, groupUnits, mergeRecord, parseRecords, parseResultCsv, reject, reviewStatus, setLicense, httpsUrl,
   type ReviewRecord, type ReviewStatus, type ReviewUnit } from '../domain/resultReview';
 
 const FILTERS: ('전체' | ReviewStatus)[] = ['전체', '검수 대기', '1인 승인', '반려', '검수 완료'];
@@ -102,6 +102,11 @@ export function AdminReview() {
 function ReviewDetail({ unit, record, reviewer, onClose }: { unit: ReviewUnit; record: ReviewRecord; reviewer: string; onClose: () => void }) {
   const [mode, setMode] = useState<'view' | 'reject'>('view'), [reason, setReason] = useState(''), [error, setError] = useState('');
   const status = reviewStatus(record), mine = record.approvals.some(a => a.reviewer === reviewer.trim());
+  // 2026-12-01 묶음 승인: 이 검수자에게 정해진 표본 행을 원문과 대조해 모두 같으면 이 원문 파일 전체를 승인해요
+  const sample = useMemo(() => reviewer.trim() ? sampleRows(unit, reviewer, takenRows(record)) : [], [unit, reviewer, record]);
+  const [checked, setChecked] = useState<number[]>([]);
+  const allChecked = sample.length > 0 && sample.every(i => checked.includes(i));
+  const differs = (i: number) => { const r = unit.rows[i]; setReason(`표본 대조: ${i + 1}행(${[r.program, r.recruit_unit].filter(Boolean).join(' · ')})이 원문과 달라요. `); setMode('reject'); };
   const save = async (next: () => ReviewRecord, close = false) => {
     setError('');
     try { await adminDb.reviews.put(next()); if (close) onClose(); } catch (e) { setError(e instanceof Error ? e.message : '저장하지 못했어요.'); }
@@ -114,6 +119,16 @@ function ReviewDetail({ unit, record, reviewer, onClose }: { unit: ReviewUnit; r
     {record.rejection && <p className="notice">반려 사유 · {record.rejection.reviewer}: {record.rejection.reason}</p>}
     {!!unit.errors.length && <div role="alert" className="error-note"><strong>오류 {unit.errors.length}개 · 승인할 수 없어요</strong><ul>{unit.errors.slice(0, 10).map(e => <li key={e}>{e}</li>)}</ul></div>}
     {!!unit.warnings.length && <details><summary>주의 {unit.warnings.length}개</summary><ul>{unit.warnings.slice(0, 30).map(w => <li key={w}>{w}</li>)}</ul></details>}
+    {!mine && status !== '검수 완료' && !unit.errors.length && <section className="review-sample" aria-label="표본 대조">
+      <h4 className="t-heading-4">표본 대조 {sample.length}행</h4>
+      <p className="t-caption text-muted">{reviewer.trim() ? `원문을 열어 아래 ${sample.length}행의 전형·모집단위·컷이 같은지 확인해 주세요. 모두 같으면 이 원문 파일 ${unit.rows.length}행 전체를 승인해요. 검수자마다 다른 행이 나와요.` : '검수자 이름을 먼저 적으면 대조할 행이 정해져요.'}</p>
+      {sample.length > 0 && <div className="table-scroll"><table className="data-table">
+        <thead><tr><th className="num">행</th><th>전형</th><th>모집단위</th><th className="num">50%</th><th className="num">70%</th><th>지표</th><th>쪽</th><th>원문과 같아요</th><th></th></tr></thead>
+        <tbody>{sample.map(i => { const r = unit.rows[i]; return <tr key={i}><td className="num">{i + 1}</td><td>{r.program}</td><td>{r.recruit_unit}</td>
+          <td className="num">{r.cut_50}</td><td className="num">{r.cut_70}</td><td>{r.metric}</td><td>{r.source_page}</td>
+          <td><input type="checkbox" aria-label={`${i + 1}행 원문과 같아요`} checked={checked.includes(i)} onChange={e => setChecked(c => e.target.checked ? [...c, i] : c.filter(x => x !== i))} /></td>
+          <td><button type="button" className="text-button" onClick={() => differs(i)}>달라요</button></td></tr>; })}</tbody></table></div>}
+    </section>}
     <div className="table-scroll" style={{ maxHeight: 320 }}><table className="data-table">
       <thead><tr><th>구분</th><th>전형</th><th>모집단위</th><th className="num">인원</th><th className="num">경쟁률</th><th className="num">50%</th><th className="num">70%</th><th>지표</th><th>쪽</th></tr></thead>
       <tbody>{unit.rows.slice(0, 300).map((r, i) => <tr key={i}><td>{r.round}</td><td>{r.program}</td><td>{r.recruit_unit}</td><td className="num">{r.quota}</td><td className="num">{r.competition_rate}</td>
@@ -129,7 +144,7 @@ function ReviewDetail({ unit, record, reviewer, onClose }: { unit: ReviewUnit; r
       {error && <p role="alert" className="error-note">{error}</p>}
       {mine ? <p className="notice">ⓘ 내가 승인한 자료예요. 다른 검수자가 확인해요(검수자 2명이 서로 달라야 해요).</p>
         : <div className="toolbar"><ButtonOutline onClick={onClose}>닫기</ButtonOutline><ButtonOutline onClick={() => setMode('reject')}>반려</ButtonOutline>
-          <ButtonPrimary disabled={!!unit.errors.length || status === '검수 완료'} onClick={() => save(() => approve(unit, record, reviewer), true)}>승인</ButtonPrimary></div>}
+          <ButtonPrimary disabled={!!unit.errors.length || status === '검수 완료' || !allChecked} onClick={() => save(() => approve(unit, record, reviewer, new Date(), checked), true)}>{allChecked ? `${unit.rows.length}행 전체 승인` : `표본 ${SAMPLE_SIZE > sample.length ? sample.length : SAMPLE_SIZE}행 대조 후 승인`}</ButtonPrimary></div>}
     </>}
   </Modal>;
 }

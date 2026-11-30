@@ -245,6 +245,9 @@ function NationalPlot({ groups, cut, mine, rangeOf, ownRanges, onSelect }: { gro
   // 수시 입결과 같은 모양: 범위 띠(accent-soft) + 가운데 선(accent), 점보다 아래 층
   // 2026-12-01 사용자 결정(②): 그 대학 방식 범위(own)는 빗금 + 점선 테두리 · 점선 가운데 선으로 그려 공통 범위 띠와 구분해요
   const bandOf = (m: { lo: number; hi: number } | null | undefined, own = false) => m && <><i className={own ? 'np-band np-band--own' : 'np-band'} aria-hidden="true" style={{ left: pct(m.lo), width: `calc(${pct(m.hi)} - ${pct(m.lo)})` }} /><i className={own ? 'np-mine-line np-mine-line--own' : 'np-mine-line'} aria-hidden="true" style={{ left: pct((m.lo + m.hi) / 2) }} /></>;
+  // 2026-12-01 사용자 요청: '내 ○○ 약 x~y'는 줄 이름 옆이 아니라 빗금 띠에 마우스를 올리거나(누르면) 띠 위 말풍선으로
+  const ownTip = (m: { lo: number; hi: number; label: string }) => <span className="np-own-hit" tabIndex={0} role="note" aria-label={`이 대학 방식으로 고른 내 범위: ${m.label} 약 ${m.lo.toFixed(1)}~${m.hi.toFixed(1)}`}
+    style={{ left: pct(m.lo), width: `calc(${pct(m.hi)} - ${pct(m.lo)})` }}><span className="np-bubble np-own-tip" aria-hidden="true">내 {m.label} 약 {m.lo.toFixed(1)}~{m.hi.toFixed(1)}</span></span>;
   const band = bandOf(mine);
   return <div className="result-plot np-plot">
     <div className="np-legend" aria-hidden="true">{['교과', '종합', '논술', '기타'].map(t => <span key={t}><Mark type={t} />{t}</span>)}</div>
@@ -254,8 +257,8 @@ function NationalPlot({ groups, cut, mine, rangeOf, ownRanges, onSelect }: { gro
         // 줄 띠: 그 대학 방식 범위가 있으면 그것, 줄의 모든 점이 일부 과목인데 범위가 없으면 띠 없음, 아니면 전 과목 범위
         const own = ownRanges.get(name), allPartial = group.points.every(p => p.records.every(r => rangeOf(r) !== mine)), rowBand = own ? bandOf(own, true) : allPartial ? null : band;
         return <div className="np-row" key={group.university} style={{ '--np-lanes': lanes - 1 } as CSSProperties}>
-          <div className="np-row__head">{logo ? <img className="np-logo" src={`${import.meta.env.BASE_URL}assets/universities/${logo}`} alt="" width={20} height={20} loading="lazy" /> : <span className="np-monogram" aria-hidden="true">{name.slice(0, 1)}</span>}<span>{name}{own && <span className="t-caption text-muted"> · 내 {own.label} 약 {own.lo.toFixed(1)}~{own.hi.toFixed(1)}</span>}</span></div>
-          <div className="np-row__cell">{grid}{rowBand}
+          <div className="np-row__head">{logo ? <img className="np-logo" src={`${import.meta.env.BASE_URL}assets/universities/${logo}`} alt="" width={20} height={20} loading="lazy" /> : <span className="np-monogram" aria-hidden="true">{name.slice(0, 1)}</span>}<span>{name}</span></div>
+          <div className="np-row__cell">{grid}{rowBand}{own && ownTip(own)}
             {points.map(point => <button type="button" key={`${point.value}-${point.bucket}`} className="np-dot" style={{ left: point.x, '--np-lane': point.lane } as CSSProperties} onClick={() => onSelect(point.records)}
               title={`${group.university} · ${point.bucket} · ${point.value}등급 · ${point.records.length}행`}
               aria-label={`${group.university} ${STATISTIC_LABELS[cut]} ${point.value}등급, ${point.bucket}, 원문 ${point.records.length}행 상세`}><Mark type={point.bucket} />{point.records.length > 1 && <span className="np-count" aria-hidden="true">{point.records.length}</span>}</button>)}
