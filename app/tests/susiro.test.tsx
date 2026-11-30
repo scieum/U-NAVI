@@ -59,4 +59,18 @@ describe('수시로 화면', () => {
     await studentDb.deleteApplication(c.id);
     await waitFor(async () => expect((await studentDb.boards.toArray())[0].slots.map(s => s.application_id)).toEqual([a.id]));
   });
+
+  it('2026-11-30: 지원 준비에 없는 관심 전형도 담기에 보이고, 담으면 지원 준비에 등록된 뒤 칸에 들어간다', async () => {
+    await studentDb.setInterest('다솜대', '학생부교과', true, '화학과');
+    render(<MemoryRouter initialEntries={['/susiro']}><App /></MemoryRouter>);
+    await screen.findByRole('heading', { name: '아직 담은 대학이 없어요' });
+    fireEvent.click(screen.getAllByRole('button', { name: '+ 대학 담기' })[0]);
+    const dialog = screen.getByRole('dialog', { name: '대학 담기' });
+    expect(within(dialog).getByRole('heading', { name: '관심 전형' })).toBeTruthy();
+    fireEvent.click(within(dialog).getByRole('button', { name: '다솜대 · 학생부교과 · 화학과 · 관심 전형' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    const apps = await studentDb.applications.toArray();
+    expect(apps.map(x => [x.university, x.program, x.department])).toEqual([['다솜대', '학생부교과', '화학과']]);
+    expect((await studentDb.boards.toArray())[0].slots.map(s => s.application_id)).toEqual([apps[0].id]);
+  });
 });

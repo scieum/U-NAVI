@@ -182,3 +182,6 @@
 /* 시안 1440 page-header: 배지 좌우 8 · 배지·모드·잠금 사이 12 */
 .topbar__actions .susi-asof { padding-left: 8px; padding-right: 8px; }
 .shell:has(.susiro) .topbar__actions { gap: 12px; }
+/* 2026-11-30 관심 전형·될각 연계 */
+.susi-pick-head { margin: 16px 0 4px; }
+.susi-editor__doelgak { margin: 0 0 12px; }

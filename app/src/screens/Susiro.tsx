@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type DragEvent, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type DragEvent, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ButtonOutline, ButtonPrimary } from '../components/Buttons';
 import { Icon } from '../components/Icon';
@@ -13,6 +13,8 @@ import type { ApplicationPlan } from '../domain/planner';
 import { judgeUniversity } from '../domain/results';
 import { dataAsOf } from '../data/catalog';
 import { isSampleMode, useSampleMode } from '../data/sample/mode';
+import { addInterestToBoard, useDoelgakResults } from '../data/doelgakLink';
+import type { Interest } from '../domain/interests';
 import '../styles/susiro.css';
 
 /** .jnavi counsel_card payload. 판정은 검수된 판정이 생기기 전까지 null(NEVER-1). */
@@ -78,6 +80,9 @@ export function Susiro() {
   const [error, setError] = useState(''), [message, setMessage] = useState(''), [focus, setFocus] = useState<string[] | null>(null);
   const [picked, setPicked] = useState<string | null>(null), [dragId, setDragId] = useState<string | null>(null);
   useEffect(() => { if (!message) return; const t = window.setTimeout(() => setMessage(''), 3000); return () => window.clearTimeout(t); }, [message]);
+  // 훅은 아래 조기 반환보다 먼저 불러요(관심 전형·될각 연계)
+  const NONE = useMemo(() => [] as never[], []);
+  const doelgak = useDoelgakResults(state?.data?.grades ?? NONE, state?.data?.attendance ?? NONE, state?.data?.interests ?? NONE);
   if (!state) return <section className="student-screen susiro" data-slug="susiro"><p role="status" className="t-body-sm text-muted">기기에 저장된 기록을 읽고 있어요.</p></section>;
   if (!state.data) return <section className="student-screen susiro" data-slug="susiro">
     <div role="alert" className="susi-error"><Icon name="triangle-alert" size={20} /><p>기기에 저장된 기록을 읽지 못했어요. 브라우저 저장 권한을 확인해 주세요.</p></div>
@@ -95,6 +100,10 @@ export function Susiro() {
   // 될각과 같은 조건(같은 대학·모집단위의 교과 전형 입결)일 때만 판정해요. 그 밖은 판정 준비 중(NEVER-1).
   const judgment = (id: string) => { const a = app(id); return a ? judgeUniversity(data.grades, a.university, undefined, a.department || undefined) : null; };
   const judged = new Map([...board.slots, ...board.exempt].map(s => [s.application_id, judgment(s.application_id)]));
+  // 2026-11-30 사용자 요청: 관심 전형·될각 연계 — 칸마다 될각과 같은 참고 비교, 담기에 관심 전형도
+  const interests = data.interests ?? [];
+  const sameAs = (i: Interest, a: { university: string; program: string; department?: string }) => i.university === a.university && i.program === a.program && (i.department ?? '') === (a.department ?? '');
+  const interestOf = (id: string) => { const a = app(id); return a ? interests.find(i => sameAs(i, a)) : undefined; };
   const verdict = (id: string): Verdict | null => { const j = judged.get(id); return j ? (j.v.boundary ? '경계' : j.v.label) : null; };
   const warnings = boardWarnings(board, name, id => judged.get(id)?.v.label ?? null);
   // PC 시안 기본 상태(1440): 첫 경고가 선택돼 관련 칸·경고에 1px 잉크 테두리. 경고를 누르거나 칸을 비우면 그 선택을 따라요.
@@ -131,9 +140,19 @@ export function Susiro() {
   const move = (id: string, delta: -1 | 1) => void run(async () => { await studentDb.changeBoard(board.id, { kind: 'move', application_id: id, delta }); });
   const exportPdf = () => { setMessage(`${board.name} 요약을 인쇄 창으로 보냈어요. 'PDF로 저장'을 고르면 파일로 남아요.`); window.print(); };
   const pickedBoard = board, pickable = apps.filter(a => ![...pickedBoard.slots, ...pickedBoard.exempt].some(s => s.application_id === a.id));
+  // 지원 준비에 아직 없는 관심 전형(하트) — 고르면 지원 준비에 등록하고 이 안에 담아요
+  const interestPickable = interests.filter(i => !apps.some(a => sameAs(i, a)));
+  const addInterest = (i: Interest) => run(async () => {
+    const next = await addInterestToBoard(i, board.id, draft && board.name);
+    setBoardId(next.id); setSheet(null); setMessage(`${next.name}에 카드를 담았어요.`);
+  });
   const anyOpen = !!sheet || !!editing || !!deleting || sharing;
 
   const judgeBadge = (id: string) => { const v = verdict(id);
+    // 검수된 판정이 없으면 될각의 과거 입결 참고 판정을 '될각 참고'로 보여 줘요(쏠림 점검에는 쓰지 않아요)
+    const ref = !v ? doelgak.get(interestOf(id)?.id ?? '')?.assessment : undefined;
+    if (ref?.status === 'ready') return ref.label ? <span className={`judge-badge ${JUDGE[ref.label as keyof typeof JUDGE]?.[0] ?? ''}`}><span aria-hidden="true">{JUDGE[ref.label as keyof typeof JUDGE]?.[1]}</span> 될각 참고 {ref.label}</span>
+      : <span className="data-status-badge">될각 교과 위치 참고</span>;
     return !v ? <span className="data-status-badge judge-pending">판정 준비 중</span> : v === '경계' ? <span className="judge-badge judge-edge">경계</span>
       : <span className={`judge-badge ${JUDGE[v][0]}`}><span aria-hidden="true">{JUDGE[v][1]}</span> {v}</span>; };
   const slotView = (s: BoardSlot, rank: number | null, index = -1) => { const a = app(s.application_id), title = a?.university ?? '지운 전형';
@@ -227,8 +246,10 @@ export function Susiro() {
       {pickedBoard.slots.length >= LIMIT && pickable.length > 0 && <p className="warning-callout warning-callout--neutral">6장을 모두 채웠어요. 6회 제외 전형만 추가할 수 있어요.</p>}
       {pickable.length > 0 && <ul className="susi-pick-list">{pickable.map(a => { const exempt = isExempt(a.university); return <li key={a.id}><button type="button" disabled={busy || (pickedBoard.slots.length >= LIMIT && !exempt)} className="susi-pick" aria-label={[a.university, `${a.year}학년도`, a.program, a.department].filter(Boolean).join(' · ')} onClick={() => void add(a)}>
         <span><strong>{a.university}</strong><span className="t-body-sm text-muted">{[`${a.year}학년도`, a.program, a.department].filter(Boolean).join(' · ')}</span></span>{exempt && <span className="data-status-badge">6회 제외</span>}</button></li>; })}</ul>}
-      {!apps.length && <p>먼저 원서·서류 체크리스트에서 지원할 전형을 등록해 주세요.</p>}
-      {apps.length > 0 && !pickable.length && <p>등록한 전형을 모두 이 안에 담았어요.</p>}
+      {interestPickable.length > 0 && <><h4 className="t-body-sm susi-pick-head">관심 전형</h4><ul className="susi-pick-list">{interestPickable.map(i => { const exempt = isExempt(i.university); return <li key={i.id}><button type="button" disabled={busy || (pickedBoard.slots.length >= LIMIT && !exempt)} className="susi-pick" aria-label={[i.university, i.program, i.department, '관심 전형'].filter(Boolean).join(' · ')} onClick={() => void addInterest(i)}>
+        <span><strong>{i.university}</strong><span className="t-body-sm text-muted">{[i.program, i.department].filter(Boolean).join(' · ')} · 담으면 지원 준비에도 등록돼요</span></span>{exempt && <span className="data-status-badge">6회 제외</span>}</button></li>; })}</ul></>}
+      {!apps.length && !interestPickable.length && <p>먼저 원서·서류 체크리스트에서 지원할 전형을 등록하거나, 수시 입결·전형계획에서 하트를 눌러 관심 전형을 담아 주세요.</p>}
+      {apps.length > 0 && !pickable.length && !interestPickable.length && <p>등록한 전형을 모두 이 안에 담았어요.</p>}
       <div className="susi-confirm-actions susi-confirm-actions--row">{!busy && <Link className={apps.length ? 'button-outline' : 'button-primary'} to="/application-checklist">전형 등록하러 가기</Link>}<ButtonOutline disabled={busy} onClick={() => setSheet(null)}>닫기</ButtonOutline></div></Modal>}
     {sheet === 'reorder' && <ReorderSheet slots={board.slots} name={name} busy={busy} error={error} onClose={() => setSheet(null)} onApply={ids => void reorder(ids)} />}
     {sheet === 'scenario' && <Modal label="안 관리" onClose={() => setSheet(null)}><SheetHead title="안 관리" onClose={() => setSheet(null)} />
@@ -237,7 +258,7 @@ export function Susiro() {
         <li><button type="button" disabled={busy || full || draft} onClick={() => addScenario(true)}>{board.name} 복사해서 새 안 만들기</button></li>
         <li><button type="button" disabled={busy || draft} onClick={askDelete}>{board.name} 삭제</button></li></ul>
       <p className="t-caption text-muted">{SCENARIO_HINT}</p></Modal>}
-    {editing && <SlotEditor slot={editing.slot} title={name(editing.slot.application_id)} program={(a => a ? [a.program, a.department].filter(Boolean).join(' · ') : '')(app(editing.slot.application_id))} busy={busy} error={error} onClose={() => { setError(''); setEditing(null); }}
+    {editing && <SlotEditor doelgak={(r => r?.status === 'ready' ? (r.label ? `될각 참고 ${r.label}` : '될각 교과 위치 참고') : r ? `될각: ${r.reason}` : '')(doelgak.get(interestOf(editing.slot.application_id)?.id ?? '')?.assessment)} slot={editing.slot} title={name(editing.slot.application_id)} program={(a => a ? [a.program, a.department].filter(Boolean).join(' · ') : '')(app(editing.slot.application_id))} busy={busy} error={error} onClose={() => { setError(''); setEditing(null); }}
       onSave={s => void run(async () => { await studentDb.changeBoard(editing.boardId, { kind: 'update', slot: s }); setEditing(null); setMessage('칸을 저장했어요.'); })}
       onClear={() => void run(async () => { await studentDb.changeBoard(editing.boardId, { kind: 'remove', application_id: editing.slot.application_id }); setEditing(null); setFocus([]); setMessage('칸을 비웠어요.'); })} />}
     {deleting && <Modal label="수시로 안 삭제 확인" onClose={() => { if (!busy) setDeleting(null); }}>
@@ -263,7 +284,7 @@ function ReorderSheet({ slots, name, busy, error, onClose, onApply }: { slots: B
     <div className="susi-confirm-actions susi-confirm-actions--row susi-confirm-actions--grow"><ButtonOutline disabled={busy} onClick={onClose}>취소</ButtonOutline><ButtonPrimary disabled={busy} onClick={() => changed ? onApply(ids) : onClose()}>적용하기</ButtonPrimary></div></Modal>;
 }
 
-function SlotEditor({ slot, title, program, busy, error, onSave, onClear, onClose }: { slot: BoardSlot; title: string; program: string; busy: boolean; error: string; onSave: (s: BoardSlot) => void; onClear: () => void; onClose: () => void }) {
+function SlotEditor({ slot, title, program, doelgak, busy, error, onSave, onClear, onClose }: { slot: BoardSlot; title: string; program: string; doelgak: string; busy: boolean; error: string; onSave: (s: BoardSlot) => void; onClear: () => void; onClose: () => void }) {
   const [draft, setDraft] = useState(slot), [confirm, setConfirm] = useState<'clear' | 'leave' | null>(null);
   const dirty = JSON.stringify(draft) !== JSON.stringify(slot);
   const close = () => { if (busy) return; if (dirty) setConfirm('leave'); else onClose(); };
@@ -272,6 +293,7 @@ function SlotEditor({ slot, title, program, busy, error, onSave, onClear, onClos
   else if (confirm === 'leave') body = <Confirm title="고친 내용을 저장하지 않고 닫을까요?" body="메모와 고사 일정이 고치기 전으로 돌아가요." action="저장하지 않고 닫기" cancel="계속 고치기" busy={busy} onCancel={() => setConfirm(null)} onConfirm={onClose} />;
   else body = <><SheetHead title={title} sub={program} onClose={close} />
     {error && <p role="alert" className="error-note">{error}</p>}
+    {doelgak && <p className="t-body-sm susi-editor__doelgak">{doelgak} <Link className="t-link" to="/doelgak">될각에서 자세히 보기 ›</Link></p>}
     <fieldset className="form-grid susi-editor" disabled={busy}><legend className="sr-only">카드 정보</legend>
       <label>고사<select value={draft.exam_kind} onChange={e => setDraft({ ...draft, exam_kind: e.target.value as BoardSlot['exam_kind'], exam_date: e.target.value === 'none' ? null : draft.exam_date })}>
         {Object.entries(examKinds).map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></label>

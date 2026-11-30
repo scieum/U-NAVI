@@ -17,6 +17,7 @@ import { ComparisonDetails } from '../components/ComparisonDetails';
 import { SegmentedControl } from '../components/SegmentedControl';
 import { UniversityLogo } from '../components/UniversityLogo';
 import { InterestButton } from '../components/InterestButton';
+import { AddToSusiro } from '../components/AddToSusiro';
 import { Modal } from '../components/Modal';
 import { Icon } from '../components/Icon';
 import { combinations, conversionFor, currentComparisonBasis } from '../domain/results';
@@ -171,6 +172,7 @@ function InterestReference({ data }: { data: StudentBackup }) {
         <div className="dg-card__chips"><span className="data-status-badge">{assessment.status === 'ready' ? '참고 비교 · 합격 예측 아님' : '판정 준비 중'}</span>{cut && <span className="data-status-badge">과거 입결 참고자료</span>}</div>
         {/* 짝지은 입결 행의 대학·전형 이름으로 걸어야 원문 화면에서 찾아져요(전형계획 이름과 수집 이름이 달라요) */}
         {i.department && <Link className="t-link t-caption" to={cut ? collectedProgramPath(cut.row.university, cut.row.program, cut.row.recruit_unit) : collectedProgramPath(i.university, i.program, i.department)}>입결 원문 보기 ›</Link>}
+        <AddToSusiro interest={i} boards={data.boards ?? []} />
       </article>;
     })}</div></>;
 }
