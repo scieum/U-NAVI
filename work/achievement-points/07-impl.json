@@ -30,6 +30,22 @@
     {
       "error": "Z 390-search-empty #1363:155877: sub-nav[1] x 0 (시안 -326±2) · w 390 (시안 716±2)",
       "reason": "표현 방식 차이(실측): 앱 sub-nav는 390폭 상자 안 가로 스크롤(공통 규칙, 측정 x 0 · w 390)이고, 시안은 활성 '석차·성취도 반영점'을 오른쪽 끝에 보이려고 인스턴스를 716폭 · x −326으로 넓혀 잘라요. 앱은 상자를 스크롤 끝까지 밀어(scrollLeft 657) 활성 탭이 x 250.4 · 폭 139.8로 시안(250 · 140)과 같아요(compare · special-tracks와 같은 방식)."
+    },
+    {
+      "error": "S 390-scroll: 블록 순서 다름 시안 [text-input > filter-chip > data-table > disclaimer-note > sub-nav] / 앱 [sub-nav > text-input > filter-chip > data-table > disclaimer-note]",
+      "reason": "표현 방식 차이(실측): 스크롤 상태에서 sub-nav는 위에 붙어 있어요. 앱은 sticky라 DOM 맨 앞(sub-nav 먼저)이고, 시안은 내용 위에 덮으려고 sub-nav 레이어를 맨 뒤에 둬요. 화면에서는 둘 다 y 56~100에 sub-nav가 있고, 그 아래 카드·고지 순서와 위치가 같아요(합성 이미지 확인, SSIM 390-scroll 0.956 · 390-bottom 0.949)."
+    },
+    {
+      "error": "Z 390-scroll #1363:157854: sub-nav[1] x 0 (시안 -326±2) · w 390 (시안 716±2)",
+      "reason": "표현 방식 차이(실측): 앱 sub-nav는 390폭 상자 안 가로 스크롤(공통 규칙, 측정 x 0 · w 390)이고, 시안은 활성 '석차·성취도 반영점'을 오른쪽 끝에 보이려고 인스턴스를 716폭 · x −326으로 넓혀 잘라요. 앱은 상자를 스크롤 끝까지 밀어(scrollLeft 657) 활성 탭이 x 250.4 · 폭 139.8로 시안(250 · 140)과 같아요(compare · special-tracks와 같은 방식)."
+    },
+    {
+      "error": "S 390-bottom: 블록 순서 다름 시안 [text-input > filter-chip > data-table > disclaimer-note > sub-nav] / 앱 [sub-nav > text-input > filter-chip > data-table > disclaimer-note]",
+      "reason": "표현 방식 차이(실측): 스크롤 상태에서 sub-nav는 위에 붙어 있어요. 앱은 sticky라 DOM 맨 앞(sub-nav 먼저)이고, 시안은 내용 위에 덮으려고 sub-nav 레이어를 맨 뒤에 둬요. 화면에서는 둘 다 y 56~100에 sub-nav가 있고, 그 아래 카드·고지 순서와 위치가 같아요(합성 이미지 확인, SSIM 390-scroll 0.956 · 390-bottom 0.949)."
+    },
+    {
+      "error": "Z 390-bottom #1363:159799: sub-nav[1] x 0 (시안 -326±2) · w 390 (시안 716±2)",
+      "reason": "표현 방식 차이(실측): 앱 sub-nav는 390폭 상자 안 가로 스크롤(공통 규칙, 측정 x 0 · w 390)이고, 시안은 활성 '석차·성취도 반영점'을 오른쪽 끝에 보이려고 인스턴스를 716폭 · x −326으로 넓혀 잘라요. 앱은 상자를 스크롤 끝까지 밀어(scrollLeft 657) 활성 탭이 x 250.4 · 폭 139.8로 시안(250 · 140)과 같아요(compare · special-tracks와 같은 방식)."
     }
   ],
   "notes": [
@@ -43,7 +59,9 @@
     "1440-search: F 글자 짝 63/65 (짝 없는 글자는 T만 본다)",
     "390-search-empty: F 글자 짝 18/19 (짝 없는 글자는 T만 본다)",
     "1440-search-empty: F 글자 짝 36/38 (짝 없는 글자는 T만 본다)",
-    "1440-bottom: F 글자 짝 147/152 (짝 없는 글자는 T만 본다)"
+    "1440-bottom: F 글자 짝 147/152 (짝 없는 글자는 T만 본다)",
+    "390-scroll: F 글자 짝 131/132 (짝 없는 글자는 T만 본다)",
+    "390-bottom: F 글자 짝 131/132 (짝 없는 글자는 T만 본다)"
   ],
   "images": {
     "390": "work/_cache/impl/achievement-points-390.png",
@@ -56,7 +74,9 @@
     "1440-search": "work/_cache/impl/achievement-points-1440-search.png",
     "390-search-empty": "work/_cache/impl/achievement-points-390-search-empty.png",
     "1440-search-empty": "work/_cache/impl/achievement-points-1440-search-empty.png",
-    "1440-bottom": "work/_cache/impl/achievement-points-1440-bottom.png"
+    "1440-bottom": "work/_cache/impl/achievement-points-1440-bottom.png",
+    "390-scroll": "work/_cache/impl/achievement-points-390-scroll.png",
+    "390-bottom": "work/_cache/impl/achievement-points-390-bottom.png"
   },
   "ssim": {
     "390": 0.9649,
@@ -69,6 +89,8 @@
     "1440-search": 0.9897,
     "390-search-empty": 0.9828,
     "1440-search-empty": 0.992,
-    "1440-bottom": 0.9923
+    "1440-bottom": 0.9923,
+    "390-scroll": 0.9561,
+    "390-bottom": 0.9491
   }
 }
