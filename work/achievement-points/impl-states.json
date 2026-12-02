@@ -27,5 +27,11 @@
   },
   "1440-bottom": {
     "scroll": 722
+  },
+  "390-scroll": {
+    "scroll": 695
+  },
+  "390-bottom": {
+    "scroll": 1511
   }
 }
