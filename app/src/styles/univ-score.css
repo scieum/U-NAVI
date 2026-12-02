@@ -166,3 +166,8 @@
 .us-steps li > .button-pill-soft { margin: 0; background: transparent; }
 .us-steps li.us-steps__final { grid-template-columns: 148px minmax(0, 1fr); padding-top: var(--spacing-xs); border-top: 1px solid var(--color-hairline); font-size: 16px; font-weight: 600; line-height: 22.4px; white-space: pre-line; }
 .us-steps > .disclaimer-note { margin: var(--spacing-xs) 0 var(--spacing-md); }
+
+/* 보기 전환 '내 환산 | 대학별 반영점'(시안 1353:96344 · 1353:100445): 흰 트랙 48 · 패딩 4 · 선택지 사이 4. 모바일 폭 FILL, PC 360 */
+.univ-score .segmented-control { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; box-sizing: border-box; width: 100%; height: 48px; padding: 4px; background: var(--color-canvas); overflow: visible; }
+.univ-score .segmented-control__option { min-height: 40px; padding: 0; line-height: 22.5px; white-space: nowrap; }
+@media (min-width: 1024px) { .univ-score .segmented-control { justify-self: start; width: 360px; } }

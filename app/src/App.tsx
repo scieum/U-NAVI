@@ -22,6 +22,7 @@ import { AdminFields } from './screens/AdminFields';
 import { AdminWiki } from './screens/AdminWiki';
 import { AdminMap } from './screens/AdminMap';
 import { AdminPartial } from './screens/AdminPartial';
+import { AdminAchievement } from './screens/AdminAchievement';
 import { useDesktop } from './components/TeacherBoard';
 import { ProgramDetail, UnivDetail } from './screens/UnivDetail';
 import { UnivWiki } from './screens/UnivWiki';
@@ -51,7 +52,7 @@ import './styles/figma-alignment.css';
 function AdminRules() {
   const loc = useLocation(), p = loc.pathname, desktop = useDesktop();
   if (!desktop && p === '/admin/admin-rules' && !(loc.state as { tab?: boolean } | null)?.tab) return <Navigate to="/admin/admin-rules/review" replace />;
-  return p.endsWith('/review') ? (desktop ? <AdminReview /> : <RuleEditorScreen />) : p.endsWith('/fields') ? <AdminFields /> : p.endsWith('/wiki') ? <AdminWiki /> : p.endsWith('/map') ? <AdminMap /> : p.endsWith('/partial') ? <AdminPartial /> : <RuleEditorScreen />;
+  return p.endsWith('/review') ? (desktop ? <AdminReview /> : <RuleEditorScreen />) : p.endsWith('/fields') ? <AdminFields /> : p.endsWith('/wiki') ? <AdminWiki /> : p.endsWith('/map') ? <AdminMap /> : p.endsWith('/partial') ? <AdminPartial /> : p === '/admin/achievement' ? <AdminAchievement /> : <RuleEditorScreen />;
 }
 
 const implemented: Record<string, React.ReactNode> = {

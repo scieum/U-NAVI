@@ -1,0 +1,93 @@
+{
+  "entry": "plan-0000284",
+  "university": "청운대학교",
+  "schemes": [
+    {
+      "programs": [
+        "일반전형 (수시 · 학생부교과)",
+        "청운인재",
+        "지역인재",
+        "농어촌학생",
+        "특수교육대상자",
+        "서해5도",
+        "기초생활수급자",
+        "조기취업형계약학과"
+      ],
+      "type": "achievement_separate",
+      "rank_points": null,
+      "achievement_points": null,
+      "blend": null,
+      "matrix": null,
+      "no_rank_subjects": "achievement_convert",
+      "no_rank_detail": "진로선택과목 A→2등급(8점), B→3등급(7점), C→4등급(6점)으로 바꿔 상위 과목에 포함",
+      "subjects": "학기별 국·수·영·사·과 각 교과 상위 1과목 중 상위 3과목(진로선택 포함), 5학기 15과목",
+      "summary": "석차등급으로 15과목을 뽑고, 진로선택은 A=2등급(8점)·B=3등급(7점)·C=4등급(6점)으로 바꿔 넣어요.",
+      "pages": [
+        7
+      ],
+      "evidence": [
+        {
+          "page": 7,
+          "quote": "진로선택과목 등급 등급 A 등급 B 등급 C 석차 등급 2 3 4 등급환산점수 8 7 6"
+        },
+        {
+          "page": 7,
+          "quote": "그 석차등급을 점수로 환산하여 우리대학 교과성적 백분율 산출 공식 을 적용"
+        }
+      ]
+    },
+    {
+      "programs": [
+        "특성화고교졸업자"
+      ],
+      "type": "achievement_separate",
+      "rank_points": null,
+      "achievement_points": null,
+      "blend": null,
+      "matrix": null,
+      "no_rank_subjects": "achievement_convert",
+      "no_rank_detail": "진로선택과목 A→2등급(8점), B→3등급(7점), C→4등급(6점)",
+      "subjects": "1·2학년 학기별 3과목씩 총 12과목",
+      "summary": "1·2학년 12과목을 석차등급으로 보고, 진로선택은 A=2등급·B=3등급·C=4등급으로 바꿔요.",
+      "pages": [
+        7
+      ],
+      "evidence": [
+        {
+          "page": 7,
+          "quote": "진로선택과목 등급 등급 A 등급 B 등급 C 석차 등급 2 3 4 등급환산점수 8 7 6"
+        }
+      ]
+    },
+    {
+      "programs": [
+        "평생학습1",
+        "평생학습자2",
+        "재직자"
+      ],
+      "type": "qualitative",
+      "rank_points": null,
+      "achievement_points": null,
+      "blend": null,
+      "matrix": null,
+      "no_rank_subjects": "unknown",
+      "no_rank_detail": null,
+      "subjects": "교과 미반영(면접 400점)",
+      "summary": "교과 성적은 안 보고 면접으로 뽑아요.",
+      "pages": [
+        7
+      ],
+      "evidence": [
+        {
+          "page": 7,
+          "quote": "평생학습자1 모집학과 400 400 미반영"
+        },
+        {
+          "page": 7,
+          "quote": "평생학습자2 사회서비스대학 학과 400 400 미반영"
+        }
+      ]
+    }
+  ],
+  "note": "석차등급별 점수표 없음(\"우리대학 교과성적 백분율 산출 공식\"으로 15등급 산출 후 점수화, 공식 미공개). 진로선택 변환표(A→2등급)는 9등급 체계처럼 보이나 5등급 여부 원문에 명시 없음. 정시는 18과목."
+}

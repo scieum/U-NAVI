@@ -14,6 +14,7 @@ import { sampleApplications, sampleAttendance, sampleBoards, sampleGrades, sampl
 import { SAMPLE_CLASS, sampleCards, sampleClassMocks, sampleLogs, sampleMemos, sampleMocks, sampleOutcomes, sampleSchedules, sampleSchool, sampleStudents, sampleTargets, sampleCounselLists } from './teacher';
 import { sampleFieldDraft, sampleRuleDrafts, sampleWikiDrafts } from './admin';
 import { samplePrograms } from './public';
+import { sampleAchievementDrafts } from './achievement';
 
 export { isSampleMode, useSampleMode } from './mode';
 export { stripSample } from './rows';
@@ -60,7 +61,8 @@ async function loadTeacher() {
   });
 }
 async function loadAdmin() {
-  await adminDb.transaction('rw', [adminDb.wiki, adminDb.fields, adminDb.rules], async () => {
+  await adminDb.transaction('rw', [adminDb.wiki, adminDb.fields, adminDb.rules, adminDb.achievement], async () => {
+    await addMissing(adminDb.achievement, sampleAchievementDrafts, r => r.key);
     await addMissing(adminDb.wiki, sampleWikiDrafts, r => r.key);
     await addMissing(adminDb.fields, [sampleFieldDraft], r => r.key);
     await addMissing(adminDb.rules, sampleRuleDrafts, r => r.id);
@@ -104,7 +106,8 @@ export async function clearSample() {
   });
   const info = await teacherDb.meta.get('class');
   if (info?.code === SAMPLE_CLASS.code && info.created_at === SAMPLE_CLASS.created_at) await teacherDb.clearClass();
-  await adminDb.transaction('rw', [adminDb.wiki, adminDb.fields, adminDb.rules], async () => {
+  await adminDb.transaction('rw', [adminDb.wiki, adminDb.fields, adminDb.rules, adminDb.achievement], async () => {
+    await adminDb.achievement.filter(d => !!d.sample).delete();
     await adminDb.wiki.filter(d => !!d.sample).delete();
     await adminDb.fields.filter(d => !!d.sample).delete();
     await adminDb.rules.filter(d => !!d.sample).delete();

@@ -139,7 +139,7 @@ export function AppShell() {
 
         {group && !detail && !isSingle(group) && (
           <nav ref={subNav} className="sub-nav" aria-label={`${group.label} 소분류`}>
-            {group.items.map((i) => (
+            {group.items.filter((i) => !i.desktopOnly).map((i) => (
               <Link key={i.path} to={i.path} state={{ tab: true }} className="sub-nav__tab" aria-current={current(i.path)}>
                 {i.label}
               </Link>

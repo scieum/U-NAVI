@@ -1,0 +1,48 @@
+/* 석차등급·성취도 반영점(시안 univ-score 1353:96746·106970 · program-detail 1354:186327·138595 · admin-rules 1357:34636).
+   흰 카드 모서리 0 · 새 색 없음. 표 = 칸마다 data-table/cell(머리 canvas-soft 12/600 ink-soft, 값 14/400 ink, 행 아래 hairline). */
+.ach-badge { display: inline-flex; align-items: center; align-self: flex-start; justify-self: start; height: 24px; padding: 0 var(--spacing-xs); background: var(--color-canvas-soft); color: var(--color-text-muted); font-size: 12px; font-weight: 600; line-height: 16.8px; white-space: nowrap; }
+.ach-block { display: grid; gap: var(--spacing-xs); min-width: 0; }
+.ach-cap { min-height: 20px; margin: 0; color: var(--color-text-muted); font-size: 13px; line-height: 19.5px; }
+.ach-line { word-break: normal; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--spacing-sm); min-height: 20px; margin: 0; color: var(--color-ink); font-size: 13px; line-height: 19.5px; }
+.ach-line__label { color: var(--color-text-muted); font-size: 12px; line-height: 16.8px; }
+.ach-source { align-self: flex-start; justify-self: start; font-size: 15px; line-height: 22.5px; }
+
+.ach-table { --ach-col: 52px; --ach-pad: var(--spacing-sm); display: grid; min-width: 0; }
+.ach-row { display: grid; grid-template-columns: repeat(var(--ach-n), minmax(0, 1fr)); border-bottom: 1px solid var(--color-hairline); }
+.ach-table--matrix .ach-row { grid-template-columns: minmax(0, 1fr) repeat(var(--ach-n), var(--ach-col)); }
+.ach-table .ach-cell { display: flex; align-items: center; justify-content: flex-end; box-sizing: border-box; width: auto; height: 44px; min-width: 0; padding: 0 var(--ach-pad); color: var(--color-ink); font-size: 14px; font-weight: 400; line-height: 19.6px; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.ach-table .ach-cell--head { background: var(--color-canvas-soft); color: var(--color-ink-soft); font-size: 12px; font-weight: 600; line-height: 16.8px; }
+.ach-table .ach-cell--start { justify-content: flex-start; text-align: left; }
+.ach-table .ach-cell--max { font-weight: 600; }
+
+/* 대학별 환산 '대학별 반영점' */
+.ach-view { display: grid; gap: var(--spacing-sm); align-content: start; }
+.ach-cards { display: grid; gap: var(--spacing-sm); margin: 0; padding: 0; list-style: none; }
+.ach-card { display: flex; flex-direction: column; gap: var(--spacing-md); padding: var(--spacing-card); background: var(--color-canvas); }
+.ach-card__head { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: center; gap: var(--spacing-sm); min-height: 48px; }
+.ach-mono { display: grid; place-items: center; width: 40px; height: 40px; background: var(--color-canvas-soft); color: var(--color-ink); font-size: 17px; font-weight: 700; line-height: 23px; }
+.ach-card__name { display: grid; gap: 2px; min-width: 0; }
+.ach-card__name strong, .ach-card__name span { overflow-wrap: anywhere; }
+.ach-view > .disclaimer-note { margin: 0; }
+.ach-spacer { display: none; }
+.ach-empty { display: grid; justify-items: center; gap: 4px; padding: var(--spacing-xl) var(--spacing-md); text-align: center; }
+.ach-empty .icon { margin-bottom: 12px; }
+.ach-empty h3, .ach-empty p { margin: 0; }
+.ach-empty p { color: var(--color-text-muted); font-size: 13px; line-height: 19.5px; }
+
+/* 전형 상세 섹션 */
+.pd-ach .ach-table { --ach-col: 52px; }
+.pd-ach__none { margin: 0; color: var(--color-text-muted); font-size: 13px; line-height: 19.5px; }
+
+@media (min-width: 1024px) {
+  .ach-cap, .ach-line { min-height: 21px; font-size: 14px; line-height: 21px; }
+  .ach-table { --ach-pad: var(--spacing-md); }
+  .ach-view { gap: var(--spacing-md); }
+  .ach-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-md); }
+  .ach-card { padding: var(--spacing-lg); }
+  .ach-card .ach-table { --ach-col: 82px; }
+  .ach-card__head { min-height: 51px; }
+  .ach-card .ach-spacer { display: block; flex: 1 0 40px; } /* 시안 PC 카드: 원문 버튼은 카드 바닥, 위 줄과 최소 40 + 간격 */
+  .pd-ach .ach-table { --ach-col: 100px; }
+  .pd-ach__none { font-size: 14px; line-height: 21px; }
+}

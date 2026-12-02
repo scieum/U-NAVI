@@ -7,6 +7,8 @@ export interface NavItem {
   slug: string;
   path: string;
   icon: string;
+  /** PC 사이드바에만(모바일 sub-nav 시안에 없는 탭) */
+  desktopOnly?: true;
 }
 
 export interface NavGroup {
@@ -97,7 +99,7 @@ export const NAV: Record<Mode, NavGroup[]> = {
     {
       label: '규칙 관리',
       icon: 'sliders-horizontal',
-      // slug admin-rules 하나가 "규칙 편집기·검수·계열표·위키 요약·대학 위치·반영 범위"를 함께 맡는다
+      // slug admin-rules 하나가 "규칙 편집기·검수·계열표·위키 요약·대학 위치·반영 범위·성취도 반영점"을 함께 맡는다
       items: [
         { label: '규칙 편집기', slug: 'admin-rules', path: '/admin/admin-rules', icon: 'file-text' },
         { label: '검수', slug: 'admin-rules', path: '/admin/admin-rules/review', icon: 'check' },
@@ -105,6 +107,8 @@ export const NAV: Record<Mode, NavGroup[]> = {
         { label: '위키 요약', slug: 'admin-rules', path: '/admin/admin-rules/wiki', icon: 'book-open' },
         { label: '대학 위치', slug: 'admin-rules', path: '/admin/admin-rules/map', icon: 'map' },
         { label: '반영 범위', slug: 'admin-rules', path: '/admin/admin-rules/partial', icon: 'layers' }, // 2026-11-30 사용자 요청: 일부 과목 반영 확인 탭
+        // 2026-12-02 사용자 요청: 석차등급·성취도 반영점 검수. PC 사이드바만 — 모바일 sub-nav는 6탭 한도라 시안이 없어 넣지 않아요
+        { label: '성취도 반영점', slug: 'admin-rules', path: '/admin/achievement', icon: 'columns-2', desktopOnly: true },
       ],
     },
   ],

@@ -1,0 +1,18 @@
+{"entry": "plan-0000244", "university": "경운대학교",
+ "schemes": [{
+  "programs": ["교과1", "교과2", "지역교과", "기회균형1", "평생학습자", "농어촌학생 (수시 · 학생부교과)", "기회균형2 (수시 · 학생부교과)", "특성화고교졸업자 (수시 · 학생부교과)"],
+  "type": "achievement_separate",
+  "rank_points": {"1": null, "2": null, "3": null, "4": null, "5": null},
+  "achievement_points": {"A": null, "B": null, "C": null, "D": null, "E": null},
+  "blend": null, "matrix": null,
+  "no_rank_subjects": "achievement_convert",
+  "no_rank_detail": "성취도(A~E)만 표기된 사회·과학 융합선택과목은 성취도 A~E를 석차등급 1~5로 변환해 반영. 성취도 A·B·C 표기 과목과 교양(P)은 미반영",
+  "subjects": "석차등급(1~5) 표기 모든 보통교과·전문교과 중 상위 11과목(국어·수학·영어 3과목 이상 포함)",
+  "summary": "석차등급이 좋은 11과목을 쓰고, 사회·과학 융합선택은 성취도 A~E를 1~5등급으로 바꿔 넣어요. 등급별 점수표는 아직 없어요.",
+  "pages": [6],
+  "evidence": [
+   {"page": 6, "quote": "상대평가의 석차등급(1~5)이 표기된 모든 보통교과 및 전문교과"},
+   {"page": 6, "quote": "절대평가의 성취도(A-B-C-D-E)만 표기된 사회•과학 융합선택과목은 성취도 (A~E)를 석차 등급(1~5)으로 변환"},
+   {"page": 6, "quote": "성취도 A·B·C로 표기되는 과목과 교양(P)은 반영하지 않음"}
+  ]}],
+ "note": "등급별 배점(점수)표는 원문에 없음(학생부 내 교과 90%·출결 10% 비율만). 성취도 변환은 점수가 아니라 등급 변환(A→1…E→5)이라 achievement_points는 비움. 2024년 이전 입학생 9등급→5등급 변환표 별도(제외)."}

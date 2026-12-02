@@ -1,7 +1,7 @@
 {
   "source": {
     "file": "docs/design.md",
-    "sha256": "2e943c3a52ce4fdd74a91edfe10f82f521fe1098f6c72d4111b548c1bd1453ad"
+    "sha256": "d2d7fbdb34cf2f8ee1a3d9fc078e00168bdc0b9eb41b53494013527e15f316d4"
   },
   "frames": [
     [
@@ -61,7 +61,11 @@
     "#7e4a8c",
     "#f3eaf4",
     "#8a4070",
-    "#f6e9f0"
+    "#f6e9f0",
+    "#ede5da",
+    "#f5eccc",
+    "#ebe3f3",
+    "#f6e2e6"
   ],
   "radius": [
     0
@@ -205,7 +209,8 @@
     "학과 계열표 검수": "admin-fields",
     "대학 위키 요약 검수": "admin-wiki",
     "대학 지도": "univ-map",
-    "우리 반 입시 일정": "class-calendar"
+    "우리 반 입시 일정": "class-calendar",
+    "석차·성취도 반영점": "achievement-points"
   },
   "requires_trace_accordion": [
     "five-to-nine",

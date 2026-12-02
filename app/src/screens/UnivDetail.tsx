@@ -4,6 +4,8 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { InterestButton } from '../components/InterestButton';
 import { PrepareProgram } from '../components/PrepareProgram';
 import { Icon } from '../components/Icon';
+import { AchievementBody } from '../components/AchievementRule';
+import { findAchievementRule, useAchievementRules } from '../data/achievementRules';
 import { ScreenActions } from '../components/ScreenActions';
 import { SegmentedControl } from '../components/SegmentedControl';
 import { UniversityLogo } from '../components/UniversityLogo';
@@ -184,7 +186,7 @@ const Card = ({ title, children, className = '' }: { title: string; children: Re
   <section className={`ud-card pd-card ${className}`} aria-label={title}><h2 className="pd-h2">{title}</h2>{children}</section>;
 
 function PlanDetail({ view: v, sample }: { view: PdView; sample: boolean }) {
-  const compact = useCompactResults(), { head, bar } = useShellSlots(compact);
+  const compact = useCompactResults(), { head, bar } = useShellSlots(compact), achievements = useAchievementRules();
   const heart = <InterestButton key={interestId(v.university, v.program)} university={v.university} program={v.program} compact askDepartment />;
   const tile = <div className="stat-tile ud-tile">
     <p className="ud-tile__caption">{compact ? '' : `${v.university} · `}2028 {v.round} · 모집인원</p>
@@ -199,6 +201,9 @@ function PlanDetail({ view: v, sample }: { view: PdView; sample: boolean }) {
   const minimum = v.minimum && <Card title="수능최저학력기준"><Pairs rows={v.minimum.rows} />{v.minimum.original && <p className="pd-note">{v.minimum.original}</p>}</Card>;
   const schedule = v.schedule.length > 0 && <Card title="일정" className="pd-card--schedule"><Pairs rows={v.schedule} />{!compact && <p className="pd-note">일정은 대학 사정으로 바뀔 수 있어요. 원문에서 꼭 확인해 주세요.</p>}</Card>;
   const record = v.record.length > 0 && <Card title="교과 반영 방법"><Pairs rows={v.record} /></Card>;
+  const rule = findAchievementRule(achievements, v.university, v.program);
+  const achievement = <Card title="석차등급·성취도 반영" className="pd-ach">{rule ? <AchievementBody scheme={rule} sourceUrl={rule.source_url} />
+    : <p className="pd-ach__none">원문 대조를 마치면 석차등급·성취도 반영점을 보여 드려요.</p>}</Card>;
   const note = <p className="disclaimer-note"><Icon name="info" size={16} /><span>대학 공식 자료가 최종 기준이에요 · 데이터 기준일 {v.checked}{sample ? ' · 샘플의 대학·숫자는 예시예요' : ''}</span></p>;
   const screen = (children: ReactNode) => <section className="student-screen ud pd" data-slug="program-detail" aria-label="전형 상세">{children}</section>;
 
@@ -206,7 +211,7 @@ function PlanDetail({ view: v, sample }: { view: PdView; sample: boolean }) {
     {bar && createPortal(<span className="data-status-badge ud-asof">{v.status}</span>, bar)}
     <div className="pd-head"><div className="pd-name"><UniversityLogo university={v.university} /><p>{v.university}</p>{heart}</div><h2 className="pd-title">{v.program}</h2></div>
     <div className="pd-summary">{tile}{facts}</div>
-    {method}{eligibility}{minimum}{schedule}{record}
+    {method}{eligibility}{minimum}{schedule}{record}{achievement}
     {v.source && <section className="ud-card pd-source" aria-label="출처와 원문"><p>{v.source.label}</p><a className="button-pill-soft" href={v.source.url} target="_blank" rel="noreferrer">원문 보기 ↗</a></section>}
     {note}
   </>);
@@ -214,7 +219,7 @@ function PlanDetail({ view: v, sample }: { view: PdView; sample: boolean }) {
     {head && createPortal(<div className="ud-head"><p className="t-caption text-muted">대학 찾기 › 전형계획</p><h1>{v.program}</h1><p className="ud-lead">{v.university} · 2028 {v.round} · {v.type}</p></div>, head)}
     <ScreenActions><span className="data-status-badge ud-asof">{v.status} · {v.checked}</span>{v.source && <a className="button-outline" href={v.source.url} target="_blank" rel="noreferrer">원문 보기 ↗</a>}</ScreenActions>
     <div className="ud-hero"><UniversityLogo university={v.university} /><div className="pd-hero">{tile}{facts}</div>{heart}</div>
-    <div className="pd-columns"><div className="pd-col">{method}{eligibility}{record}</div>
+    <div className="pd-columns"><div className="pd-col">{method}{eligibility}{record}{achievement}</div>
       <div className="pd-col">{schedule}{minimum}{v.source && <section className="ud-card pd-source" aria-label="출처"><p>{v.source.label}</p></section>}</div></div>
     {note}
   </>);

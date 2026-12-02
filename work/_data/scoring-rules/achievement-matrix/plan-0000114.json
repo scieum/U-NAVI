@@ -1,0 +1,24 @@
+{
+  "entry": "plan-0000114",
+  "university": "부산가톨릭대학교",
+  "schemes": [
+    {
+      "programs": ["교과일반전형", "교과공동체전형", "교과진로전형", "농어촌학생전형", "사회배려대상자전형"],
+      "type": "not_published",
+      "rank_points": {"1": null, "2": null, "3": null, "4": null, "5": null},
+      "achievement_points": {"A": null, "B": null, "C": null, "D": null, "E": null},
+      "blend": null,
+      "matrix": null,
+      "no_rank_subjects": "unknown",
+      "no_rank_detail": "반영 과목을 석차등급 상위 14개로 정함. 성취도·석차 없는 과목 처리 언급 없음(국외고만 A=1등급, B=3등급 등 환산 언급)",
+      "subjects": "석차등급 상위 14과목: 국어·영어·수학·탐구(사회(역사/도덕 포함)·과학) 각 2과목 + 전체 과목 중 6과목, 3학년 1학기까지",
+      "summary": "석차등급 상위 14과목으로 계산하지만 등급별 점수표는 아직 공개되지 않았어요.",
+      "pages": [2, 7, 8, 9, 14, 15],
+      "evidence": [
+        {"page": 7, "quote": "석차등급 상위 개 과목 반영14"},
+        {"page": 7, "quote": "각 과목 2 전체 과목 ・ 중 과목 6"}
+      ]
+    }
+  ],
+  "note": "2028 시행계획에 교과 등급별 반영점수표가 없음. 교과공동체·교과진로는 교과 80% + 서류 20%. 2027년 2월 이전 졸업자는 Z점수로 5등급제 환산."
+}

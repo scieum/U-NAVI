@@ -1,0 +1,16 @@
+{"entry": "plan-0000155", "university": "영산선학대학교",
+ "schemes": [{
+  "programs": ["영산선학대학교인재전형 (수시)", "농어촌학생전형 (수시)"],
+  "type": "rank_only",
+  "rank_points": {"1": null, "2": null, "3": null, "4": null, "5": null},
+  "achievement_points": {"A": null, "B": null, "C": null, "D": null, "E": null},
+  "blend": null, "matrix": null,
+  "no_rank_subjects": "exclude",
+  "no_rank_detail": "진로선택과목 제외, 활용지표는 석차등급만",
+  "subjects": "국어·영어·한국사·사회 교과 중 지원자가 이수한 과목(진로선택 제외)",
+  "summary": "국어·영어·한국사·사회 과목의 석차등급만 써요. 등급별 점수표는 아직 없어요.",
+  "pages": [4],
+  "evidence": [
+   {"page": 4, "quote": "국어, 영어, 한국사, 사회교과 중 지원자가 이수한 과목 *진로선택과목 제외 석차등급"}
+  ]}],
+ "note": "등급별 배점표는 원문에 없음. 학생부 = 교과 80% + 비교과 20%(출결·봉사)."}

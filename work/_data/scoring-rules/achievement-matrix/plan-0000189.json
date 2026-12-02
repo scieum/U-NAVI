@@ -1,0 +1,43 @@
+{
+  "entry": "plan-0000189",
+  "university": "한국기술교육대학교",
+  "schemes": [
+    {
+      "programs": ["일반전형"],
+      "type": "achievement_separate",
+      "rank_points": {"1": 100, "2": 95, "3": 80, "4": 50, "5": 20},
+      "achievement_points": {"A": 100, "B": 92, "C": 80, "D": 50, "E": 20},
+      "blend": null,
+      "matrix": null,
+      "no_rank_subjects": "achievement_convert",
+      "no_rank_detail": "공통·일반선택은 석차등급, 진로선택은 성취도로 환산(진로선택은 석차등급이 있어도 성취도 사용). 융합선택과목은 미반영",
+      "subjects": "공학·ICT융합: 국·수·영·과 / 사회융합: 국·수·영·사 / 자율전공(자연 국수영과, 인문 국수영사) 교과 전 과목(공통·일반·진로선택), 이수단위 가중",
+      "summary": "공통·일반선택은 석차등급으로, 진로선택은 성취도로 점수를 매겨요(융합선택은 빼요).",
+      "pages": [12],
+      "evidence": [
+        {"page": 12, "quote": "공통과목,일반선택과목,진로선택과목반영(융합선택과목미반영)"},
+        {"page": 12, "quote": "석차등급환산점수석차등급1 2 3 4 5석차백분율(%) ～ 10.0010.01 ～34.00 34.01～66.0066.01～ 90.0090.01～100.00점수10095805020"},
+        {"page": 12, "quote": "성취도환산점수성취도A B C D E점수10092805020"},
+        {"page": 12, "quote": "일반전형 활용지표: 공통·일반선택 = 석차등급 및 이수단위, 진로선택 = 성취도 및 이수단위, 융합선택 = 미활용", "from_image": true}
+      ]
+    },
+    {
+      "programs": ["지역인재"],
+      "type": "achievement_separate",
+      "rank_points": {"1": null, "2": null, "3": null, "4": null, "5": null},
+      "achievement_points": {"A": 100, "B": 92, "C": 80, "D": 50, "E": 20},
+      "blend": null,
+      "matrix": null,
+      "no_rank_subjects": "achievement_convert",
+      "no_rank_detail": "공통·일반선택·진로선택 모두 성취도 및 이수단위로 반영(석차등급 미사용). 융합선택 미반영",
+      "subjects": "일반전형과 같은 계열별 반영 교과 전 과목(공통·일반·진로선택), 이수단위 가중",
+      "summary": "석차등급 없이 모든 과목을 성취도 점수(A 100 ~ E 20)로 계산해요.",
+      "pages": [12],
+      "evidence": [
+        {"page": 12, "quote": "지역인재전형공학·ICT융합계열국어, 수학, 영어, 과학 교과 전 과목100%학년별 가중치 없음성취도및 이수단위미활용"},
+        {"page": 12, "quote": "성취도환산점수성취도A B C D E점수10092805020"}
+      ]
+    }
+  ],
+  "note": "지역인재전형은 성취도만 쓰는 방식이라 정해진 type에 딱 맞는 게 없어 achievement_separate로 두고 rank_points는 비움. 졸업생(9등급)·성취수준 환산표 별도(p13)."
+}

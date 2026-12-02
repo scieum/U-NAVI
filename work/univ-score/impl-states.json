@@ -1,0 +1,6 @@
+{
+  "390-mine": {},
+  "1440-mine": {},
+  "390-achievement": { "route": "/univ-score?view=achievement" },
+  "1440-achievement": { "route": "/univ-score?view=achievement" }
+}

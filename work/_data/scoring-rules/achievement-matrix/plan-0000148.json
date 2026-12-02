@@ -1,0 +1,42 @@
+{
+  "entry": "plan-0000148",
+  "university": "안양대학교",
+  "schemes": [
+    {
+      "programs": ["교과일반전형"],
+      "type": "rank_only",
+      "rank_points": {"1": 100, "2": 95, "3": 92, "4": 84, "5": 60},
+      "achievement_points": {"A": null, "B": null, "C": null, "D": null, "E": null},
+      "blend": null,
+      "matrix": null,
+      "no_rank_subjects": "exclude",
+      "no_rank_detail": "[석차등급]이 있는 과목만 반영",
+      "subjects": "국어·수학·영어·사회(한국사 포함)·과학 교과 중 석차등급이 있는 상위 12과목(3학년 1학기까지, 이수단위 가중)",
+      "summary": "석차등급이 있는 상위 12과목의 등급 점수로만 계산해요.",
+      "pages": [12, 13],
+      "evidence": [
+        {"page": 12, "quote": "국어, 수학, 영어, 사회, 과학 교과 중 [석차등급]이 있는 상위 12과목 석차등급"},
+        {"page": 13, "quote": "2028학년도졸업예정자환산점수10095928460"}
+      ]
+    },
+    {
+      "programs": ["교과면접전형"],
+      "type": "achievement_separate",
+      "rank_points": {"1": null, "2": null, "3": null, "4": null, "5": null},
+      "achievement_points": {"A": 100, "B": 95, "C": 90, "D": 85, "E": 60},
+      "blend": null,
+      "matrix": null,
+      "no_rank_subjects": "achievement_convert",
+      "no_rank_detail": "석차등급을 쓰지 않고 모든 반영 과목을 [원점수 또는 성취도]로 환산([표4]: 원점수 80/70/60/50/40 · 성취도 A/B/C/D/E → 100/95/90/85/60)",
+      "subjects": "국어·수학·영어·사회(한국사 포함)·과학 교과 중 [원점수 또는 성취도] 상위 12과목, 계열 구분 없음",
+      "summary": "석차등급 대신 성취도(또는 원점수)로 상위 12과목을 계산해요.",
+      "pages": [3, 12, 13],
+      "evidence": [
+        {"page": 12, "quote": "국어, 수학, 영어, 사회, 과학 교과 중 [원점수 또는 성취도]상위 12과목 원점수 또는 성취도"},
+        {"page": 13, "quote": "[표4] 교과면접전형, 실기/실적 전형 성취도 및 원점수별 환산점수표"},
+        {"page": 13, "quote": "원점수8070605040성취도2028학년도 졸업예정자AB C D E2028학년도 이전 졸업자A B C환산점수10095908560"}
+      ]
+    }
+  ],
+  "note": "교과면접전형은 석차등급을 전혀 쓰지 않는 성취도/원점수 방식이라 정해진 type에 딱 맞는 게 없어 achievement_separate로 두고 rank_points는 비움. [표4]의 원점수 열 의미(이상/구간)는 원문에 명시 없음."
+}

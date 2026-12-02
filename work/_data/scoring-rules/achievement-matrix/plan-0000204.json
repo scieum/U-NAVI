@@ -1,0 +1,18 @@
+{"entry": "plan-0000204", "university": "한양대학교(ERICA)",
+ "schemes": [{
+  "programs": ["지역균형선발"],
+  "type": "not_published",
+  "rank_points": {"1": null, "2": null, "3": null, "4": null, "5": null},
+  "achievement_points": {"A": null, "B": null, "C": null, "D": null, "E": null},
+  "blend": null, "matrix": null,
+  "no_rank_subjects": "achievement_convert",
+  "no_rank_detail": "공통·일반·진로선택·융합선택(사회/과학 제외)은 석차등급, 융합선택(사회/과학)은 성취도를 학점 가중평균. 환산점수는 2028학년도 수시 모집요강에서 안내 예정",
+  "subjects": "국어·수학·영어·사회·과학·한국사 전 과목",
+  "summary": "석차등급 과목과 사회·과학 융합선택(성취도)을 따로 점수로 바꿔 더해요. 점수표는 모집요강에서 나와요.",
+  "pages": [12, 32],
+  "evidence": [
+   {"page": 12, "quote": "등급 및성취도별환산점수2028학년도 수시 모집요강을 통해 안내 예정"},
+   {"page": 32, "quote": "석차등급별 환산점수는 2028학년도 수시 모집요강을 통해 안내할 예정임"},
+   {"page": 32, "quote": "성취도별 환산점수는 2028학년도 수시 모집요강을 통해 안내할 예정임"}
+  ]}],
+ "note": "p.12 표(1~9등급 100·99·98…, A100·B99·C98)는 2027학년도 기준이라 옮기지 않음. 방식은 achievement_separate(점수 미발표)."}

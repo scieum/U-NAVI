@@ -19,7 +19,9 @@
 
 상태 프레임(선택): work/<slug>/impl-states.json 이 있으면 그 상태도 같은 8가지로 잰다.
   {"<05-build.json states 키, 예: 390-scroll>": {"route": "/path?view=x"(생략하면 화면 기본 경로),
-                                               "actions": ["클릭할 CSS 선택자", ...](차례로 누름)}}
+                                               "actions": ["클릭할 CSS 선택자", ...](차례로 누름),
+                                               "scroll": 1006(선택, 문서 y px — 시안 프레임이 내용을 그만큼 위로 올려 그린 스크롤 상태)}}
+  scroll: 창을 그만큼 내린 화면을 재요(좌표는 화면 기준). 시안처럼 내용 끝 너머까지 내릴 수 있게 본문 아래에 그만큼 빈 바탕을 더해요.
   뷰포트 폭은 키 앞 숫자(390-… → 390), 높이는 그 상태 프레임 높이. 오류의 뷰포트 자리에 키가 그대로 들어간다.
 화면별 예외는 work/<slug>/impl-allow.json {"allow": [{"error": "<오류 문자열 앞부분>", "reason": "..."}]}(사유 필수)로만.
 FIGMA_TOKEN 값은 어디에도 쓰지 않는다.
@@ -512,7 +514,7 @@ class App:
             if same >= 4:
                 break
 
-    def measure(self, route, size, actions=()):
+    def measure(self, route, size, actions=(), scroll=0):
         """(측정값, 스크린샷 PNG 바이트). size = 시안 프레임 (폭, 높이). 화면 한 장 크기 프레임이면 뷰포트 = 프레임,
         긴(스크롤) 프레임이면 뷰포트 = 기기 높이 + 전체 페이지 스크린샷(고정 탭바가 폰처럼 첫 화면 아래에 있게)."""
         p = self.page
@@ -527,13 +529,20 @@ class App:
             self._settle()
         # 샘플 데이터 띠는 시안에 없는, 사용자가 요청한 앱 전용 요소라 재기 전에 빼고 본다(2026-11-24 사용자 결정)
         p.evaluate("document.querySelectorAll('.sample-band').forEach(e => e.remove()); window.scrollTo(0, 0)")
+        if scroll:  # 스크롤 상태(impl-states "scroll"): 본문 아래 빈 바탕을 더해 시안만큼 내릴 수 있게 하고 내려요
+            p.evaluate("""(n) => { const c = document.querySelector('.shell__content') || document.body;
+                c.style.paddingBottom = (parseFloat(getComputedStyle(c).paddingBottom) + n) + 'px'; window.scrollTo(0, n); }""", scroll)
         # 전체 페이지 캡처는 스크롤하지 않아서 첫 화면 밖 지연 로딩(loading=lazy) 이미지(대학 로고)가 빈칸으로 찍혀요 → 모두 불러온 뒤 찍어요
         p.evaluate("""() => Promise.all([...document.images].map(i => { i.loading = 'eager';
             const loaded = i.complete ? Promise.resolve() : new Promise(r => { i.onload = i.onerror = r; setTimeout(r, 5000); });
             return loaded.then(() => i.decode().catch(() => null)); }))""")  # decoding=async 큰 이미지는 그려질 때까지
         p.wait_for_timeout(200)
-        shot = p.screenshot(animations="disabled", caret="hide", full_page=size[1] > vh)
-        return p.evaluate(MEASURE_JS, BLOCKS), shot
+        shot = p.screenshot(animations="disabled", caret="hide", full_page=size[1] > vh and not scroll)
+        m = p.evaluate(MEASURE_JS, BLOCKS)
+        if scroll:  # MEASURE_JS는 문서 좌표 → 시안 프레임(화면) 좌표로. 셸 간격(P)은 스크롤과 상관없는 문서 값이라 그대로 둬요
+            for b in m["blocks"] + m["texts"] + m["icons"]:
+                b["y"] -= scroll
+        return m, shot
 
     def close(self):
         import subprocess
@@ -917,7 +926,7 @@ def check(slug, app, refresh=False):
             if unmapped:
                 notes.append(f"{key}: 앱 표식 없는 블록(구조 미검사) {', '.join(unmapped)}")
         try:
-            args = ((how or {}).get("route") or route, (width, fig["size"][1]), (how or {}).get("actions", []))
+            args = ((how or {}).get("route") or route, (width, fig["size"][1]), (how or {}).get("actions", []), (how or {}).get("scroll", 0))
             measured, shot = app.measure(*args)
             if not measured["text"].strip():  # 가끔 빈 화면으로 찍힌다(렌더 늦음) — 한 번 더 잰다
                 measured, shot = app.measure(*args)

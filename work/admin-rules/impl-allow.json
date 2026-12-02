@@ -35,6 +35,26 @@
     {
       "error": "V 390: 차이 영역 x 176 y 112 32×16",
       "reason": "2026-11-29 사용자 요청: 관리자 탭 5개가 390에서 1px 넘쳐 대학 위치 탭이 잘려 보였어요. 탭 좌우 여백을 12→11.5로 줄여 탭 글자가 1~4px 왼쪽으로 옮겨진 차이예요(사용자 요청 > 시안)."
+    },
+    {
+      "error": "S 1440-achievement-detail:",
+      "reason": "게이트 측정 방식 차이: MEASURE_JS는 [role=dialog](앱 Modal) 안 블록을 빼고 재지만, 시안 1440-achievement-detail(1357:34636)은 자유 배치 프레임이라 y 순으로 modal(y 90)이 목록 카드(y 174)보다 앞에 와서 조합표·라벨-값 칸(data-table 46칸)·다른 점 입력이 목록 블록과 n번째로 짝지어져요(실측: 시안 data-table[1] = 창 조합표 '등급' 칸 264,204 92×44 / 앱 1번째 = 목록 머리 '대학' 칸 304,516 240×44). 목록 블록은 같은 화면의 1440-achievement-list 상태에서 S·P·C·Z가 통과하고, 창은 이 상태의 V(SSIM 0.98, 차이 영역 없음)·T·F·I로 재요."
+    },
+    {
+      "error": "P 1440-achievement-detail: page-header 글자→첫 블록 간격",
+      "reason": "게이트 측정 방식 차이: MEASURE_JS는 [role=dialog](앱 Modal) 안 블록을 빼고 재지만, 시안 1440-achievement-detail(1357:34636)은 자유 배치 프레임이라 y 순으로 modal(y 90)이 목록 카드(y 174)보다 앞에 와서 조합표·라벨-값 칸(data-table 46칸)·다른 점 입력이 목록 블록과 n번째로 짝지어져요(실측: 시안 data-table[1] = 창 조합표 '등급' 칸 264,204 92×44 / 앱 1번째 = 목록 머리 '대학' 칸 304,516 240×44). 목록 블록은 같은 화면의 1440-achievement-list 상태에서 S·P·C·Z가 통과하고, 창은 이 상태의 V(SSIM 0.98, 차이 영역 없음)·T·F·I로 재요."
+    },
+    {
+      "error": "P 1440-achievement-detail: 본문 왼쪽 여백(시안) 280 (기준 264",
+      "reason": "게이트 측정 방식 차이: MEASURE_JS는 [role=dialog](앱 Modal) 안 블록을 빼고 재지만, 시안 1440-achievement-detail(1357:34636)은 자유 배치 프레임이라 y 순으로 modal(y 90)이 목록 카드(y 174)보다 앞에 와서 조합표·라벨-값 칸(data-table 46칸)·다른 점 입력이 목록 블록과 n번째로 짝지어져요(실측: 시안 data-table[1] = 창 조합표 '등급' 칸 264,204 92×44 / 앱 1번째 = 목록 머리 '대학' 칸 304,516 240×44). 목록 블록은 같은 화면의 1440-achievement-list 상태에서 S·P·C·Z가 통과하고, 창은 이 상태의 V(SSIM 0.98, 차이 영역 없음)·T·F·I로 재요."
+    },
+    {
+      "error": "C 1440-achievement-detail #",
+      "reason": "게이트 측정 방식 차이: MEASURE_JS는 [role=dialog](앱 Modal) 안 블록을 빼고 재지만, 시안 1440-achievement-detail(1357:34636)은 자유 배치 프레임이라 y 순으로 modal(y 90)이 목록 카드(y 174)보다 앞에 와서 조합표·라벨-값 칸(data-table 46칸)·다른 점 입력이 목록 블록과 n번째로 짝지어져요(실측: 시안 data-table[1] = 창 조합표 '등급' 칸 264,204 92×44 / 앱 1번째 = 목록 머리 '대학' 칸 304,516 240×44). 목록 블록은 같은 화면의 1440-achievement-list 상태에서 S·P·C·Z가 통과하고, 창은 이 상태의 V(SSIM 0.98, 차이 영역 없음)·T·F·I로 재요."
+    },
+    {
+      "error": "Z 1440-achievement-detail #",
+      "reason": "게이트 측정 방식 차이: MEASURE_JS는 [role=dialog](앱 Modal) 안 블록을 빼고 재지만, 시안 1440-achievement-detail(1357:34636)은 자유 배치 프레임이라 y 순으로 modal(y 90)이 목록 카드(y 174)보다 앞에 와서 조합표·라벨-값 칸(data-table 46칸)·다른 점 입력이 목록 블록과 n번째로 짝지어져요(실측: 시안 data-table[1] = 창 조합표 '등급' 칸 264,204 92×44 / 앱 1번째 = 목록 머리 '대학' 칸 304,516 240×44). 목록 블록은 같은 화면의 1440-achievement-list 상태에서 S·P·C·Z가 통과하고, 창은 이 상태의 V(SSIM 0.98, 차이 영역 없음)·T·F·I로 재요."
     }
   ]
 }

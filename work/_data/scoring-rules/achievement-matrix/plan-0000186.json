@@ -1,0 +1,69 @@
+{
+  "entry": "plan-0000186",
+  "university": "평택대학교",
+  "schemes": [
+    {
+      "programs": [
+        "PTU교과",
+        "PTU기회균형"
+      ],
+      "type": "achievement_separate",
+      "rank_points": null,
+      "achievement_points": null,
+      "blend": null,
+      "matrix": null,
+      "no_rank_subjects": "achievement_convert",
+      "no_rank_detail": "성취도 과목은 변환등급표 적용: 5단계(사회·과학 융합선택) A1·B2·C3·D4·E5등급, 3단계(과학탐구실험) A1·B2·C4등급. 진로선택은 등급이 있는 경우에만",
+      "subjects": "글로벌자율전공: 국·수·영 / IT계열: 국·수·영·과 / 인문사회계열: 국·수·영·사, 반영교과 전 과목 석차등급 평균(이수단위 미적용)",
+      "summary": "반영교과 전 과목 석차등급 평균을 써요. 융합선택 등 성취도 과목은 A=1등급…E=5등급으로 바꿔 넣어요.",
+      "pages": [
+        6,
+        18
+      ],
+      "evidence": [
+        {
+          "page": 18,
+          "quote": "반영교과 전체과목 석차등급 평균 반영(이수단위 미적용)* 성취도 과목은 변환등급표 적용"
+        },
+        {
+          "page": 18,
+          "quote": "성취도ABCDE비고5단계12345사회·과학 융합선택 과목3단계124 과학탐구실험"
+        },
+        {
+          "page": 18,
+          "quote": "5단계 1 2 3 4 5 사회·과학 융합선택 과목 / 3단계 1 2 4 과학탐구실험",
+          "from_image": true
+        }
+      ]
+    },
+    {
+      "programs": [
+        "PTU자율전공",
+        "PTU지역균형",
+        "농어촌학생",
+        "특성화고교졸업자",
+        "기초생활수급자등"
+      ],
+      "type": "rank_only",
+      "rank_points": null,
+      "achievement_points": null,
+      "blend": null,
+      "matrix": null,
+      "no_rank_subjects": "exclude",
+      "no_rank_detail": "성취도 과목 미반영",
+      "subjects": "국·수·영·사(역사/도덕)·과 교과 구분 없이 상위 6과목 석차등급 평균(특성화고교졸업자는 전문교과 제외 상위 12과목)",
+      "summary": "상위 6과목 석차등급 평균을 써요. 성취도만 있는 과목은 빼요.",
+      "pages": [
+        6,
+        19
+      ],
+      "evidence": [
+        {
+          "page": 19,
+          "quote": "반영교과에서 교과구분 없이 상위 6개 과목 석차등급 평균 반영(이수단위 미적용, 성취도 과목 미반영)"
+        }
+      ]
+    }
+  ],
+  "note": "등급별 점수표 없이 평균 등급 자체를 씀. 9등급 졸업자는 1→1, 2→1.5 … 9→5등급 환산."
+}

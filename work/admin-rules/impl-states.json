@@ -1,0 +1,4 @@
+{
+  "1440-achievement-list": { "route": "/admin/achievement" },
+  "1440-achievement-detail": { "route": "/admin/achievement", "actions": [".aa-row:nth-child(2) .text-button"] }
+}

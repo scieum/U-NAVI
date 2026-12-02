@@ -1,0 +1,40 @@
+{
+  "entry": "plan-0000196",
+  "university": "한동대학교",
+  "schemes": [
+    {
+      "programs": ["G-Impact (학생부교과)"],
+      "type": "not_published",
+      "rank_points": {"1": null, "2": null, "3": null, "4": null, "5": null},
+      "achievement_points": {"A": null, "B": null, "C": null, "D": null, "E": null},
+      "blend": null,
+      "matrix": null,
+      "no_rank_subjects": "achievement_convert",
+      "no_rank_detail": "과목마다 원점수, 석차등급, 성취도 중 높은 점수 택 1. 사회/과학 융합선택과목 최대 2과목 가능, 과학탐구실험 제외, 재수생은 진로선택과목 제외",
+      "subjects": "전 교과(체육·예술·교양 제외) 상위 10개 과목(이수단위 미반영)",
+      "summary": "과목마다 원점수·석차등급·성취도 중 가장 좋은 점수를 쓰지만 환산점수표는 아직 공개되지 않았어요.",
+      "pages": [5, 13],
+      "evidence": [
+        {"page": 13, "quote": "반영교과의 상위 10개 과목 (사회/과학 융합선택과목 최대 2과목 가능, 과학탐구 실험 과목 제외, 재수생은 진로선택과목 제외)"},
+        {"page": 13, "quote": "활용지표원점수, 석차등급, 성취도 중 높은 점수 택 1"}
+      ]
+    },
+    {
+      "programs": ["G-Challenge (학생부교과)"],
+      "type": "not_published",
+      "rank_points": {"1": null, "2": null, "3": null, "4": null, "5": null},
+      "achievement_points": {"A": null, "B": null, "C": null, "D": null, "E": null},
+      "blend": null,
+      "matrix": null,
+      "no_rank_subjects": "achievement_convert",
+      "no_rank_detail": "과목마다 원점수, 석차등급, 성취도 중 높은 점수 택 1",
+      "subjects": "영어, 제2외국어/한문 교과 상위 5개 과목(이수단위 미반영)",
+      "summary": "영어·제2외국어 상위 5과목을 원점수·석차등급·성취도 중 가장 좋은 점수로 계산하지만 환산점수표는 아직 공개되지 않았어요.",
+      "pages": [5, 14],
+      "evidence": [
+        {"page": 14, "quote": "반영교과영어, 제2외국어/한문반영과목반영교과의 상위 5개 과목활용지표원점수, 석차등급, 성취도 중 높은 점수 택 1"}
+      ]
+    }
+  ],
+  "note": "방식은 '원점수·석차등급·성취도 중 최고값'(blend 성격)이나 각 지표의 환산점수표가 시행계획에 없어 not_published로 둠."
+}

@@ -1,0 +1,38 @@
+{
+  "entry": "plan-c53c4034e7a6",
+  "university": "영남신학대학교",
+  "schemes": [
+    {
+      "programs": [
+        "담임목사추천자 (수시)",
+        "교역자자녀",
+        "국가보훈대상자",
+        "농어촌학생",
+        "기초생활수급자"
+      ],
+      "type": "not_published",
+      "rank_points": null,
+      "achievement_points": null,
+      "blend": null,
+      "matrix": null,
+      "no_rank_subjects": "unknown",
+      "no_rank_detail": null,
+      "subjects": "2학년·3학년 1학기 각 동일 비율, 국어·영어·사회 교과목 석차등급(최상위) 반영(없으면 과학·수학 순)",
+      "summary": "석차등급으로 반영하지만, 5등급제 점수표는 아직 없어요(9등급표만 있음).",
+      "pages": [
+        3
+      ],
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "국어, 영어, 사회 교과목의 석차 등급(최상위) 반영"
+        },
+        {
+          "page": 3,
+          "quote": "반영점수 480점 445점 410점 375점 340점 305점 270점 235점 200점"
+        }
+      ]
+    }
+  ],
+  "note": "교과성적 석차등급 기준표가 9등급(4%·11%… 누적비율, 480~200점)만 있고 2028 졸업예정자용 5등급 표가 없음. 성취도 언급 없음."
+}

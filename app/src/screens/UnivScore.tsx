@@ -1,8 +1,13 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Disclaimer } from '../components/CalculationDetails';
 import { Icon } from '../components/Icon';
+import { AchievementBody } from '../components/AchievementRule';
+import { SegmentedControl } from '../components/SegmentedControl';
+import { achievementRulesFor, useAchievementRules } from '../data/achievementRules';
+import { sampleAchievementEntries } from '../data/sample/achievement';
+import type { AchievementEntry } from '../domain/achievementReview';
 import { Modal } from '../components/Modal';
 import { ScreenActions } from '../components/ScreenActions';
 import { UniversityLogo } from '../components/UniversityLogo';
@@ -197,8 +202,28 @@ function ErrorLine({ message, onRetry }: { message: string; onRetry: () => void 
   return <div className="us-error" role="alert"><Icon name="triangle-alert" size={20} /><p>{message}</p><button type="button" className="button-outline" onClick={onRetry}>다시 불러오기</button></div>;
 }
 
+const VIEWS = [{ value: 'mine', label: '내 환산' }, { value: 'achievement', label: '대학별 반영점' }] as const;
+type View = (typeof VIEWS)[number]['value'];
+
+/** '대학별 반영점': 관심 대학 중 관리자 2명이 원문과 대조한(검수 완료) 석차등급·성취도 반영점 */
+function AchievementView({ entries }: { entries: readonly AchievementEntry[] }) {
+  if (!entries.length) return <div className="empty-state ach-empty"><Icon name="file-text" size={48} /><h3 className="t-heading-4">원문 대조를 마친 대학이 아직 없어요</h3><p>관리자가 시행계획 원문과 대조하면 여기에 보여요.</p></div>;
+  return <>
+    <ul className="ach-cards">{entries.map(e => <li key={`${e.university}|${e.campus}|${e.programs.join('·')}`} className="ach-card">
+      <div className="ach-card__head"><span className="ach-mono" aria-hidden="true">{e.university.slice(0, 1)}</span>
+        <span className="ach-card__name"><strong className="t-heading-3">{e.university}</strong><span className="t-body-sm text-muted">{e.programs.join(' · ')}</span></span></div>
+      <AchievementBody scheme={e} sourceUrl={e.source_url} spacer />
+    </li>)}</ul>
+    <p className="disclaimer-note t-caption text-muted"><Icon name="info" size={16} />2028 시행계획 원문을 관리자 2명이 대조한 표예요. 모집요강이 나오면 바뀔 수 있어요.</p>
+  </>;
+}
+
 export function UniversityScores() {
-  useSampleMode(); // 샘플 전형(sample 규칙)이 켜고 끌 때 들어오고 빠져요
+  const sampleOn = useSampleMode(); // 샘플 전형(sample 규칙)이 켜고 끌 때 들어오고 빠져요
+  const [query, setQuery] = useSearchParams();
+  const view: View = query.get('view') === 'achievement' ? 'achievement' : 'mine';
+  const setView = (v: View) => setQuery(q => { const n = new URLSearchParams(q); if (v === 'mine') n.delete('view'); else n.set('view', v); return n; }, { replace: true });
+  const rules = useAchievementRules();
   const state = useStudent();
   const released = useReleasedRulesState();
   const desktop = useDesktop();
@@ -210,6 +235,9 @@ export function UniversityScores() {
 
   const data = state?.data;
   const interests = [...(data?.interests ?? [])].sort((a, b) => a.created_at.localeCompare(b.created_at));
+  // shortcut: 샘플 모드는 가상 대학 4곳(시안 고정값)이 샘플 관심 대학 자리를 대신해요 — 샘플 관심 대학(실제 대학)과 이어 붙이려면 샘플 학생 관심 목록을 바꿔야 해요
+  const achievements = sampleOn ? sampleAchievementEntries : achievementRulesFor(rules, [...new Set(interests.map(i => i.university))]);
+  const toggle = <SegmentedControl label="보기" value={view} onChange={setView} options={[...VIEWS]} />;
   const all = withReleasedRules(programs, released.rules).filter(p => p.admission_year === admissionYear);
   const hasGrades = !!data?.grades.length;
   const rows = data ? sortRows(buildRows(interests, all, (p, department) => hasGrades ? scoreUniversity(data.grades, data.attendance, p.rule!, department, { keepCurrent: true }) : null), sort) : [];
@@ -276,8 +304,9 @@ export function UniversityScores() {
   return <section data-slug="univ-score" aria-label="대학별 환산" className="student-screen univ-score">
     <div className="screen-heading"><h2 className="t-heading-1">대학별 환산</h2><ScreenActions><span className="data-status-badge us-asof">시행계획 기준 · 데이터 기준일 {dataAsOf}</span><Link className="button-outline" to="/grade-input">성적 입력·수정</Link></ScreenActions></div>
     {headSlot && createPortal(lead, headSlot)}
-    <div className="us-layout">
+    {view === 'achievement' ? <div className="ach-view us-toggle-host">{toggle}<AchievementView entries={achievements} /></div> : <div className="us-layout">
       <div className="us-main">
+        {toggle}
         {!state ? <p className="us-loading t-body-sm text-muted" role="status">기기에 저장된 성적을 읽고 있어요.</p>
           : !data ? <ErrorLine message={state.error} onRetry={() => window.location.reload()} />
           : <>
@@ -309,7 +338,7 @@ export function UniversityScores() {
           : active ? <Detail row={active} single={single} desktop onRemove={setConfirm} grades={data.grades} attendance={data.attendance} />
           : <div className="us-detail"><h3 className="t-heading-4">계산할 수 있는 대학이 아직 없어요</h3><p className="t-body-sm text-muted">{PENDING_NOTE}</p><TraceRows trace={[]} open={false} /></div>}
       </aside>}
-    </div>
+    </div>}
 
     {mobileDetail && !confirm && <Modal label={`${mobileDetail.university} 환산 상세`} onClose={() => setDetail('')}>
       <div className="us-sheet-detail"><header className="us-sheet-detail__bar"><button type="button" className="us-icon-button" aria-label="뒤로" onClick={() => setDetail('')}><Icon name="chevron-left" /></button><h2 className="t-heading-4">{mobileDetail.university}</h2><Heart row={mobileDetail} onRemove={setConfirm} /></header>

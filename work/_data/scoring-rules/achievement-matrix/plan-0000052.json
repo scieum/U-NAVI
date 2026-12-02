@@ -1,0 +1,24 @@
+{
+  "entry": "plan-0000052",
+  "university": "건국대학교",
+  "schemes": [
+    {
+      "programs": ["KU지역균형"],
+      "type": "rank_only",
+      "rank_points": {"1": null, "2": null, "3": null, "4": null, "5": null},
+      "achievement_points": null,
+      "blend": null,
+      "matrix": null,
+      "no_rank_subjects": "exclude",
+      "no_rank_detail": "성취도 미반영. 공통·일반선택·진로선택 과목의 석차등급만 반영(석차등급 없는 과목은 반영 안 함)",
+      "subjects": "국어·수학·영어·과학·사회·한국사 중 공통·일반선택·진로선택 상위 20과목, 이수학점 반영",
+      "summary": "석차등급만 반영하고 성취도는 보지 않아요. 등급별 점수는 시행계획에 없어요.",
+      "pages": [46],
+      "evidence": [
+        {"page": 46, "quote": "공통과목, 일반선택과목, 진로선택과목 중 상위 20개 과목"},
+        {"page": 46, "quote": "석차등급 및 이수학점(단위) ※등급의 기준점수를 반영※성취도 미반영"}
+      ]
+    }
+  ],
+  "note": "등급별 기준점수 표가 시행계획에 없음(모집요강 확인 필요). 학생부(교과정량) 70% + 교과정성 30%. 졸업자는 3학년 2학기까지 반영."
+}

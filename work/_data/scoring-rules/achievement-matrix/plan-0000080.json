@@ -1,0 +1,24 @@
+{
+  "entry": "plan-0000080",
+  "university": "극동대학교",
+  "schemes": [
+    {
+      "programs": ["일반학생(면접)", "교과우수자", "지역인재1", "지역인재2", "특성화고(동일계)", "농어촌학생", "기회균형선발"],
+      "type": "not_published",
+      "rank_points": {"1": null, "2": null, "3": null, "4": null, "5": null},
+      "achievement_points": {"A": null, "B": null, "C": null, "D": null, "E": null},
+      "blend": null,
+      "matrix": null,
+      "no_rank_subjects": "exclude",
+      "no_rank_detail": "석차등급이 산출되는 공통과목·일반선택과목만 반영(활용지표: 석차등급). 진로·융합선택 반영 언급 없음",
+      "subjects": "국어·영어·수학·사회·과학 중 석차등급 산출 공통·일반선택과목, 학년 구분 없이 상위등급 8과목",
+      "summary": "석차등급 상위 8과목으로 계산하지만 등급별 점수표는 아직 공개되지 않았어요.",
+      "pages": [13],
+      "evidence": [
+        {"page": 13, "quote": "반영과목 : 석차등급이 산출되는 공통과목, 일반선택과목 중 학년 구분 없이 상위등급 8과목 반영석차등급"},
+        {"page": 13, "quote": "반영교과 : 국어, 영어, 수학, 사회, 과학"}
+      ]
+    }
+  ],
+  "note": "방식은 석차등급만 쓰는 rank_only로 보이나 2028 시행계획에 등급별 환산점수표가 없어 not_published로 둠. 교과 90 + 출결 10."
+}

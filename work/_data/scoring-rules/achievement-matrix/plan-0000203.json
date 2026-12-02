@@ -1,0 +1,25 @@
+{
+  "entry": "plan-0000203",
+  "university": "한양대학교",
+  "schemes": [
+    {
+      "programs": ["추천형"],
+      "type": "not_published",
+      "rank_points": {"1": null, "2": null, "3": null, "4": null, "5": null},
+      "achievement_points": {"A": null, "B": null, "C": null, "D": null, "E": null},
+      "blend": null,
+      "matrix": null,
+      "no_rank_subjects": "exclude",
+      "no_rank_detail": "석차등급 없이 성취도가 기재된 과목은 정량평가 성적 산출 시 미반영(성취도는 학생부종합평가 40%에서 정성적으로 볼 수 있음)",
+      "subjects": "국어·영어·사회·과학·수학·한국사 중 석차등급이 기재된 이수한 전 과목, 모든 학기, 등급·이수학점 활용, 학년별 비율 없음",
+      "summary": "석차등급 있는 전 과목으로 정량 점수를 내지만 등급별 환산점수는 아직 공개되지 않았어요.",
+      "pages": [8, 13, 34],
+      "evidence": [
+        {"page": 34, "quote": "석차 등급이 기재된 이수한 전 과목모든 학기환산점수를산출하여반영등급∙이수학점(단위)"},
+        {"page": 34, "quote": "석차등급 없이 성취도가 기재된 과목은 정량평가 성적 산출 시 미반영"},
+        {"page": 13, "quote": "학생부교과 60% + 학생부종합평가 40%"}
+      ]
+    }
+  ],
+  "note": "석차등급만 쓰는 정량 방식(rank_only 성격)이나 2028 시행계획에 등급별 환산점수표가 없어 not_published로 둠. 학생부교과 60% + 학생부종합평가 40%."
+}

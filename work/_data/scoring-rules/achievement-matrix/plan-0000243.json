@@ -1,0 +1,42 @@
+{
+  "entry": "plan-0000243",
+  "university": "송원대학교",
+  "schemes": [
+    {
+      "programs": ["일반 (수시 · 학생부교과)", "만학도 (수시 · 학생부교과)", "수급자차상위한부모"],
+      "type": "rank_only",
+      "rank_points": {"1": 750, "2": 740, "3": 735, "4": 731, "5": 720},
+      "achievement_points": {"A": null, "B": null, "C": null, "D": null, "E": null},
+      "blend": null,
+      "matrix": null,
+      "no_rank_subjects": "exclude",
+      "no_rank_detail": "진로선택과목은 성적 반영하지 않음. 반영 교과군 평균 등급(소수점 첫째자리에서 절사)을 등급 점수로 환산",
+      "subjects": "예체능: 국어·영어 / 인문사회·자연·공학: 국어·영어·수학 — 교과군별 상위 2과목 평균 등급(간호학과는 반영 교과군 전 이수과목 평균 등급), 3학년 1학기까지",
+      "summary": "국·영·수 교과군 평균 석차등급을 점수로 바꿔요(진로선택과목은 빼요).",
+      "pages": [6],
+      "evidence": [
+        {"page": 6, "quote": "진로선택과목은 성적 반영하지 않음"},
+        {"page": 6, "quote": "전 학년에 이수한 교과를 각 교과군별로상위 2개 과목을 과목수로 나눈 등급을 반영석차등급"},
+        {"page": 6, "quote": "교과75%750740735731720"}
+      ]
+    },
+    {
+      "programs": ["면접"],
+      "type": "rank_only",
+      "rank_points": {"1": 700, "2": 690, "3": 680, "4": 670, "5": 660},
+      "achievement_points": {"A": null, "B": null, "C": null, "D": null, "E": null},
+      "blend": null,
+      "matrix": null,
+      "no_rank_subjects": "exclude",
+      "no_rank_detail": "진로선택과목은 성적 반영하지 않음",
+      "subjects": "학생부우수자와 같은 반영 교과·방법, 교과 70% + 면접 30%",
+      "summary": "국·영·수 교과군 평균 석차등급을 점수로 바꿔요(진로선택과목은 빼요).",
+      "pages": [6],
+      "evidence": [
+        {"page": 6, "quote": "면접우수자 전형 – 학생부 교과(70%), 면접(30%)"},
+        {"page": 6, "quote": "교과70%700690680670660"}
+      ]
+    }
+  ],
+  "note": "학생부우수자 전형은 교과 75% + 출석 25%."
+}

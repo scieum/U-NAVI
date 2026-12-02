@@ -1,0 +1,25 @@
+{
+  "entry": "plan-0000163",
+  "university": "이화여자대학교",
+  "schemes": [
+    {
+      "programs": ["고교추천전형"],
+      "type": "rank_only",
+      "rank_points": {"1": 10, "2": 9.2, "3": 7.8, "4": 5.5, "5": 0},
+      "achievement_points": {"A": null, "B": null, "C": null, "D": null, "E": null},
+      "blend": null,
+      "matrix": null,
+      "no_rank_subjects": "exclude",
+      "no_rank_detail": "석차등급이 숫자로 표시되지 않는 과목은 반영하지 않음",
+      "subjects": "국어·수학·영어·사회(역사/도덕 포함)·과학 전 학점(3학년 1학기까지, 학년·학기 가중치 없음, 이수학점 반영)",
+      "summary": "석차등급 점수로만 계산해요(석차등급 없는 과목은 빼요).",
+      "pages": [10],
+      "evidence": [
+        {"page": 10, "quote": "석차등급 점수 1:10, 2:9.2, 3:7.8, 4:5.5, 5:0", "from_image": true},
+        {"page": 10, "quote": "석차등급이 숫자로 표시되지 않는 과목은 반영하지 않음", "from_image": true},
+        {"page": 10, "quote": "교과성적 산출방법: 석차등급 점수에 이수학점을 반영", "from_image": true}
+      ]
+    }
+  ],
+  "note": "원문 PDF(ewha-official.pdf)가 이미지라 text 파일에 글자가 없어 모든 근거를 쪽 이미지에서 확인. 교과(정량) 80% + 출결 5% + 서류 15%."
+}

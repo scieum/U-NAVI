@@ -258,3 +258,41 @@
 .af--mobile .af-select select { height: 44px; }
 .af--mobile .af-select .icon { top: 12px; }
 .af .af-table th:last-child { text-align: left; }
+
+/* ── 성취도 반영점 검수(2026-12-02 · 시안 1357:33408 목록 · 1357:34636 검수 창). 위키 요약 틀(.af .aw)에 표만 칸 격자로 ── */
+.aa .aw-tools .segmented-control { grid-auto-columns: 99px; }
+.aa-table { display: grid; min-width: 0; }
+.aa-row { display: grid; grid-template-columns: 240fr 240fr 160fr 240fr 200fr; align-items: center; box-sizing: border-box; height: 49px; border-bottom: 1px solid var(--color-hairline); }
+.aa-row--head { height: 44px; border-bottom: 0; background: var(--color-canvas-soft); }
+.aa .aa-cell { display: flex; align-items: center; box-sizing: border-box; width: auto; height: 44px; min-width: 0; padding: 0 16px; overflow: hidden; color: var(--color-ink); font-size: 14px; line-height: 19.6px; white-space: nowrap; text-overflow: ellipsis; }
+.aa .aa-cell--head { background: var(--color-canvas-soft); color: var(--color-ink-soft); font-size: 12px; font-weight: 600; line-height: 16.8px; }
+.aa .aa-cell--status { height: 48px; }
+.aa .aa-cell .text-button { min-height: 0; padding: 0; border: 0; background: none; color: var(--color-accent); font: inherit; font-size: 14px; line-height: 19.6px; text-decoration: underline; cursor: pointer; }
+.aa .aa-cell .data-status-badge { background: var(--color-canvas-soft); color: var(--color-text-muted); font-weight: 600; }
+
+.dialog:has(.aa-modal) { display: flex; width: 960px; height: 720px; max-height: 90dvh; padding: 24px; }
+.aa-modal { display: flex; flex: 1; flex-direction: column; gap: 16px; min-width: 0; }
+.aa-modal p { margin: 0; }
+.aa-modal__head { display: flex; align-items: center; gap: 12px; }
+.aa-modal__head > div { display: grid; flex: 1; gap: 4px; min-width: 0; }
+.aa-modal__head h3 { margin: 0; font-size: 18px; font-weight: 700; line-height: 24.3px; }
+.aa-modal__head .data-status-badge { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; background: var(--color-canvas-soft); color: var(--color-text-muted); font-size: 12px; font-weight: 600; line-height: 16.8px; }
+.aa-modal__close { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--color-ink); cursor: pointer; }
+.aa-modal__body { display: grid; flex: 1; align-content: start; gap: 16px; min-height: 0; overflow-y: auto; }
+.aa-modal__cols { display: grid; grid-template-columns: 432px minmax(0, 1fr); gap: 24px; align-items: start; }
+.aa-modal__left, .aa-modal__right { display: grid; gap: 16px; align-content: start; min-width: 0; }
+.aa-modal .ach-cap { min-height: 21px; font-size: 14px; line-height: 21px; }
+.aa-modal .ach-table { --ach-col: 68px; --ach-pad: 16px; }
+.aa-kv { display: grid; }
+.aa-kv__row { display: grid; grid-template-columns: 140px minmax(0, 1fr); align-items: start; border-bottom: 1px solid var(--color-hairline); }
+.aa-kv .aa-kv__key { display: flex; align-items: center; box-sizing: border-box; width: auto; height: 44px; padding: 0 16px; background: var(--color-canvas-soft); color: var(--color-ink-soft); font-size: 12px; font-weight: 600; line-height: 16.8px; }
+.aa-kv .aa-kv__value { display: flex; align-items: center; box-sizing: border-box; width: auto; min-height: 44px; padding: 12px 16px; color: var(--color-ink); font-size: 14px; line-height: 19.6px; }
+.aa-quote { display: grid; gap: 4px; margin: 0; padding-left: 12px; border-left: 2px solid var(--color-ink); font-size: 15px; line-height: 22.5px; }
+.aa-source { justify-self: start; font-size: 15px; line-height: 22.5px; }
+.aa-reason > input { width: 100%; }
+.aa-modal__foot { display: flex; justify-content: flex-end; gap: 8px; padding-top: 16px; border-top: 1px solid var(--color-hairline); }
+.aa-reason > input { height: 40px; min-height: 40px; padding: 0 16px; border: 0; }
+/* Figma 글 상자 정수 올림: 두 줄 값 칸 64 · 인용 두 줄 46 → 오른쪽 열 388(시안 col-right) */
+.aa-kv .aa-kv__value { line-height: 20px; }
+.aa-quote > p:first-child { min-height: 46px; }
+.aa-modal__cols { min-height: 388px; }

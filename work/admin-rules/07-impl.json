@@ -42,18 +42,172 @@
     {
       "error": "V 1440: 차이 영역 x 1240 y 480 40×16",
       "reason": "계산 과정 값(위와 같음): 엔진 단계 이름 '미인정 결석 …'(말줄임) / 시안 '성적 반영'과 예시식 앞부분."
+    },
+    {
+      "error": "S 1440-achievement-detail: 블록 순서 다름 시안 [page-header > data-table > text-input > segmented-control > disclaimer-note] / 앱 [page-header > text-input > segmented-control > data-table > disclaimer-note]",
+      "reason": "게이트 측정 방식 차이: MEASURE_JS는 [role=dialog](앱 Modal) 안 블록을 빼고 재지만, 시안 1440-achievement-detail(1357:34636)은 자유 배치 프레임이라 y 순으로 modal(y 90)이 목록 카드(y 174)보다 앞에 와서 조합표·라벨-값 칸(data-table 46칸)·다른 점 입력이 목록 블록과 n번째로 짝지어져요(실측: 시안 data-table[1] = 창 조합표 '등급' 칸 264,204 92×44 / 앱 1번째 = 목록 머리 '대학' 칸 304,516 240×44). 목록 블록은 같은 화면의 1440-achievement-list 상태에서 S·P·C·Z가 통과하고, 창은 이 상태의 V(SSIM 0.98, 차이 영역 없음)·T·F·I로 재요."
+    },
+    {
+      "error": "P 1440-achievement-detail: page-header 글자→첫 블록 간격(시안) 48 (기준 -36±2)",
+      "reason": "게이트 측정 방식 차이: MEASURE_JS는 [role=dialog](앱 Modal) 안 블록을 빼고 재지만, 시안 1440-achievement-detail(1357:34636)은 자유 배치 프레임이라 y 순으로 modal(y 90)이 목록 카드(y 174)보다 앞에 와서 조합표·라벨-값 칸(data-table 46칸)·다른 점 입력이 목록 블록과 n번째로 짝지어져요(실측: 시안 data-table[1] = 창 조합표 '등급' 칸 264,204 92×44 / 앱 1번째 = 목록 머리 '대학' 칸 304,516 240×44). 목록 블록은 같은 화면의 1440-achievement-list 상태에서 S·P·C·Z가 통과하고, 창은 이 상태의 V(SSIM 0.98, 차이 영역 없음)·T·F·I로 재요."
+    },
+    {
+      "error": "P 1440-achievement-detail: 본문 왼쪽 여백(시안) 280 (기준 264±2)",
+      "reason": "게이트 측정 방식 차이: MEASURE_JS는 [role=dialog](앱 Modal) 안 블록을 빼고 재지만, 시안 1440-achievement-detail(1357:34636)은 자유 배치 프레임이라 y 순으로 modal(y 90)이 목록 카드(y 174)보다 앞에 와서 조합표·라벨-값 칸(data-table 46칸)·다른 점 입력이 목록 블록과 n번째로 짝지어져요(실측: 시안 data-table[1] = 창 조합표 '등급' 칸 264,204 92×44 / 앱 1번째 = 목록 머리 '대학' 칸 304,516 240×44). 목록 블록은 같은 화면의 1440-achievement-list 상태에서 S·P·C·Z가 통과하고, 창은 이 상태의 V(SSIM 0.98, 차이 영역 없음)·T·F·I로 재요."
+    },
+    {
+      "error": "C 1440-achievement-detail #1357:35093: data-table[6] 배경 #ffffff (시안 #f3f3f3)",
+      "reason": "게이트 측정 방식 차이: MEASURE_JS는 [role=dialog](앱 Modal) 안 블록을 빼고 재지만, 시안 1440-achievement-detail(1357:34636)은 자유 배치 프레임이라 y 순으로 modal(y 90)이 목록 카드(y 174)보다 앞에 와서 조합표·라벨-값 칸(data-table 46칸)·다른 점 입력이 목록 블록과 n번째로 짝지어져요(실측: 시안 data-table[1] = 창 조합표 '등급' 칸 264,204 92×44 / 앱 1번째 = 목록 머리 '대학' 칸 304,516 240×44). 목록 블록은 같은 화면의 1440-achievement-list 상태에서 S·P·C·Z가 통과하고, 창은 이 상태의 V(SSIM 0.98, 차이 영역 없음)·T·F·I로 재요."
+    },
+    {
+      "error": "C 1440-achievement-detail #1357:35133: data-table[7] 배경 #ffffff (시안 #f3f3f3)",
+      "reason": "게이트 측정 방식 차이: MEASURE_JS는 [role=dialog](앱 Modal) 안 블록을 빼고 재지만, 시안 1440-achievement-detail(1357:34636)은 자유 배치 프레임이라 y 순으로 modal(y 90)이 목록 카드(y 174)보다 앞에 와서 조합표·라벨-값 칸(data-table 46칸)·다른 점 입력이 목록 블록과 n번째로 짝지어져요(실측: 시안 data-table[1] = 창 조합표 '등급' 칸 264,204 92×44 / 앱 1번째 = 목록 머리 '대학' 칸 304,516 240×44). 목록 블록은 같은 화면의 1440-achievement-list 상태에서 S·P·C·Z가 통과하고, 창은 이 상태의 V(SSIM 0.98, 차이 영역 없음)·T·F·I로 재요."
+    },
+    {
+      "error": "C 1440-achievement-detail #1357:35386: data-table[13] 배경 #ffffff (시안 #f3f3f3)",
+      "reason": "게이트 측정 방식 차이: MEASURE_JS는 [role=dialog](앱 Modal) 안 블록을 빼고 재지만, 시안 1440-achievement-detail(1357:34636)은 자유 배치 프레임이라 y 순으로 modal(y 90)이 목록 카드(y 174)보다 앞에 와서 조합표·라벨-값 칸(data-table 46칸)·다른 점 입력이 목록 블록과 n번째로 짝지어져요(실측: 시안 data-table[1] = 창 조합표 '등급' 칸 264,204 92×44 / 앱 1번째 = 목록 머리 '대학' 칸 304,516 240×44). 목록 블록은 같은 화면의 1440-achievement-list 상태에서 S·P·C·Z가 통과하고, 창은 이 상태의 V(SSIM 0.98, 차이 영역 없음)·T·F·I로 재요."
+    },
+    {
+      "error": "C 1440-achievement-detail #1357:35571: data-table[19] 배경 #ffffff (시안 #f3f3f3)",
+      "reason": "게이트 측정 방식 차이: MEASURE_JS는 [role=dialog](앱 Modal) 안 블록을 빼고 재지만, 시안 1440-achievement-detail(1357:34636)은 자유 배치 프레임이라 y 순으로 modal(y 90)이 목록 카드(y 174)보다 앞에 와서 조합표·라벨-값 칸(data-table 46칸)·다른 점 입력이 목록 블록과 n번째로 짝지어져요(실측: 시안 data-table[1] = 창 조합표 '등급' 칸 264,204 92×44 / 앱 1번째 = 목록 머리 '대학' 칸 304,516 240×44). 목록 블록은 같은 화면의 1440-achievement-list 상태에서 S·P·C·Z가 통과하고, 창은 이 상태의 V(SSIM 0.98, 차이 영역 없음)·T·F·I로 재요."
+    },
+    {
+      "error": "C 1440-achievement-detail #1357:35756: data-table[25] 배경 #ffffff (시안 #f3f3f3)",
+      "reason": "게이트 측정 방식 차이: MEASURE_JS는 [role=dialog](앱 Modal) 안 블록을 빼고 재지만, 시안 1440-achievement-detail(1357:34636)은 자유 배치 프레임이라 y 순으로 modal(y 90)이 목록 카드(y 174)보다 앞에 와서 조합표·라벨-값 칸(data-table 46칸)·다른 점 입력이 목록 블록과 n번째로 짝지어져요(실측: 시안 data-table[1] = 창 조합표 '등급' 칸 264,204 92×44 / 앱 1번째 = 목록 머리 '대학' 칸 304,516 240×44). 목록 블록은 같은 화면의 1440-achievement-list 상태에서 S·P·C·Z가 통과하고, 창은 이 상태의 V(SSIM 0.98, 차이 영역 없음)·T·F·I로 재요."
+    },
+    {
+      "error": "C 1440-achievement-detail #1357:36622: text-input[1] 배경 #f0f0f0 (시안 #ffffff)",
+      "reason": "게이트 측정 방식 차이: MEASURE_JS는 [role=dialog](앱 Modal) 안 블록을 빼고 재지만, 시안 1440-achievement-detail(1357:34636)은 자유 배치 프레임이라 y 순으로 modal(y 90)이 목록 카드(y 174)보다 앞에 와서 조합표·라벨-값 칸(data-table 46칸)·다른 점 입력이 목록 블록과 n번째로 짝지어져요(실측: 시안 data-table[1] = 창 조합표 '등급' 칸 264,204 92×44 / 앱 1번째 = 목록 머리 '대학' 칸 304,516 240×44). 목록 블록은 같은 화면의 1440-achievement-list 상태에서 S·P·C·Z가 통과하고, 창은 이 상태의 V(SSIM 0.98, 차이 영역 없음)·T·F·I로 재요."
+    },
+    {
+      "error": "C 1440-achievement-detail #1357:34647: text-input[2] 배경 #f0f0f0 (시안 #ffffff)",
+      "reason": "게이트 측정 방식 차이: MEASURE_JS는 [role=dialog](앱 Modal) 안 블록을 빼고 재지만, 시안 1440-achievement-detail(1357:34636)은 자유 배치 프레임이라 y 순으로 modal(y 90)이 목록 카드(y 174)보다 앞에 와서 조합표·라벨-값 칸(data-table 46칸)·다른 점 입력이 목록 블록과 n번째로 짝지어져요(실측: 시안 data-table[1] = 창 조합표 '등급' 칸 264,204 92×44 / 앱 1번째 = 목록 머리 '대학' 칸 304,516 240×44). 목록 블록은 같은 화면의 1440-achievement-list 상태에서 S·P·C·Z가 통과하고, 창은 이 상태의 V(SSIM 0.98, 차이 영역 없음)·T·F·I로 재요."
+    },
+    {
+      "error": "Z 1440-achievement-detail #1357:34898: data-table[1] x 304 (시안 264±2) · y 516 (시안 204±2) · w 240 (시안 92±4)",
+      "reason": "게이트 측정 방식 차이: MEASURE_JS는 [role=dialog](앱 Modal) 안 블록을 빼고 재지만, 시안 1440-achievement-detail(1357:34636)은 자유 배치 프레임이라 y 순으로 modal(y 90)이 목록 카드(y 174)보다 앞에 와서 조합표·라벨-값 칸(data-table 46칸)·다른 점 입력이 목록 블록과 n번째로 짝지어져요(실측: 시안 data-table[1] = 창 조합표 '등급' 칸 264,204 92×44 / 앱 1번째 = 목록 머리 '대학' 칸 304,516 240×44). 목록 블록은 같은 화면의 1440-achievement-list 상태에서 S·P·C·Z가 통과하고, 창은 이 상태의 V(SSIM 0.98, 차이 영역 없음)·T·F·I로 재요."
+    },
+    {
+      "error": "Z 1440-achievement-detail #1357:34937: data-table[2] x 544 (시안 356±2) · y 516 (시안 204±2) · w 240 (시안 68±4)",
+      "reason": "게이트 측정 방식 차이: MEASURE_JS는 [role=dialog](앱 Modal) 안 블록을 빼고 재지만, 시안 1440-achievement-detail(1357:34636)은 자유 배치 프레임이라 y 순으로 modal(y 90)이 목록 카드(y 174)보다 앞에 와서 조합표·라벨-값 칸(data-table 46칸)·다른 점 입력이 목록 블록과 n번째로 짝지어져요(실측: 시안 data-table[1] = 창 조합표 '등급' 칸 264,204 92×44 / 앱 1번째 = 목록 머리 '대학' 칸 304,516 240×44). 목록 블록은 같은 화면의 1440-achievement-list 상태에서 S·P·C·Z가 통과하고, 창은 이 상태의 V(SSIM 0.98, 차이 영역 없음)·T·F·I로 재요."
+    },
+    {
+      "error": "Z 1440-achievement-detail #1357:34976: data-table[3] x 784 (시안 424±2) · y 516 (시안 204±2) · w 160 (시안 68±4)",
+      "reason": "게이트 측정 방식 차이: MEASURE_JS는 [role=dialog](앱 Modal) 안 블록을 빼고 재지만, 시안 1440-achievement-detail(1357:34636)은 자유 배치 프레임이라 y 순으로 modal(y 90)이 목록 카드(y 174)보다 앞에 와서 조합표·라벨-값 칸(data-table 46칸)·다른 점 입력이 목록 블록과 n번째로 짝지어져요(실측: 시안 data-table[1] = 창 조합표 '등급' 칸 264,204 92×44 / 앱 1번째 = 목록 머리 '대학' 칸 304,516 240×44). 목록 블록은 같은 화면의 1440-achievement-list 상태에서 S·P·C·Z가 통과하고, 창은 이 상태의 V(SSIM 0.98, 차이 영역 없음)·T·F·I로 재요."
+    },
+    {
+      "error": "Z 1440-achievement-detail #1357:35015: data-table[4] x 944 (시안 492±2) · y 516 (시안 204±2) · w 240 (시안 68±4)",
+      "reason": "게이트 측정 방식 차이: MEASURE_JS는 [role=dialog](앱 Modal) 안 블록을 빼고 재지만, 시안 1440-achievement-detail(1357:34636)은 자유 배치 프레임이라 y 순으로 modal(y 90)이 목록 카드(y 174)보다 앞에 와서 조합표·라벨-값 칸(data-table 46칸)·다른 점 입력이 목록 블록과 n번째로 짝지어져요(실측: 시안 data-table[1] = 창 조합표 '등급' 칸 264,204 92×44 / 앱 1번째 = 목록 머리 '대학' 칸 304,516 240×44). 목록 블록은 같은 화면의 1440-achievement-list 상태에서 S·P·C·Z가 통과하고, 창은 이 상태의 V(SSIM 0.98, 차이 영역 없음)·T·F·I로 재요."
+    },
+    {
+      "error": "Z 1440-achievement-detail #1357:35054: data-table[5] x 1184 (시안 560±2) · y 516 (시안 204±2) · w 200 (시안 68±4)",
+      "reason": "게이트 측정 방식 차이: MEASURE_JS는 [role=dialog](앱 Modal) 안 블록을 빼고 재지만, 시안 1440-achievement-detail(1357:34636)은 자유 배치 프레임이라 y 순으로 modal(y 90)이 목록 카드(y 174)보다 앞에 와서 조합표·라벨-값 칸(data-table 46칸)·다른 점 입력이 목록 블록과 n번째로 짝지어져요(실측: 시안 data-table[1] = 창 조합표 '등급' 칸 264,204 92×44 / 앱 1번째 = 목록 머리 '대학' 칸 304,516 240×44). 목록 블록은 같은 화면의 1440-achievement-list 상태에서 S·P·C·Z가 통과하고, 창은 이 상태의 V(SSIM 0.98, 차이 영역 없음)·T·F·I로 재요."
+    },
+    {
+      "error": "Z 1440-achievement-detail #1357:35093: data-table[6] x 304 (시안 628±2) · y 562 (시안 204±2) · w 240 (시안 68±4)",
+      "reason": "게이트 측정 방식 차이: MEASURE_JS는 [role=dialog](앱 Modal) 안 블록을 빼고 재지만, 시안 1440-achievement-detail(1357:34636)은 자유 배치 프레임이라 y 순으로 modal(y 90)이 목록 카드(y 174)보다 앞에 와서 조합표·라벨-값 칸(data-table 46칸)·다른 점 입력이 목록 블록과 n번째로 짝지어져요(실측: 시안 data-table[1] = 창 조합표 '등급' 칸 264,204 92×44 / 앱 1번째 = 목록 머리 '대학' 칸 304,516 240×44). 목록 블록은 같은 화면의 1440-achievement-list 상태에서 S·P·C·Z가 통과하고, 창은 이 상태의 V(SSIM 0.98, 차이 영역 없음)·T·F·I로 재요."
+    },
+    {
+      "error": "Z 1440-achievement-detail #1357:35133: data-table[7] x 544 (시안 264±2) · y 562 (시안 249±2) · w 240 (시안 92±4)",
+      "reason": "게이트 측정 방식 차이: MEASURE_JS는 [role=dialog](앱 Modal) 안 블록을 빼고 재지만, 시안 1440-achievement-detail(1357:34636)은 자유 배치 프레임이라 y 순으로 modal(y 90)이 목록 카드(y 174)보다 앞에 와서 조합표·라벨-값 칸(data-table 46칸)·다른 점 입력이 목록 블록과 n번째로 짝지어져요(실측: 시안 data-table[1] = 창 조합표 '등급' 칸 264,204 92×44 / 앱 1번째 = 목록 머리 '대학' 칸 304,516 240×44). 목록 블록은 같은 화면의 1440-achievement-list 상태에서 S·P·C·Z가 통과하고, 창은 이 상태의 V(SSIM 0.98, 차이 영역 없음)·T·F·I로 재요."
+    },
+    {
+      "error": "Z 1440-achievement-detail #1357:35172: data-table[8] x 784 (시안 356±2) · y 562 (시안 249±2) · w 160 (시안 68±4)",
+      "reason": "게이트 측정 방식 차이: MEASURE_JS는 [role=dialog](앱 Modal) 안 블록을 빼고 재지만, 시안 1440-achievement-detail(1357:34636)은 자유 배치 프레임이라 y 순으로 modal(y 90)이 목록 카드(y 174)보다 앞에 와서 조합표·라벨-값 칸(data-table 46칸)·다른 점 입력이 목록 블록과 n번째로 짝지어져요(실측: 시안 data-table[1] = 창 조합표 '등급' 칸 264,204 92×44 / 앱 1번째 = 목록 머리 '대학' 칸 304,516 240×44). 목록 블록은 같은 화면의 1440-achievement-list 상태에서 S·P·C·Z가 통과하고, 창은 이 상태의 V(SSIM 0.98, 차이 영역 없음)·T·F·I로 재요."
+    },
+    {
+      "error": "Z 1440-achievement-detail #1357:35241: data-table[9] x 944 (시안 424±2) · y 562 (시안 249±2) · w 240 (시안 68±4)",
+      "reason": "게이트 측정 방식 차이: MEASURE_JS는 [role=dialog](앱 Modal) 안 블록을 빼고 재지만, 시안 1440-achievement-detail(1357:34636)은 자유 배치 프레임이라 y 순으로 modal(y 90)이 목록 카드(y 174)보다 앞에 와서 조합표·라벨-값 칸(data-table 46칸)·다른 점 입력이 목록 블록과 n번째로 짝지어져요(실측: 시안 data-table[1] = 창 조합표 '등급' 칸 264,204 92×44 / 앱 1번째 = 목록 머리 '대학' 칸 304,516 240×44). 목록 블록은 같은 화면의 1440-achievement-list 상태에서 S·P·C·Z가 통과하고, 창은 이 상태의 V(SSIM 0.98, 차이 영역 없음)·T·F·I로 재요."
+    },
+    {
+      "error": "Z 1440-achievement-detail #1357:35298: data-table[10] x 1184 (시안 492±2) · y 560 (시안 249±2) · w 200 (시안 68±4)",
+      "reason": "게이트 측정 방식 차이: MEASURE_JS는 [role=dialog](앱 Modal) 안 블록을 빼고 재지만, 시안 1440-achievement-detail(1357:34636)은 자유 배치 프레임이라 y 순으로 modal(y 90)이 목록 카드(y 174)보다 앞에 와서 조합표·라벨-값 칸(data-table 46칸)·다른 점 입력이 목록 블록과 n번째로 짝지어져요(실측: 시안 data-table[1] = 창 조합표 '등급' 칸 264,204 92×44 / 앱 1번째 = 목록 머리 '대학' 칸 304,516 240×44). 목록 블록은 같은 화면의 1440-achievement-list 상태에서 S·P·C·Z가 통과하고, 창은 이 상태의 V(SSIM 0.98, 차이 영역 없음)·T·F·I로 재요."
+    },
+    {
+      "error": "Z 1440-achievement-detail #1357:35327: data-table[11] x 304 (시안 560±2) · y 611 (시안 249±2) · w 240 (시안 68±4)",
+      "reason": "게이트 측정 방식 차이: MEASURE_JS는 [role=dialog](앱 Modal) 안 블록을 빼고 재지만, 시안 1440-achievement-detail(1357:34636)은 자유 배치 프레임이라 y 순으로 modal(y 90)이 목록 카드(y 174)보다 앞에 와서 조합표·라벨-값 칸(data-table 46칸)·다른 점 입력이 목록 블록과 n번째로 짝지어져요(실측: 시안 data-table[1] = 창 조합표 '등급' 칸 264,204 92×44 / 앱 1번째 = 목록 머리 '대학' 칸 304,516 240×44). 목록 블록은 같은 화면의 1440-achievement-list 상태에서 S·P·C·Z가 통과하고, 창은 이 상태의 V(SSIM 0.98, 차이 영역 없음)·T·F·I로 재요."
+    },
+    {
+      "error": "Z 1440-achievement-detail #1357:35356: data-table[12] x 544 (시안 628±2) · y 611 (시안 249±2) · w 240 (시안 68±4)",
+      "reason": "게이트 측정 방식 차이: MEASURE_JS는 [role=dialog](앱 Modal) 안 블록을 빼고 재지만, 시안 1440-achievement-detail(1357:34636)은 자유 배치 프레임이라 y 순으로 modal(y 90)이 목록 카드(y 174)보다 앞에 와서 조합표·라벨-값 칸(data-table 46칸)·다른 점 입력이 목록 블록과 n번째로 짝지어져요(실측: 시안 data-table[1] = 창 조합표 '등급' 칸 264,204 92×44 / 앱 1번째 = 목록 머리 '대학' 칸 304,516 240×44). 목록 블록은 같은 화면의 1440-achievement-list 상태에서 S·P·C·Z가 통과하고, 창은 이 상태의 V(SSIM 0.98, 차이 영역 없음)·T·F·I로 재요."
+    },
+    {
+      "error": "Z 1440-achievement-detail #1357:35386: data-table[13] x 784 (시안 264±2) · y 611 (시안 294±2) · w 160 (시안 92±4)",
+      "reason": "게이트 측정 방식 차이: MEASURE_JS는 [role=dialog](앱 Modal) 안 블록을 빼고 재지만, 시안 1440-achievement-detail(1357:34636)은 자유 배치 프레임이라 y 순으로 modal(y 90)이 목록 카드(y 174)보다 앞에 와서 조합표·라벨-값 칸(data-table 46칸)·다른 점 입력이 목록 블록과 n번째로 짝지어져요(실측: 시안 data-table[1] = 창 조합표 '등급' 칸 264,204 92×44 / 앱 1번째 = 목록 머리 '대학' 칸 304,516 240×44). 목록 블록은 같은 화면의 1440-achievement-list 상태에서 S·P·C·Z가 통과하고, 창은 이 상태의 V(SSIM 0.98, 차이 영역 없음)·T·F·I로 재요."
+    },
+    {
+      "error": "Z 1440-achievement-detail #1357:35425: data-table[14] x 944 (시안 356±2) · y 611 (시안 294±2) · w 240 (시안 68±4)",
+      "reason": "게이트 측정 방식 차이: MEASURE_JS는 [role=dialog](앱 Modal) 안 블록을 빼고 재지만, 시안 1440-achievement-detail(1357:34636)은 자유 배치 프레임이라 y 순으로 modal(y 90)이 목록 카드(y 174)보다 앞에 와서 조합표·라벨-값 칸(data-table 46칸)·다른 점 입력이 목록 블록과 n번째로 짝지어져요(실측: 시안 data-table[1] = 창 조합표 '등급' 칸 264,204 92×44 / 앱 1번째 = 목록 머리 '대학' 칸 304,516 240×44). 목록 블록은 같은 화면의 1440-achievement-list 상태에서 S·P·C·Z가 통과하고, 창은 이 상태의 V(SSIM 0.98, 차이 영역 없음)·T·F·I로 재요."
+    },
+    {
+      "error": "Z 1440-achievement-detail #1357:35454: data-table[15] x 1184 (시안 424±2) · y 609 (시안 294±2) · w 200 (시안 68±4)",
+      "reason": "게이트 측정 방식 차이: MEASURE_JS는 [role=dialog](앱 Modal) 안 블록을 빼고 재지만, 시안 1440-achievement-detail(1357:34636)은 자유 배치 프레임이라 y 순으로 modal(y 90)이 목록 카드(y 174)보다 앞에 와서 조합표·라벨-값 칸(data-table 46칸)·다른 점 입력이 목록 블록과 n번째로 짝지어져요(실측: 시안 data-table[1] = 창 조합표 '등급' 칸 264,204 92×44 / 앱 1번째 = 목록 머리 '대학' 칸 304,516 240×44). 목록 블록은 같은 화면의 1440-achievement-list 상태에서 S·P·C·Z가 통과하고, 창은 이 상태의 V(SSIM 0.98, 차이 영역 없음)·T·F·I로 재요."
+    },
+    {
+      "error": "Z 1440-achievement-detail #1357:35483: data-table[16] x 304 (시안 492±2) · y 660 (시안 294±2) · w 240 (시안 68±4)",
+      "reason": "게이트 측정 방식 차이: MEASURE_JS는 [role=dialog](앱 Modal) 안 블록을 빼고 재지만, 시안 1440-achievement-detail(1357:34636)은 자유 배치 프레임이라 y 순으로 modal(y 90)이 목록 카드(y 174)보다 앞에 와서 조합표·라벨-값 칸(data-table 46칸)·다른 점 입력이 목록 블록과 n번째로 짝지어져요(실측: 시안 data-table[1] = 창 조합표 '등급' 칸 264,204 92×44 / 앱 1번째 = 목록 머리 '대학' 칸 304,516 240×44). 목록 블록은 같은 화면의 1440-achievement-list 상태에서 S·P·C·Z가 통과하고, 창은 이 상태의 V(SSIM 0.98, 차이 영역 없음)·T·F·I로 재요."
+    },
+    {
+      "error": "Z 1440-achievement-detail #1357:35512: data-table[17] x 544 (시안 560±2) · y 660 (시안 294±2) · w 240 (시안 68±4)",
+      "reason": "게이트 측정 방식 차이: MEASURE_JS는 [role=dialog](앱 Modal) 안 블록을 빼고 재지만, 시안 1440-achievement-detail(1357:34636)은 자유 배치 프레임이라 y 순으로 modal(y 90)이 목록 카드(y 174)보다 앞에 와서 조합표·라벨-값 칸(data-table 46칸)·다른 점 입력이 목록 블록과 n번째로 짝지어져요(실측: 시안 data-table[1] = 창 조합표 '등급' 칸 264,204 92×44 / 앱 1번째 = 목록 머리 '대학' 칸 304,516 240×44). 목록 블록은 같은 화면의 1440-achievement-list 상태에서 S·P·C·Z가 통과하고, 창은 이 상태의 V(SSIM 0.98, 차이 영역 없음)·T·F·I로 재요."
+    },
+    {
+      "error": "Z 1440-achievement-detail #1357:35541: data-table[18] x 784 (시안 628±2) · y 660 (시안 294±2) · w 160 (시안 68±4)",
+      "reason": "게이트 측정 방식 차이: MEASURE_JS는 [role=dialog](앱 Modal) 안 블록을 빼고 재지만, 시안 1440-achievement-detail(1357:34636)은 자유 배치 프레임이라 y 순으로 modal(y 90)이 목록 카드(y 174)보다 앞에 와서 조합표·라벨-값 칸(data-table 46칸)·다른 점 입력이 목록 블록과 n번째로 짝지어져요(실측: 시안 data-table[1] = 창 조합표 '등급' 칸 264,204 92×44 / 앱 1번째 = 목록 머리 '대학' 칸 304,516 240×44). 목록 블록은 같은 화면의 1440-achievement-list 상태에서 S·P·C·Z가 통과하고, 창은 이 상태의 V(SSIM 0.98, 차이 영역 없음)·T·F·I로 재요."
+    },
+    {
+      "error": "Z 1440-achievement-detail #1357:35571: data-table[19] x 944 (시안 264±2) · y 660 (시안 339±2) · w 240 (시안 92±4)",
+      "reason": "게이트 측정 방식 차이: MEASURE_JS는 [role=dialog](앱 Modal) 안 블록을 빼고 재지만, 시안 1440-achievement-detail(1357:34636)은 자유 배치 프레임이라 y 순으로 modal(y 90)이 목록 카드(y 174)보다 앞에 와서 조합표·라벨-값 칸(data-table 46칸)·다른 점 입력이 목록 블록과 n번째로 짝지어져요(실측: 시안 data-table[1] = 창 조합표 '등급' 칸 264,204 92×44 / 앱 1번째 = 목록 머리 '대학' 칸 304,516 240×44). 목록 블록은 같은 화면의 1440-achievement-list 상태에서 S·P·C·Z가 통과하고, 창은 이 상태의 V(SSIM 0.98, 차이 영역 없음)·T·F·I로 재요."
+    },
+    {
+      "error": "Z 1440-achievement-detail #1357:35610: data-table[20] x 1184 (시안 356±2) · y 658 (시안 339±2) · w 200 (시안 68±4)",
+      "reason": "게이트 측정 방식 차이: MEASURE_JS는 [role=dialog](앱 Modal) 안 블록을 빼고 재지만, 시안 1440-achievement-detail(1357:34636)은 자유 배치 프레임이라 y 순으로 modal(y 90)이 목록 카드(y 174)보다 앞에 와서 조합표·라벨-값 칸(data-table 46칸)·다른 점 입력이 목록 블록과 n번째로 짝지어져요(실측: 시안 data-table[1] = 창 조합표 '등급' 칸 264,204 92×44 / 앱 1번째 = 목록 머리 '대학' 칸 304,516 240×44). 목록 블록은 같은 화면의 1440-achievement-list 상태에서 S·P·C·Z가 통과하고, 창은 이 상태의 V(SSIM 0.98, 차이 영역 없음)·T·F·I로 재요."
+    },
+    {
+      "error": "Z 1440-achievement-detail #1357:35639: data-table[21] x 304 (시안 424±2) · y 709 (시안 339±2) · w 240 (시안 68±4)",
+      "reason": "게이트 측정 방식 차이: MEASURE_JS는 [role=dialog](앱 Modal) 안 블록을 빼고 재지만, 시안 1440-achievement-detail(1357:34636)은 자유 배치 프레임이라 y 순으로 modal(y 90)이 목록 카드(y 174)보다 앞에 와서 조합표·라벨-값 칸(data-table 46칸)·다른 점 입력이 목록 블록과 n번째로 짝지어져요(실측: 시안 data-table[1] = 창 조합표 '등급' 칸 264,204 92×44 / 앱 1번째 = 목록 머리 '대학' 칸 304,516 240×44). 목록 블록은 같은 화면의 1440-achievement-list 상태에서 S·P·C·Z가 통과하고, 창은 이 상태의 V(SSIM 0.98, 차이 영역 없음)·T·F·I로 재요."
+    },
+    {
+      "error": "Z 1440-achievement-detail #1357:35668: data-table[22] x 544 (시안 492±2) · y 709 (시안 339±2) · w 240 (시안 68±4)",
+      "reason": "게이트 측정 방식 차이: MEASURE_JS는 [role=dialog](앱 Modal) 안 블록을 빼고 재지만, 시안 1440-achievement-detail(1357:34636)은 자유 배치 프레임이라 y 순으로 modal(y 90)이 목록 카드(y 174)보다 앞에 와서 조합표·라벨-값 칸(data-table 46칸)·다른 점 입력이 목록 블록과 n번째로 짝지어져요(실측: 시안 data-table[1] = 창 조합표 '등급' 칸 264,204 92×44 / 앱 1번째 = 목록 머리 '대학' 칸 304,516 240×44). 목록 블록은 같은 화면의 1440-achievement-list 상태에서 S·P·C·Z가 통과하고, 창은 이 상태의 V(SSIM 0.98, 차이 영역 없음)·T·F·I로 재요."
+    },
+    {
+      "error": "Z 1440-achievement-detail #1357:35697: data-table[23] x 784 (시안 560±2) · y 709 (시안 339±2) · w 160 (시안 68±4)",
+      "reason": "게이트 측정 방식 차이: MEASURE_JS는 [role=dialog](앱 Modal) 안 블록을 빼고 재지만, 시안 1440-achievement-detail(1357:34636)은 자유 배치 프레임이라 y 순으로 modal(y 90)이 목록 카드(y 174)보다 앞에 와서 조합표·라벨-값 칸(data-table 46칸)·다른 점 입력이 목록 블록과 n번째로 짝지어져요(실측: 시안 data-table[1] = 창 조합표 '등급' 칸 264,204 92×44 / 앱 1번째 = 목록 머리 '대학' 칸 304,516 240×44). 목록 블록은 같은 화면의 1440-achievement-list 상태에서 S·P·C·Z가 통과하고, 창은 이 상태의 V(SSIM 0.98, 차이 영역 없음)·T·F·I로 재요."
+    },
+    {
+      "error": "Z 1440-achievement-detail #1357:35726: data-table[24] x 944 (시안 628±2) · y 709 (시안 339±2) · w 240 (시안 68±4)",
+      "reason": "게이트 측정 방식 차이: MEASURE_JS는 [role=dialog](앱 Modal) 안 블록을 빼고 재지만, 시안 1440-achievement-detail(1357:34636)은 자유 배치 프레임이라 y 순으로 modal(y 90)이 목록 카드(y 174)보다 앞에 와서 조합표·라벨-값 칸(data-table 46칸)·다른 점 입력이 목록 블록과 n번째로 짝지어져요(실측: 시안 data-table[1] = 창 조합표 '등급' 칸 264,204 92×44 / 앱 1번째 = 목록 머리 '대학' 칸 304,516 240×44). 목록 블록은 같은 화면의 1440-achievement-list 상태에서 S·P·C·Z가 통과하고, 창은 이 상태의 V(SSIM 0.98, 차이 영역 없음)·T·F·I로 재요."
+    },
+    {
+      "error": "Z 1440-achievement-detail #1357:35756: data-table[25] x 1184 (시안 264±2) · y 707 (시안 384±2) · w 200 (시안 92±4)",
+      "reason": "게이트 측정 방식 차이: MEASURE_JS는 [role=dialog](앱 Modal) 안 블록을 빼고 재지만, 시안 1440-achievement-detail(1357:34636)은 자유 배치 프레임이라 y 순으로 modal(y 90)이 목록 카드(y 174)보다 앞에 와서 조합표·라벨-값 칸(data-table 46칸)·다른 점 입력이 목록 블록과 n번째로 짝지어져요(실측: 시안 data-table[1] = 창 조합표 '등급' 칸 264,204 92×44 / 앱 1번째 = 목록 머리 '대학' 칸 304,516 240×44). 목록 블록은 같은 화면의 1440-achievement-list 상태에서 S·P·C·Z가 통과하고, 창은 이 상태의 V(SSIM 0.98, 차이 영역 없음)·T·F·I로 재요."
+    },
+    {
+      "error": "Z 1440-achievement-detail #1357:36622: text-input[1] x 304 (시안 264±2) · y 279 (시안 604±2) · w 200 (시안 912±2)",
+      "reason": "게이트 측정 방식 차이: MEASURE_JS는 [role=dialog](앱 Modal) 안 블록을 빼고 재지만, 시안 1440-achievement-detail(1357:34636)은 자유 배치 프레임이라 y 순으로 modal(y 90)이 목록 카드(y 174)보다 앞에 와서 조합표·라벨-값 칸(data-table 46칸)·다른 점 입력이 목록 블록과 n번째로 짝지어져요(실측: 시안 data-table[1] = 창 조합표 '등급' 칸 264,204 92×44 / 앱 1번째 = 목록 머리 '대학' 칸 304,516 240×44). 목록 블록은 같은 화면의 1440-achievement-list 상태에서 S·P·C·Z가 통과하고, 창은 이 상태의 V(SSIM 0.98, 차이 영역 없음)·T·F·I로 재요."
+    },
+    {
+      "error": "Z 1440-achievement-detail #1357:34647: text-input[2] y 456 (시안 279±2) · w 240 (시안 200±2)",
+      "reason": "게이트 측정 방식 차이: MEASURE_JS는 [role=dialog](앱 Modal) 안 블록을 빼고 재지만, 시안 1440-achievement-detail(1357:34636)은 자유 배치 프레임이라 y 순으로 modal(y 90)이 목록 카드(y 174)보다 앞에 와서 조합표·라벨-값 칸(data-table 46칸)·다른 점 입력이 목록 블록과 n번째로 짝지어져요(실측: 시안 data-table[1] = 창 조합표 '등급' 칸 264,204 92×44 / 앱 1번째 = 목록 머리 '대학' 칸 304,516 240×44). 목록 블록은 같은 화면의 1440-achievement-list 상태에서 S·P·C·Z가 통과하고, 창은 이 상태의 V(SSIM 0.98, 차이 영역 없음)·T·F·I로 재요."
     }
   ],
   "notes": [
     "390: F 글자 짝 28/29 (짝 없는 글자는 T만 본다)",
-    "1440: F 글자 짝 113/144 (짝 없는 글자는 T만 본다)"
+    "1440: F 글자 짝 114/145 (짝 없는 글자는 T만 본다)",
+    "1440-achievement-list: F 글자 짝 49/52 (짝 없는 글자는 T만 본다)",
+    "1440-achievement-detail: F 글자 짝 106/110 (짝 없는 글자는 T만 본다)"
   ],
   "images": {
     "390": "work/_cache/impl/admin-rules-390.png",
-    "1440": "work/_cache/impl/admin-rules-1440.png"
+    "1440": "work/_cache/impl/admin-rules-1440.png",
+    "1440-achievement-list": "work/_cache/impl/admin-rules-1440-achievement-list.png",
+    "1440-achievement-detail": "work/_cache/impl/admin-rules-1440-achievement-detail.png"
   },
   "ssim": {
     "390": 0.9572,
-    "1440": 0.9761
+    "1440": 0.976,
+    "1440-achievement-list": 0.988,
+    "1440-achievement-detail": 0.9864
   }
 }
