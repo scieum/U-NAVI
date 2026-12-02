@@ -1,0 +1,31 @@
+{
+  "390-filter-sheet": {
+    "actions": [
+      ".ach-type-chip"
+    ]
+  },
+  "390-filter-matrix": {
+    "route": "/achievement-points?type=matrix"
+  },
+  "1440-filter-matrix": {
+    "route": "/achievement-points?type=matrix"
+  },
+  "390-filter-empty": {
+    "route": "/achievement-points?type=qualitative"
+  },
+  "390-search": {
+    "route": "/achievement-points?q=솔"
+  },
+  "1440-search": {
+    "route": "/achievement-points?q=솔"
+  },
+  "390-search-empty": {
+    "route": "/achievement-points?q=한빛"
+  },
+  "1440-search-empty": {
+    "route": "/achievement-points?q=한빛"
+  },
+  "1440-bottom": {
+    "scroll": 722
+  }
+}

@@ -13,6 +13,7 @@ import { DeptTier } from './screens/DeptTier';
 import { SpecialTracks } from './screens/SpecialTracks';
 import { UnivMap } from './screens/UnivMap';
 import { InterestComparison } from './screens/InterestComparison';
+import { AchievementPoints } from './screens/AchievementPoints';
 import { ApplicationCalendar } from './screens/ApplicationCalendar';
 import { FiveToNine, ScoreTrend, StudentHome } from './screens/Results';
 import { UniversityScores } from './screens/UnivScore';
@@ -58,7 +59,7 @@ function AdminRules() {
 const implemented: Record<string, React.ReactNode> = {
   'national-placement': <NationalPlacement />,
   'dept-tier': <DeptTier />, 'special-tracks': <SpecialTracks />, 'univ-map': <UnivMap />,
-  compare: <InterestComparison />,
+  compare: <InterestComparison />, 'achievement-points': <AchievementPoints />,
   calendar: <ApplicationCalendar />,
   'admissions-list': <AdmissionsList />,
   'admission-style': <AdmissionStyle />,

@@ -46,3 +46,61 @@
   .pd-ach .ach-table { --ach-col: 100px; }
   .pd-ach__none { font-size: 14px; line-height: 21px; }
 }
+
+/* 석차·성취도 반영점 화면(achievement-points 1360:142713 · 1361:143684). 모바일 여백 · 카드 패딩 20, 블록 사이 8 / PC 16 */
+.student-screen.ach-points { gap: var(--spacing-xs); align-content: start; }
+.ach-points > p, .ach-points h3 { margin: 0; }
+.ach-search { position: relative; display: flex; align-items: center; width: 100%; height: 44px; background: var(--color-canvas); }
+.ach-search > .icon { position: absolute; left: 16px; color: var(--color-ink); pointer-events: none; }
+.ach-points .ach-search .text-input { flex: 1; width: 100%; height: 100%; min-height: 0; padding: 0 52px 0 44px; border: 0; background: var(--color-canvas); color: var(--color-ink); font-size: 15px; line-height: 22.5px; }
+.ach-search .text-input::placeholder { color: var(--color-text-faint); }
+.ach-search .text-input::-webkit-search-cancel-button { display: none; }
+.ach-search .text-input:focus-visible { outline: 2px solid var(--color-ink); outline-offset: -2px; }
+.ach-search__clear { position: absolute; right: 6px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: none; color: var(--color-ink); cursor: pointer; }
+.ach-chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-xs); min-height: 44px; }
+.ach-points .filter-chip { display: inline-flex; align-items: center; gap: 4px; height: 36px; padding: 0 12.25px; border: 1px solid var(--color-hairline); background: var(--color-canvas); color: var(--color-ink); font: inherit; font-size: 12px; font-weight: 600; line-height: 16.8px; white-space: nowrap; cursor: pointer; } /* 12.25: 시안 칩 폭(글자 + 13) — 8개 한 줄 x 누적 오차 */
+.ach-points .filter-chip[data-on] { border-color: var(--color-accent); background: var(--color-accent-soft); }
+.topbar .ach-points__asof { display: inline-flex; align-items: center; height: 24px; padding: 0 var(--spacing-xs); background: var(--color-canvas); color: var(--color-text-muted); font-size: var(--font-label-size); font-weight: var(--font-label-weight); line-height: var(--font-label-line); white-space: nowrap; }
+.topbar__heading .ach-points__lead { margin: 4px 0 0; color: var(--color-ink); }
+.ach-count { color: var(--color-text-muted); font-size: 12px; line-height: 16.8px; }
+.ach-count strong { font-weight: 400; }
+.ach-points .ach-card { padding: var(--spacing-card); }
+.ach-points .ach-line { word-break: keep-all; }
+.ach-points > .disclaimer-note { display: flex; align-items: center; gap: 4px; margin: 0; }
+/* empty-state: 위아래 32 · 아이콘 48 → 16 → 제목 17/23 → 4 → 설명 → 16 → 버튼. 모바일은 Page 바탕 위, PC는 흰 카드(패딩 48) 가운데 폭 358 */
+.ach-points .ach-empty { box-sizing: border-box; padding: 32px 0; border: 0; background: none; }
+.ach-points .ach-empty h3 { font-size: 17px; line-height: 23px; }
+.ach-points .ach-empty p { min-height: 20px; margin: 0; } /* 시안 설명 글상자 20 */
+.ach-points .ach-empty .icon svg { stroke-width: 1; } /* 48px에서도 선 굵기 2px(시안) */
+.ach-points .ach-empty > .button-primary { height: 52px; margin-top: 12px; }
+
+.ach-sheet { display: grid; }
+.ach-sheet__handle { justify-self: center; width: 36px; height: 4px; margin: 8px 0; background: var(--color-hairline); }
+.ach-sheet__head { display: flex; align-items: center; justify-content: space-between; height: 44px; padding-left: var(--spacing-card); }
+.ach-sheet__head h3 { margin: 0; }
+.ach-sheet__close { display: grid; place-items: center; width: 44px; height: 44px; margin-right: 8px; border: 0; background: none; color: var(--color-ink); cursor: pointer; }
+.ach-sheet ul { display: grid; margin: 0; padding: 0 var(--spacing-card); list-style: none; }
+.ach-sheet li button { display: flex; align-items: center; justify-content: space-between; width: 100%; box-sizing: border-box; height: 48px; padding: 0 20px; border: 0; border-bottom: 1px solid var(--color-hairline-soft); background: var(--color-canvas); color: var(--color-ink); font: inherit; font-size: 16px; font-weight: 600; line-height: 22.4px; text-align: left; cursor: pointer; }
+.ach-sheet li button[aria-pressed='true'] { background: var(--color-accent-soft); box-shadow: inset 3px 0 0 var(--color-accent); }
+.ach-sheet li button .icon { color: var(--color-accent); }
+@media (max-width: 1023px) {
+  .shell__content:has(.ach-points) { padding-top: 12px; }
+  .ach-points .ach-cards { gap: var(--spacing-xs); }
+  .dialog-backdrop:has(.ach-sheet) { align-items: flex-end; padding: 0; }
+  .dialog:has(.ach-sheet) { width: 100%; max-height: 90dvh; padding: 0 0 48px; }
+}
+
+@media (min-width: 1024px) {
+  .shell__content:has(.ach-points) { padding-top: 16px; } /* 시안: page-header(150) 아래 16에서 검색 */
+  .student-screen.ach-points { gap: var(--spacing-md); }
+  .ach-points .ach-card { padding: var(--spacing-lg); }
+  .ach-search { width: 360px; height: 40px; }
+  .ach-points .ach-search .text-input { padding-left: 44px; }
+  .ach-chips { min-height: 36px; }
+  .ach-count { font-size: 14px; line-height: 21px; }
+  .ach-count strong { font-weight: 600; }
+  .ach-empty-card { padding: 48px; background: var(--color-canvas); }
+  .ach-empty-card > .ach-empty { width: 358px; margin: 0 auto; }
+  .ach-points .ach-cards { grid-auto-rows: minmax(607px, auto); } /* 시안 PC: 카드마다 높이 607(조합표 카드 높이)로 같아요 — 한 장만 남아도 같은 높이 */
+}
+.shell:has(.ach-points) .topbar__actions > .teacher-lock__button { display: none; } /* 시안 page-header: 기준일 배지 + mode-switch만 */

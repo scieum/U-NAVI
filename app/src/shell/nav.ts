@@ -61,6 +61,7 @@ export const NAV: Record<Mode, NavGroup[]> = {
         student('최저로 찾기', 'minimum-search', 'book-open'),
         student('지원 자격 확인표', 'eligibility-check', 'clipboard-check'),
         student('전형 비교', 'compare', 'columns-2'),
+        student('석차·성취도 반영점', 'achievement-points', 'grid-3x3'),
       ],
     },
     {
