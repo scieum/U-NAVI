@@ -8,7 +8,19 @@ let cache: Promise<AchievementEntry[]> | null = null;
 export function loadAchievementRules(fetcher: typeof fetch = fetch): Promise<AchievementEntry[]> {
   if (isSampleMode()) return Promise.resolve([...sampleAchievementEntries, sampleProgramAchievement]); // 샘플 모드: 가상 대학 4곳 + 전형 상세 시안 전형
   return cache ??= fetcher(`${import.meta.env.BASE_URL}data/achievement-rules.json`)
-    .then(r => r.ok ? r.json() : null).then(parseAchievementFile).catch(() => []);
+    .then(r => r.ok ? r.json() : null).then(parseAchievementFile).then(mergeSamePrograms).catch(() => []);
+}
+
+/** 같은 대학·캠퍼스·전형·방식이 과목별로 여러 항목(공통과목 · 선택과목 표)이면 카드 하나로: 첫 항목에 parts · 쪽 합치기 */
+export type MergedAchievement = AchievementEntry & { parts?: AchievementEntry[] };
+export function mergeSamePrograms(entries: readonly AchievementEntry[]): MergedAchievement[] {
+  const groups = new Map<string, AchievementEntry[]>();
+  for (const e of entries) {
+    const k = [e.university, e.campus, e.programs.join('·'), e.type].join('|');
+    groups.set(k, [...(groups.get(k) ?? []), e]);
+  }
+  return [...groups.values()].map(g => g.length === 1 ? g[0]
+    : { ...g[0], pages: [...new Set(g.flatMap(e => e.pages))].sort((a, b) => a - b), parts: g });
 }
 export function resetAchievementRules() { cache = null; }
 export function useAchievementRules() {

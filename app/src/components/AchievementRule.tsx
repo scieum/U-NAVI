@@ -41,18 +41,27 @@ const Line = ({ label, children }: { label: string; children: ReactNode }) =>
 const filled = (p: Record<string, number | null> | null) => !!p && Object.values(p).some(v => v !== null);
 
 /** 방식 배지 → 점수표 → 섞는 비율 · 석차 없는 과목 → 원문 버튼 */
-export function AchievementBody({ scheme: s, sourceUrl, spacer = false }: { scheme: Omit<AchievementScheme, 'programs'>; sourceUrl: string; spacer?: boolean }) {
-  const m = s.matrix;
+type Scheme = Omit<AchievementScheme, 'programs'>;
+export function AchievementBody({ scheme: s, sourceUrl, spacer = false }: { scheme: Scheme & { parts?: Scheme[] }; sourceUrl: string; spacer?: boolean }) {
+  const parts = s.parts ?? [s]; // 같은 전형이 과목별로 나뉜 표(공통과목 · 선택과목)는 카드 하나에 반영 과목 이름을 붙여 차례로
   return <>
     <span className="data-status-badge ach-badge">{ACHIEVEMENT_TYPE_NAMES[s.type]}</span>
-    {m ? <Block caption="석차등급(행) × 성취도(열) 점수"><MatrixTable m={m} /></Block> : <>
+    {parts.map((p, i) => <SchemeTables key={i} s={p} label={parts.length > 1} />)}
+    {spacer && <span className="ach-spacer" aria-hidden="true" />}
+    {sourceUrl && <a className="button-pill-soft ach-source" href={sourceUrl} target="_blank" rel="noreferrer">원문 p.{s.pages.join(', ')} ↗</a>}
+  </>;
+}
+
+function SchemeTables({ s, label }: { s: Scheme; label: boolean }) {
+  const m = s.matrix;
+  return <>
+    {label && s.subjects && <Line label="반영 과목">{s.subjects}</Line>}
+    {m ?<Block caption="석차등급(행) × 성취도(열) 점수"><MatrixTable m={m} /></Block> : <>
       {filled(s.rank_points) && <Block caption="석차등급 점수"><PointsTable caption="석차등급 점수" points={s.rank_points!} unit="등급" /></Block>}
       {filled(s.achievement_points) && <Block caption="성취도 점수"><PointsTable caption="성취도 점수" points={s.achievement_points!} /></Block>}
     </>}
     {m && m.cell !== '점수' && m.points && <Block caption={m.cell === '영역' ? '영역별 점수' : '등급별 점수'}><PointsTable caption="영역별 점수" points={m.points} unit={m.cell === '영역' ? '영역' : '등급'} /></Block>}
     {s.blend && <Line label="섞는 비율">{s.blend}</Line>}
     {s.no_rank_detail && <Line label="석차 없는 과목">{s.no_rank_detail}</Line>}
-    {spacer && <span className="ach-spacer" aria-hidden="true" />}
-    {sourceUrl && <a className="button-pill-soft ach-source" href={sourceUrl} target="_blank" rel="noreferrer">원문 p.{s.pages.join(', ')} ↗</a>}
   </>;
 }
