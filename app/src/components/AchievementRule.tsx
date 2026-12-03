@@ -37,14 +37,17 @@ const Block = ({ caption, children }: { caption: string; children: ReactNode }) 
 const Line = ({ label, children }: { label: string; children: ReactNode }) =>
   <p className="ach-line"><span className="ach-line__label">{label}</span><span>{children}</span></p>;
 
+// 원문에 점수가 하나도 없으면(모두 null) '—'만 있는 표를 그리지 않아요
+const filled = (p: Record<string, number | null> | null) => !!p && Object.values(p).some(v => v !== null);
+
 /** 방식 배지 → 점수표 → 섞는 비율 · 석차 없는 과목 → 원문 버튼 */
 export function AchievementBody({ scheme: s, sourceUrl, spacer = false }: { scheme: Omit<AchievementScheme, 'programs'>; sourceUrl: string; spacer?: boolean }) {
   const m = s.matrix;
   return <>
     <span className="data-status-badge ach-badge">{ACHIEVEMENT_TYPE_NAMES[s.type]}</span>
     {m ? <Block caption="석차등급(행) × 성취도(열) 점수"><MatrixTable m={m} /></Block> : <>
-      {s.rank_points && <Block caption="석차등급 점수"><PointsTable caption="석차등급 점수" points={s.rank_points} unit="등급" /></Block>}
-      {s.achievement_points && <Block caption="성취도 점수"><PointsTable caption="성취도 점수" points={s.achievement_points} /></Block>}
+      {filled(s.rank_points) && <Block caption="석차등급 점수"><PointsTable caption="석차등급 점수" points={s.rank_points!} unit="등급" /></Block>}
+      {filled(s.achievement_points) && <Block caption="성취도 점수"><PointsTable caption="성취도 점수" points={s.achievement_points!} /></Block>}
     </>}
     {m && m.cell !== '점수' && m.points && <Block caption={m.cell === '영역' ? '영역별 점수' : '등급별 점수'}><PointsTable caption="영역별 점수" points={m.points} unit={m.cell === '영역' ? '영역' : '등급'} /></Block>}
     {s.blend && <Line label="섞는 비율">{s.blend}</Line>}
