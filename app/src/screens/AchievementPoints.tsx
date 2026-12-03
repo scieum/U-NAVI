@@ -65,7 +65,7 @@ export function AchievementPoints() {
         </>}
       </>}
     {/* 시안: 검색 · 방식 결과 0건 빈 상태에는 고지가 없어요(공개 파일 없음에는 있어요) */}
-    {!(list?.length && !shown.length) && <p className="disclaimer-note t-caption text-muted"><Icon name="info" size={16} />2028 시행계획 원문을 관리자 2명이 대조한 표예요. 모집요강이 나오면 바뀔 수 있어요.</p>}
+    {!(list?.length && !shown.length) && <p className="disclaimer-note t-caption text-muted"><Icon name="info" size={16} />2028 시행계획 원문을 AI가 옮긴 표예요. 원문과 다를 수 있고, 모집요강이 나오면 바뀔 수 있어요.</p>}
     {sheet && <Modal label="방식" onClose={() => setSheet(false)}>
       <div className="ach-sheet"><span className="ach-sheet__handle" aria-hidden="true" />
         <div className="ach-sheet__head"><h3 className="t-heading-4">방식</h3><button type="button" className="ach-sheet__close" aria-label="닫기" onClick={() => setSheet(false)}><Icon name="x" size={24} /></button></div>

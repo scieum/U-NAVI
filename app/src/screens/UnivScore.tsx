@@ -214,7 +214,7 @@ function AchievementView({ entries }: { entries: readonly AchievementEntry[] }) 
         <span className="ach-card__name"><strong className="t-heading-3">{e.university}</strong><span className="t-body-sm text-muted">{e.programs.join(' · ')}</span></span></div>
       <AchievementBody scheme={e} sourceUrl={e.source_url} spacer />
     </li>)}</ul>
-    <p className="disclaimer-note t-caption text-muted"><Icon name="info" size={16} />2028 시행계획 원문을 관리자 2명이 대조한 표예요. 모집요강이 나오면 바뀔 수 있어요.</p>
+    <p className="disclaimer-note t-caption text-muted"><Icon name="info" size={16} />2028 시행계획 원문을 AI가 옮긴 표예요. 원문과 다를 수 있고, 모집요강이 나오면 바뀔 수 있어요.</p>
   </>;
 }
 
