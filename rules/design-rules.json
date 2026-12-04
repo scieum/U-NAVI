@@ -210,7 +210,8 @@
     "대학 위키 요약 검수": "admin-wiki",
     "대학 지도": "univ-map",
     "우리 반 입시 일정": "class-calendar",
-    "석차·성취도 반영점": "achievement-points"
+    "석차·성취도 반영점": "achievement-points",
+    "상담 처방전": "counsel-rx"
   },
   "requires_trace_accordion": [
     "five-to-nine",
