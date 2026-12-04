@@ -333,7 +333,7 @@ export function ScoreTrendContent({ data, desktop = false, onSaveTargets = saveT
   const targetList = !apps.length || !ids.length
     ? empty('목표 대학을 정하면 최저 현황을 볼 수 있어요', '지원 준비에 등록한 대학 중 1~3순위까지 정할 수 있어요.', <button type="button" className="button-primary" onClick={() => setTargetsOpen(true)}>목표 대학 정하기</button>)
     : <>{!basis && <p className="t-body-sm text-muted trd-target-msg">모의고사 성적을 넣으면 목표 대학 최저 현황을 볼 수 있어요.</p>}<ul className="trd-targets__list">{targets.map(targetItem)}</ul></>;
-  const note = <Note>대학 공식 모집요강이 최종 기준이에요 · 충족 현황은 모의고사 등급으로 본 참고 정보예요 · 모의고사 등급은 성적 통지표가 최종 기준이에요 · {sample ? `데이터 기준일 ${dataAsOf} · 샘플의 대학·숫자는 예시예요` : '참고자료별 원문 수집일은 근거에서 확인해 주세요'}</Note>;
+  const note = <Note>대학 공식 모집요강이 최종 기준이에요 · 충족 현황은 모의고사 등급으로 본 참고 정보예요 · 모의고사 등급은 성적 통지표가 최종 기준이에요 · {sample ? `샘플의 대학·숫자는 예시예요 · 데이터 기준일 ${dataAsOf}` : '참고자료별 원문 수집일은 근거에서 확인해 주세요'}</Note>;
   const dialogs = <>{targetsOpen && <TargetPicker apps={apps} ids={ids} desktop={desktop} onClose={() => setTargetsOpen(false)} onSave={async next => { await onSaveTargets(next); setTargetIds(next); setTargetsOpen(false); setToast('목표 대학을 저장했어요'); }} />}
     {toast && <p className="toast" role="status">{toast}</p>}</>;
 

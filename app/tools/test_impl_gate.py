@@ -24,6 +24,15 @@ class FixedText(unittest.TestCase):
         self.assertFalse(g.is_fixed_text("전형 상세", "title", ("univ-card", "button-outline")))  # 데이터 카드 안
         self.assertFalse(g.is_fixed_text("본문 설명이에요", "body", ()))  # 고정 범주 밖 본문
 
+    def test_notice_sentence_with_numbers_is_fixed(self):
+        s = "2028 시행계획 원문을 AI가 옮긴 표예요. 원문과 다를 수 있고,\n모집요강이 나오면 바뀔 수 있어요."
+        self.assertTrue(g.is_fixed_text(s, "caption", ("disclaimer-note",)))
+        self.assertFalse(g.is_fixed_text("2028", "caption", ("disclaimer-note",)))  # 짧은 숫자는 데이터
+        lines = [g.norm_t(x) for x in ["2027 시행계획 원문을 AI가 옮긴 표예요. 원문과 다를 수 있고,", "모집요강이 나오면 바뀔 수 있어요."]]
+        self.assertTrue(g.has_text(lines, s))  # 숫자만 다르면 통과
+        old = [g.norm_t(x) for x in ["관리자 2명이 원문과 대조했어요.", "모집요강이 나오면 바뀔 수 있어요."]]
+        self.assertFalse(g.has_text(old, s))  # 문장이 다르면 실패
+
     def test_text_match_is_per_line(self):
         lines = [g.norm(x) for x in ["대학 찾기", "전형계획", "+ 지원 전형 추가"]]
         self.assertFalse(g.has_text(lines, "대학 찾기 › 전형계획"))  # 이어 붙여서 맞추지 않음

@@ -194,9 +194,21 @@ def norm(s):
     return GLYPHS.sub("", s or "").lower()
 
 
+def norm_t(s):
+    """T 문구 비교용: 숫자는 '#'로(안내 문장 속 학년도·날짜가 달라도 문장은 본다). 글자 짝(F)에는 쓰지 않는다."""
+    return norm(re.sub(r"\d+", "#", s or ""))
+
+
+# 안내·경고 문장은 숫자(2028 시행계획)·대학 이름이 섞여도 고정 문구다(예전엔 숫자 때문에 통째로 빠져 문구가 달라도 통과했다)
+NOTICE_COMPONENTS = {"disclaimer-note", "warning-callout"}
+NOTICE_MIN = 12
+
+
 def is_fixed_text(chars, style, comps):
     """시안 글자 하나가 '고정 UI 문구'인지. comps = 바깥→안 인스턴스 이름들."""
     t = (chars or "").strip()
+    if set(comps) & NOTICE_COMPONENTS and not set(comps) & DATA_COMPONENTS and len(norm(t)) >= NOTICE_MIN:
+        return True
     if len(norm(t)) < 2 or DATA_TEXT.search(t) or any(w in DEMO_NAMES for w in re.split(r"[\s·,]+", t)):
         return False
     if "data-table" in comps:
@@ -566,11 +578,11 @@ V_BLUR, V_SSIM, V_DIFF, V_CELL, V_FRAC, V_MIN_CELLS = 1.5, 0.88, 48, 8, 0.2, 6
 
 def has_text(lines, chars):
     """시안 글자(여러 줄이면 줄마다)가 앱의 한 줄 안에 들어 있는지. 줄을 이어 붙여 우연히 맞는 걸 막는다."""
-    return all(any(norm(part) in line for line in lines) for part in chars.split("\n") if norm(part))
+    return all(any(norm_t(part) in line for line in lines) for part in chars.split("\n") if norm_t(part))
 
 
 def text_errors(fig, app_text, v):
-    lines, missing = [norm(x) for x in app_text.split("\n") if norm(x)], []
+    lines, missing = [norm_t(x) for x in app_text.split("\n") if norm_t(x)], []
     for t in fig["texts"]:
         if is_fixed_text(t["chars"], t["style"], t["comps"]) and not has_text(lines, t["chars"]):
             s = " ".join(t["chars"].split())
