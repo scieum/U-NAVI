@@ -6,12 +6,7 @@
   "back_to": null,
   "same_fail_streak": 0,
   "route": "/teacher/teacher-dashboard",
-  "allowed": [
-    {
-      "error": "Z 390 #330:16495: disclaimer-note[1] h 50 (시안 17±4)",
-      "reason": "2026-11-28 사용자 요청(모바일 글자 깨짐·잘림 수정): 시안은 고지를 한 줄로 그려 모바일에서 '대학 공식 자료가 최종 기준이에요' 같은 필수 고지가 문장 중간에 잘려요. 모바일에선 고지를 줄바꿈해 끝까지 보여 줘서 높이가 시안(17)보다 커요."
-    }
-  ],
+  "allowed": [],
   "notes": [
     "390: 앱 표식 없는 블록(구조 미검사) student-row-card",
     "390: F 글자 짝 45/49 (짝 없는 글자는 T만 본다)",
