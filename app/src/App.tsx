@@ -33,7 +33,7 @@ import { SaenggibuAi } from './screens/SaenggibuAi';
 import { TeacherDashboard } from './screens/TeacherDashboard';
 import { CardCollect } from './screens/CardCollect';
 import { Counsel } from './screens/Counsel';
-import { CounselRx } from './screens/CounselRx';
+import { CounselRx, StudentRx } from './screens/CounselRx';
 import { ScoreImport } from './screens/ScoreImport';
 import { MinimumBoard } from './screens/MinimumBoard';
 import { MinimumSearch } from './screens/MinimumSearch';
@@ -68,7 +68,7 @@ const implemented: Record<string, React.ReactNode> = {
   'counsel-tasks': <CounselTasks />, 'admission-results': <AdmissionResults />,
   home: <StudentHome />, 'grade-input': <GradeInput />, 'five-to-nine': <FiveToNine />,
   'admin-rules': <AdminRules />, 'univ-detail': <UnivDetail />, 'univ-detail-wiki': <UnivWiki />, 'program-detail': <ProgramDetail />, susiro: <Susiro />, 'mock-score': <MockScore />, 'saenggibu-ai': <SaenggibuAi />,
-  'teacher-dashboard': <TeacherDashboard />, 'card-collect': <CardCollect />, counsel: <Counsel />, 'counsel-rx': <CounselRx />, 'score-import': <ScoreImport />, 'minimum-board': <MinimumBoard />, 'minimum-search': <MinimumSearch />, 'student-record': <StudentRecord />, 'result-summary': <ResultSummary />, 'class-calendar': <ClassCalendar />,
+  'teacher-dashboard': <TeacherDashboard />, 'card-collect': <CardCollect />, counsel: <Counsel />, 'counsel-rx': <CounselRx />, 'counsel-rx-student': <StudentRx />, 'score-import': <ScoreImport />, 'minimum-board': <MinimumBoard />, 'minimum-search': <MinimumSearch />, 'student-record': <StudentRecord />, 'result-summary': <ResultSummary />, 'class-calendar': <ClassCalendar />,
   'univ-score': <UniversityScores />, doelgak: <Doelgak />, 'score-trend': <ScoreTrend />,
 };
 

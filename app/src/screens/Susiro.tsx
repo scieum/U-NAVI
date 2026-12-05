@@ -268,10 +268,17 @@ export function Susiro() {
     {deleting && <Modal label="수시로 안 삭제 확인" onClose={() => { if (!busy) setDeleting(null); }}>
       <Confirm title={`${deleting.name}을 삭제할까요?`} body="이 안의 카드 배치·메모·일정을 지워요. 지원 준비 체크리스트, 관심 전형과 다른 안은 유지돼요." action="안 삭제" error={error} busy={busy}
         onCancel={() => setDeleting(null)} onConfirm={() => void run(async () => { await studentDb.deleteBoard(deleting.id); select(''); setDeleting(null); setMessage(`${deleting.name}을 삭제했어요.`); })} /></Modal>}
-    {sharing && <SendToTeacher title="상담카드" kind="counsel_card" payload={counselCard(board, apps, data.planning?.tasks)} filename={`상담카드_${board.name}`} onClose={() => setSharing(false)} onDone={setMessage}>
-      <p>{board.name}의 {board.slots.length + board.exempt.length}장과 순위·메모를 상담카드 파일(.jnavi)로 저장해요. 파일을 담임 선생님께 전달해 주세요. 파일에는 내 성적이 들어가지 않아요.</p></SendToTeacher>}
+    {sharing && (card => <SendToTeacher title="상담카드" kind="counsel_card" payload={card} filename={`상담카드_${board.name}`} onClose={() => setSharing(false)} onDone={setMessage}>
+      {shareNote(board.name, board.slots.length + board.exempt.length, card.tasks.length)}</SendToTeacher>)(counselCard(board, apps, data.planning?.tasks))}
     {message && <p role="status" className="toast">{message}</p>}
   </section>;
+}
+
+/** 상담카드 보내기 안내문(counsel-rx 02-spec A5): 안 끝난 할 일 · 질문이 있으면 그 수와 고치는 곳을 같이 알려요. */
+export function shareNote(name: string, cards: number, tasks: number) {
+  return tasks ? <><p>{name}의 {cards}장과 순위·메모, 아직 안 끝난 할 일 · 질문 {tasks}개를 상담카드 파일(.jnavi)로 저장해요. 파일을 담임 선생님께 전달해 주세요. 파일에는 내 성적이 들어가지 않아요.</p>
+    <p className="t-caption text-muted">할 일 · 질문은 상담 질문·할 일에서 고치거나 지울 수 있어요.</p></>
+    : <p>{name}의 {cards}장과 순위·메모를 상담카드 파일(.jnavi)로 저장해요. 파일을 담임 선생님께 전달해 주세요. 파일에는 내 성적이 들어가지 않아요.</p>;
 }
 
 function ReorderSheet({ slots, name, busy, error, onClose, onApply }: { slots: BoardSlot[]; name: (id: string) => string; busy: boolean; error: string; onClose: () => void; onApply: (ids: string[]) => void }) {

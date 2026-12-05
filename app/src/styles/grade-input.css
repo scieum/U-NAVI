@@ -149,3 +149,9 @@
   .grade-input__tablegroup > .grade-input__summary { margin-top: 12px; }
   .grade-input .grade-input-table thead th:nth-child(n+4) { text-align: right; } /* 숫자 열(4열 학점부터)은 머리글도 값과 같은 오른쪽 정렬. 3열 '유형'은 태그와 같이 가운데 */
 }
+
+/* 선생님이 보낸 파일 오류(counsel-rx 02-spec A4 · 390-student-error): 흰 카드 + 경고 아이콘 20 · 문장(문장마다 줄바꿈) + 파일 다시 고르기. 판정 색 없음 */
+.gi-file-error { display: grid; justify-items: start; gap: 12px; padding: 16px; background: var(--color-canvas); }
+.gi-file-error > p { display: flex; gap: 8px; margin: 0; color: var(--color-ink); font-size: 15px; line-height: 23px; } /* 시안 세 줄 글 상자 69 */
+.gi-file-error .icon { flex: none; }
+.gi-file-error .button-outline { height: 44px; } /* 시안 파일 다시 고르기 135 × 44 */

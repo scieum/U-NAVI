@@ -1,5 +1,5 @@
 // PRD 8장 교환 파일 .jnavi (학생 → 교사). 백업과 달리 암호화하지 않고 학급 코드로 묶어요.
-export type ExchangeKind = 'counsel_card' | 'mock_score' | 'teacher_reply';
+export type ExchangeKind = 'counsel_card' | 'mock_score' | 'teacher_reply' | 'counsel_rx';
 export interface Sender { class_code: string; number: string; alias: string }
 export interface Exchange<T = unknown> extends Sender { format: 'jnavi'; version: 1; kind: ExchangeKind; created_at: string; payload: T; checksum: string }
 

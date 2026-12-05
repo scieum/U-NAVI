@@ -48,3 +48,36 @@ export function counselDate(memos: readonly Memo[], tasks: readonly CardTask[] =
   const days = [...memos.map(m => m.date), ...tasks.filter(t => t.kind === 'action').map(t => t.session_date ?? '')].filter(d => d && d <= today).sort();
   return days.at(-1) ?? null;
 }
+
+/** 처방전 종이에 그린 값 그대로(02-spec A0 E3). 교사가 만든 이 값을 학생에게 보내는 파일(.jnavi counsel_rx)에도 그대로 싣고,
+ *  학생 기기는 다시 계산하지 않고 이 값만 그려요(NEVER-1). 할 일 · 질문은 접은 뒤(fold) 값이에요. */
+export interface RxList { items: { title: string; meta: string }[]; more: number }
+export interface RxSheet {
+  school: string; who: string; date: string | null; printed: string; asOf: string; sample: boolean;
+  position: { range: string; g5: string; semesters: string; weighted: boolean } | null;
+  slots: { label: string; program: string; judgment: string | null }[];
+  exam: string | null;
+  minimum: { name: string; criterion: string; sum: string; verdict: Verdict; gap: string; short: boolean }[];
+  near: string[]; none: string[];
+  actions: RxList; questions: RxList; due: string | null;
+}
+const JUDGMENTS = ['안정', '적정', '소신', '위험', '경계'], VERDICTS: Verdict[] = ['충족', '근접', '미충족', '자료 부족', '판정 불가'];
+const DAY = /^\d{4}-\d\d-\d\d$/;
+
+/** 받는 쪽(파일 경계) 모양 검사: 관심 전형 6행 이하, 할 일 · 질문 각 5줄 이하 + 넘침 수, 글자 길이 상한, 판정 이름은 정해진 값만. */
+export function isRxSheet(p: unknown): p is RxSheet {
+  const str = (v: unknown, max = 120) => typeof v === 'string' && v.length <= max;
+  const day = (v: unknown) => typeof v === 'string' && DAY.test(v), dayOrNull = (v: unknown) => v === null || day(v);
+  const obj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
+  const arr = (v: unknown, max: number, ok: (x: unknown) => boolean) => Array.isArray(v) && v.length <= max && v.every(ok);
+  const list = (v: unknown) => obj(v) && arr(v.items, 5, x => obj(x) && str(x.title, 200) && str(x.meta, 120)) && Number.isInteger(v.more) && (v.more as number) >= 0 && (v.more as number) < 1000;
+  if (!obj(p)) return false;
+  const pos = p.position;
+  return str(p.school, 40) && str(p.who, 20) && dayOrNull(p.date) && day(p.printed) && day(p.asOf) && typeof p.sample === 'boolean'
+    && (pos === null || (obj(pos) && str(pos.range, 40) && str(pos.g5, 10) && str(pos.semesters, 20) && typeof pos.weighted === 'boolean'))
+    && arr(p.slots, 6, x => obj(x) && str(x.label) && str(x.program, 60) && (x.judgment === null || JUDGMENTS.includes(x.judgment as string)))
+    && (p.exam === null || str(p.exam, 40))
+    && arr(p.minimum, 6, x => obj(x) && str(x.name) && str(x.criterion, 80) && str(x.sum, 40) && VERDICTS.includes(x.verdict as Verdict) && str(x.gap, 20) && typeof x.short === 'boolean')
+    && arr(p.near, 6, x => str(x, 60)) && arr(p.none, 6, x => str(x, 60))
+    && list(p.actions) && list(p.questions) && dayOrNull(p.due);
+}

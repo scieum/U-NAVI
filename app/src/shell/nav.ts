@@ -129,6 +129,8 @@ export const DETAILS: DetailScreen[] = [
   { label: '학생 기록', slug: 'student-record', path: '/teacher/student-record', mode: 'teacher', group: '우리 반' },
   // 상담 처방전(2026-12-05 시안): 학생 상담에서 '처방전 만들기'로 들어가요. PC 사이드바는 '학생 상담' 선택 유지
   { label: '상담 처방전', slug: 'counsel-rx', path: '/teacher/counsel-rx', mode: 'teacher', group: '우리 반', parent: '/teacher/counsel' },
+  // 학생 쪽 상담 처방전(2026-12-05 시안 counsel-rx/390-student · 1440-student): 성적 입력 '선생님이 보낸 파일 열기'로 열어요. 사이드바는 '성적 입력' 선택 유지
+  { label: '상담 처방전', slug: 'counsel-rx-student', path: '/counsel-rx', mode: 'student', group: '성적', parent: '/grade-input' },
 ];
 
 // 셸 밖(로그인 전) 화면

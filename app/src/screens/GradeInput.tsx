@@ -1,13 +1,15 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { useSearchParams } from 'react-router-dom';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { ButtonOutline, ButtonPrimary } from '../components/Buttons';
 import { Modal } from '../components/Modal';
 import { Icon } from '../components/Icon';
 import '../styles/grade-input.css';
 import { dataAsOf } from '../data/catalog';
-import { openReply, type TeacherReply } from '../domain/reply';
-import type { Exchange } from '../io/exchange';
+import { openTeacherFile, TEACHER_FILE_MAX, type TeacherReply } from '../domain/reply';
+import { loadSender, packExchange, type Exchange, type Sender } from '../io/exchange';
+import { isSampleMode } from '../data/sample';
+import { showRx } from './CounselRx';
 import { SegmentedControl } from '../components/SegmentedControl';
 import { attendanceKinds, attendanceReasons, emptyAttendance, gradeSummary, hasRank, hasScores, newGrade, semesters,
   subjectTypes, typeTag, validateAttendance, validateGrade, type AttendanceRecord, type GradeRecord, type Semester, type StudentBackup } from '../domain/student';
@@ -32,7 +34,21 @@ export function GradeInput() {
   const [deleting, setDeleting] = useState<GradeRecord | null>(null);
   const [clearing, setClearing] = useState<{ title: string; ids: string[] } | null>(null); // 여러 과목 한꺼번에 지우기
   const inputRef = useRef<HTMLInputElement>(null), backupRef = useRef<HTMLInputElement>(null), replyRef = useRef<HTMLInputElement>(null);
-  const [reply, setReply] = useState<Exchange<TeacherReply> | null>(null);
+  const location = useLocation(), navigate = useNavigate();
+  // 처방전 화면(열린 처방전이 없을 때)에서 고른 답장 파일은 여기 답장 창으로 넘어와요. 새로고침에 남지 않게 기록 상태는 바로 비워요.
+  const [reply, setReply] = useState<Exchange<TeacherReply> | null>(() => (location.state as { reply?: Exchange<TeacherReply> } | null)?.reply ?? null);
+  const [fileError, setFileError] = useState('');
+  /** 선생님이 보낸 파일(답장 · 상담 처방전, counsel-rx 02-spec A4): 답장은 답장 창, 처방전은 상세 화면, 오류는 화면 오류 줄. */
+  const openFile = async (load: () => Promise<string>, device: Partial<Sender> = loadSender()) => {
+    setFileError('');
+    try { const r = await openTeacherFile(await load(), device); if (r.kind === 'reply') setReply(r.file); else { showRx(r.file); navigate('/counsel-rx'); } }
+    catch (e) { setFileError(e instanceof Error ? e.message : '파일을 열지 못했어요.'); }
+  };
+  useEffect(() => {
+    if (location.state) navigate({ search: location.search }, { replace: true, state: null });
+    // 시안 재현(샘플 모드에서만, counsel-rx 390-student-error): 이 기기 학생 7번 하늘에게 12번 바다의 처방전 파일
+    if (query.get('sample') === 'rx-other' && isSampleMode()) void openFile(() => packExchange('counsel_rx', { class_code: 'SMPL', number: '12', alias: '바다' }, null), { number: '07', alias: '하늘' });
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const [edit, setEdit] = useState<GradeRecord | null>(null);
   const [pasteText, setPasteText] = useState<string | null>(null);
   const [menu, setMenu] = useState<'import' | 'export' | 'files' | 'view' | null>(null);
@@ -79,7 +95,7 @@ export function GradeInput() {
   const importRows = <div className="menu-rows">
     <MenuRow title="생기부 PDF 올리기" caption="나이스·정부24에서 내려받은 PDF를 읽어요" onClick={() => pickFile('.pdf')} />
     <MenuRow title="엑셀·CSV 올리기" caption="양식에 채운 파일을 올려 주세요" onClick={() => pickFile('.csv,.xlsx')} />
-    <MenuRow title="선생님이 보낸 파일 열기" caption=".jnavi 답장 파일을 열어요" onClick={() => { setMenu(null); replyRef.current?.click(); }} />
+    <MenuRow title="선생님이 보낸 파일 열기" caption=".jnavi 답장 · 처방전 파일을 열어요" onClick={() => { setMenu(null); replyRef.current?.click(); }} />
     <MenuRow title="표 붙여넣기" caption="엑셀에서 복사한 칸을 그대로 붙여넣어요" onClick={() => { setMenu(null); setPasteText(''); }} />
     <MenuRow title="엑셀 양식 내려받기" caption="성적표와 같은 열 순서의 양식이에요" onClick={() => void run(async () => downloadFile(await templateXlsx(), '성적-입력-양식.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'), '엑셀 양식을 내려받았어요.')} /></div>;
   const exportRows = <><p className="t-label text-muted">백업</p><div className="menu-rows">
@@ -124,8 +140,10 @@ export function GradeInput() {
   return <section className="student-screen grade-input" data-slug="grade-input">
     {slot && createPortal(<button type="button" className="button-pill-soft gi-files" onClick={() => setMenu('files')}>성적 파일</button>, slot)}
     {topSlot && createPortal(<span className="data-status-badge gi-asof">데이터 기준일 {dataAsOf}</span>, topSlot)}
-    <input hidden ref={replyRef} type="file" accept=".jnavi" aria-label="선생님 답장 파일" onChange={e => { const f = e.target.files?.[0]; e.target.value = ''; if (f) void run(async () => { if (f.size > 1_000_000) throw new Error('1MB 이하 파일을 골라 주세요.'); setReply(await openReply(await f.text())); }); }} />
+    <input hidden ref={replyRef} type="file" accept=".jnavi" aria-label="선생님이 보낸 파일" onChange={e => { const f = e.target.files?.[0]; e.target.value = ''; if (f) void openFile(async () => { if (f.size > TEACHER_FILE_MAX) throw new Error('1MB 이하 파일을 골라 주세요.'); return f.text(); }); }} />
     <input hidden ref={inputRef} type="file" accept=".csv,.xlsx,.pdf" aria-label="성적 파일" onChange={e => { const f = e.target.files?.[0]; e.target.value = ''; if (f) void importFile(f); }} />
+    {fileError && <div role="alert" className="gi-file-error"><p><Icon name="triangle-alert" size={20} /><span>{fileError.split(/(?<=\.) /).map((line, i) => <Fragment key={i}>{i > 0 && <br />}{line}</Fragment>)}</span></p>
+      <ButtonOutline onClick={() => replyRef.current?.click()}>파일 다시 고르기</ButtonOutline></div>}
     <section className="grade-input__academic" aria-label="교과 성적 입력">
     {narrow ? <>
       {view !== '전체' && <div className="grade-input__pick">{unitPick}</div>}

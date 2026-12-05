@@ -1,5 +1,9 @@
 import { expect, test } from 'vitest';
-import { counselDate, criterionText, fold, minimumRows, prescription, shortProgram, topic } from '../src/domain/counselRx';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { counselDate, criterionText, fold, isRxSheet, minimumRows, prescription, shortProgram, topic, type RxSheet } from '../src/domain/counselRx';
+import { openTeacherFile } from '../src/domain/reply';
+import { packExchange } from '../src/io/exchange';
+import { shareNote } from '../src/screens/Susiro';
 import { parseCounselPayload, type CardTask } from '../src/domain/classroom';
 import type { Criterion } from '../src/domain/minimum';
 
@@ -59,4 +63,56 @@ test('상담카드 파일의 할 일 · 질문은 모양이 맞는 것만 받아
   expect(parseCounselPayload(base).tasks).toBeUndefined();
   const p = parseCounselPayload({ ...base, tasks: [task('action', '면접 질문 적기', '2026-11-19'), { kind: 'note', title: 'x', label: '', session_date: null, due_date: null }, task('question', ''), { ...task('action', 'y'), due_date: '11/19' }] });
   expect(p.tasks).toEqual([task('action', '면접 질문 적기', '2026-11-19')]);
+});
+
+// 학생에게 보내는 처방전 파일(02-spec A4 · A8): 교사 종이 값 그대로, 받는 쪽은 모양 · 받는 학생을 확인해요
+const sheet: RxSheet = {
+  school: '2학년 3반', who: '7번 하늘', date: '2026-11-17', printed: '2026-11-20', asOf: '2026-11-18', sample: false,
+  position: { range: '약 2.03~2.32', g5: '1.4', semesters: '1-1~2-2', weighted: true },
+  slots: [{ label: '경희대학교 행정학과', program: '지역균형', judgment: '안정' }, { label: '중앙대학교 공공인재학부', program: '지역균형', judgment: null }],
+  exam: '10월 학평', minimum: [{ name: '경희대학교 지역균형', criterion: '국·수·영 2개 + 탐 합 6', sum: '7 (수2·영2·탐3)', verdict: '근접', gap: '1등급 부족', short: true }],
+  near: ['경희대학교'], none: [], actions: { items: [{ title: '면접 질문 적기', meta: '11-19까지' }], more: 0 }, questions: { items: [], more: 3 }, due: '2026-11-24',
+};
+const hanul = { class_code: 'SMPL', number: '07', alias: '하늘' };
+
+test('처방전 파일: 이 기기 학생과 같거나 이 기기 값이 없으면 받은 값 그대로 열려요', async () => {
+  const text = await packExchange('counsel_rx', hanul, sheet);
+  const r = await openTeacherFile(text, { number: '7', alias: '하늘' });
+  expect(r.kind).toBe('rx');
+  expect(r.file.payload).toEqual(sheet);
+  expect((await openTeacherFile(text, {})).kind).toBe('rx');
+});
+
+test('처방전 파일: 다른 학생에게 보낸 파일은 열지 않고 번호 · 별칭으로 알려요', async () => {
+  const text = await packExchange('counsel_rx', { class_code: 'SMPL', number: '12', alias: '바다' }, sheet);
+  await expect(openTeacherFile(text, { number: '07', alias: '하늘' })).rejects.toThrow('12번 바다에게 보낸 처방전이에요. 이 기기의 학생은 7번 하늘이에요. 내 파일이 맞는지 선생님께 확인해 주세요.');
+  await expect(openTeacherFile(await packExchange('counsel_rx', hanul, sheet), { number: '12', alias: '바다' })).rejects.toThrow('이 기기의 학생은 12번 바다예요.');
+});
+
+test('처방전 파일: 모양이 어긋나면(행 수 · 판정 이름 · 줄 수 · 글자 길이) 모양 오류, 깨진 파일 · 다른 종류는 각자 문구', async () => {
+  const bad = [
+    { ...sheet, slots: Array(7).fill(sheet.slots[0]) },
+    { ...sheet, slots: [{ ...sheet.slots[0], judgment: '합격' }] },
+    { ...sheet, minimum: [{ ...sheet.minimum[0], verdict: '될 것' }] },
+    { ...sheet, actions: { items: Array(6).fill(sheet.actions.items[0]), more: 0 } },
+    { ...sheet, questions: { items: [], more: -1 } },
+    { ...sheet, who: 'x'.repeat(21) },
+    { ...sheet, printed: '11/20' },
+    null,
+  ];
+  for (const p of bad) await expect(openTeacherFile(await packExchange('counsel_rx', hanul, p), {})).rejects.toThrow('처방전 파일 모양이 맞지 않아요. 선생님께 다시 받아 주세요.');
+  expect(isRxSheet(sheet)).toBe(true);
+  await expect(openTeacherFile('{', {})).rejects.toThrow('파일이 깨졌거나 U:NAVI 파일이 아니에요.');
+  const text = await packExchange('counsel_rx', hanul, sheet);
+  await expect(openTeacherFile(text.replace('하늘에게', '바다에게').replace('"7번 하늘"', '"7번 바다"'), {})).rejects.toThrow('파일이 깨졌거나'); // 체크섬
+  await expect(openTeacherFile(await packExchange('counsel_card', hanul, {}), {})).rejects.toThrow('선생님이 보낸 답장 · 처방전 파일이 아니에요. 다른 파일은 해당 화면에서 열어 주세요.');
+});
+
+test('상담카드 보내기 안내문: 안 끝난 할 일 · 질문이 있으면 그 수와 고치는 곳, 없으면 기존 문구', () => {
+  const some = renderToStaticMarkup(shareNote('A안', 6, 6));
+  expect(some).toContain('A안의 6장과 순위·메모, 아직 안 끝난 할 일 · 질문 6개를 상담카드 파일(.jnavi)로 저장해요.');
+  expect(some).toContain('할 일 · 질문은 상담 질문·할 일에서 고치거나 지울 수 있어요.');
+  const none = renderToStaticMarkup(shareNote('A안', 6, 0));
+  expect(none).toContain('A안의 6장과 순위·메모를 상담카드 파일(.jnavi)로 저장해요. 파일을 담임 선생님께 전달해 주세요. 파일에는 내 성적이 들어가지 않아요.');
+  expect(none).not.toContain('할 일 · 질문은');
 });
