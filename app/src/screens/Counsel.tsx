@@ -10,7 +10,7 @@ import { SegmentedControl } from '../components/SegmentedControl';
 import { UniversityLogo } from '../components/UniversityLogo';
 import { MEMO_AREAS, nextState, soonestCounsel, upcomingCounsel, submissionRows, type CardRecord, type Memo, type MemoArea, type Student } from '../domain/classroom';
 import { examsByRecent } from '../domain/minimum';
-import { schoolAverage } from '../domain/scoreImport';
+import { schoolAverage, type SchoolGrades } from '../domain/scoreImport';
 import { fiveToNineFor } from '../domain/results';
 import { referenceConversion } from '../domain/referenceConversion';
 import { dataAsOf } from '../data/catalog';
@@ -43,6 +43,19 @@ function useDesktop() {
   return desktop;
 }
 
+/** 학생 화면과 같은 v0.5 참고 모델(학생 상담 · 상담 처방전이 같이 써요). semesters = 반영 학기 범위, weighted = 과목 학점 가중(학기 평균만 있으면 단순 평균). */
+export function g9Range(grade: SchoolGrades | undefined) {
+  const records = grade?.records;
+  const r = records?.length ? fiveToNineFor(records, '전 교과') : null;
+  const sems = (records?.length ? records.map(x => x.semester) : Object.keys(grade?.semesters ?? {})).sort();
+  const semesters = sems.length ? `${sems[0]}~${sems.at(-1)}` : '';
+  if (r && r.min !== null && r.max !== null && r.g5 !== null) return { g5: r.g5, range: `약 ${formatScenarioRange([r.min, r.max])}`, sub: '두 가정 전체 범위 · 참고 추정', semesters, weighted: true, steps: r.trace.map(t => `${t.label} ${typeof t.value === 'number' ? t.value.toFixed(2) : t.value}`) };
+  const g5 = schoolAverage(grade); if (g5 === null) return null;
+  const result = referenceConversion(g5), range = result?.grade9Range;
+  if (!range) return null;
+  return { g5, range: `약 ${formatScenarioRange(range)}`, sub: '두 가정 전체 범위 · 참고 추정', semesters, weighted: false, steps: [`내신 5등급 평균 ${g5.toFixed(2)} (불러온 학기 평균의 단순 평균)`, '자체 수치 모델 v0.5 · 유리·엄격 두 가정 별도 계산', '자료의 성적 정의와 모집단이 달라 참고 범위로 해석해요'] };
+}
+
 export function Counsel() {
   return <ClassGate slug="counsel" title="학생 상담">{c => <CounselBody {...c} />}</ClassGate>;
 }
@@ -71,16 +84,7 @@ function CounselBody(c: ClassState & { info: NonNullable<ClassState['info']> }) 
   const minOf = (n: string) => latestMinimum(n, c);
   // 상담 필요 = 우리 반 홈과 같은 신호(최저 근접·미충족 · 카드 경고 · 성적 하락)
   const need = (n: string) => signals(rowOf(n), grade(n), minOf(n)?.judged.verdict).length > 0;
-  /** 학생 화면과 같은 v0.5 참고 모델. */
-  const g9Of = (n: string) => {
-    const records = grade(n)?.records;
-    const r = records?.length ? fiveToNineFor(records, '전 교과') : null;
-    if (r && r.min !== null && r.max !== null && r.g5 !== null) return { g5: r.g5, range: `약 ${formatScenarioRange([r.min, r.max])}`, sub: '두 가정 전체 범위 · 참고 추정', steps: r.trace.map(t => `${t.label} ${typeof t.value === 'number' ? t.value.toFixed(2) : t.value}`) };
-    const g5 = schoolAverage(grade(n)); if (g5 === null) return null;
-    const result = referenceConversion(g5), range = result?.grade9Range;
-    if (!range) return null;
-    return { g5, range: `약 ${formatScenarioRange(range)}`, sub: '두 가정 전체 범위 · 참고 추정', steps: [`내신 5등급 평균 ${g5.toFixed(2)} (불러온 학기 평균의 단순 평균)`, '자체 수치 모델 v0.5 · 유리·엄격 두 가정 별도 계산', '자료의 성적 정의와 모집단이 달라 참고 범위로 해석해요'] };
-  };
+  const g9Of = (n: string) => g9Range(grade(n));
   const line2 = (s: Student) => {
     const g = g9Of(s.number), m = minOf(s.number), due = upcoming(s.number), k = mine(s.number).length;
     const parts = [g?.range, m && `최저 ${m.judged.verdict}`, due && `상담 ${md(due)}`].filter(Boolean);
@@ -113,6 +117,7 @@ function CounselBody(c: ClassState & { info: NonNullable<ClassState['info']> }) 
   const judgment = (j?: string | null) => isSampleClass && !sampleMode ? null : j;
 
   const headSlot = desktop ? document.querySelector('.topbar__heading') : null;
+  const rxPath = `/teacher/counsel-rx?n=${current.number}`;
   const g = g9Of(current.number), m = minOf(current.number), exam = lastExam(current.number);
   const mock = exam ? mocks.find(x => x.number === current.number && x.exam === exam) : undefined;
   const examName = exam?.replace(/^\d{4}년\s*/, '');
@@ -182,6 +187,7 @@ function CounselBody(c: ClassState & { info: NonNullable<ClassState['info']> }) 
     {latest && <p className="t-body-sm num">수시로 {slots.length}장{countLine ? ` · ${countLine}` : ''}</p>}
     {minLine}
     {trace}
+    <Link className="button-outline cs-rx" to={rxPath}>처방전 만들기</Link>
   </section>;
 
   const write = desktop ? memoForm : <section className="cs-card cs-write" aria-label="메모 쓰기"><div className="cs-card__head"><h3 className="t-heading-4">상담 메모</h3><span className="t-caption text-muted num">오늘 {md(now)}</span></div>{memoForm}</section>;
@@ -204,8 +210,10 @@ function CounselBody(c: ClassState & { info: NonNullable<ClassState['info']> }) 
     {desktop ? <div className="cs-layout">
       <aside className="cs-panel cs-list" aria-label="학생 목록"><h3 className="t-heading-4">우리 반 {students.length}명</h3>{studentList}</aside>
       <section className="cs-panel cs-main" aria-label="상담 기록">
-        <div className="cs-head"><div><h3 className="t-heading-2">{name}</h3><p className="t-caption text-muted num">{meta(false)}</p></div>
-          <Link className="button-outline" to={`/teacher/student-record?n=${current.number}`}>학생 기록 열기</Link></div>
+        {/* 시안(2026-12-05): 이름 아래 줄 "처방전 만들기 | 학생 기록 열기" */}
+        <div className="cs-head cs-head--stack"><div><h3 className="t-heading-2">{name}</h3><p className="t-caption text-muted num">{meta(false)}</p></div>
+          <div className="cs-head__actions"><Link className="button-outline" to={rxPath}>처방전 만들기</Link>
+            <Link className="button-outline" to={`/teacher/student-record?n=${current.number}`}>학생 기록 열기</Link></div></div>
         {write}{history}
       </section>
       {summary}

@@ -38,13 +38,17 @@ function coreValues(g: MockGrades['grades'], c: Criterion): Partial<Record<Core,
   return out;
 }
 export const requiredAreas = (c: Criterion): Core[] => [c.required, c.also].filter((a): a is Core => !!a);
-/** 필수 영역을 넣고 나머지는 좋은 등급부터 count개. 고를 수 없으면 null. */
-function bestSum(v: Partial<Record<Core, number>>, c: Criterion): number | null {
+/** 필수 영역을 넣고 나머지는 좋은 등급부터 count개 — 고른 영역. 고를 수 없으면 null. */
+export function minimumPick(v: Partial<Record<Core, number>>, c: Criterion): Core[] | null {
   const avail = c.areas.filter(a => v[a] !== undefined), must = requiredAreas(c);
   if (must.some(a => v[a] === undefined)) return null;
-  const rest = avail.filter(a => !must.includes(a)).map(a => v[a]!).sort((a, b) => a - b);
-  const picked = [...must.map(a => v[a]!), ...rest].slice(0, c.count);
-  return picked.length < c.count ? null : picked.reduce((a, b) => a + b, 0);
+  const rest = avail.filter(a => !must.includes(a)).sort((a, b) => v[a]! - v[b]!);
+  const picked = [...must, ...rest].slice(0, c.count);
+  return picked.length < c.count ? null : picked;
+}
+function bestSum(v: Partial<Record<Core, number>>, c: Criterion): number | null {
+  const picked = minimumPick(v, c);
+  return picked && picked.reduce((a, x) => a + v[x]!, 0);
 }
 const fmt = (n: number) => Number.isInteger(n) ? String(n) : n.toFixed(1);
 

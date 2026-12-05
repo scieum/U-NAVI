@@ -5,7 +5,9 @@ export interface ClassInfo { key: 'class'; name: string; code: string; created_a
 /** track = 계열, major = 희망 전공(있을 때만 학생 기록 머리에 보여요). */
 export interface Student { number: string; alias: string; locked?: boolean; track?: string; major?: string }
 export interface CardSlot { priority?: number; university: string; program?: string; department?: string; exam_kind?: string; exam_date?: string | null; csat?: string; memo?: string; judgment?: string | null }
-export interface CounselPayload { scenario: string; slots: CardSlot[]; exempt: CardSlot[]; warnings: { code: string; title: string; message: string }[] }
+/** 상담카드에 실어 보내는 학생의 상담 질문 · 할 일(counsel-tasks, 아직 안 끝난 것만). label = "대학 학과"(공통 상담이면 빈칸). */
+export interface CardTask { kind: 'action' | 'question'; title: string; label: string; session_date: string | null; due_date: string | null }
+export interface CounselPayload { scenario: string; slots: CardSlot[]; exempt: CardSlot[]; warnings: { code: string; title: string; message: string }[]; tasks?: CardTask[] }
 export interface CardRecord { id?: number; number: string; created_at: string; received_at: string; seen: boolean; card: CounselPayload }
 
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -38,8 +40,11 @@ export function parseCounselPayload(v: unknown): CounselPayload {
   const p = v as CounselPayload;
   if (!p || !text(p.scenario, 20) || !Array.isArray(p.slots) || p.slots.length > 6 || !Array.isArray(p.exempt) || p.exempt.length > 20 || !Array.isArray(p.warnings)) throw new Error();
   return { scenario: p.scenario, slots: p.slots.map(parseSlot), exempt: p.exempt.map(parseSlot),
-    warnings: p.warnings.filter(w => w && text(w.message) && text(w.title, 60)).slice(0, 10).map(w => ({ code: String(w.code), title: w.title, message: w.message })) };
+    warnings: p.warnings.filter(w => w && text(w.message) && text(w.title, 60)).slice(0, 10).map(w => ({ code: String(w.code), title: w.title, message: w.message })),
+    ...(Array.isArray(p.tasks) ? { tasks: p.tasks.filter(validTask).slice(0, 30).map(t => ({ kind: t.kind, title: t.title, label: t.label, session_date: t.session_date, due_date: t.due_date })) } : {}) };
 }
+const day = (v: unknown) => v === null || (typeof v === 'string' && /^\d{4}-\d\d-\d\d$/.test(v));
+const validTask = (t: CardTask) => !!t && (t.kind === 'action' || t.kind === 'question') && !!t.title && text(t.title) && text(t.label, 120) && day(t.session_date) && day(t.due_date);
 
 export type ReceiveStatus = 'ok' | 'new' | 'skip' | 'error';
 export interface Received { file: string; number: string | null; status: ReceiveStatus; reason: string; record?: CardRecord }

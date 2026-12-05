@@ -1,12 +1,12 @@
 // 교사 샘플 = work/_data/demo-dataset.md "학급"(2학년 3반 28명). 실제 학생이 아니에요.
-import type { CardRecord, ClassInfo, CounselPayload, HomeroomLog, Memo, Student } from '../../domain/classroom';
+import type { CardRecord, CardTask, ClassInfo, CounselPayload, HomeroomLog, Memo, Student } from '../../domain/classroom';
 import type { MockGrades, SchoolGrades } from '../../domain/scoreImport';
 import type { GradeRecord, Semester } from '../../domain/student';
 import type { Criterion, Target } from '../../domain/minimum';
 import type { CounselList } from '../../store/teacherDb';
 import type { ClassSchedule } from '../../domain/classCalendar';
 import type { Outcome } from '../../domain/outcomes';
-import { SAMPLE_PREFIX, SAMPLE_STAMP, SAMPLE_UNIVERSITIES, sampleGrades } from './student';
+import { SAMPLE_PREFIX, SAMPLE_STAMP, SAMPLE_UNIVERSITIES, sampleGrades, sampleTasks } from './student';
 import { rel, relNext } from './sampleClock';
 
 /** 이 학급 코드 + 만든 시각이면 샘플 학급이에요(지우기 기준). */
@@ -28,7 +28,14 @@ const WARNINGS: Record<number, typeof SKEW[]> = { 5: [SKEW, CLASH], 15: [SKEW, C
 export const SAMPLE_CARD_VERDICTS = ['안정', '안정', '적정', '적정', '소신', '경계'] as const;
 // 7번 하늘은 데모의 수시 6장. 다른 학생 카드(대학 · 학생이 본 판정)는 데모에 없어서 card-collect v2 시안 표 값으로 채워요(시안 기준 보강, 대학 이름 줄임 = "○○대학교").
 // 중앙대 칸 = 면접 · 날짜 미정(학생 수시로 보드와 같음) → class-calendar v2 시안 "날짜 미정 1개"
-const HANUL_SLOTS = SAMPLE_UNIVERSITIES.map(([university, department, program], i) => ({ priority: i + 1, university, program, department, judgment: SAMPLE_CARD_VERDICTS[i], ...(i === 5 ? { exam_kind: '면접', exam_date: null } : {}) }));
+// 수능 최저(csat): 경희 · 성균관 · 중앙 = 최저 있음, 건국 · 동국 · 한양 = 최저 없음(counsel-rx 시안 '최저 기준이 없는 전형 3개', 시안 기준 보강)
+const HANUL_CSAT = ['has', 'none', 'has', 'none', 'none', 'has'];
+const HANUL_SLOTS = SAMPLE_UNIVERSITIES.map(([university, department, program], i) => ({ priority: i + 1, university, program, department, csat: HANUL_CSAT[i], judgment: SAMPLE_CARD_VERDICTS[i], ...(i === 5 ? { exam_kind: '면접', exam_date: null } : {}) }));
+// 하늘 카드 v3에 실린 상담 질문 · 할 일 = 학생 샘플 counsel-tasks 중 아직 안 끝난 것(상담 처방전 시안 할 일 3 · 질문 3)
+const HANUL_TASKS: CardTask[] = sampleTasks.filter(t => !t.done).map(t => {
+  const u = SAMPLE_UNIVERSITIES[Number(t.application_id?.replace(`${SAMPLE_PREFIX}app-`, '')) - 1];
+  return { kind: t.kind, title: t.title, label: u ? `${u[0]} ${u[1]}` : '', session_date: t.session_date, due_date: t.due_date };
+});
 // counsel v2 시안 "카드 v3 · 11-10 받음" · "6번 칸 교체 (국민대학교 행정학과 → 중앙대학교 공공인재학부)": v1·v2는 6번 칸이 국민대였어요.
 const HANUL_OLD = HANUL_SLOTS.map((s, i) => i === 5 ? { ...s, university: '국민대학교', department: '행정학과', program: '학생부교과' } : s);
 const CARD_SLOTS: Record<number, string> = {
@@ -45,7 +52,7 @@ const CARD_SLOTS: Record<number, string> = {
 };
 const slotsOf = (n: number): CounselPayload['slots'] => n === 7 ? HANUL_SLOTS : (CARD_SLOTS[n] ?? '').split(',').filter(Boolean)
   .map((x, i) => { const [u, judgment] = x.split(' '); return { priority: i + 1, university: `${u}대학교`, judgment }; });
-const card = (n: number, slots: CounselPayload['slots'] = slotsOf(n)): CounselPayload => ({ scenario: 'A안', slots, exempt: [], warnings: WARNINGS[n] ?? [] });
+const card = (n: number, slots: CounselPayload['slots'] = slotsOf(n)): CounselPayload => ({ scenario: 'A안', slots, exempt: [], warnings: WARNINGS[n] ?? [], ...(slots === HANUL_SLOTS ? { tasks: HANUL_TASKS } : {}) });
 const record = (number: string, day: string, c: CounselPayload, seen = true, date = rel(day)): CardRecord => ({ number, created_at: `${date}T09:00:00.000Z`, received_at: `${date}T10:00:00.000Z`, seen, card: c });
 // 새 버전(아직 안 본 두 번째 카드): 5 햇살 · 9 소나무 · 24 파도(card-collect v2 시안). 첫 버전(11-10)은 마지막 칸이 없었어요.
 const NEW_VERSION = new Set([5, 9, 24]);
@@ -101,6 +108,11 @@ export const sampleTargets: Target[] = sampleStudents.map(s => {
   const [university, unit, criterion, sample] = TARGETS[s.number] ?? ['경희대학교', undefined, crit(3, 6), true];
   return { number: s.number, university, ...(unit ? { unit } : {}), source: 'teacher', ...(sample ? { sample: true as const } : {}), updated_at: SAMPLE_STAMP, criterion };
 });
+/** 상담 처방전(counsel-rx) 시안의 카드 칸별 수능 최저 기준(예시, 실제 대학 기준 아님). 샘플 학급 · 샘플 모드에서만 써요.
+ *  하늘 1순위 목표(위 TARGETS, minimum-board 시안 값)는 그대로 두고, 처방전 표만 시안 값을 써요. */
+export const SAMPLE_SLOT_CRITERIA: Record<string, Record<string, Criterion>> = {
+  '07': { 경희대학교: crit(3, 6, '탐구'), 성균관대학교: crit(3, 6), 중앙대학교: crit(3, 7) },
+};
 /** 지난번 저장한 상담 명단(minimum-board v2 시안 "지난 저장 2026-11-12 · 3명" = 근접 3명). */
 export const sampleCounselLists: CounselList[] = [{ key: 'minimum', numbers: ['07', '18', '24'], saved_at: rel('2026-11-12T08:00:00.000Z') }];
 

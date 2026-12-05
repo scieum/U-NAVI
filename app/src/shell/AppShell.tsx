@@ -34,7 +34,8 @@ export function AppShell() {
   // 교사 셸은 교사 메뉴만(v2 시안, 2026-11-24 사용자 결정). 학생 화면은 모드 전환으로 간다.
   const sections: [string | null, NavGroup[]][] = [[null, NAV[mode]]];
   const title = item?.label ?? detail?.label ?? (isMore ? '더보기' : 'U:NAVI');
-  const breadcrumb = group && !isSingle(group) ? `${group.label} › ${title}` : null;
+  const parent = detail?.parent ? group?.items.find((i) => i.path === detail.parent) : undefined;
+  const breadcrumb = group && !isSingle(group) ? `${group.label} › ${parent ? `${parent.label} › ` : ''}${title}` : null;
   const groups = NAV[mode];
   // 모바일 머리(v2 시안 · design.md page-header/brand-logo): 상세 = app-bar 뒤로가기 + 화면 제목,
   // 그 밖 = app-bar brand-logo → 대분류 제목 heading-1 → sub-nav (소분류 없는 홈은 제목 줄 없음)
@@ -57,7 +58,7 @@ export function AppShell() {
     if (n && t && t.offsetLeft + t.offsetWidth > n.clientWidth) n.scrollLeft = t.offsetLeft + t.offsetWidth - n.clientWidth + t.offsetWidth / 2;
   }, [pathname]);
 
-  const current = (path: string) => (path === pathname ? 'page' : undefined);
+  const current = (path: string) => (path === pathname || path === parent?.path ? 'page' : undefined);
   const tabs = [
     ...groups.map((g) => ({ label: g.label, icon: g.icon, path: g.items[0].path, on: g === group && !isMore })),
     { label: '더보기', icon: 'menu', path: MORE_PATH[mode], on: isMore },

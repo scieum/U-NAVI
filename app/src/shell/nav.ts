@@ -23,6 +23,8 @@ export interface DetailScreen {
   path: string;
   mode: Mode;
   group: string;
+  /** 이 상세 화면을 여는 소분류 경로: 사이드바 선택 · 경로 글자가 그 소분류에 머물러요 */
+  parent?: string;
 }
 
 const student = (label: string, slug: string, icon: string): NavItem => ({ label, slug, path: `/${slug}`, icon });
@@ -125,6 +127,8 @@ export const DETAILS: DetailScreen[] = [
   { label: '전형 성향 탐색', slug: 'admission-style', path: '/admission-style', mode: 'student', group: '대학 찾기' },
   // 학생 기록은 PC에선 사이드바 소분류, 모바일은 상세 앱바("‹ 학생 기록", sub-nav 없음 · student-record v2 시안)
   { label: '학생 기록', slug: 'student-record', path: '/teacher/student-record', mode: 'teacher', group: '우리 반' },
+  // 상담 처방전(2026-12-05 시안): 학생 상담에서 '처방전 만들기'로 들어가요. PC 사이드바는 '학생 상담' 선택 유지
+  { label: '상담 처방전', slug: 'counsel-rx', path: '/teacher/counsel-rx', mode: 'teacher', group: '우리 반', parent: '/teacher/counsel' },
 ];
 
 // 셸 밖(로그인 전) 화면

@@ -1,0 +1,93 @@
+/* 상담 처방전 (work/counsel-rx 05-build · Figma counsel-rx/1440 1383:54696 · counsel-rx/390 1387:55350).
+   종이(print-summary) = A4 794 × 1123, 안쪽 여백 40 · 48 · 46. 모바일은 같은 종이를 --k(358/794)로 줄여 그려요(글자를 다시 흘리지 않음).
+   모든 종이 치수는 calc(값 × --k). 색은 판정 배지 안에만, Route Blue는 종이 밖 '‹ 학생 상담으로'에만. */
+.rx { position: relative; display: grid; justify-items: center; gap: 12px; }
+.rx p, .rx h1, .rx h2, .rx h3, .rx ol, .rx dl, .rx dd { margin: 0; }
+.topbar__heading .rx-lead { margin: 4px 0 0; font-size: 18px; font-weight: 300; line-height: 27px; color: var(--color-ink); }
+.rx-back { position: absolute; top: -164px; left: 0; color: var(--color-accent); font-size: 15px; font-weight: 600; line-height: 22.5px; text-decoration: none; } /* 시안 y 10: 머리(150) + 24 위 */
+.rx-guide { text-align: center; }
+.rx-loading { padding-top: 112px; color: var(--color-text-muted); font-size: 14px; line-height: 21px; }
+.rx-error { box-sizing: border-box; display: flex; align-items: center; gap: 12px; width: 794px; max-width: 100%; padding: 12px 12px 12px 16px; background: var(--color-canvas); }
+.rx-error .t-body { flex: 1; font-size: 15px; line-height: 23px; }
+
+/* 종이 */
+.rx-paper { --k: 1; box-sizing: border-box; display: flex; flex-direction: column; gap: calc(16px * var(--k)); flex: none;
+  width: calc(794px * var(--k)); height: calc(1123px * var(--k)); padding: calc(41px * var(--k)) calc(49px * var(--k)) calc(47px * var(--k));
+  box-shadow: inset 0 0 0 calc(1px * var(--k)) var(--color-hairline); /* 종이 테두리(화면에서만, 자리를 차지하지 않음 · Figma 안쪽 선) */ background: var(--color-canvas); color: var(--color-ink); overflow: hidden; text-align: left; }
+.rx-cap { font-size: calc(12px * var(--k)); line-height: calc(16.8px * var(--k)); }
+.rx-sm { font-size: calc(14px * var(--k)); line-height: calc(21px * var(--k)); }
+.rx-muted { color: var(--color-text-muted); }
+.rx-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: calc(16px * var(--k)); border-bottom: calc(1px * var(--k)) solid var(--color-ink); }
+.rx-title { font-size: calc(32px * var(--k)); font-weight: 700; line-height: calc(41.6px * var(--k)); }
+.rx-meta { display: grid; grid-template-columns: calc(180px * var(--k)) calc(132px * var(--k)); gap: calc(4px * var(--k)) calc(24px * var(--k)); grid-auto-rows: calc(23px * var(--k)); } /* 시안 meta 줄 23 · 23 */
+.rx-meta > div { display: flex; align-items: baseline; gap: calc(8px * var(--k)); white-space: nowrap; }
+.rx-meta dt { flex: none; width: calc(40px * var(--k)); color: var(--color-text-muted); font-size: calc(12px * var(--k)); line-height: calc(16.8px * var(--k)); }
+.rx-meta dd { font-size: calc(15px * var(--k)); line-height: calc(22.5px * var(--k)); }
+.rx-sec { display: flex; flex-direction: column; gap: calc(8px * var(--k)); }
+.rx-sec__head { display: flex; align-items: baseline; justify-content: space-between; gap: calc(12px * var(--k)); }
+.rx-sec__head--min { align-items: center; justify-content: flex-start; }
+.rx-sec__head--min > p { flex: 1; text-align: right; }
+.rx-h2 { font-size: calc(21px * var(--k)); font-weight: 700; line-height: calc(28.35px * var(--k)); }
+.rx-h3 { font-size: calc(18px * var(--k)); font-weight: 700; line-height: calc(24.3px * var(--k)); }
+.rx-pos { display: flex; flex-direction: column; gap: calc(4px * var(--k)); }
+.rx-pos__row { display: flex; align-items: baseline; gap: calc(12px * var(--k)); }
+.rx-num { font-size: calc(24px * var(--k)); font-weight: 700; line-height: calc(28.8px * var(--k)); }
+
+/* data-table: 행마다 블록(머리 32 · 행 36 + 선 1) */
+.rx-table { display: grid; }
+.rx-paper .rx-row { display: grid; align-items: center; width: auto; height: calc(37px * var(--k)); box-sizing: border-box; border-bottom: calc(1px * var(--k)) solid var(--color-hairline); font-size: calc(14px * var(--k)); line-height: calc(19.6px * var(--k)); }
+.rx-paper .rx-row > * { display: flex; align-items: center; height: 100%; padding: 0 calc(16px * var(--k)); min-width: 0; white-space: nowrap; }
+.rx-paper .rx-row--head { height: calc(32px * var(--k)); border-bottom: 0; color: var(--color-ink-soft); font-size: calc(12px * var(--k)); font-weight: 600; line-height: calc(16.8px * var(--k)); }
+.rx-paper .rx-row--head > * { background: var(--color-canvas-soft); }
+.rx-table--judge .rx-row { grid-template-columns: calc(424px * var(--k)) calc(160px * var(--k)) calc(112px * var(--k)); }
+.rx-table--min .rx-row { grid-template-columns: calc(200px * var(--k)) calc(176px * var(--k)) calc(140px * var(--k)) calc(84px * var(--k)) calc(96px * var(--k)); }
+.rx-table--min .rx-row > :last-child { justify-content: flex-end; }
+.rx-short { font-weight: 600; }
+.rx-mark { font-size: calc(9px * var(--k)); line-height: 1; }
+.rx .judge-badge, .rx-paper .data-status-badge { display: inline-flex; align-items: center; gap: calc(4px * var(--k)); height: calc(24px * var(--k)); padding: 0 calc(8px * var(--k)); font-size: calc(12px * var(--k)); font-weight: 600; line-height: calc(16.8px * var(--k)); white-space: nowrap; }
+.rx-paper .data-status-badge { flex: none; background: var(--color-canvas-soft); color: var(--color-text-muted); }
+.rx .judge-edge { background: var(--color-judge-edge-bg); outline: calc(1px * var(--k)) dashed var(--color-judge-edge); outline-offset: calc(-1px * var(--k)); }
+
+/* ③ 처방: 할 일 | 질문 두 칸(336 · 24 · 336) */
+.rx-lists { display: grid; grid-template-columns: 1fr 1fr; gap: calc(24px * var(--k)); }
+.rx-lists > div { display: flex; flex-direction: column; gap: calc(8px * var(--k)); min-width: 0; }
+.rx-list { display: flex; flex-direction: column; gap: calc(8px * var(--k)); padding: 0; list-style: none; }
+.rx-list li { display: flex; font-size: calc(15px * var(--k)); line-height: calc(22.5px * var(--k)); }
+.rx-list__num { flex: none; width: calc(24px * var(--k)); }
+.rx-list__line { display: flex; flex-direction: column; gap: calc(2px * var(--k)); min-width: 0; }
+
+.rx-foot { display: flex; flex-direction: column; gap: calc(8px * var(--k)); margin-top: auto; padding-top: calc(12px * var(--k)); border-top: calc(1px * var(--k)) solid var(--color-hairline); }
+.rx-paper .disclaimer-note { display: flex; align-items: center; gap: calc(4px * var(--k)); margin: 0; color: var(--color-text-muted); font-size: calc(12px * var(--k)); line-height: calc(16.8px * var(--k)); }
+.rx-paper .disclaimer-note .icon { width: calc(16px * var(--k)) !important; height: calc(16px * var(--k)) !important; }
+.rx-tail { text-align: right; }
+
+@media (min-width: 1024px) {
+  .shell:has(.rx) .topbar__actions > :not(#topbar-screen-actions) { display: none; } /* 시안 page-header: 기준일 배지 · 인쇄 · PDF로 저장만 */
+  .shell:has(.rx) #topbar-screen-actions { display: flex; align-items: center; gap: 12px; }
+  .shell:has(.rx) .rx-asof { padding: 0 8px; line-height: 16.8px; }
+  .rx { padding-bottom: 16px; } /* 종이 아래 48 = 16 + 본문 아래 32 */
+}
+
+@media (max-width: 1023px) {
+  .shell__content:has([data-slug='counsel-rx']) { padding-top: 12px; padding-inline: 16px; }
+  .rx { justify-items: stretch; gap: 12px; }
+  .rx-guide { display: grid; gap: 4px; text-align: left; }
+  .rx-guide .t-body-sm { font-size: 13px; line-height: 19.5px; }
+  .rx-guide .t-caption { font-size: 12px; line-height: 16.8px; }
+  .rx-sheet { width: 358px; height: 506px; overflow: hidden; }
+  .shell:has(.rx) .appbar__back { margin-left: -16px; } /* 시안: 뒤로 44 상자 x 4(아이콘 x 14), 제목 x 52 */
+  .rx-paper { --k: 0.45088; padding-top: calc(41px * var(--k) - 1.2px); padding-bottom: calc(47px * var(--k) + 2.5px); } /* 시안 390은 줄인 글 상자를 반올림해 쌓아 본문이 약 1 위에서 시작하고 꼬리 묶음이 2.5 위(고지 y 593)예요 */
+  /* 줄여 그린 종이의 행 구분선(0.45px)은 테두리로 그리면 1px로 올라가서 바탕 선으로 그려요 */
+  .rx-paper .rx-row:not(.rx-row--head) { border-bottom-width: 0; background: linear-gradient(to top, var(--color-hairline) 0.5px, transparent 0.5px); }
+  .rx-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: -4px; } /* 종이 아래 8 */
+  .rx-actions > * { min-width: 0; }
+  .rx-toast { left: 50%; right: auto; bottom: 96px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); box-sizing: border-box; padding: 12px 16px; font-size: 15px; line-height: 23px; }
+}
+
+@media print {
+  @page { size: A4; margin: 0; }
+  body:has(.rx) :is(.sidebar, .topbar, .appbar, .appbar-title, .sub-nav, .tab-bar-pill, .sample-band, .toast, .rx-guide, .rx-actions, .rx-back, .rx-error, .teacher-lock) { display: none !important; }
+  body:has(.rx) :is(.shell, .shell__main, .shell__content, .student-screen, .rx, .rx-sheet) { display: block !important; width: auto !important; height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; background: #fff !important; }
+  .rx-paper { --k: 1 !important; box-shadow: none; break-inside: avoid; }
+  .rx-paper * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

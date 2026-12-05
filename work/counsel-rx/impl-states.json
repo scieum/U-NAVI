@@ -1,0 +1,7 @@
+{
+  "390-empty": { "route": "/teacher/counsel-rx?n=04" },
+  "1440-empty": { "route": "/teacher/counsel-rx?n=04" },
+  "390-saved": { "actions": [".rx-actions .button-primary"] },
+  "1440-bottom": { "scroll": 506 },
+  "1440-entry": { "route": "/teacher/counsel" }
+}

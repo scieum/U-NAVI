@@ -9,7 +9,8 @@ import { studentDb, useStudent } from '../store/studentDb';
 import { SendToTeacher } from '../components/SendToTeacher';
 import { UniversityLogo } from '../components/UniversityLogo';
 import { boardWarnings, csatStates, examKinds, isExempt, LIMIT, newBoard, SCENARIO_NAMES, type Board, type BoardSlot, type CardWarning } from '../domain/board';
-import type { ApplicationPlan } from '../domain/planner';
+import type { ApplicationPlan, CounselTask } from '../domain/planner';
+import type { CardTask } from '../domain/classroom';
 import { judgeUniversity } from '../domain/results';
 import { dataAsOf } from '../data/catalog';
 import { isSampleMode, useSampleMode } from '../data/sample/mode';
@@ -18,11 +19,14 @@ import type { Interest } from '../domain/interests';
 import '../styles/susiro.css';
 
 /** .jnavi counsel_card payload. 판정은 검수된 판정이 생기기 전까지 null(NEVER-1). */
-export const counselCard = (board: Board, apps: readonly ApplicationPlan[]) => {
+export const counselCard = (board: Board, apps: readonly ApplicationPlan[], tasks: readonly CounselTask[] = []) => {
   const app = (s: BoardSlot) => { const a = apps.find(x => x.id === s.application_id)!; return { university: a.university, program: a.program, department: a.department, year: a.year, exam_kind: s.exam_kind, exam_date: s.exam_date, csat: s.csat, memo: s.memo }; };
   const name = (id: string) => apps.find(x => x.id === id)?.university ?? '지운 전형';
+  const label = (id: string | null) => { const a = apps.find(x => x.id === id); return a ? `${a.university} ${a.department}`.trim() : ''; };
   return { scenario: board.name, slots: board.slots.map((s, i) => ({ priority: i + 1, ...app(s), judgment: null })), exempt: board.exempt.map(app),
-    warnings: boardWarnings(board, name).map(w => ({ code: w.code, title: w.title, message: w.message })) };
+    warnings: boardWarnings(board, name).map(w => ({ code: w.code, title: w.title, message: w.message })),
+    // 상담 처방전(counsel-rx)의 할 일 · 다음 상담 질문: 아직 안 끝난 상담 질문 · 할 일만
+    tasks: tasks.filter(t => !t.done).map((t): CardTask => ({ kind: t.kind, title: t.title, label: label(t.application_id), session_date: t.session_date, due_date: t.due_date })) };
 };
 
 const JUDGE = { 안정: ['judge-safe', '●'], 적정: ['judge-fit', '◐'], 소신: ['judge-reach', '▲'], 위험: ['judge-risk', '■'] } as const;
@@ -264,7 +268,7 @@ export function Susiro() {
     {deleting && <Modal label="수시로 안 삭제 확인" onClose={() => { if (!busy) setDeleting(null); }}>
       <Confirm title={`${deleting.name}을 삭제할까요?`} body="이 안의 카드 배치·메모·일정을 지워요. 지원 준비 체크리스트, 관심 전형과 다른 안은 유지돼요." action="안 삭제" error={error} busy={busy}
         onCancel={() => setDeleting(null)} onConfirm={() => void run(async () => { await studentDb.deleteBoard(deleting.id); select(''); setDeleting(null); setMessage(`${deleting.name}을 삭제했어요.`); })} /></Modal>}
-    {sharing && <SendToTeacher title="상담카드" kind="counsel_card" payload={counselCard(board, apps)} filename={`상담카드_${board.name}`} onClose={() => setSharing(false)} onDone={setMessage}>
+    {sharing && <SendToTeacher title="상담카드" kind="counsel_card" payload={counselCard(board, apps, data.planning?.tasks)} filename={`상담카드_${board.name}`} onClose={() => setSharing(false)} onDone={setMessage}>
       <p>{board.name}의 {board.slots.length + board.exempt.length}장과 순위·메모를 상담카드 파일(.jnavi)로 저장해요. 파일을 담임 선생님께 전달해 주세요. 파일에는 내 성적이 들어가지 않아요.</p></SendToTeacher>}
     {message && <p role="status" className="toast">{message}</p>}
   </section>;

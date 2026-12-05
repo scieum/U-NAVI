@@ -11,6 +11,9 @@
 .cs-panel > *, .cs-card > * { flex: none; }
 .cs-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; } /* 시안: 버튼(44)은 이름 묶음 가운데 */
 .cs-head > div { display: grid; gap: 4px; min-width: 0; }
+.cs-head--stack { flex-direction: column; align-items: flex-start; gap: 12px; } /* 시안: 이름 묶음 → 12 → 처방전 만들기 · 학생 기록 열기 */
+.cs-head .cs-head__actions { display: flex; gap: 8px; }
+.cs .cs-rx { width: 100%; }
 .cs-card__head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 
 /* 찾기 · 거르기 칩 */
