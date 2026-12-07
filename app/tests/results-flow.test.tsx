@@ -35,6 +35,17 @@ test('저장 성적의 5→9 화면은 v0.4 참고 범위를 표시', async () =
   expect(screen.getByRole('region', { name: '수치 모델 계산' })).toBeTruthy();
   expect(screen.queryByText(/A-2 과목 기반/)).toBeNull();
 });
+test('v5: 1개 학기 · 국수영사과 · 평균 1.50 이하면 해석 기준 카드에 두 주의 문장이 같은 모양으로 보인다', async () => {
+  await studentDb.restore({ grades: [subject({ credits: 7, rank_grade: 1 }), subject({ id: 'eng', subject_group: '영어', credits: 3, rank_grade: 2 })], attendance: [] });
+  at('/five-to-nine');
+  fireEvent.click(screen.getByRole('button', { name: '내 성적 분석' }));
+  const card = await screen.findByRole('region', { name: '환산 해석 기준' });
+  expect(within(card).getByText(/학기가 쌓이면 상위 구간에 드는 학생이 줄어/)).toBeTruthy();
+  expect(within(card).queryByText(/반영 교과를 좁히면/)).toBeNull();
+  fireEvent.click(within(screen.getByRole('group', { name: '반영 교과' })).getByRole('button', { name: '국수영사과' }));
+  const narrow = await within(card).findByText(/반영 교과를 좁히면/);
+  expect(narrow.className).toBe(within(card).getByText(/학기가 쌓이면/).className);
+});
 test('대학별 화면은 엔진 결과와 trace 표시', async () => {
   expect(scoringRule().review_status).toBe('verified');
   await studentDb.setInterest('테스트 대학', '가상 교과', true, '가상 학과'); // 대학별 환산은 관심 대학만 계산해요(v2 시안)
