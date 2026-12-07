@@ -265,12 +265,34 @@ button.susi-check, .susi-check--link { cursor: pointer; }
   .susi-board { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* PDF로 내보내기: 브라우저 인쇄(PDF로 저장)로 지금 안의 보드와 점검만 남겨요 */
+/* PDF로 내보내기 = print-summary(design.md): 화면에선 숨기고, 인쇄할 땐 요약지만 A4 세로 흑백으로 */
+.susi-print { display: none; }
 @media print {
-  body:has(.susiro) :is(.sidebar, .topbar, .appbar, .appbar-title, .sub-nav, .tab-bar-pill, .sample-band, .toast) { display: none !important; }
-  .susiro :is(.susi-top button, .susi-menu, .susi-slot__grip, .susi-send-bar, .susi-panel button:not(.warning-callout), .susi-check-bar, .susi-check .icon) { display: none !important; }
-  body:has(.susiro) .shell__main { padding-right: 0 !important; }
-  .susiro .susi-panel { position: static !important; width: auto !important; }
+  @page { size: A4 portrait; margin: 14mm; }
+  body:has(.susiro) :is(.sidebar, .topbar, .appbar, .appbar-title, .sub-nav, .tab-bar-pill, .sample-band, .toast, .susi-panel) { display: none !important; }
+  body:has(.susiro) .shell__main { padding: 0 !important; }
+  .susiro:has(.susi-print) > :not(.susi-print) { display: none !important; }
+  .susi-print { display: block; color: #000; background: #fff; font-size: 10.5pt; line-height: 1.45; }
+  .susi-print * { color: #000 !important; background: none !important; box-shadow: none !important; }
+  .susi-print h1 { margin: 0 0 6px; font-size: 17pt; }
+  .susi-print h2 { margin: 14px 0 4px; font-size: 12pt; }
+  .susi-print header dl { display: flex; gap: 24px; margin: 0 0 6px; }
+  .susi-print header dl div { display: flex; gap: 6px; }
+  .susi-print dt { font-weight: 700; }
+  .susi-print dd { margin: 0; }
+  .susi-print__blank { min-width: 120px; border-bottom: 1px solid #000; }
+  .susi-print header p { margin: 0 0 10px; }
+  .susi-print table { width: 100%; border-collapse: collapse; }
+  .susi-print th, .susi-print td { padding: 5px 6px; border: 1px solid #000; text-align: left; vertical-align: top; }
+  .susi-print th { font-weight: 700; }
+  .susi-print td span { display: block; font-size: 9pt; }
+  .susi-print tr, .susi-print li { break-inside: avoid; }
+  .susi-print ul { margin: 0; padding-left: 18px; }
+  .susi-print .susi-checks { padding: 0; list-style: none; }
+  .susi-print .susi-check { display: flex; gap: 12px; padding: 2px 0; border: 0; text-decoration: none; }
+  .susi-print .susi-check .icon { display: none; }
+  .susi-print .susi-check__label { min-width: 90px; font-weight: 700; }
+  .susi-print .disclaimer-note { margin-top: 16px; padding-top: 6px; border-top: 1px solid #000; font-size: 9pt; }
 }
 /* 시안 1440 page-header: 배지 좌우 8 · 배지·모드·잠금 사이 12 */
 .topbar__actions .susi-asof { padding-left: 8px; padding-right: 8px; }

@@ -39,6 +39,25 @@ describe('수시 6장 규칙', () => {
 });
 
 describe('수시로 화면', () => {
+  it('PDF로 내보내기(print-summary): 인쇄할 때만 6칸 표·점검·고지를 담은 요약지를 그린다', async () => {
+    const a = app('가온대');
+    await studentDb.saveApplication(a);
+    const one = addToBoard(newBoard('A안'), a.id, a.university), b = updateSlot(one, { ...one.slots[0], memo: '면접 준비 먼저' });
+    await studentDb.boards.put(b);
+    const { container } = render(<MemoryRouter initialEntries={['/susiro']}><App /></MemoryRouter>);
+    await screen.findByText('가온대');
+    expect(container.ownerDocument.querySelector('.susi-print')).toBeNull();
+    fireEvent(window, new Event('beforeprint'));
+    const sheet = container.ownerDocument.querySelector('.susi-print') as HTMLElement;
+    expect(sheet.querySelector('h1')!.textContent).toBe('수시로 A안 요약');
+    expect(sheet.querySelectorAll('tbody tr')).toHaveLength(6);
+    expect(sheet.querySelector('tbody tr')!.textContent).toContain('판정 준비 중');
+    expect(sheet.textContent).toContain('1 가온대 면접 준비 먼저');
+    expect(sheet.querySelector('.disclaimer-note')!.textContent).toContain('대학 공식 자료가 최종 기준이에요');
+    expect(sheet.textContent).not.toMatch(/합격 (확률|가능|보장)/);
+    fireEvent(window, new Event('afterprint'));
+    await waitFor(() => expect(container.ownerDocument.querySelector('.susi-print')).toBeNull());
+  });
   it('등록한 전형을 담고 순서를 바꾸고, 지운 전형은 보드에서도 빠진다', async () => {
     const a = app('가온대'), c = app('누리대');
     await studentDb.saveApplication(a); await studentDb.saveApplication(c);

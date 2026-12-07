@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useMemo, useRef, useState, type DragEvent, type ReactNode } from 'react';
-import { createPortal } from 'react-dom';
+import { createPortal, flushSync } from 'react-dom';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ButtonOutline, ButtonPrimary } from '../components/Buttons';
 import { Icon } from '../components/Icon';
@@ -85,6 +85,11 @@ export function Susiro() {
   const [deleting, setDeleting] = useState<Board | null>(null), [busy, setBusy] = useState(false), lock = useRef(false);
   const [error, setError] = useState(''), [message, setMessage] = useState(''), [focus, setFocus] = useState<string[] | null>(null);
   const [picked, setPicked] = useState<string | null>(null), [dragId, setDragId] = useState<string | null>(null);
+  // 요약지는 인쇄할 때만 그려요(화면 DOM에 같은 글이 두 번 생기지 않게). Ctrl+P도 beforeprint로 같은 요약지를 써요.
+  const [printing, setPrinting] = useState(false);
+  useEffect(() => { const on = () => flushSync(() => setPrinting(true)), off = () => setPrinting(false);
+    window.addEventListener('beforeprint', on); window.addEventListener('afterprint', off);
+    return () => { window.removeEventListener('beforeprint', on); window.removeEventListener('afterprint', off); }; }, []);
   useEffect(() => { if (!message) return; const t = window.setTimeout(() => setMessage(''), 3000); return () => window.clearTimeout(t); }, [message]);
   // 훅은 아래 조기 반환보다 먼저 불러요(관심 전형·될각 연계)
   const NONE = useMemo(() => [] as never[], []);
@@ -143,7 +148,12 @@ export function Susiro() {
   const reorder = (ids: string[]) => run(async () => { await studentDb.changeBoard(board.id, { kind: 'order', ids }); setSheet(null); });
   const moveTo = (id: string, to: number) => { const ids = board.slots.map(s => s.application_id).filter(x => x !== id); ids.splice(to, 0, id); void reorder(ids); };
   const move = (id: string, delta: -1 | 1) => void run(async () => { await studentDb.changeBoard(board.id, { kind: 'move', application_id: id, delta }); });
-  const exportPdf = () => { setMessage(`${board.name} 요약을 인쇄 창으로 보냈어요. 'PDF로 저장'을 고르면 파일로 남아요.`); window.print(); };
+  const exportPdf = () => {
+    const old = document.title;
+    document.title = `수시로-${board.name}-${printDay(new Date())}`; // 'PDF로 저장' 기본 파일 이름
+    try { window.print(); } finally { document.title = old; }
+    setMessage(`${board.name} 요약을 인쇄 창으로 보냈어요. 'PDF로 저장'을 고르면 파일로 남아요.`);
+  };
   const pickedBoard = board, pickable = apps.filter(a => ![...pickedBoard.slots, ...pickedBoard.exempt].some(s => s.application_id === a.id));
   // 지원 준비에 아직 없는 관심 전형(하트) — 고르면 지원 준비에 등록하고 이 안에 담아요
   const interestPickable = interests.filter(i => !apps.some(a => sameAs(i, a)));
@@ -337,7 +347,39 @@ export function Susiro() {
     {sharing && (card => <SendToTeacher title="상담카드" kind="counsel_card" payload={card} filename={`상담카드_${board.name}`} onClose={() => setSharing(false)} onDone={setMessage}>
       {shareNote(board.name, board.slots.length + board.exempt.length, card.tasks.length)}</SendToTeacher>)(counselCard(board, apps, data.planning?.tasks))}
     {message && <p role="status" className="toast">{message}</p>}
+    {printing && filled && <PrintSummary board={board} printed={printDay(now)} types={types} checks={checksView} warnings={warnings} schedule={schedule} name={name}
+      row={s => { const a = app(s.application_id), st = status(s.application_id), v = verdict(s.application_id), ref = doelgak.get(interestOf(s.application_id)?.id ?? '')?.assessment;
+        const judge = v ? (v === '경계' ? '경계' : `${JUDGE[v][1]} ${v}`) : ref?.status === 'ready' ? (ref.label && ref.label in JUDGE ? `될각 참고 ${JUDGE[ref.label as keyof typeof JUDGE][1]} ${ref.label}` : '될각 교과 위치 참고') : '판정 준비 중';
+        return { title: a?.university ?? '지운 전형', program: a ? [a.program, a.department].filter(Boolean).join(' · ') : '', judge, exam: examText(s, true), csat: csatStates[s.csat],
+          deadline: st?.deadline ?? '-', eligibility: st?.eligibility ?? '-', prep: !st || st.empty ? '항목 없음' : `${st.done} / ${st.total}` }; }} />}
   </section>;
+}
+
+const printDay = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+type PrintRow = { title: string; program: string; judge: string; exam: string; csat: string; deadline: string; eligibility: string; prep: string };
+
+/** print-summary(design.md): 학부모 공유용 A4 세로 흑백 요약. 화면에서는 숨고 인쇄할 때만 보여요.
+ *  학생 기기에는 이름·별칭을 저장하지 않아서(R-PRIV) 학생 칸은 손으로 적도록 비워 둬요. */
+function PrintSummary({ board, printed, types, checks, warnings, schedule, name, row }: { board: Board; printed: string; types: [string, number][]; checks: ReactNode; warnings: CardWarning[];
+  schedule: ReturnType<typeof examSchedule>; name: (id: string) => string; row: (s: BoardSlot) => PrintRow }) {
+  const line = (s: BoardSlot, rank: string) => { const r = row(s);
+    return <tr key={s.application_id}><td className="num">{rank}</td><td><strong>{r.title}</strong>{r.program && <span>{r.program}</span>}</td><td>{r.judge}</td>
+      <td className="num">{r.exam}<span>{r.csat}</span></td><td className="num">{r.deadline}</td><td>{r.eligibility}</td><td className="num">{r.prep}</td></tr>; };
+  const memos = [...board.slots.map((s, i) => [String(i + 1), s] as const), ...board.exempt.map(s => ['6회 제외', s] as const)].filter(([, s]) => s.memo.trim());
+  return <article className="print-summary susi-print" aria-hidden="true">
+    <header><h1>수시로 {board.name} 요약</h1>
+      <dl><div><dt>학생</dt><dd className="susi-print__blank" /></div><div><dt>출력일</dt><dd className="num">{printed}</dd></div><div><dt>데이터 기준</dt><dd className="num">시행계획 {dataAsOf}</dd></div></dl>
+      <p className="num">6회 제한 {board.slots.length}/{LIMIT}장 · 6회 제외 {board.exempt.length}장 · 빈 칸 {LIMIT - board.slots.length}칸 · {types.filter(([, n]) => n).map(([t, n]) => `${t} ${n}`).join(' · ')}</p></header>
+    <table><thead><tr><th>순위</th><th>대학 · 전형</th><th>판정</th><th>고사 · 수능최저</th><th>마감</th><th>자격</th><th>준비</th></tr></thead>
+      <tbody>{board.slots.map((s, i) => line(s, String(i + 1)))}
+        {Array.from({ length: LIMIT - board.slots.length }, (_, i) => <tr key={`empty-${i}`}><td className="num">{board.slots.length + i + 1}</td><td colSpan={6}>빈 칸</td></tr>)}
+        {board.exempt.map(s => line(s, '6회 제외'))}</tbody></table>
+    <section><h2>조합 점검</h2>{checks}</section>
+    <section><h2>경고</h2>{warnings.length ? <ul>{warnings.map(w => <li key={w.code + w.title}><strong>▲ {w.title}</strong> {w.message}</li>)}</ul> : <p>조합 경고가 없어요.</p>}</section>
+    {schedule.length > 0 && <section><h2>고사 일정</h2><ul>{schedule.map(r => <li key={r.date ?? 'none'} className="num"><strong>{r.date ? dayText(r.date) : '일정 미정'}</strong> {r.items.map(x => `${x.rank ?? '6회 제외'} ${name(x.slot.application_id)} ${x.slot.exam_kind}`).join(' · ')}{r.overlap > 0 && ` · ▲ 같은 날 ${r.overlap}곳`}</li>)}</ul></section>}
+    <section><h2>상담 메모</h2>{memos.length ? <ul>{memos.map(([rank, s]) => <li key={s.application_id}><strong className="num">{rank} {name(s.application_id)}</strong> {s.memo}</li>)}</ul> : <p>칸에 적은 메모가 없어요.</p>}</section>
+    <p className="disclaimer-note">판정 표시 ● 안정 · ◐ 적정 · ▲ 소신 · ■ 위험 · 대학 공식 자료가 최종 기준이에요 · 6회 제외 기관은 과학기술원·사관학교·경찰대 목록으로 나눠요{isSampleMode() && ' · 샘플의 대학·숫자는 예시예요'}</p>
+  </article>;
 }
 
 /** 상담카드 보내기 안내문(counsel-rx 02-spec A5): 안 끝난 할 일 · 질문이 있으면 그 수와 고치는 곳을 같이 알려요. */
