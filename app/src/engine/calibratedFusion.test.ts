@@ -1,17 +1,19 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { createCalibratedFusion, type CalibratedFusionBundle, type GradeDefinitionProfile } from './calibratedFusion';
 
 const root = resolve(process.cwd(), '../work/_research/five-to-nine-2026-11-26/trained-calibrated-model');
-const bundle = JSON.parse(readFileSync(resolve(root, 'model.json'), 'utf8')) as CalibratedFusionBundle;
-const gold = JSON.parse(readFileSync(resolve(root, 'python-parity.json'), 'utf8')) as {
+// work/_research는 git 제외(로컬 전용) — 연구 산출물이 있는 기기에서만 Python 대조를 돌린다
+const hasResearch = existsSync(resolve(root, 'model.json'));
+const bundle = (hasResearch ? JSON.parse(readFileSync(resolve(root, 'model.json'), 'utf8')) : null) as CalibratedFusionBundle;
+const gold = (hasResearch ? JSON.parse(readFileSync(resolve(root, 'python-parity.json'), 'utf8')) : []) as {
   grade: number; profiles: Record<GradeDefinitionProfile, { estimate9: number | null;
     learned_range9: [number, number] | null; available_weight: number }>;
 }[];
 const model = () => createCalibratedFusion(bundle, { mode: 'research' });
 
-describe('calibrated v0.4 numeric runtime', () => {
+describe.skipIf(!hasResearch)('calibrated v0.4 numeric runtime', () => {
   it('matches Python over 4,001 grades and all three grade-definition profiles', () => {
     const m = model();
     for (const row of gold) {

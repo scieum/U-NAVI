@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { expect, test } from 'vitest';
 import { referenceConversion, referenceModelRelease } from '../src/domain/referenceConversion';
@@ -19,9 +19,12 @@ test('only actual all-one subject records qualify, not an average displayed as 1
   expect(referenceConversion('1.00')?.inputBasis).toBe('rounded_average');
 });
 
-test('배포 계수는 확정한 v0.5 연구 산출물과 동일하고 실증 검증 상태를 바꾸지 않는다', () => {
-  expect(readFileSync(resolve('src/data/scenario-model.v05.json'), 'utf8')).toBe(
-    readFileSync(resolve('../work/_research/five-to-nine-2026-11-26/trained-scenario-model/model.json'), 'utf8'));
+// work/_research는 git 제외(로컬 전용)라 연구 산출물이 있는 기기에서만 대조한다
+const researchModel = resolve('../work/_research/five-to-nine-2026-11-26/trained-scenario-model/model.json');
+test.skipIf(!existsSync(researchModel))('배포 계수는 확정한 v0.5 연구 산출물과 동일하다', () => {
+  expect(readFileSync(resolve('src/data/scenario-model.v05.json'), 'utf8')).toBe(readFileSync(researchModel, 'utf8'));
+});
+test('배포 계수는 실증 검증 상태를 바꾸지 않는다', () => {
   expect(referenceModelRelease).toMatchObject({ enabled: true, empiricallyValidated: false });
 });
 test('저장 성적의 학점 가중평균과 간편 계산기가 같은 모델을 사용한다', () => {

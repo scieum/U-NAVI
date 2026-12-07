@@ -1,11 +1,13 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { compareHistoricalPrograms, createNumericFusion, type HistoricalProgram, type NumericFusionBundle } from './numericFusion';
 
 const folder = resolve(process.cwd(), '../work/_research/five-to-nine-2026-11-26/numeric-runtime');
-const bundle = JSON.parse(readFileSync(resolve(folder, 'model.json'), 'utf8')) as NumericFusionBundle;
-const gold = JSON.parse(readFileSync(resolve(folder, 'python-parity.json'), 'utf8')) as {
+// work/_research는 git 제외(로컬 전용) — 연구 산출물이 있는 기기에서만 Python 대조를 돌린다
+const hasResearch = existsSync(resolve(folder, 'model.json'));
+const bundle = (hasResearch ? JSON.parse(readFileSync(resolve(folder, 'model.json'), 'utf8')) : null) as NumericFusionBundle;
+const gold = (hasResearch ? JSON.parse(readFileSync(resolve(folder, 'python-parity.json'), 'utf8')) : {}) as {
   grade_ranges: { grade: number; range: [number, number] | null }[];
   full_cases: { grade5: number; population_scenarios: { population_n: number; regional_cases: {
     estimated_all_one_n: number; estimated_through_grade_n: number | null;
@@ -15,7 +17,7 @@ const gold = JSON.parse(readFileSync(resolve(folder, 'python-parity.json'), 'utf
 };
 const engine = () => createNumericFusion(bundle, { mode: 'research' });
 
-describe('numeric fusion runtime', () => {
+describe.skipIf(!hasResearch)('numeric fusion runtime', () => {
   it('matches Python at every 0.001 grade across the full input domain', () => {
     const model = engine();
     for (const c of gold.grade_ranges) {
@@ -122,7 +124,7 @@ describe('numeric fusion runtime', () => {
   });
 });
 
-describe('deterministic historical program comparison', () => {
+describe.skipIf(!hasResearch)('deterministic historical program comparison', () => {
   const row: HistoricalProgram = { id: 'a', university: '가상대', department: '가상학과', year: 2026,
     track: '교과', gradeSystem: 9, statistic: 'cut70', grade: 1.9, basisId: 'core-credits', reviewStatus: 'verified' };
   const filter = { year: 2026, track: '교과', statistic: 'cut70' as const, basisId: 'core-credits' };

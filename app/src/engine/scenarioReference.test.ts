@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import bundle from '../data/scenario-model.v05.json';
 import { createScenarioReference, formatScenarioRange } from './scenarioReference';
@@ -16,8 +16,10 @@ test('exact all-one input has an optimistic point and preserves the conservative
   expect(() => model.calculate(1.001, 'exact_all_one')).toThrow();
   expect(() => model.calculate(1, 'unknown' as never)).toThrow();
 });
-test('4,001 inputs match independent Python interval inversion for both scenarios', () => {
-  const gold = JSON.parse(readFileSync('../work/_research/five-to-nine-2026-11-26/trained-scenario-model/parity.json', 'utf8'));
+// work/_research는 git 제외(로컬 전용) — 연구 산출물이 있는 기기에서만 Python 대조를 돌린다
+const parity = '../work/_research/five-to-nine-2026-11-26/trained-scenario-model/parity.json';
+test.skipIf(!existsSync(parity))('4,001 inputs match independent Python interval inversion for both scenarios', () => {
+  const gold = JSON.parse(readFileSync(parity, 'utf8'));
   for (const row of gold) {
     const r = model.calculate(row.grade5);
     expect(r.estimate9).toBeNull();
