@@ -149,7 +149,7 @@ test('failed additions keep the picker open and can be retried', async () => {
   expect(await within(screen.getByRole('dialog')).findByText('저장 실패')).toBeTruthy();
   fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: /새 대학/ }));
   await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
-  expect(await screen.findByText('6회 제한 1/6장 · 6회 제외 0장')).toBeTruthy();
+  expect(await screen.findByText('6회 제외 0장 · 빈 칸 5칸')).toBeTruthy();
 });
 
 test('an editor whose scenario was deleted cannot write its draft into the fallback scenario', async () => {
@@ -184,7 +184,7 @@ test('after six cards the UI still permits exempt cards, disables ordinary ones'
   const dialog = screen.getByRole('dialog');
   expect((within(dialog).getByRole('button', { name: /대학6/ }) as HTMLButtonElement).disabled).toBe(true);
   fireEvent.click(within(dialog).getByRole('button', { name: /광주과학기술원/ }));
-  expect(await screen.findByText('6회 제한 6/6장 · 6회 제외 1장')).toBeTruthy();
+  expect(await screen.findByText('6회 제외 1장 · 빈 칸 0칸')).toBeTruthy();
 });
 
 test('A안·B안·C안 탭은 늘 보이고, 저장하지 않은 B안에 처음 담으면 그 이름으로 저장돼요', async () => {

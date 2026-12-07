@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState, type DragEvent, type ReactNode } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState, type DragEvent, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ButtonOutline, ButtonPrimary } from '../components/Buttons';
 import { Icon } from '../components/Icon';
@@ -10,6 +11,7 @@ import { SendToTeacher } from '../components/SendToTeacher';
 import { UniversityLogo } from '../components/UniversityLogo';
 import { boardWarnings, csatStates, examKinds, isExempt, LIMIT, newBoard, SCENARIO_NAMES, type Board, type BoardSlot, type CardWarning } from '../domain/board';
 import type { ApplicationPlan, CounselTask } from '../domain/planner';
+import { boardChecks, dayText, examSchedule, overlapSlots, planStatus, stepLines } from '../domain/susiroSummary';
 import type { CardTask } from '../domain/classroom';
 import { judgeUniversity } from '../domain/results';
 import { dataAsOf } from '../data/catalog';
@@ -46,7 +48,7 @@ const shortTitle = (w: CardWarning) => w.title.replace('이 겹쳐요', ' 겹침
 const PENDING = '판정 기준이 검수되면 소신·위험 쏠림도 함께 점검해요.';
 const SCENARIO_HINT = '최대 5개 안을 만들 수 있어요. 복사한 안의 카드·메모·일정은 원래 안과 따로 수정돼요.';
 
-/** PC(≥1024)는 3×2 카드·오른쪽 점검 패널, 모바일은 6칸 목록·경고 요약 바·시트예요. */
+/** PC(≥1024)는 왼쪽 요약 · 가운데 카드 2열 · 오른쪽 점검 · 일정 패널 3단, 모바일은 요약 카드 · 6칸 목록 · 고사 일정 · 경고 요약 바 · 시트예요. */
 function useDesktop() {
   const [desktop, setDesktop] = useState(false);
   useEffect(() => {
@@ -113,10 +115,9 @@ export function Susiro() {
   // PC 시안 기본 상태(1440): 첫 경고가 선택돼 관련 칸·경고에 1px 잉크 테두리. 경고를 누르거나 칸을 비우면 그 선택을 따라요.
   const focused = focus ?? (desktop ? warnings[0]?.slots ?? [] : []);
   const filled = board.slots.length + board.exempt.length > 0;
-  const anyJudged = board.slots.some(s => judged.get(s.application_id)), allJudged = board.slots.length > 0 && board.slots.every(s => judged.get(s.application_id));
+  const allJudged = board.slots.length > 0 && board.slots.every(s => judged.get(s.application_id));
   const typeCount = (t: string) => board.slots.filter(s => typeOf(app(s.application_id)?.program ?? '') === t).length;
   const others = board.slots.length - TYPES.reduce((n, t) => n + typeCount(t), 0);
-  const typeLine = [...TYPES.map(t => `${t} ${typeCount(t)}`), ...(others ? [`기타 ${others}`] : []), `6회 제외 ${board.exempt.length}`].join(' · ');
   const dist: [Verdict, number][] = (['안정', '적정', '소신', '위험', '경계'] as Verdict[]).map(v => [v, board.slots.filter(s => verdict(s.application_id) === v).length] as [Verdict, number]).filter(([v, n]) => v !== '경계' || n > 0);
 
   const requested = app(query.get('plan') ?? '');
@@ -152,44 +153,107 @@ export function Susiro() {
   });
   const anyOpen = !!sheet || !!editing || !!deleting || sharing;
 
+  const now = new Date();
+  const status = (id: string) => { const a = app(id); return a ? planStatus(a, now) : null; };
+  const checks = boardChecks(board, app, now), clash = overlapSlots(board), schedule = examSchedule(board, now);
+  const refLabel = (id: string) => { const r = doelgak.get(interestOf(id)?.id ?? '')?.assessment; return !verdict(id) && r?.status === 'ready' && r.label && r.label in JUDGE ? r.label as keyof typeof JUDGE : null; };
+  const judgedN = board.slots.filter(s => verdict(s.application_id)).length, refs = board.slots.map(s => refLabel(s.application_id)).filter(Boolean) as (keyof typeof JUDGE)[];
+  const pendingN = board.slots.length - judgedN - refs.length;
+  const balance = warnings.find(w => w.code === 'R-CARD-003');
+
+  const badge = (v: Verdict, compact = false) => <span className={`judge-badge ${v === '경계' ? 'judge-edge' : JUDGE[v][0]}${compact ? ' judge-badge--compact' : ''}`}>{v !== '경계' && <span aria-hidden="true">{JUDGE[v][1]}</span>}<span>{v}</span></span>;
   const judgeBadge = (id: string) => { const v = verdict(id);
     // 검수된 판정이 없으면 될각의 과거 입결 참고 판정을 '될각 참고'로 보여 줘요(쏠림 점검에는 쓰지 않아요)
     const ref = !v ? doelgak.get(interestOf(id)?.id ?? '')?.assessment : undefined;
-    if (ref?.status === 'ready') return ref.label ? <span className={`judge-badge ${JUDGE[ref.label as keyof typeof JUDGE]?.[0] ?? ''}`}><span aria-hidden="true">{JUDGE[ref.label as keyof typeof JUDGE]?.[1]}</span> 될각 참고 {ref.label}</span>
+    if (ref?.status === 'ready') return ref.label ? <span className={`judge-badge ${JUDGE[ref.label as keyof typeof JUDGE]?.[0] ?? ''}`}><span aria-hidden="true">{JUDGE[ref.label as keyof typeof JUDGE]?.[1]}</span><span>될각 참고 {ref.label}</span></span>
       : <span className="data-status-badge">될각 교과 위치 참고</span>;
-    return !v ? <span className="data-status-badge judge-pending">판정 준비 중</span> : v === '경계' ? <span className="judge-badge judge-edge">경계</span>
-      : <span className={`judge-badge ${JUDGE[v][0]}`}><span aria-hidden="true">{JUDGE[v][1]}</span> {v}</span>; };
-  const slotView = (s: BoardSlot, rank: number | null, index = -1) => { const a = app(s.application_id), title = a?.university ?? '지운 전형';
-    const program = a ? [typeOf(a.program) ?? a.program, a.department].filter(Boolean).join(' · ') : '목록에서 지운 전형이에요. 이 칸을 비워 주세요.';
-    const cls = ['susi-slot', rank === null && 'susi-slot--exempt', focused.includes(s.application_id) && 'susi-slot--focus', picked === s.application_id && 'susi-slot--picked', dragId === s.application_id && 'susi-slot--dragging'].filter(Boolean).join(' ');
+    return !v ? <span className="data-status-badge judge-pending">판정 준비 중</span> : badge(v); };
+  const mark = (label?: string) => <span className="susi-mark" {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}>▲</span>;
+  const bar = (n: number, of: number) => <span className="score-bar" aria-hidden="true"><span style={{ width: `${of ? (n / of) * 100 : 0}%` }} /></span>;
+  const openSlot = (s: BoardSlot) => { if (busy) return; setError(''); setEditing({ boardId: board.id, slot: s }); };
+
+  const slotView = (s: BoardSlot, rank: number | null, index = -1) => { const a = app(s.application_id), title = a?.university ?? '지운 전형', st = status(s.application_id);
+    const program = a ? [a.program, a.department].filter(Boolean).join(' · ') : '목록에서 지운 전형이에요. 이 칸을 비워 주세요.';
+    const cls = ['susi-card', rank === null && 'susi-card--exempt', focused.includes(s.application_id) && 'susi-card--focus', picked === s.application_id && 'susi-card--picked', dragId === s.application_id && 'susi-card--dragging'].filter(Boolean).join(' ');
     const drag = desktop && rank !== null ? { draggable: !busy, onDragStart: (e: DragEvent) => { setDragId(s.application_id); e.dataTransfer.effectAllowed = 'move'; },
       onDragOver: (e: DragEvent) => e.preventDefault(), onDrop: (e: DragEvent) => { e.preventDefault(); if (dragId && dragId !== s.application_id) moveTo(dragId, index); setDragId(null); }, onDragEnd: () => setDragId(null) } : {};
-    return <li key={s.application_id} className={cls} {...drag}>
-      <button type="button" className="susi-slot__open" disabled={busy} aria-label={`${rank ? `${rank}순위` : '6회 제외'} ${title} 상세`} onClick={() => { setError(''); setEditing({ boardId: board.id, slot: s }); }}>
+    return <li key={s.application_id} className={cls} {...drag}><div className="susi-slot">
+      <button type="button" className="susi-slot__open" disabled={busy} aria-label={`${rank ? `${rank}순위` : '6회 제외'} ${title} 상세`} onClick={() => openSlot(s)}>
         {rank !== null ? <span className="susi-slot__rank num">{rank}</span> : <span className="data-status-badge susi-slot__exempt">6회 제외</span>}
         <UniversityLogo university={a?.university} />
-        <span className="susi-slot__info"><strong>{title}</strong><span className="susi-slot__program"><span>{program}</span>{a && <span>{csatStates[s.csat]}</span>}</span>
-          {s.memo && desktop && <span className="susi-slot__memo">{s.memo}</span>}</span>
-        <span className="susi-slot__badges">{judgeBadge(s.application_id)}<span className="data-status-badge num">{examText(s, desktop)}</span></span>
+        <span className="susi-slot__info"><strong>{title}</strong><span className="susi-slot__program">{program}</span></span>
+        <span className="susi-slot__badges">{a && judgeBadge(s.application_id)}</span>
       </button>
       {rank !== null && <button type="button" className="susi-slot__grip" disabled={busy} aria-pressed={desktop ? picked === s.application_id : undefined}
         aria-label={desktop ? `${rank}순위 ${title} 순서 옮기기` : `${rank}순위 ${title} 순서 변경`} onClick={() => desktop ? setPicked(picked === s.application_id ? null : s.application_id) : setSheet('reorder')}
         onKeyDown={e => { if (!desktop || picked !== s.application_id) return;
           const delta = e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : 0;
           if (delta) { e.preventDefault(); if (index + delta >= 0 && index + delta < board.slots.length) move(s.application_id, delta); }
-          if (e.key === 'Escape') setPicked(null); }}><Icon name="grip-vertical" /></button>}</li>; };
+          if (e.key === 'Escape') setPicked(null); }}><Icon name="grip-vertical" /></button>}</div>
+      {/* 카드 키-값 줄: 고사 · 최저 / 마감 / 자격 / 준비 — 체크리스트 값은 보기만(고치기는 체크리스트에서) */}
+      <div className="susi-kv" onClick={() => openSlot(s)}>
+        <p className="susi-kv__exam">{clash.has(s.application_id) && mark('같은 날 고사 있음')}<span className="data-status-badge num">{examText(s, true)}</span><span className="data-status-badge">{csatStates[s.csat]}</span></p>
+        {st && <><p className="susi-kv__row"><span>마감</span><span className={st.deadlineStrong ? 'is-strong num' : 'num'}>{st.deadline}</span></p>
+          <p className="susi-kv__row"><span>자격</span><span className={st.eligibilityStrong ? 'is-strong' : undefined}>{st.eligibility}</span></p>
+          {st.empty ? <Link className="button-pill-soft susi-kv__add" to={`/application-checklist?plan=${s.application_id}`} onClick={e => e.stopPropagation()}>체크리스트에서 항목 추가 ›</Link>
+            : <div className="susi-prep-bar"><p><span>준비</span><span className="num">완료 {st.done} / {st.total}</span></p>{bar(st.done, st.total)}</div>}</>}
+        {s.memo && <p className="susi-kv__memo">{s.memo}</p>}
+      </div></li>; };
 
   const callouts = (after?: () => void) => warnings.map(w => <button key={w.code + w.title} type="button" className={`warning-callout${w.slots.length && w.slots.every(id => focused.includes(id)) ? ' warning-callout--selected' : ''}`}
     onClick={() => { setFocus(w.slots); after?.(); }}><Icon name="triangle-alert" size={20} /><span><strong>{w.title}</strong><span>{w.message}</span></span></button>);
-  const distView = (row: boolean) => anyJudged && <section className={`susi-dist${row ? ' susi-dist--row' : ''}`} aria-label="판정 분포"><h4 className="t-caption">판정 분포</h4>
-    <ul>{dist.map(([v, n]) => <li key={v}>{v === '경계' ? <span className="judge-badge judge-edge">경계</span> : <span className={`judge-badge ${JUDGE[v][0]}`}><span aria-hidden="true">{JUDGE[v][1]}</span> {v}</span>}<strong className="num">{n}</strong></li>)}</ul></section>;
-  const noWarning = <p className="t-body-sm text-muted">등록한 일정과 카드에서 확인할 항목이 없어요. 미정인 일정은 대학 발표 후 입력해 주세요.</p>;
+  const noWarning = <p className="t-body-sm text-muted">{!filled ? '카드를 담으면 점검해요.' : allJudged ? '고사 일정 겹침과 쏠림이 없어요' : '고사 일정 겹침이 없어요'}</p>;
   const disclaimer = <p className="disclaimer-note"><Icon name="info" size={16} /><span>대학 공식 자료가 최종 기준이에요 · 6회 제외 기관은 과학기술원·사관학교·경찰대 목록으로 나눠요{isSampleMode() && ' · 샘플의 대학·숫자는 예시예요'}</span></p>;
   const Send = query.has('plan') && requested ? ButtonOutline : ButtonPrimary; // 지원 준비 카드가 있는 동안은 그 카드 버튼이 주요 버튼
   const send = <>{!filled && <p className="t-caption text-muted">1장 이상 담아야 보낼 수 있어요</p>}<Send disabled={busy || !filled} onClick={() => setSharing(true)}>상담카드 보내기</Send></>;
   const scenarioTabs = <SegmentedControl label="시나리오" value={board.id} onChange={select} options={tabs.map(b => ({ value: b.id, label: b.name }))} />;
-  const count = `6회 제한 ${board.slots.length}/${LIMIT}장`;
-  const tiles: [string, number, string][] = [...TYPES.map(t => [t, typeCount(t), '6회 제한 칸'] as [string, number, string]), ['6회 제외', board.exempt.length, '6회 제한 밖']];
+
+  // 요약: hero(n/6장) · 전형 유형 · 판정 분포(판정 / 될각 참고 / 판정 준비 따로 셈) · 점검 행
+  const hero = <div className="stat-tile susi-hero"><span>{board.name} · 6회 제한</span><strong className="num">{board.slots.length}/{LIMIT}장</strong><span className="num">6회 제외 {board.exempt.length}장 · 빈 칸 {LIMIT - board.slots.length}칸</span></div>;
+  const types: [string, number][] = [...TYPES.map(t => [t, typeCount(t)] as [string, number]), ['기타', others]];
+  const typesView = <section className="susi-types" aria-label="전형 유형"><h4>전형 유형</h4><ul>{types.map(([t, n]) => desktop
+    ? <li key={t}><span>{t}</span>{bar(n, LIMIT)}<strong className="num">{n}장</strong></li>
+    : <li key={t}><p><span>{t}</span><strong className="num">{n}</strong></p>{bar(n, LIMIT)}</li>)}</ul></section>;
+  const tally = `판정 ${judgedN}장 · 될각 참고 ${refs.length}장 · 판정 준비 ${pendingN}장`;
+  const refCount = (['안정', '적정', '소신', '위험'] as const).map(v => [v, refs.filter(r => r === v).length] as const).filter(([, n]) => n);
+  const distView = desktop ? <section className="susi-dist" aria-label="판정 분포"><h4>판정 분포</h4>
+    {filled ? <><ul>{dist.map(([v, n]) => <li key={v}>{badge(v)}<strong className="num">{n}</strong></li>)}</ul>
+      <ul className="susi-dist__more"><li><span>될각 참고</span><strong className="num">{refs.length}장</strong></li><li><span className="data-status-badge">판정 준비 중</span><strong className="num">{pendingN}장</strong></li></ul>
+      {refs.length > 0 && <p className="t-caption text-muted">될각 참고는 과거 입결과 비교한 참고 판정이라 쏠림 점검에 넣지 않아요.</p>}</>
+      : <p className="t-caption text-muted">카드를 담으면 판정 분포를 보여 줘요</p>}</section>
+    : <section className="susi-dist" aria-label="판정 분포"><h4>판정 분포</h4>
+      {filled ? <>{judgedN > 0 && <ul>{dist.map(([v, n]) => <li key={v}>{badge(v, true)}<strong className="num">{n}</strong></li>)}</ul>}
+        {refCount.length > 0 && <ul><li><span>될각 참고</span></li>{refCount.map(([v, n]) => <li key={v}>{badge(v, true)}<strong className="num">{n}</strong></li>)}</ul>}
+        <p className="num">{tally}</p></> : <p>카드를 담으면 판정 분포를 보여 줘요</p>}</section>;
+  const checkRow = (label: string, value: string, opts: { mark?: boolean; to?: string; onClick?: () => void } = {}) => {
+    const body = <><span className="susi-check__label">{label}</span><span className="susi-check__value">{opts.mark && mark()}<span className="num">{value.split(' · ').map((part, i, all) => <Fragment key={i}>{i > 0 && ' '}<span className="susi-check__part">{part}{i < all.length - 1 && ' ·'}</span></Fragment>)}</span></span>{opts.to && <Icon name="chevron-right" size={24} />}</>;
+    return <li key={label}>{opts.to ? <Link className="susi-check susi-check--link" to={opts.to} aria-label={`${label} ${value} 보기`}>{body}</Link>
+      : opts.onClick ? <button type="button" className="susi-check" onClick={opts.onClick}>{body}</button> : <div className="susi-check">{body}</div>}</li>; };
+  const checksView = filled ? <ul className="susi-checks" aria-label="조합 점검 목록">
+    {checkRow('고사 일정', `겹침 ${checks.overlap}번 · 일정 미정 ${checks.undated}장`, { mark: checks.overlap > 0, onClick: () => document.getElementById('susi-schedule')?.scrollIntoView({ block: 'start' }) })}
+    {checkRow('수능 최저', `최저 있음 ${checks.csatHas}장 · 확인 필요 ${checks.csatCheck}장`)}
+    {checkRow('원서·서류 마감', `기한 지남 ${checks.late}건 · 오늘 마감 ${checks.today}건 · 7일 안 ${checks.week}건${checks.noItems ? ` · 항목 없는 전형 ${checks.noItems}장` : ''}`, { to: '/application-checklist' })}
+    {checkRow('지원 자격', `미충족 기록 ${checks.unmet}장 · 확인 필요 ${checks.unknown}장`, { to: '/eligibility-check' })}
+    {checkRow('소신·위험 쏠림', !allJudged ? '판정 기준 검수 전이라 점검하지 않아요' : balance ? shortTitle(balance) : '쏠림 경고 없음', { mark: !!balance })}
+  </ul> : <p className="t-body-sm text-muted">카드를 담으면 점검해요.</p>;
+  const scheduleView = <section className="susi-schedule" id="susi-schedule" aria-labelledby="susi-schedule-title">
+    <div className="susi-schedule__head"><h3 id="susi-schedule-title">고사 일정</h3><p>{board.name}에 적은 면접 · 논술 · 실기 날짜예요</p></div>
+    {schedule.length ? <ul>{schedule.map(r => <li key={r.date ?? 'none'}><p className="susi-day__date"><strong className="num">{r.date ? dayText(r.date) : `일정 미정 ${r.items.length}장`}</strong>{r.past && <span>지난 날짜</span>}</p>
+      <p className="susi-day__items">{r.items.map(x => <span key={x.slot.application_id} className="num">{x.rank ?? '6회 제외'} {name(x.slot.application_id)} {x.slot.exam_kind}</span>)}
+        {r.overlap > 0 && <span className="susi-day__clash">{mark()}<span className="num">같은 날 {r.overlap}곳</span></span>}
+        {!r.date && <span className="susi-day__hint">대학 발표 후 칸 상세에서 날짜를 넣어 주세요</span>}</p></li>)}</ul>
+      : <p className="t-body-sm text-muted">{board.name}에 적은 고사 일정이 없어요</p>}
+    <Link className="susi-schedule__link" to="/calendar">입시 일정에서 보기 ›</Link></section>;
+  const fromPlan = query.has('plan') && <section className="filter-panel susi-from-plan" aria-label="지원 준비에서 가져온 전형">{requested ? <><h3 className="t-heading-3">{requested.university} · {requested.department || '모집단위 미입력'}</h3><p>{requested.year}학년도 · {requested.program}</p><p className="t-caption text-muted">아래에서 담을 안을 선택한 뒤 추가해 주세요. 학년도·전형·학과를 그대로 연결해요.</p><div className="toolbar"><ButtonPrimary disabled={busy || alreadyAdded} onClick={() => void run(async () => { const next = await studentDb.changeBoard(board.id, { kind: 'add', application_id: requested.id }, draft && board.name); setBoardId(next.id); setFocus([requested.id]); clearRequest(); setMessage(`${next.name}에 ${requested.department || requested.program}을 담았어요.`); })}>{alreadyAdded ? `${board.name}에 이미 담았어요` : `이 전형을 ${board.name}에 담기`}</ButtonPrimary><ButtonOutline disabled={busy} onClick={clearRequest}>나중에 담기</ButtonOutline></div></>
+    : <><div role="alert" className="susi-error"><Icon name="triangle-alert" size={20} /><p>연결된 지원 준비 기록을 찾지 못했어요. 체크리스트에서 다시 선택해 주세요.</p></div><div className="toolbar"><Link to="/application-checklist">지원 준비 확인</Link><button type="button" className="button-pill-soft" onClick={clearRequest}>안내 닫기</button></div></>}</section>;
+  const editingApp = editing ? app(editing.slot.application_id) : undefined;
+  const prep = editingApp && (() => { const st = planStatus(editingApp, now), lines = stepLines(editingApp, now), unknown = editingApp.eligibility.filter(e => e.status === 'unknown').length;
+    return <section className="susi-prep" aria-label="원서·서류 준비"><h4>원서·서류 준비</h4>
+      {!st.empty && <div className="susi-prep-bar"><p><span>준비</span><span className="num">완료 {st.done} / {st.total}</span></p>{bar(st.done, st.total)}</div>}
+      {lines.length > 0 && <ul>{lines.slice(0, 3).map(l => <li key={l.id} className="num">{l.title} · {l.status} · {l.due}</li>)}</ul>}
+      {lines.length > 3 && <p className="t-caption text-muted">외 {lines.length - 3}개</p>}
+      <p>자격 {st.eligibility}{unknown && st.eligibility !== '확인 필요' ? ` · 확인 필요 ${unknown}개` : st.eligibility === '확인 필요' ? ` ${unknown}개` : ''}</p>
+      <div className="toolbar"><Link className="button-pill-soft" to={`/application-checklist?plan=${editingApp.id}`}>{st.empty ? '체크리스트에서 항목 추가 ›' : '체크리스트 열기 ›'}</Link><Link className="button-pill-soft" to={`/eligibility-check?plan=${editingApp.id}`}>자격 확인표 열기 ›</Link></div></section>; })();
 
   return <section className="student-screen susiro" data-slug="susiro" aria-label="수시로">
     <ScreenActions><span className="data-status-badge susi-asof">시행계획 기준 · {dataAsOf}</span></ScreenActions>
@@ -197,53 +261,55 @@ export function Susiro() {
       {warnings.length ? <button type="button" className="warning-callout susi-check-bar__button" onClick={() => setSheet('warnings')}><Icon name="triangle-alert" size={20} />
         <strong>경고 {warnings.length}개 · {shortTitle(warnings[0])}{warnings.length > 1 && ` 외 ${warnings.length - 1}개`}</strong><Icon name="chevron-down" size={20} /></button>
         : <button type="button" className="warning-callout warning-callout--neutral susi-check-bar__button" onClick={() => setSheet('warnings')}><Icon name="info" size={20} />
-          <span><strong>조합 점검 0건</strong><span>{filled ? '확인할 항목이 없어요' : '카드를 담으면 점검해요.'}</span></span></button>}
-      {filled && <p className="t-body-sm num">{typeLine}</p>}
-      {filled && !allJudged && <p className="t-caption text-muted">{PENDING}</p>}
+          <span><strong>조합 경고 0개</strong><span>{!filled ? '카드를 담으면 점검해요.' : allJudged ? '고사 일정 겹침과 쏠림이 없어요' : '고사 일정 겹침이 없어요'}</span></span></button>}
     </div>}
 
-    {query.has('plan') && <section className="filter-panel susi-from-plan" aria-label="지원 준비에서 가져온 전형">{requested ? <><h3 className="t-heading-3">{requested.university} · {requested.department || '모집단위 미입력'}</h3><p>{requested.year}학년도 · {requested.program}</p><p className="t-caption text-muted">아래에서 담을 안을 선택한 뒤 추가해 주세요. 학년도·전형·학과를 그대로 연결해요.</p><div className="toolbar"><ButtonPrimary disabled={busy || alreadyAdded} onClick={() => void run(async () => { const next = await studentDb.changeBoard(board.id, { kind: 'add', application_id: requested.id }, draft && board.name); setBoardId(next.id); setFocus([requested.id]); clearRequest(); setMessage(`${next.name}에 ${requested.department || requested.program}을 담았어요.`); })}>{alreadyAdded ? `${board.name}에 이미 담았어요` : `이 전형을 ${board.name}에 담기`}</ButtonPrimary><ButtonOutline disabled={busy} onClick={clearRequest}>나중에 담기</ButtonOutline></div></>
-      : <><div role="alert" className="susi-error"><Icon name="triangle-alert" size={20} /><p>연결된 지원 준비 기록을 찾지 못했어요. 체크리스트에서 다시 선택해 주세요.</p></div><div className="toolbar"><Link to="/application-checklist">지원 준비 확인</Link><button type="button" className="button-pill-soft" onClick={clearRequest}>안내 닫기</button></div></>}</section>}
-
-    <div className="susi-layout"><div className="susi-main">
-      <div className="susi-top">
-        <fieldset className="susi-scenarios" disabled={busy}><legend className="sr-only">시나리오 관리</legend>{scenarioTabs}
-          {desktop && <button type="button" className="button-pill-soft" disabled={full} onClick={() => addScenario()}><Icon name="plus" size={20} />새 안</button>}
-          {!desktop && <button type="button" className="button-pill-soft" onClick={() => setSheet('scenario')}>안 관리</button>}</fieldset>
-        {desktop && <><div className="susi-menu"><button type="button" className="button-pill-soft" aria-expanded={menu} disabled={busy} onClick={() => setMenu(!menu)}>안 관리 ▾</button>
-          {menu && <div className="susi-menu__list" onKeyDown={e => { if (e.key === 'Escape') setMenu(false); }}>
-            <button type="button" disabled={full || draft} onClick={() => addScenario(true)}>현재 안 복사</button>
-            <button type="button" disabled={draft} onClick={askDelete}>현재 안 삭제</button></div>}</div>
-          <strong className="susi-count num">{count}</strong>
-          <ButtonOutline disabled={!filled} onClick={exportPdf}><Icon name="download" size={20} />PDF로 내보내기</ButtonOutline></>}
-      </div>
-      {desktop && (menu || full) && <p className="t-caption text-muted">{full ? '최대 5개 안을 만들 수 있어요. 사용하지 않는 안을 삭제한 뒤 다시 시도해 주세요.' : SCENARIO_HINT}</p>}
-      {!desktop && <div className="susi-count-row"><p className="t-caption num">{count} · 6회 제외 {board.exempt.length}장</p>
-        <button type="button" className="button-pill-soft" disabled={busy || board.slots.length < 2} onClick={() => setSheet('reorder')}><Icon name="arrow-up-down" size={20} />순서 변경</button></div>}
-      {desktop && <div className="susi-tiles">{tiles.map(([label, n, caption]) => <div key={label} className="stat-tile"><span className="t-caption">{label}</span><strong className="num">{n}</strong><span className="t-body-sm text-muted">{caption}</span></div>)}</div>}
-      {error && !anyOpen && <p role="alert" className="error-note">{error}</p>}
-      {!filled && <div className="empty-state susi-empty"><Icon name="layout-grid" size={48} /><h3 className="t-heading-4">아직 담은 대학이 없어요</h3>
-        <p>원서·서류 체크리스트에 등록한 전형을 빈 칸에 담으면 여기에 6칸으로 모여요.</p><ButtonPrimary disabled={busy} onClick={openPick}>전형 담기</ButtonPrimary></div>}
-      {picked && <p className="t-caption text-muted">Space로 놓고 방향키로 옮겨요.</p>}
-      <ol className="susi-board">{board.slots.map((s, i) => slotView(s, i + 1, i))}
-        {Array.from({ length: LIMIT - board.slots.length }, (_, i) => <li key={`empty-${i}`} className="susi-slot susi-slot--empty"><button type="button" disabled={busy} onClick={openPick}>+ 대학 담기</button></li>)}</ol>
-      {/* 6장이 차면 6회 제외 전형만 담을 수 있어서, 담을 제외 전형이 있을 때만 보여요 */}
-      {board.slots.length === LIMIT && pickable.some(a => isExempt(a.university)) && <ButtonOutline disabled={busy} onClick={openPick}>6회 제외 전형 담기</ButtonOutline>}
-      {board.exempt.length > 0 && <div className="susi-exempt"><p className="t-caption text-muted">6회 제외 {board.exempt.length}장</p><ul className="susi-board susi-board--exempt">{board.exempt.map(s => slotView(s, null))}</ul></div>}
-      {!desktop && disclaimer}
+    <div className="susi-top">
+      <fieldset className="susi-scenarios" disabled={busy}><legend className="sr-only">시나리오 관리</legend>{scenarioTabs}
+        {desktop && <button type="button" className="button-pill-soft" disabled={full} onClick={() => addScenario()}><Icon name="plus" size={20} />새 안</button>}
+        {!desktop && <button type="button" className="button-pill-soft" onClick={() => setSheet('scenario')}>안 관리</button>}</fieldset>
+      {desktop && <><div className="susi-menu"><button type="button" className="button-pill-soft" aria-expanded={menu} disabled={busy} onClick={() => setMenu(!menu)}>안 관리 ▾</button>
+        {menu && <div className="susi-menu__list" onKeyDown={e => { if (e.key === 'Escape') setMenu(false); }}>
+          <button type="button" disabled={full || draft} onClick={() => addScenario(true)}>현재 안 복사</button>
+          <button type="button" disabled={draft} onClick={askDelete}>현재 안 삭제</button></div>}</div>
+        <ButtonOutline disabled={!filled} onClick={exportPdf}><Icon name="download" size={20} />PDF로 내보내기</ButtonOutline></>}
     </div>
-    {desktop && <aside className="susi-panel" aria-label="조합 점검"><div><h3 className="t-heading-4">조합 점검</h3><p className="t-caption text-muted">경고 {warnings.length}개</p></div>
+    {desktop && (menu || full) && <p className="t-caption text-muted">{full ? '최대 5개 안을 만들 수 있어요. 사용하지 않는 안을 삭제한 뒤 다시 시도해 주세요.' : SCENARIO_HINT}</p>}
+    {fromPlan}
+    {error && !anyOpen && <p role="alert" className="error-note">{error}</p>}
+
+    <div className="susi-columns">
+      {desktop ? <div className="susi-summary">{hero}{typesView}{distView}</div>
+        : <>{hero}<section className="susi-sum" aria-label="조합 요약">{typesView}{distView}{checksView}</section></>}
+      <div className="susi-main">
+        {!desktop && <div className="susi-cards-head"><h3>6장 순위</h3>
+          <button type="button" className="button-pill-soft" disabled={busy || board.slots.length < 2} onClick={() => setSheet('reorder')}><Icon name="arrow-up-down" size={20} />순서 변경</button></div>}
+        {!filled && <div className="empty-state susi-empty"><Icon name="layout-grid" size={48} /><h3 className="t-heading-4">아직 담은 대학이 없어요</h3>
+          <p>원서·서류 체크리스트에 등록한 전형을 빈 칸에 담으면 여기에 6칸으로 모여요.</p><ButtonPrimary disabled={busy} onClick={openPick}>전형 담기</ButtonPrimary></div>}
+        {picked && <p className="t-caption text-muted">Space로 놓고 방향키로 옮겨요.</p>}
+        <ol className="susi-board">{board.slots.map((s, i) => slotView(s, i + 1, i))}
+          {Array.from({ length: LIMIT - board.slots.length }, (_, i) => <li key={`empty-${i}`} className="susi-slot susi-slot--empty"><button type="button" disabled={busy} onClick={openPick}>+ 대학 담기</button></li>)}</ol>
+        {/* 6장이 차면 6회 제외 전형만 담을 수 있어서, 담을 제외 전형이 있을 때만 보여요 */}
+        {board.slots.length === LIMIT && pickable.some(a => isExempt(a.university)) && <ButtonOutline disabled={busy} onClick={openPick}>6회 제외 전형 담기</ButtonOutline>}
+        {board.exempt.length > 0 && <div className="susi-exempt"><p className="t-caption text-muted">6회 제외 {board.exempt.length}장</p><ul className="susi-board susi-board--exempt">{board.exempt.map(s => slotView(s, null))}</ul></div>}
+        {!desktop && scheduleView}
+        {!desktop && disclaimer}
+      </div>
+    </div>
+    {/* PC 오른쪽 점검 · 일정 패널은 화면 높이 전체에 고정돼 본문 흐름 밖(body)에 그려요 */}
+    {desktop && createPortal(<aside className="susiro susi-panel" aria-label="조합 점검"><div className="susi-panel__body">
+      <div className="susi-panel__head"><h3>조합 점검</h3><p>경고 {warnings.length}개</p></div>
       {warnings.length ? callouts() : noWarning}
-      {distView(false)}
-      {filled && !allJudged && <p className="t-caption text-muted">{PENDING} 지금은 고사 일정 겹침과 6장 제한만 점검해요.</p>}
-      {disclaimer}{send}
-    </aside>}</div>
+      {checksView}
+      {filled && !allJudged && <p className="t-caption text-muted">{PENDING}</p>}
+      {scheduleView}</div>
+      <div className="susi-panel__foot">{disclaimer}{send}</div>
+    </aside>, document.body)}
     {!desktop && <div className="susi-send-bar">{send}</div>}
 
     {sheet === 'warnings' && <Modal label="조합 점검" onClose={() => setSheet(null)}><SheetHead title="조합 점검" sub={`경고 ${warnings.length}개`} onClose={() => setSheet(null)} />
       {warnings.length ? callouts(() => setSheet(null)) : noWarning}
-      {distView(true)}
-      {filled && !allJudged && <p className="t-caption text-muted">{PENDING} 지금은 고사 일정 겹침과 6장 제한만 점검해요.</p>}
+      {filled && !allJudged && <p className="t-caption text-muted">{PENDING}</p>}
       {warnings.length > 0 && <p className="t-caption text-muted">경고를 누르면 관련 칸을 표시해요.</p>}</Modal>}
     {sheet === 'pick' && <Modal label="대학 담기" onClose={() => { if (!busy) setSheet(null); }}><SheetHead title="담을 전형 고르기" onClose={() => { if (!busy) setSheet(null); }} />
       {error && <p role="alert" className="error-note">{error}</p>}
@@ -262,7 +328,7 @@ export function Susiro() {
         <li><button type="button" disabled={busy || full || draft} onClick={() => addScenario(true)}>{board.name} 복사해서 새 안 만들기</button></li>
         <li><button type="button" disabled={busy || draft} onClick={askDelete}>{board.name} 삭제</button></li></ul>
       <p className="t-caption text-muted">{SCENARIO_HINT}</p></Modal>}
-    {editing && <SlotEditor doelgak={(r => r?.status === 'ready' ? (r.label ? `될각 참고 ${r.label}` : '될각 교과 위치 참고') : r ? `될각: ${r.reason}` : '')(doelgak.get(interestOf(editing.slot.application_id)?.id ?? '')?.assessment)} slot={editing.slot} title={name(editing.slot.application_id)} program={(a => a ? [a.program, a.department].filter(Boolean).join(' · ') : '')(app(editing.slot.application_id))} busy={busy} error={error} onClose={() => { setError(''); setEditing(null); }}
+    {editing && <SlotEditor prep={prep} doelgak={(r => r?.status === 'ready' ? (r.label ? `될각 참고 ${r.label}` : '될각 교과 위치 참고') : r ? `될각: ${r.reason}` : '')(doelgak.get(interestOf(editing.slot.application_id)?.id ?? '')?.assessment)} slot={editing.slot} title={name(editing.slot.application_id)} program={(a => a ? [a.program, a.department].filter(Boolean).join(' · ') : '')(app(editing.slot.application_id))} busy={busy} error={error} onClose={() => { setError(''); setEditing(null); }}
       onSave={s => void run(async () => { await studentDb.changeBoard(editing.boardId, { kind: 'update', slot: s }); setEditing(null); setMessage('칸을 저장했어요.'); })}
       onClear={() => void run(async () => { await studentDb.changeBoard(editing.boardId, { kind: 'remove', application_id: editing.slot.application_id }); setEditing(null); setFocus([]); setMessage('칸을 비웠어요.'); })} />}
     {deleting && <Modal label="수시로 안 삭제 확인" onClose={() => { if (!busy) setDeleting(null); }}>
@@ -295,7 +361,7 @@ function ReorderSheet({ slots, name, busy, error, onClose, onApply }: { slots: B
     <div className="susi-confirm-actions susi-confirm-actions--row susi-confirm-actions--grow"><ButtonOutline disabled={busy} onClick={onClose}>취소</ButtonOutline><ButtonPrimary disabled={busy} onClick={() => changed ? onApply(ids) : onClose()}>적용하기</ButtonPrimary></div></Modal>;
 }
 
-function SlotEditor({ slot, title, program, doelgak, busy, error, onSave, onClear, onClose }: { slot: BoardSlot; title: string; program: string; doelgak: string; busy: boolean; error: string; onSave: (s: BoardSlot) => void; onClear: () => void; onClose: () => void }) {
+function SlotEditor({ slot, title, program, doelgak, prep, busy, error, onSave, onClear, onClose }: { slot: BoardSlot; title: string; program: string; doelgak: string; prep?: ReactNode; busy: boolean; error: string; onSave: (s: BoardSlot) => void; onClear: () => void; onClose: () => void }) {
   const [draft, setDraft] = useState(slot), [confirm, setConfirm] = useState<'clear' | 'leave' | null>(null);
   const dirty = JSON.stringify(draft) !== JSON.stringify(slot);
   const close = () => { if (busy) return; if (dirty) setConfirm('leave'); else onClose(); };
@@ -305,6 +371,7 @@ function SlotEditor({ slot, title, program, doelgak, busy, error, onSave, onClea
   else body = <><SheetHead title={title} sub={program} onClose={close} />
     {error && <p role="alert" className="error-note">{error}</p>}
     {doelgak && <p className="t-body-sm susi-editor__doelgak">{doelgak} <Link className="t-link" to="/doelgak">될각에서 자세히 보기 ›</Link></p>}
+    {prep}
     <fieldset className="form-grid susi-editor" disabled={busy}><legend className="sr-only">카드 정보</legend>
       <label>고사<select value={draft.exam_kind} onChange={e => setDraft({ ...draft, exam_kind: e.target.value as BoardSlot['exam_kind'], exam_date: e.target.value === 'none' ? null : draft.exam_date })}>
         {Object.entries(examKinds).map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></label>
