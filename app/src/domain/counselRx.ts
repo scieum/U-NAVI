@@ -54,7 +54,8 @@ export function counselDate(memos: readonly Memo[], tasks: readonly CardTask[] =
 export interface RxList { items: { title: string; meta: string }[]; more: number }
 export interface RxSheet {
   school: string; who: string; date: string | null; printed: string; asOf: string; sample: boolean;
-  position: { range: string; g5: string; semesters: string; weighted: boolean } | null;
+  /** count = 계산에 들어간 학기 수(2026-12-07부터). 없으면 예전 파일이라 주의 줄을 그리지 않아요. */
+  position: { range: string; g5: string; semesters: string; count?: number; weighted: boolean } | null;
   slots: { label: string; program: string; judgment: string | null }[];
   exam: string | null;
   minimum: { name: string; criterion: string; sum: string; verdict: Verdict; gap: string; short: boolean }[];
@@ -74,7 +75,7 @@ export function isRxSheet(p: unknown): p is RxSheet {
   if (!obj(p)) return false;
   const pos = p.position;
   return str(p.school, 40) && str(p.who, 20) && dayOrNull(p.date) && day(p.printed) && day(p.asOf) && typeof p.sample === 'boolean'
-    && (pos === null || (obj(pos) && str(pos.range, 40) && str(pos.g5, 10) && str(pos.semesters, 20) && typeof pos.weighted === 'boolean'))
+    && (pos === null || (obj(pos) && str(pos.range, 40) && str(pos.g5, 10) && str(pos.semesters, 20) && (pos.count === undefined || (Number.isInteger(pos.count) && (pos.count as number) >= 1 && (pos.count as number) < 100)) && typeof pos.weighted === 'boolean'))
     && arr(p.slots, 6, x => obj(x) && str(x.label) && str(x.program, 60) && (x.judgment === null || JUDGMENTS.includes(x.judgment as string)))
     && (p.exam === null || str(p.exam, 40))
     && arr(p.minimum, 6, x => obj(x) && str(x.name) && str(x.criterion, 80) && str(x.sum, 40) && VERDICTS.includes(x.verdict as Verdict) && str(x.gap, 20) && typeof x.short === 'boolean')

@@ -64,3 +64,17 @@ test('기기 데이터 삭제는 확인 전까지 실행되지 않음', async ()
   fireEvent.click(screen.getByRole('button', { name: '이 기기의 학생 데이터 지우기' })); fireEvent.click(screen.getByRole('button', { name: '학생 기록 모두 지우기' }));
   await waitFor(async () => expect(await studentDb.attendance.count()).toBe(0));
 });
+
+test('소수 수강 안내(02-spec 11장): 수강자 4명 이하 문장 A, 5명 문장 B, 6명 이상은 없음 · 수강자수 칸 설명으로 이어짐', async () => {
+  renderAt('/grade-input');
+  fireEvent.click(await screen.findByRole('button', { name: '과목 추가하기' }));
+  const dialog = screen.getByRole('dialog', { name: '과목 편집' }), enrolled = within(dialog).getByLabelText('수강자수');
+  fireEvent.change(enrolled, { target: { value: '4' } });
+  expect(enrolled.getAttribute('aria-describedby')).toBe('enrolled-note');
+  expect(document.getElementById('enrolled-note')?.textContent).toMatch(/^수강자가 4명 이하면 1등급이 나올 수 없어요/);
+  fireEvent.change(enrolled, { target: { value: '5' } });
+  expect(document.getElementById('enrolled-note')?.textContent).toBe('수강자가 5명 이하인 과목은 석차등급 평균과 5 to 9 환산에서 빠져요.');
+  fireEvent.change(enrolled, { target: { value: '6' } });
+  expect(document.getElementById('enrolled-note')).toBeNull();
+  expect(enrolled.getAttribute('aria-describedby')).toBeNull();
+});

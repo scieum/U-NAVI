@@ -116,3 +116,13 @@ test('상담카드 보내기 안내문: 안 끝난 할 일 · 질문이 있으�
   expect(none).toContain('A안의 6장과 순위·메모를 상담카드 파일(.jnavi)로 저장해요. 파일을 담임 선생님께 전달해 주세요. 파일에는 내 성적이 들어가지 않아요.');
   expect(none).not.toContain('할 일 · 질문은');
 });
+
+test('1~2개 학기 주의(2026-12-07): 학기 수는 1 이상 정수거나 없음(예전 파일), g9Range는 학기 수를 함께 내고 한 학기면 "1-1"', async () => {
+  const { g9Range } = await import('../src/screens/Counsel');
+  for (const count of [undefined, 1, 4]) expect(isRxSheet({ ...sheet, position: { ...sheet.position!, count } })).toBe(true);
+  for (const count of [0, 1.5, '1', -1]) expect(isRxSheet({ ...sheet, position: { ...sheet.position!, count } })).toBe(false);
+  const one = g9Range({ number: '07', semesters: { '1-1': 2 }, updated_at: '' });
+  expect([one?.count, one?.semesters]).toEqual([1, '1-1']);
+  const three = g9Range({ number: '07', semesters: { '1-1': 2, '1-2': 2, '2-1': 2 }, updated_at: '' });
+  expect([three?.count, three?.semesters]).toEqual([3, '1-1~2-1']);
+});

@@ -75,7 +75,7 @@ export function buildSheet(c: Ready, s: Ready['students'][number], sampleMode: b
   const folded = (items: typeof actions, meta: (t: typeof items[number]) => string): RxList => { const f = fold(items); return { items: f.shown.map(t => ({ title: t.title, meta: meta(t) })), more: f.more }; };
   return {
     school: info.name, who: `${Number(s.number)}번 ${s.alias}`, date: counselDate(memos.filter(m => m.number === s.number), tasks, now), printed: now, asOf: dataAsOf, sample: sampleMode,
-    position: g ? { range: g.range, g5: g.g5.toFixed(1), semesters: g.semesters, weighted: g.weighted } : null,
+    position: g ? { range: g.range, g5: g.g5.toFixed(1), semesters: g.semesters, count: g.count, weighted: g.weighted } : null,
     slots: slots.map(x => ({ label: label(x), program: shortProgram(x.program), judgment: judgment(x.judgment) })),
     exam: exam?.replace(/^\d{4}년\s*/, '') ?? null,
     minimum: rows.map(r => ({ name: `${r.slot.university} ${shortProgram(r.slot.program)}`, criterion: r.criterion ? criterionText(r.criterion) : '–', sum: r.sum, verdict: r.verdict, gap: r.gap, short: r.short })),
@@ -108,6 +108,7 @@ function RxPaper({ sheet: x }: { sheet: RxSheet }) {
         {g ? <>
           <p className="rx-pos__row"><span className="rx-cap rx-muted">내 위치</span><strong className="rx-num num">환산 9등급 {g.range} (추정)</strong></p>
           <p className="rx-sm num">내신 5등급 평균 {g.g5}({g.semesters}, {g.weighted ? '학점 가중' : '학기 평균의 단순 평균'}){objectOf(g.g5)} 두 가정(유리 · 엄격)으로 옮긴 전체 범위예요 · 참고 추정</p>
+          {g.count !== undefined && g.count <= 2 && <p className="rx-sm num">아직 {g.count}개 학기 성적이에요. 학기가 쌓이면 같은 평균도 환산 범위가 불리하게(숫자가 크게) 나올 수 있어요.</p>}
         </> : <p className="rx-sm rx-muted">입력한 내신 성적이 없어 내 위치를 내지 않았어요.</p>}
         <p className="rx-sm rx-muted">실측표 방법(B)과 대학별 환산 점수는 검수 전이라 넣지 않았어요 · 준비 중</p>
       </div>

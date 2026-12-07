@@ -48,12 +48,12 @@ export function g9Range(grade: SchoolGrades | undefined) {
   const records = grade?.records;
   const r = records?.length ? fiveToNineFor(records, '전 교과') : null;
   const sems = (records?.length ? records.map(x => x.semester) : Object.keys(grade?.semesters ?? {})).sort();
-  const semesters = sems.length ? `${sems[0]}~${sems.at(-1)}` : '';
-  if (r && r.min !== null && r.max !== null && r.g5 !== null) return { g5: r.g5, range: `약 ${formatScenarioRange([r.min, r.max])}`, sub: '두 가정 전체 범위 · 참고 추정', semesters, weighted: true, steps: r.trace.map(t => `${t.label} ${typeof t.value === 'number' ? t.value.toFixed(2) : t.value}`) };
+  const semesters = !sems.length ? '' : sems[0] === sems.at(-1) ? sems[0] : `${sems[0]}~${sems.at(-1)}`;
+  if (r && r.min !== null && r.max !== null && r.g5 !== null) return { g5: r.g5, range: `약 ${formatScenarioRange([r.min, r.max])}`, sub: '두 가정 전체 범위 · 참고 추정', semesters, count: r.semesters, weighted: true, steps: r.trace.map(t => `${t.label} ${typeof t.value === 'number' ? t.value.toFixed(2) : t.value}`) };
   const g5 = schoolAverage(grade); if (g5 === null) return null;
   const result = referenceConversion(g5), range = result?.grade9Range;
   if (!range) return null;
-  return { g5, range: `약 ${formatScenarioRange(range)}`, sub: '두 가정 전체 범위 · 참고 추정', semesters, weighted: false, steps: [`내신 5등급 평균 ${g5.toFixed(2)} (불러온 학기 평균의 단순 평균)`, '자체 수치 모델 v0.5 · 유리·엄격 두 가정 별도 계산', '자료의 성적 정의와 모집단이 달라 참고 범위로 해석해요'] };
+  return { g5, range: `약 ${formatScenarioRange(range)}`, sub: '두 가정 전체 범위 · 참고 추정', semesters, count: sems.length, weighted: false, steps: [`내신 5등급 평균 ${g5.toFixed(2)} (불러온 학기 평균의 단순 평균)`, '자체 수치 모델 v0.5 · 유리·엄격 두 가정 별도 계산', '자료의 성적 정의와 모집단이 달라 참고 범위로 해석해요'] };
 }
 
 export function Counsel() {
@@ -140,7 +140,8 @@ function CounselBody(c: ClassState & { info: NonNullable<ClassState['info']> }) 
 
   const statTile = <div className="stat-tile cs-stat"><span className="t-caption text-muted">환산 9등급 (추정)</span>
     <strong className="num key-number">{g ? g.range : '–'}</strong>
-    <span className="t-body num">{g ? `${g.sub} · 내신 5등급 ${g.g5.toFixed(1)}` : '내신 학기 평균을 불러오면 보여요'}</span></div>;
+    <span className="t-body num">{g ? `${g.sub} · 내신 5등급 ${g.g5.toFixed(1)}` : '내신 학기 평균을 불러오면 보여요'}</span>
+    {g && g.count <= 2 && <p className="t-body-sm text-muted num cs-stat__note">{g.count}개 학기 성적이에요. 학기가 쌓이면 같은 평균이라도 환산 범위가 지금보다 불리하게(숫자가 크게) 나올 수 있어요.</p>}</div>;
   const trace = <details className="trace-accordion cs-trace"><summary>어떻게 계산했나요?<Icon name="chevron-down" size={20} /></summary>
     {g ? <ol className="t-body-sm num">{g.steps.map((x, i) => <li key={i}>{x}</li>)}</ol>
       : <p className="t-body-sm">성적 불러오기에서 내신 학기 평균을 올리면 계산 단계가 여기에 보여요.</p>}</details>;

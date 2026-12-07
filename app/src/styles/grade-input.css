@@ -155,3 +155,6 @@
 .gi-file-error > p { display: flex; gap: 8px; margin: 0; color: var(--color-ink); font-size: 15px; line-height: 23px; } /* 시안 세 줄 글 상자 69 */
 .gi-file-error .icon { flex: none; }
 .gi-file-error .button-outline { height: 44px; } /* 시안 파일 다시 고르기 135 × 44 */
+/* 소수 수강 안내(02-spec 11-3): 수강자수 줄 바로 아래 4, 다음 묶음은 12 뒤. dense = 안내 앞 빈칸을 다음 칸이 채워요 */
+.grade-edit-grid { grid-auto-flow: row dense; }
+.grade-edit__note { grid-column: 1 / -1; margin: calc(4px - var(--spacing-md)) 0 calc(12px - var(--spacing-md)); }
