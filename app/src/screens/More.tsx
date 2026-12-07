@@ -18,6 +18,8 @@ export function More({ mode }: { mode: Mode }) {
       <Link className="t-link more-link" to="/login">
         교사·관리자 로그인
       </Link>
+      {/* 2026-12-08 사용자 요청: 랜딩(서비스 소개)으로 돌아가는 길을 눈에 보이게 */}
+      <Link className="t-link more-link" to="/about">서비스 소개 보기</Link>
       {mode === 'student' && <><StudentLockButton className="button-outline" /><Link to="/grade-input?backup=1" className="button-outline">학생 기록 백업·복원</Link><ButtonOutline onClick={() => setConfirm(true)}>이 기기의 학생 데이터 지우기</ButtonOutline><p role="status">{message}</p></>}
       <SampleReshowButton />
       {mode === 'teacher' && <nav className="more-features" aria-label="학생 기능"><h2 className="t-heading-3">학생 기능</h2>

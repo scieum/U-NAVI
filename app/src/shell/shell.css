@@ -273,7 +273,7 @@
 
 /* 교사 셸 머리 기준일 배지: 화면이 자기 기준일 배지를 머리에 넣으면(학생 기록 · 결과 집계) 셸 배지는 숨겨요 */
 .topbar__actions:has(#topbar-screen-actions .data-status-badge) > .topbar__asof { display: none; }
-.sidebar__footer .sidebar__logout { padding: 0; border: 0; background: none; font: inherit; color: var(--color-ink); cursor: pointer; }
+.sidebar__footer :is(.sidebar__logout, .sidebar__about) { padding: 0; border: 0; background: none; font: inherit; color: var(--color-ink); cursor: pointer; }
 .topbar__asof { line-height: 1.4; } /* caption 12/16.8 (v2 시안 page-header 기준일 배지) */
 .sidebar__footer button.button-pill-soft { border: 0; font: inherit; font-size: var(--font-link-size); font-weight: 600; cursor: pointer; }
 /* 2026-11-25 사용자 요청: 상단 바 기준일 배지는 음영 없이 글자만(화면별 채움 규칙보다 우선) */

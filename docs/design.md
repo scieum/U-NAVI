@@ -526,6 +526,7 @@ sidebar — PC 앱 셸
 {colors.canvas} + 오른쪽 1px {colors.hairline-soft}(Page 바탕과 구분)(2026-11-22 v2), 위에 워드마크 "U:NAVI", 메뉴 행은 직각, 선택은 {colors.accent-soft} 채움 + 왼쪽 3px {colors.accent} 막대 + {colors.ink} 글자
 그룹 이름 {typography.caption} {colors.text-muted}
 맨 아래 데이터 기준일과 백업 버튼. 로그인한 교사·관리자는 맨 아래 "로그아웃"(icon/log-out)(2026-11-22 v2)
+그 위(학생은 백업 아래) "서비스 소개"(icon/info) 행 — 로그아웃 행과 같은 모양, 누르면 서비스 소개(랜딩)로 가요. 워드마크 "U:NAVI"도 같은 곳으로 가요(2026-12-08 사용자 요청)
 
 nav-pill — 공개 페이지 상단(PC)
 
