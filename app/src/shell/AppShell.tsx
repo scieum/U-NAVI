@@ -4,7 +4,7 @@ import { Icon } from '../components/Icon';
 import { PromoBanner } from '../components/PromoBanner';
 import { BrandLogo } from '../components/BrandLogo';
 import { ModeSwitch } from './ModeSwitch';
-import { DETAILS, MODE_HOME, MORE_PATH, NAV, locate, modeOf, type NavGroup } from './nav';
+import { DETAILS, MORE_PATH, NAV, locate, modeOf, type NavGroup } from './nav';
 import { workspaceOf } from './workspace';
 import { TeacherLockButton, TeacherLockGate } from '../components/TeacherLock';
 import { StudentLockButton, StudentLockGate } from '../components/StudentLock';
@@ -67,7 +67,8 @@ export function AppShell() {
   return (
     <div className="shell" data-screen={pathname.split('/').filter(Boolean).at(-1) ?? 'home'}>
       <aside className="sidebar">
-        <Link to={MODE_HOME[mode]} className="sidebar__wordmark" aria-label="U:NAVI 홈">
+        {/* 2026-12-07 사용자 요청: 로고 = 서비스 소개(랜딩)로 돌아가기. 홈은 메뉴 '홈' · 탭바로 가요 */}
+        <Link to="/about" className="sidebar__wordmark" aria-label="U:NAVI 서비스 소개">
           <BrandLogo />
         </Link>
         <nav aria-label="주 메뉴">
@@ -131,7 +132,7 @@ export function AppShell() {
               <h1 className="t-heading-4">{title}</h1>
             </>
           ) : (
-            <Link to={MODE_HOME[mode]} className="appbar__logo" aria-label="U:NAVI 홈"><BrandLogo /></Link>
+            <Link to="/about" className="appbar__logo" aria-label="U:NAVI 서비스 소개"><BrandLogo /></Link>
           )}
           {/* 화면별 앱바 보조 동작 1개(design.md app-bar). 화면이 createPortal로 채워요. */}
           <div id="appbar-actions" className="appbar__actions" />

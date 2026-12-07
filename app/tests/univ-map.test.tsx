@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { UnivMap } from '../src/screens/UnivMap';
 import { resetUnivMap } from '../src/data/univMap';
@@ -46,6 +46,8 @@ describe('대학 지도', () => {
   it('휠로 커서 위치를 유지하며 확대·축소하고 배율 제한·초기화·지역 전환을 적용한다', async () => {
     serve('ok', false); open();
     await screen.findByRole('group', { name: /대한민국 시·도 지도/ });
+    // findByRole은 act 밖에서 기다려서, 지도는 그려졌어도 휠 처리기를 붙이는 useEffect가 아직 안 돌았을 수 있어요(부하 때 실패). 남은 effect를 먼저 돌려요.
+    await act(async () => {});
     // 지도는 크기·지역이 바뀌면 새로 만들어져요(key). 처음 찾은 요소만 붙잡으면 부하가 걸린 전체 실행에서 빠진 옛 요소를 보게 돼서,
     // 크기 가짜값은 모든 svg에 걸고 매번 지금 화면의 지도를 다시 찾아요.
     const rect = Element.prototype.getBoundingClientRect;
