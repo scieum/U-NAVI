@@ -65,7 +65,11 @@ export function fiveToNineFor(grades: readonly GradeRecord[], combination: strin
     && g.enrolled_count <= fiveToNineConfig.confidence.smallClassMax)).length;
   const basisNotes = ['선택한 교과의 학점 가중평균을 사용했어요. 자료별 평균 정의와 모집단 차이가 남아 있어요.',
     ...(allOne ? ['반영 과목이 모두 1등급이라 정확한 1.00으로 계산했어요. 유리한 가정의 대응은 1.00이며, 엄격한 가정 표의 1.00~1.55는 하나로 구분할 수 없는 범위예요.'] : []),
-    `입력은 ${semesters}개 학기예요. 예상 대응표와 반영 학기·교과 정의가 일치하는지는 별도 확인이 필요해요.`,
+    // v5 (2026-12-07): 학기가 적거나 교과를 좁힌 최상위 구간은 환산이 불리하게 대응되는 경향 — 수치 없이 안내만
+    semesters <= 2
+      ? `입력은 ${semesters}개 학기예요. 학기가 쌓이면 상위 구간에 드는 학생이 줄어, 같은 평균이라도 환산 범위가 지금보다 불리하게(숫자가 크게) 나올 수 있어요.`
+      : `입력은 ${semesters}개 학기예요. 예상 대응표와 반영 학기·교과 정의가 일치하는지는 별도 확인이 필요해요.`,
+    ...(combo !== '전 교과' && g5 !== null && g5 <= 1.5 ? ['반영 교과를 좁히면 최상위 구간에서는 전 교과보다 환산 범위가 조금 불리하게 나올 수 있어요.'] : []),
     '유리한 가정과 엄격한 가정은 서로 달라요. 하나의 대표값으로 평균내지 않아요.',
     ...(numericModel && numericModel.status !== 'source_scenarios' ? ['자료 지원 구간이 부족해 전체 참고 범위를 산출하지 않아요.'] : [])];
   const legacy = { status: 'unavailable' as const, reason: '자체 수치 모델 v0.5 두 가정 환산으로 통합했어요' };

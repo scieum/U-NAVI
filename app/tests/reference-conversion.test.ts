@@ -45,6 +45,17 @@ test('교과 선택·수강자수·유효성에 따라 과목을 제외하고 �
   expect(r.stats).toMatchObject({ rankedCount: 2, excludedCount: 1 });
   expect(r.numericModel).toEqual(referenceConversion(4 / 3));
 });
+test('v5: 학기가 적거나 교과를 좁힌 최상위 구간이면 수치 없이 주의 문장을 더한다', () => {
+  const grades = [subject({ credits: 7, rank_grade: 1 }), subject({ id: 'eng', subject_group: '영어', credits: 3, rank_grade: 2 })];
+  const narrow = fiveToNineFor(grades, '국수영사과').basisNotes;
+  expect(narrow.some(n => n.includes('학기가 쌓이면'))).toBe(true);
+  expect(narrow.some(n => n.startsWith('반영 교과를 좁히면'))).toBe(true);
+  expect(fiveToNineFor(grades, '전 교과').basisNotes.some(n => n.startsWith('반영 교과를 좁히면'))).toBe(false);
+  const three = (['1-1', '1-2', '2-1'] as const).map((semester, i) => subject({ id: String(i), semester, rank_grade: 3 }));
+  const late = fiveToNineFor(three, '국수영사과').basisNotes;
+  expect(late.some(n => n.includes('별도 확인이 필요해요'))).toBe(true);
+  expect(late.some(n => n.startsWith('반영 교과를 좁히면'))).toBe(false);
+});
 test('빈 성적과 지원 구간 끝에서 숫자를 만들어내지 않는다', () => {
   expect(fiveToNineFor([], '전 교과')).toMatchObject({ g5: null, representative: null, min: null, max: null });
   for (const rank_grade of [1, 5]) expect(fiveToNineFor([subject({ rank_grade })], '전 교과').representative).toBeNull();
