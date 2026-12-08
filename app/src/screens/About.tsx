@@ -267,8 +267,28 @@ export function About() {
         <h2 className="about__display">2028 대입 준비,{'\n'}U:NAVI와 함께.</h2>
         <p className="about__body about__center">내신 5등급 세대의 다음 한 걸음을 함께 준비해요.</p>
         <Cta />
-        <footer className="about__footer"><p className="about__title">U:NAVI</p><p className="about__small">나의 다음 방향을 찾다</p></footer>
       </section>
     </main>
+    <SiteFooter />
+  </div>;
+}
+
+/** 공개 페이지 하단 footer(design.md): 잉크 띠 · 흰 워드마크 · 링크 · 저작권(2026-12-08 사용자 요청 문구). */
+export function SiteFooter() {
+  return <footer className="about__footer">
+    <p className="about__footer-brand"><BrandLogo /><span>나의 다음 방향을 찾다</span></p>
+    <nav aria-label="정책 및 안내"><Link to="/privacy">개인정보 처리방침</Link><span aria-hidden="true">·</span><Link to="/guide">사용 가이드</Link></nav>
+    <p className="about__footer-copy">© 2026 사이음(sci_eum). 과학의 사이, 사람을 잇다.</p>
+  </footer>;
+}
+
+/** 개인정보 처리방침 · 사용 가이드 자리. 내용을 받으면 채워요. */
+export function PublicNotice({ title }: { title: string }) {
+  return <div className="about" data-slug="public-notice">
+    <header className="about__nav"><Link to="/about" aria-label="U:NAVI 서비스 소개"><BrandLogo /></Link><Link className="about__cta about__cta--nav" to={START}>시작하기</Link></header>
+    <main><section className="about__sec about__notice"><h1 className="about__h2">{title}</h1>
+      <p className="about__body">준비 중이에요. 내용이 정리되면 이 페이지에 올릴게요.</p>
+      <Link className="t-link" to="/about">서비스 소개로 돌아가기 ›</Link></section></main>
+    <SiteFooter />
   </div>;
 }

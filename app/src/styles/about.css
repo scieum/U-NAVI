@@ -120,8 +120,16 @@
 .about__final { align-items: center; padding-bottom: 48px; }
 .about__final > .about__display, .about__final > .about__body { align-self: stretch; }
 .about__final-mascot { --size: 160px !important; }
-.about__footer { align-self: stretch; display: flex; flex-direction: column; gap: 8px; padding-top: 48px; }
-.about__footer .about__title { color: var(--color-ink-soft); }
+/* 공개 페이지 footer(design.md): 잉크 띠 · 흰 워드마크 · text-faint 링크 · 저작권 */
+.about__footer { display: flex; flex-direction: column; gap: 16px; padding: 40px 24px; background: var(--color-ink); color: var(--color-text-faint); font-size: 13px; line-height: 20px; }
+.about__footer-brand { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.about__footer .brand-logo { display: block; width: auto; height: 20px; filter: brightness(0) invert(1); }
+.about__footer nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.about__footer a { color: var(--color-text-faint); text-decoration: none; }
+.about__footer a:hover, .about__footer a:focus-visible { color: #fff; text-decoration: underline; }
+.about__footer-copy { padding-top: 16px; border-top: 1px solid var(--color-ink-soft); }
+.about[data-slug="public-notice"] { display: flex; flex-direction: column; }
+.about[data-slug="public-notice"] > main { flex: 1; }
 
 @media (min-width: 1024px) {
   .about__pc-only { display: inline; }
@@ -179,7 +187,5 @@
   .about__faq li { gap: 24px; }
 
   .about__final-mascot { --size: 200px !important; }
-  .about__footer { flex-direction: row; }
-  .about__footer > p { flex: 1; }
-  .about__footer > p:last-child { text-align: right; }
+  .about__footer { padding: 48px max(80px, calc((100% - 1104px) / 2)); }
 }

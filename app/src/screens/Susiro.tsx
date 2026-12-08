@@ -9,6 +9,7 @@ import { SegmentedControl } from '../components/SegmentedControl';
 import { studentDb, useStudent } from '../store/studentDb';
 import { SendToTeacher } from '../components/SendToTeacher';
 import { UniversityLogo } from '../components/UniversityLogo';
+import { BrandLogo } from '../components/BrandLogo';
 import { boardWarnings, csatStates, examKinds, isExempt, LIMIT, newBoard, SCENARIO_NAMES, type Board, type BoardSlot, type CardWarning } from '../domain/board';
 import type { ApplicationPlan, CounselTask } from '../domain/planner';
 import { boardChecks, dayText, examSchedule, overlapSlots, planStatus, stepLines } from '../domain/susiroSummary';
@@ -347,38 +348,89 @@ export function Susiro() {
     {sharing && (card => <SendToTeacher title="상담카드" kind="counsel_card" payload={card} filename={`상담카드_${board.name}`} onClose={() => setSharing(false)} onDone={setMessage}>
       {shareNote(board.name, board.slots.length + board.exempt.length, card.tasks.length)}</SendToTeacher>)(counselCard(board, apps, data.planning?.tasks))}
     {message && <p role="status" className="toast">{message}</p>}
-    {printing && filled && <PrintSummary board={board} printed={printDay(now)} types={types} checks={checksView} warnings={warnings} schedule={schedule} name={name}
-      row={s => { const a = app(s.application_id), st = status(s.application_id), v = verdict(s.application_id), ref = doelgak.get(interestOf(s.application_id)?.id ?? '')?.assessment;
-        const judge = v ? (v === '경계' ? '경계' : `${JUDGE[v][1]} ${v}`) : ref?.status === 'ready' ? (ref.label && ref.label in JUDGE ? `될각 참고 ${JUDGE[ref.label as keyof typeof JUDGE][1]} ${ref.label}` : '될각 교과 위치 참고') : '판정 준비 중';
-        return { title: a?.university ?? '지운 전형', program: a ? [a.program, a.department].filter(Boolean).join(' · ') : '', judge, exam: examText(s, true), csat: csatStates[s.csat],
-          deadline: st?.deadline ?? '-', eligibility: st?.eligibility ?? '-', prep: !st || st.empty ? '항목 없음' : `${st.done} / ${st.total}` }; }} />}
+    {printing && filled && <PrintSummary board={board} printed={printDay(now)} types={types} warnings={warnings} schedule={schedule} name={name}
+      dist={dist.filter(([, n]) => n)} refs={refs.length} pending={pendingN} badge={badge}
+      checks={[
+        ['고사 일정', `겹침 ${checks.overlap}번 · 일정 미정 ${checks.undated}장`, checks.overlap + checks.undated > 0],
+        ['수능 최저', `최저 있음 ${checks.csatHas}장 · 확인 필요 ${checks.csatCheck}장`, checks.csatCheck > 0],
+        ['원서·서류 마감', `기한 지남 ${checks.late}건 · 오늘 마감 ${checks.today}건 · 7일 안 ${checks.week}건${checks.noItems ? ` · 항목 없는 전형 ${checks.noItems}장` : ''}`, checks.late + checks.today + checks.week + checks.noItems > 0],
+        ['지원 자격', `미충족 기록 ${checks.unmet}장 · 확인 필요 ${checks.unknown}장`, checks.unmet + checks.unknown > 0],
+        ['소신·위험 쏠림', !allJudged ? '판정 기준 검수 전이라 점검하지 않아요' : balance ? shortTitle(balance) : '쏠림 경고 없음', !!balance]]}
+      row={s => { const a = app(s.application_id), st = status(s.application_id);
+        return { title: a?.university ?? '지운 전형', program: a ? [a.program, a.department].filter(Boolean).join(' · ') : '', judge: a ? judgeBadge(s.application_id) : null, exam: examText(s, true), csat: csatStates[s.csat],
+          deadline: st?.deadline ?? '-', eligibility: st?.eligibility ?? '-', done: st && !st.empty ? [st.done, st.total] : null }; }} />}
   </section>;
 }
 
 const printDay = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-type PrintRow = { title: string; program: string; judge: string; exam: string; csat: string; deadline: string; eligibility: string; prep: string };
+type PrintRow = { title: string; program: string; judge: ReactNode; exam: string; csat: string; deadline: string; eligibility: string; done: [number, number] | null };
 
-/** print-summary(design.md): 학부모 공유용 A4 세로 흑백 요약. 화면에서는 숨고 인쇄할 때만 보여요.
+/** print-summary(design.md, 2026-12-08 승인 시안 print-report): 학부모·상담 공유용 A4 리포트.
+ *  표지 · 한눈에 보기 · 카드별 상세(쪽당 3장) · 점검·일정. 화면에서는 숨고 인쇄할 때만 그려요.
  *  학생 기기에는 이름·별칭을 저장하지 않아서(R-PRIV) 학생 칸은 손으로 적도록 비워 둬요. */
-function PrintSummary({ board, printed, types, checks, warnings, schedule, name, row }: { board: Board; printed: string; types: [string, number][]; checks: ReactNode; warnings: CardWarning[];
-  schedule: ReturnType<typeof examSchedule>; name: (id: string) => string; row: (s: BoardSlot) => PrintRow }) {
+function PrintSummary({ board, printed, types, checks, warnings, schedule, name, row, dist, refs, pending, badge }: { board: Board; printed: string; types: [string, number][];
+  checks: [string, string, boolean][]; warnings: CardWarning[]; schedule: ReturnType<typeof examSchedule>; name: (id: string) => string; row: (s: BoardSlot) => PrintRow;
+  dist: [Verdict, number][]; refs: number; pending: number; badge: (v: Verdict, compact?: boolean) => ReactNode }) {
+  const cards = [...board.slots.map((s, i) => [String(i + 1), s] as const), ...board.exempt.map(s => ['6회 제외', s] as const)];
+  const groups = Array.from({ length: Math.ceil(cards.length / 3) }, (_, i) => cards.slice(i * 3, i * 3 + 3));
+  const total = 3 + groups.length, last = total;
+  const memos = cards.filter(([, s]) => s.memo.trim());
+  const typeLine = types.filter(([, n]) => n).map(([t, n]) => `${t} ${n}`).join(' · ');
+  const page = (n: number, body: ReactNode, cls = '') => <section key={n} className={`susi-page${cls}`}>{body}
+    <footer className="susi-page__foot"><BrandLogo /><span className="num">{n} / {total}</span></footer></section>;
+  const head = (no: number, title: string, sub?: string) => <h3 className="susi-print__h"><span className="num">{no}</span>{title}{sub && <small>{sub}</small>}</h3>;
+  const rankText = (rank: string) => rank === '6회 제외' ? rank : `${rank}순위`;
+  const pages = (from: number, to: number) => from === to ? `${from}쪽` : `${from}–${to}쪽`;
   const line = (s: BoardSlot, rank: string) => { const r = row(s);
     return <tr key={s.application_id}><td className="num">{rank}</td><td><strong>{r.title}</strong>{r.program && <span>{r.program}</span>}</td><td>{r.judge}</td>
-      <td className="num">{r.exam}<span>{r.csat}</span></td><td className="num">{r.deadline}</td><td>{r.eligibility}</td><td className="num">{r.prep}</td></tr>; };
-  const memos = [...board.slots.map((s, i) => [String(i + 1), s] as const), ...board.exempt.map(s => ['6회 제외', s] as const)].filter(([, s]) => s.memo.trim());
+      <td className="num">{r.exam}<span>{r.csat}</span></td><td className="num">{r.deadline}</td><td>{r.eligibility}</td><td className="num">{r.done ? `${r.done[0]} / ${r.done[1]}` : '항목 없음'}</td></tr>; };
+  const card = ([rank, s]: readonly [string, BoardSlot]) => { const r = row(s);
+    return <article key={s.application_id} className="susi-pcard">
+      <header><span className={rank === '6회 제외' ? 'susi-pcard__rank susi-pcard__rank--exempt' : 'susi-pcard__rank num'}>{rank}</span><UniversityLogo university={r.title} />
+        <div><strong>{r.title}</strong>{r.program && <span>{r.program}</span>}</div>{r.judge}</header>
+      <dl><div><dt>고사 · 수능최저</dt><dd className="num">{r.exam}<br />{r.csat}</dd></div><div><dt>마감</dt><dd className="num">{r.deadline}</dd></div><div><dt>자격</dt><dd>{r.eligibility}</dd></div></dl>
+      <div className="susi-pcard__prep"><p><span>준비 진행</span><strong className="num">{r.done ? `완료 ${r.done[0]} / ${r.done[1]}` : '체크리스트 항목 없음'}</strong></p>
+        <span className="susi-pcard__bar"><span style={{ width: `${r.done && r.done[1] ? (r.done[0] / r.done[1]) * 100 : 0}%` }} /></span></div>
+      <p className="susi-pcard__memo"><span>상담 메모</span>{s.memo.trim() || '칸에 적은 메모가 없어요.'}</p></article>; };
+  const tiles = [...dist.map(([v, n]) => [v, n] as const), ...(refs ? [['될각 참고', refs] as const] : []), ...(pending ? [['판정 준비 중', pending] as const] : [])];
+  const cls = (v: string) => v === '경계' ? 'judge-edge' : v in JUDGE ? JUDGE[v as keyof typeof JUDGE][0] : 'judge-none';
   return <article className="print-summary susi-print" aria-hidden="true">
-    <header><h1>수시로 {board.name} 요약</h1>
-      <dl><div><dt>학생</dt><dd className="susi-print__blank" /></div><div><dt>출력일</dt><dd className="num">{printed}</dd></div><div><dt>데이터 기준</dt><dd className="num">시행계획 {dataAsOf}</dd></div></dl>
-      <p className="num">6회 제한 {board.slots.length}/{LIMIT}장 · 6회 제외 {board.exempt.length}장 · 빈 칸 {LIMIT - board.slots.length}칸 · {types.filter(([, n]) => n).map(([t, n]) => `${t} ${n}`).join(' · ')}</p></header>
-    <table><thead><tr><th>순위</th><th>대학 · 전형</th><th>판정</th><th>고사 · 수능최저</th><th>마감</th><th>자격</th><th>준비</th></tr></thead>
-      <tbody>{board.slots.map((s, i) => line(s, String(i + 1)))}
-        {Array.from({ length: LIMIT - board.slots.length }, (_, i) => <tr key={`empty-${i}`}><td className="num">{board.slots.length + i + 1}</td><td colSpan={6}>빈 칸</td></tr>)}
-        {board.exempt.map(s => line(s, '6회 제외'))}</tbody></table>
-    <section><h2>조합 점검</h2>{checks}</section>
-    <section><h2>경고</h2>{warnings.length ? <ul>{warnings.map(w => <li key={w.code + w.title}><strong>▲ {w.title}</strong> {w.message}</li>)}</ul> : <p>조합 경고가 없어요.</p>}</section>
-    {schedule.length > 0 && <section><h2>고사 일정</h2><ul>{schedule.map(r => <li key={r.date ?? 'none'} className="num"><strong>{r.date ? dayText(r.date) : '일정 미정'}</strong> {r.items.map(x => `${x.rank ?? '6회 제외'} ${name(x.slot.application_id)} ${x.slot.exam_kind}`).join(' · ')}{r.overlap > 0 && ` · ▲ 같은 날 ${r.overlap}곳`}</li>)}</ul></section>}
-    <section><h2>상담 메모</h2>{memos.length ? <ul>{memos.map(([rank, s]) => <li key={s.application_id}><strong className="num">{rank} {name(s.application_id)}</strong> {s.memo}</li>)}</ul> : <p>칸에 적은 메모가 없어요.</p>}</section>
-    <p className="disclaimer-note">판정 표시 ● 안정 · ◐ 적정 · ▲ 소신 · ■ 위험 · 대학 공식 자료가 최종 기준이에요 · 6회 제외 기관은 과학기술원·사관학교·경찰대 목록으로 나눠요{isSampleMode() && ' · 샘플의 대학·숫자는 예시예요'}</p>
+    {page(1, <><BrandLogo /><div className="susi-cover">
+      <p className="susi-cover__eyebrow">학부모 · 상담 공유용</p><h1>수시로 {board.name} 리포트</h1>
+      <p>수시 6장의 순서와 판정, 준비 상태, 고사 일정을 한 번에 정리했어요.</p>
+      <dl className="susi-cover__info"><div><dt>학생</dt><dd className="susi-print__blank" /></div><div><dt>출력일</dt><dd className="num">{printed}</dd></div>
+        <div><dt>데이터 기준</dt><dd className="num">시행계획 {dataAsOf}</dd></div>
+        <div><dt>담은 카드</dt><dd className="num">6회 제한 {board.slots.length}/{LIMIT}장 · 6회 제외 {board.exempt.length}장{typeLine && ` · ${typeLine}`}</dd></div></dl></div>
+      <div className="susi-toc"><h2>이 리포트에 담긴 것</h2><ul>
+        <li><strong>한눈에 보기</strong><span>6회 요약 · 판정 분포 · 6장 목록</span><span className="num">2쪽</span></li>
+        <li><strong>카드별 상세</strong><span>순위별 판정 · 고사 · 마감 · 자격 · 준비 · 메모</span><span className="num">{pages(3, 2 + groups.length)}</span></li>
+        <li><strong>점검 · 일정</strong><span>조합 점검 · 경고 · 고사 일정 · 상담 메모</span><span className="num">{last}쪽</span></li></ul></div></>, ' susi-page--cover')}
+    {page(2, <><h2>한눈에 보기</h2>
+      {head(1, '6회 요약')}<div className="susi-p-sum"><p><strong className="num">{board.slots.length}/{LIMIT}장</strong><span className="num">6회 제외 {board.exempt.length}장 · 빈 칸 {LIMIT - board.slots.length}칸</span></p>
+        <ul>{types.map(([t, n]) => <li key={t}><span>{t}</span><strong className="num">{n}장</strong></li>)}</ul></div>
+      {head(2, '판정 분포', `${board.slots.length}장 기준`)}
+      <div className="susi-p-dist">{tiles.map(([v, n]) => <span key={v} className={`susi-p-dist__seg ${cls(v)}`} style={{ flexGrow: n }}><span aria-hidden="true">{v in JUDGE ? JUDGE[v as keyof typeof JUDGE][1] : ''}</span>{v} {n}</span>)}</div>
+      <ul className="susi-p-legend">{(['안정', '적정', '소신', '위험', '경계'] as Verdict[]).map(v => <li key={v}>{badge(v, true)}<span className="num">{dist.find(([d]) => d === v)?.[1] ?? 0}장</span></li>)}</ul>
+      {head(3, '6장 목록')}
+      <table><thead><tr><th>순위</th><th>대학 · 전형</th><th>판정</th><th>고사 · 수능최저</th><th>마감</th><th>자격</th><th>준비</th></tr></thead>
+        <tbody>{board.slots.map((s, i) => line(s, String(i + 1)))}
+          {Array.from({ length: LIMIT - board.slots.length }, (_, i) => <tr key={`empty-${i}`}><td className="num">{board.slots.length + i + 1}</td><td colSpan={6}>빈 칸</td></tr>)}
+          {board.exempt.map(s => line(s, '6회 제외'))}</tbody></table></>)}
+    {groups.map((g, i) => page(3 + i, <><h2>카드별 상세 · {g.length > 1 && g[0][0] !== '6회 제외' && g[g.length - 1][0] !== '6회 제외' ? `${g[0][0]}~${g[g.length - 1][0]}순위` : g.map(([r]) => rankText(r)).join(' · ')}</h2>
+      <div className="susi-pcards">{g.map(card)}</div></>))}
+    {page(last, <><h2>점검 · 일정</h2><p className="susi-print__sub">수시로 {board.name} · 조합 점검 경고 {warnings.length}개</p>
+      {head(4, '조합 점검')}<ul className="susi-p-checks">{checks.map(([label, value, warn]) => <li key={label}>
+        <span className={warn ? 'susi-p-checks__mark is-warn' : 'susi-p-checks__mark'} aria-hidden="true">{warn ? '▲' : <Icon name="check" size={14} />}</span><strong>{label}</strong><span className="num">{value}</span></li>)}</ul>
+      {head(5, '경고', `${warnings.length}개`)}
+      {warnings.length ? warnings.map(w => <div key={w.code + w.title} className="warning-callout"><Icon name="triangle-alert" size={20} /><span><strong>{w.title}</strong><span>{w.message}</span></span></div>) : <p className="susi-p-box">조합 경고가 없어요.</p>}
+      {head(6, '고사 일정', `${board.name}에 적은 면접 · 논술 · 실기 날짜`)}
+      {schedule.length ? <ul className="susi-p-days">{schedule.map(r => <li key={r.date ?? 'none'} className={r.date ? undefined : 'is-undated'}>
+        <p><strong className="num">{r.date ? dayText(r.date) : '일정 미정'}</strong>{r.past && <span>지난 날짜</span>}</p>
+        <p className="num">{r.items.map(x => `${x.rank ?? '6회 제외'} ${name(x.slot.application_id)} ${x.slot.exam_kind}`).join(' · ')}
+          {r.overlap > 0 && <span className="susi-p-days__clash">▲ 같은 날 {r.overlap}곳</span>}</p></li>)}</ul> : <p className="susi-p-box">{board.name}에 적은 고사 일정이 없어요.</p>}
+      {head(7, '상담 메모')}
+      {memos.length ? <ul className="susi-p-box susi-p-memos">{memos.map(([rank, s]) => <li key={s.application_id}><strong className="num">{rank} {name(s.application_id)}</strong> {s.memo}</li>)}</ul> : <p className="susi-p-box">칸에 적은 메모가 없어요.</p>}
+      <p className="disclaimer-note"><Icon name="info" size={14} /><span>판정 표시 ● 안정 · ◐ 적정 · ▲ 소신 · ■ 위험 · 경계는 점선 상자 · 대학 공식 자료가 최종 기준이에요 · 6회 제외 기관은 과학기술원·사관학교·경찰대 목록으로 나눠요{isSampleMode() && ' · 샘플의 대학·숫자는 예시예요'}</span></p></>, ' susi-page--last')}
   </article>;
 }
 

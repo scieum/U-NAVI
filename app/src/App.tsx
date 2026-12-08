@@ -41,7 +41,7 @@ import { StudentRecord } from './screens/StudentRecord';
 import { ResultSummary } from './screens/ResultSummary';
 import { ClassCalendar } from './screens/ClassCalendar';
 import { Login, Signup } from './screens/Auth';
-import { About } from './screens/About';
+import { About, PublicNotice } from './screens/About';
 // 처음 온 사람(소개를 본 적 없는 기기)은 루트에서 서비스 소개로 보냄. 저장소가 막히면 소개를 다시 보여줘도 무해.
 function seenAbout() { try { return localStorage.getItem('jinhak-navi-seen-about') === '1'; } catch { return false; } }
 import { AdminRules as RuleEditorScreen } from './screens/AdminRules';
@@ -80,6 +80,8 @@ export function App() {
         <Route key={o.path} path={o.path} element={o.slug === 'login' ? <Login /> : <Signup />} />
       ))}
       <Route path="/about" element={<About />} />
+      <Route path="/privacy" element={<PublicNotice title="개인정보 처리방침" />} />
+      <Route path="/guide" element={<PublicNotice title="사용 가이드" />} />
       <Route element={<AppShell />}>
         <Route path="/" element={<Navigate to={seenAbout() ? MODE_HOME.student : '/about'} replace />} />
         <Route path="/teacher" element={<Navigate to={MODE_HOME.teacher} replace />} />

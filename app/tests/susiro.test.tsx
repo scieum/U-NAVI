@@ -39,7 +39,7 @@ describe('수시 6장 규칙', () => {
 });
 
 describe('수시로 화면', () => {
-  it('PDF로 내보내기(print-summary): 인쇄할 때만 6칸 표·점검·고지를 담은 요약지를 그린다', async () => {
+  it('PDF로 내보내기(print-summary): 인쇄할 때만 표지·6칸 표·카드 상세·점검·고지를 담은 A4 리포트를 그린다', async () => {
     const a = app('가온대');
     await studentDb.saveApplication(a);
     const one = addToBoard(newBoard('A안'), a.id, a.university), b = updateSlot(one, { ...one.slots[0], memo: '면접 준비 먼저' });
@@ -49,7 +49,7 @@ describe('수시로 화면', () => {
     expect(container.ownerDocument.querySelector('.susi-print')).toBeNull();
     fireEvent(window, new Event('beforeprint'));
     const sheet = container.ownerDocument.querySelector('.susi-print') as HTMLElement;
-    expect(sheet.querySelector('h1')!.textContent).toBe('수시로 A안 요약');
+    expect(sheet.querySelector('h1')!.textContent).toBe('수시로 A안 리포트');
     expect(sheet.querySelectorAll('tbody tr')).toHaveLength(6);
     expect(sheet.querySelector('tbody tr')!.textContent).toContain('판정 준비 중');
     expect(sheet.textContent).toContain('1 가온대 면접 준비 먼저');
