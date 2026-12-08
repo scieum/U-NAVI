@@ -268,7 +268,10 @@ button.susi-check, .susi-check--link { cursor: pointer; }
 /* PDF로 내보내기 = print-summary(design.md): 화면에선 숨기고, 인쇄할 땐 A4 리포트만 */
 .susi-print { display: none; }
 @media print {
-  @page { size: A4 portrait; margin: 0; }
+  /* 쪽 번호·꼬리말은 여백 상자에 찍어요(@page 안은 var()가 안 닿아 tokens.css 값을 그대로 적어요). 카드가 길어져 넘쳐도 꼬리말만 남은 빈 장이 생기지 않아요 */
+  @page { size: A4 portrait; margin: 14mm 14mm 16mm;
+    @bottom-left { content: "U:NAVI"; vertical-align: top; padding-top: 4mm; border-top: 1px solid #e0e0e0; color: #141414; font-size: 9pt; font-weight: 700; }
+    @bottom-right { content: counter(page) " / " counter(pages); vertical-align: top; padding-top: 4mm; border-top: 1px solid #e0e0e0; color: #707070; font-size: 8pt; } }
   body:has(.susiro) :is(.sidebar, .topbar, .appbar, .appbar-title, .sub-nav, .tab-bar-pill, .sample-band, .toast, .susi-panel) { display: none !important; }
   /* 셸 min-height(100vh)·여백이 남으면 빈 2쪽이 생겨요 */
   body:has(.susiro) :is(.shell, .shell__main, .shell__content, .susiro) { min-height: 0 !important; padding: 0 !important; margin: 0 !important; }
@@ -277,10 +280,15 @@ button.susi-check, .susi-check--link { cursor: pointer; }
   .susi-print { display: block; color: var(--color-ink); background: #fff; font-size: 9.5pt; line-height: 1.4; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .susi-print ul { margin: 0; padding: 0; list-style: none; }
   .susi-print p, .susi-print dl, .susi-print dd { margin: 0; }
-  .susi-page { box-sizing: border-box; display: flex; flex-direction: column; min-height: 296mm; padding: 40pt 40pt 24pt; break-after: page; }
+  .susi-page { break-after: page; }
+  .susi-page--cover { box-sizing: border-box; display: flex; flex-direction: column; height: 266mm; }
   .susi-page--last { break-after: auto; }
-  .susi-page > h2 { margin: 0 0 6pt; font-size: 18pt; font-weight: 700; }
-  .susi-page__foot { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 10pt; border-top: 1px solid var(--color-hairline); color: var(--color-text-muted); font-size: 8pt; }
+  /* 카드 뒤 남는 자리에 점검·일정을 이어 붙여요(마지막 카드만 덩그러니 남는 쪽 방지). 제목이 쪽 끝에 홀로 남지 않게 */
+  .susi-page--flow { break-after: auto; }
+  .susi-page--flow + .susi-page h2 { margin-top: 28pt; }
+  .susi-keep { break-inside: avoid; }
+  .susi-print h2, .susi-print h3 { break-after: avoid; }
+  .susi-page h2 { margin: 0 0 6pt; font-size: 18pt; font-weight: 700; }
   .susi-page .brand-logo { display: block; width: auto; height: 12pt; }
   .susi-page--cover > .brand-logo { height: 34pt; }
   /* .susiro h3 { margin: 0 } 보다 앞서도록 .susi-page로 한정 */
@@ -302,7 +310,7 @@ button.susi-check, .susi-check--link { cursor: pointer; }
   .susi-print__blank { align-self: end; height: 22pt; border-bottom: 1px solid var(--color-ink-soft); }
   .susi-toc { margin-top: auto; }
   .susi-toc h2 { margin: 0 0 8pt; font-size: 9pt; font-weight: 700; }
-  .susi-toc li { display: grid; grid-template-columns: 108pt 1fr auto; align-items: center; min-height: 40pt; border-bottom: 1px solid var(--color-hairline); font-size: 8.5pt; }
+  .susi-toc li { display: grid; grid-template-columns: 108pt 1fr; align-items: center; min-height: 40pt; border-bottom: 1px solid var(--color-hairline); font-size: 8.5pt; }
   .susi-toc strong { font-size: 10pt; }
   /* 한눈에 보기 */
   .susi-p-sum { display: grid; grid-template-columns: 124pt repeat(4, 1fr); gap: 8pt; align-items: center; }
@@ -391,7 +399,6 @@ button.susi-check, .susi-check--link { cursor: pointer; }
   .susi-p-box { padding: 10pt 12pt; background: var(--color-canvas-soft); font-size: 8.5pt; }
   .susi-p-memos li + li { margin-top: 4pt; }
   .susi-print .disclaimer-note { display: flex; gap: 4pt; margin-top: auto; padding-top: 12pt; color: var(--color-ink-soft); font-size: 7.5pt; }
-  .susi-page--last .susi-page__foot { margin-top: 8pt; }
 }
 /* 시안 1440 page-header: 배지 좌우 8 · 배지·모드·잠금 사이 12 */
 .topbar__actions .susi-asof { padding-left: 8px; padding-right: 8px; }

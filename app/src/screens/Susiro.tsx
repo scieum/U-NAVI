@@ -406,14 +406,12 @@ export const recentYears = (rows: readonly ResultRow[]) => [...new Set(rows.map(
 const cell = (v: string, unit = '') => v.trim() ? (/^[\d.]+$/.test(v.trim()) ? `${v.trim()}${unit}` : v.trim()) : '-';
 
 /** print-summary(design.md, 2026-12-08 승인 시안 print-report): 학부모·상담 공유용 A4 리포트.
- *  표지 · 한눈에 보기 · 카드별 상세(쪽당 3장) · 점검·일정. 화면에서는 숨고 인쇄할 때만 그려요.
+ *  표지 · 한눈에 보기 · 내 위치 · 카드별 상세(이어서 흐름) · 점검·일정. 화면에서는 숨고 인쇄할 때만 그려요.
  *  학생 기기에는 이름·별칭을 저장하지 않아서(R-PRIV) 학생 칸은 손으로 적도록 비워 둬요. */
 function PrintSummary({ mine, board, printed, types, checks, warnings, schedule, name, row, dist, refs, pending, badge }: { board: Board; printed: string; types: [string, number][];
   checks: [string, string, boolean][]; warnings: CardWarning[]; schedule: ReturnType<typeof examSchedule>; name: (id: string) => string; row: (s: BoardSlot) => PrintRow;
   dist: [Verdict, number][]; refs: number; pending: number; badge: (v: Verdict, compact?: boolean) => ReactNode; mine: [number, number] | null }) {
   const cards = [...board.slots.map((s, i) => [String(i + 1), s] as const), ...board.exempt.map(s => ['6회 제외', s] as const)];
-  const groups = Array.from({ length: Math.ceil(cards.length / 2) }, (_, i) => cards.slice(i * 2, i * 2 + 2)); // 입결 표가 들어가 쪽당 2장
-  const total = 4 + groups.length, last = total;
   // 내 위치 비교: 9등급제 교과 입결의 최근 학년도 70% 컷(없으면 50%)과 내 5 to 9 환산 범위
   const marks = cards.map(([rank, s]) => { const r = row(s), nine = r.history.filter(h => h.grade_system.trim() === '9'), year = nine[0]?.result_year;
     return { rank, title: r.title, cut: year ? yearCut(nine, year) : null }; });
@@ -423,11 +421,9 @@ function PrintSummary({ mine, board, printed, types, checks, warnings, schedule,
   const ticks = Array.from({ length: Math.round((hi - lo) / .5) + 1 }, (_, i) => lo + i * .5);
   const memos = cards.filter(([, s]) => s.memo.trim());
   const typeLine = types.filter(([, n]) => n).map(([t, n]) => `${t} ${n}`).join(' · ');
-  const page = (n: number, body: ReactNode, cls = '') => <section key={n} className={`susi-page${cls}`}>{body}
-    <footer className="susi-page__foot"><BrandLogo /><span className="num">{n} / {total}</span></footer></section>;
+  // 쪽 번호·꼬리말은 @page 여백 상자가 그려요(카드 길이가 달라도 빈 장이 생기지 않게 카드는 이어서 흘러요)
+  const page = (key: string, body: ReactNode, cls = '') => <section key={key} className={`susi-page${cls}`}>{body}</section>;
   const head = (no: number, title: string, sub?: string) => <h3 className="susi-print__h"><span className="num">{no}</span>{title}{sub && <small>{sub}</small>}</h3>;
-  const rankText = (rank: string) => rank === '6회 제외' ? rank : `${rank}순위`;
-  const pages = (from: number, to: number) => from === to ? `${from}쪽` : `${from}–${to}쪽`;
   const line = (s: BoardSlot, rank: string) => { const r = row(s);
     return <tr key={s.application_id}><td className="num">{rank}</td><td><strong>{r.title}</strong>{r.program && <span>{r.program}</span>}</td><td>{r.judge}</td>
       <td className="num">{r.exam}<span>{r.csat}</span></td><td className="num">{r.deadline}</td><td>{r.eligibility}</td><td className="num">{r.done ? `${r.done[0]} / ${r.done[1]}` : '항목 없음'}</td></tr>; };
@@ -448,18 +444,18 @@ function PrintSummary({ mine, board, printed, types, checks, warnings, schedule,
   const tiles = [...dist.map(([v, n]) => [v, n] as const), ...(refs ? [['될각 참고', refs] as const] : []), ...(pending ? [['판정 준비 중', pending] as const] : [])];
   const cls = (v: string) => v === '경계' ? 'judge-edge' : v in JUDGE ? JUDGE[v as keyof typeof JUDGE][0] : 'judge-none';
   return <article className="print-summary susi-print" aria-hidden="true">
-    {page(1, <><BrandLogo /><div className="susi-cover">
+    {page('cover', <><BrandLogo /><div className="susi-cover">
       <p className="susi-cover__eyebrow">학부모 · 상담 공유용</p><h1>수시로 {board.name} 리포트</h1>
       <p>수시 6장의 순서와 판정, 준비 상태, 고사 일정을 한 번에 정리했어요.</p>
       <dl className="susi-cover__info"><div><dt>학생</dt><dd className="susi-print__blank" /></div><div><dt>출력일</dt><dd className="num">{printed}</dd></div>
         <div><dt>데이터 기준</dt><dd className="num">시행계획 {dataAsOf}</dd></div>
         <div><dt>담은 카드</dt><dd className="num">6회 제한 {board.slots.length}/{LIMIT}장 · 6회 제외 {board.exempt.length}장{typeLine && ` · ${typeLine}`}</dd></div></dl></div>
       <div className="susi-toc"><h2>이 리포트에 담긴 것</h2><ul>
-        <li><strong>한눈에 보기</strong><span>6회 요약 · 판정 분포 · 6장 목록</span><span className="num">2쪽</span></li>
-        <li><strong>내 위치 비교</strong><span>내 교과 환산 범위 · 카드별 최근 입결 컷</span><span className="num">3쪽</span></li>
-        <li><strong>카드별 상세</strong><span>순위별 판정 · 시행계획 · 3개년 입결 · 준비 · 메모</span><span className="num">{pages(4, 3 + groups.length)}</span></li>
-        <li><strong>점검 · 일정</strong><span>조합 점검 · 경고 · 고사 일정 · 상담 메모</span><span className="num">{last}쪽</span></li></ul></div></>, ' susi-page--cover')}
-    {page(2, <><h2>한눈에 보기</h2>
+        <li><strong>한눈에 보기</strong><span>6회 요약 · 판정 분포 · 6장 목록</span></li>
+        <li><strong>내 위치 비교</strong><span>내 교과 환산 범위 · 카드별 최근 입결 컷</span></li>
+        <li><strong>카드별 상세</strong><span>순위별 판정 · 시행계획 · 3개년 입결 · 준비 · 메모</span></li>
+        <li><strong>점검 · 일정</strong><span>조합 점검 · 경고 · 고사 일정 · 상담 메모</span></li></ul></div></>, ' susi-page--cover')}
+    {page('overview', <><h2>한눈에 보기</h2>
       {head(1, '6회 요약')}<div className="susi-p-sum"><p><strong className="num">{board.slots.length}/{LIMIT}장</strong><span className="num">6회 제외 {board.exempt.length}장 · 빈 칸 {LIMIT - board.slots.length}칸</span></p>
         <ul>{types.map(([t, n]) => <li key={t}><span>{t}</span><strong className="num">{n}장</strong></li>)}</ul></div>
       {head(2, '판정 분포', `${board.slots.length}장 기준`)}
@@ -470,7 +466,7 @@ function PrintSummary({ mine, board, printed, types, checks, warnings, schedule,
         <tbody>{board.slots.map((s, i) => line(s, String(i + 1)))}
           {Array.from({ length: LIMIT - board.slots.length }, (_, i) => <tr key={`empty-${i}`}><td className="num">{board.slots.length + i + 1}</td><td colSpan={6}>빈 칸</td></tr>)}
           {board.exempt.map(s => line(s, '6회 제외'))}</tbody></table></>)}
-    {page(3, <><h2>내 위치 비교</h2>
+    {page('position', <><h2>내 위치 비교</h2>
       {head(4, '내 교과 위치와 최근 입결 컷', '9등급 기준 · 왼쪽일수록 높은 등급')}
       <p className="susi-print__sub">{mine ? `내 교과 5 to 9 환산 약 ${mine[0].toFixed(2)}~${mine[1].toFixed(2)}등급(전 교과, 추정 범위)` : '내신 성적을 입력하면 내 환산 범위를 함께 보여 줘요.'} · 컷은 각 카드 전형의 최근 학년도 공개 입결이에요.</p>
       <div className="susi-pos"><div className="susi-pos__axis">{ticks.map(t => <span key={t} className="num" style={{ left: at(t) }}>{Number.isInteger(t) ? t : ''}</span>)}</div>
@@ -480,11 +476,10 @@ function PrintSummary({ mine, board, printed, types, checks, warnings, schedule,
           <span className="susi-pos__value num">{m.cut ? `${m.cut.row.result_year} ${m.cut.cut === 'cut_70' ? '70%' : '50%'} ${m.cut.value.toFixed(2)}` : '9등급 교과 컷 없음'}</span></div>)}</div>
       <ul className="susi-pos__legend"><li><span className="susi-pos__mine" />내 환산 범위</li><li><span className="susi-pos__cut" />입결 컷</li></ul>
       <p className="susi-p-box">환산 범위와 컷은 비교 참고용 추정이에요. 컷보다 왼쪽(높은 등급)에 있어도 결과를 뜻하지 않아요. 대학 공식 자료가 최종 기준이에요.</p></>)}
-    {groups.map((g, i) => page(4 + i, <><h2>카드별 상세 · {g.length > 1 && g[0][0] !== '6회 제외' && g[g.length - 1][0] !== '6회 제외' ? `${g[0][0]}~${g[g.length - 1][0]}순위` : g.map(([r]) => rankText(r)).join(' · ')}</h2>
-      <div className="susi-pcards">{g.map(card)}</div></>))}
-    {page(last, <><h2>점검 · 일정</h2><p className="susi-print__sub">수시로 {board.name} · 조합 점검 경고 {warnings.length}개</p>
+    {page('cards', <><h2>카드별 상세</h2><div className="susi-pcards">{cards.map(card)}</div></>, ' susi-page--flow')}
+    {page('checks', <><div className="susi-keep"><h2>점검 · 일정</h2><p className="susi-print__sub">수시로 {board.name} · 조합 점검 경고 {warnings.length}개</p>
       {head(5, '조합 점검')}<ul className="susi-p-checks">{checks.map(([label, value, warn]) => <li key={label}>
-        <span className={warn ? 'susi-p-checks__mark is-warn' : 'susi-p-checks__mark'} aria-hidden="true">{warn ? '▲' : <Icon name="check" size={14} />}</span><strong>{label}</strong><span className="num">{value}</span></li>)}</ul>
+        <span className={warn ? 'susi-p-checks__mark is-warn' : 'susi-p-checks__mark'} aria-hidden="true">{warn ? '▲' : <Icon name="check" size={14} />}</span><strong>{label}</strong><span className="num">{value}</span></li>)}</ul></div>
       {head(6, '경고', `${warnings.length}개`)}
       {warnings.length ? warnings.map(w => <div key={w.code + w.title} className="warning-callout"><Icon name="triangle-alert" size={20} /><span><strong>{w.title}</strong><span>{w.message}</span></span></div>) : <p className="susi-p-box">조합 경고가 없어요.</p>}
       {head(7, '고사 일정', `${board.name}에 적은 면접 · 논술 · 실기 날짜`)}
