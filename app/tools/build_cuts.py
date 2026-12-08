@@ -1,6 +1,6 @@
 """work/mock-score/cuts/*.json(원본 수집, 로컬 전용) → app/src/data/mock-cuts.json(검수 끝난 앱 데이터).
 
-2026-12-08 사용자 결정: EBSi 확정컷만 '공식', 다른 업체 확정·예상표는 업체 표, 블로그 출처는 뺌, 나머지 전부 승인.
+2026-12-08 사용자 결정: EBSi 확정컷만 '공식', 다른 업체 확정컷은 '분석'(kind analysis), 예상표는 업체 예상, 블로그 출처는 뺌, 나머지 전부 승인.
 새 학평 표를 cuts/에 넣고 `python app/tools/build_cuts.py <검수일 YYYY-MM-DD>`로 다시 만든다.
 """
 import glob
@@ -39,7 +39,7 @@ def convert(path, reviewed_at):
             continue
         seen.add(provider)
         tables.append({"id": f"cut-{key}-{provider}", "source": f"{t['provider']} · {t.get('source_title') or ''} {t.get('source_url') or ''}".strip(),
-                       "review_status": "verified", "provider": provider, "kind": "official" if official else "expected",
+                       "review_status": "verified", "provider": provider, "kind": "official" if official else "analysis" if t["kind"] == "official" else "expected",
                        "source_url": t.get("source_url"), "source_title": t.get("source_title"), "as_of": t.get("as_of"),
                        "reviewed_at": reviewed_at, "subjects": subjects})
     return {"exam": d["exam"], "tables": tables} if tables else None

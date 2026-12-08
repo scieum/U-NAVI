@@ -25,7 +25,7 @@ export interface ScoreRow { raw: number; std: number | null; pct: number | null 
 export interface SubjectCuts { absolute: boolean; rows: CutRow[]; scores?: ScoreRow[] }
 /** 한 업체(또는 공식)의 한 시험 표. 검수 상태는 표마다 따로예요. */
 export interface ProviderTable extends Provenance {
-  provider: string; kind: 'official' | 'expected'; source_url?: string; source_title?: string;
+  provider: string; kind: 'official' | 'expected' | 'analysis'; // analysis = 성적 발표 뒤 업체 확정 분석(2026-12-08 사용자 결정) source_url?: string; source_title?: string;
   as_of: string | null; reviewed_at?: string; subjects: Partial<Record<Area, SubjectCuts>>;
 }
 export interface CutTable { exam: string; tables: ProviderTable[] }

@@ -20,7 +20,7 @@ const examsOf = (g: number, extra: string) => [...new Set([...cutExams, ...mockE
 /** 같은 학년 목록에 여러 해가 섞이면 회차 이름에 연도를 붙여요(2025 고1 · 2026 고1). */
 const monthOf = (exam: string) => new Set(examsOf(examGrade(exam), exam).map(year)).size > 1 ? `${year(exam)}년 ${month(exam)}` : month(exam);
 const defaultProvider = (t: CutTable | undefined) => { const list = orderedTables(t); return (list.find(x => x.kind === 'official') ?? list.find(x => x.provider === '대성마이맥') ?? list[0])?.provider ?? null; };
-const sourceLine = (t: ProviderTable) => [`${t.provider} ${t.kind === 'official' ? '공식' : '예상'}${t.as_of ? ` · ${t.as_of} 기준` : ''}`, t.reviewed_at ? `검수 ${t.reviewed_at}` : ''].filter(Boolean);
+const sourceLine = (t: ProviderTable) => [`${t.provider} ${t.kind === 'official' ? '공식' : t.kind === 'analysis' ? '분석' : '예상'}${t.as_of ? ` · ${t.as_of} 기준` : ''}`, t.reviewed_at ? `검수 ${t.reviewed_at}` : ''].filter(Boolean);
 const caption = (t: CutTable | undefined) => { const n = reviewedTables(t).length, d = reviewedAt(t); return n ? `업체 예상 ${n}곳${d ? ` · 검수 ${d}` : ''}` : t ? '검수 중' : '아직 없어요'; };
 const GRADES = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 
