@@ -1,4 +1,4 @@
-/* App Shell — 모바일·태블릿(<1024): 앱바 + sub-nav + 하단 탭바 / PC(≥1024): 사이드바 + 상단 바 */
+/* App Shell — 모바일(<600): 앱바 + sub-nav + 하단 탭바 / 태블릿(600~1023): 왼쪽 레일 72 + 앱바 + sub-nav / PC(≥1024): 사이드바 + 상단 바 */
 .shell {
   min-height: 100vh;
 }
@@ -143,6 +143,33 @@
     padding-left: var(--spacing-lg);
     padding-right: var(--spacing-lg);
   }
+}
+
+/* ── 태블릿(600~1023, design.md 태블릿 · home/768 시안): 하단 탭바 대신 왼쪽 아이콘 레일 72. 같은 탭 데이터를 세로로 그려요.
+   칸 72×64(오른쪽 선 1 빼고 71), 아이콘 20 위 · 이름 label 12 아래. 선택 = sidebar-item selected, 나머지 = sidebar-group 접힘 */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .shell__main { margin-left: 72px; }
+  .shell__content { padding-bottom: var(--spacing-lg); }
+  .tab-bar-pill {
+    inset: 0 auto 0 0;
+    flex-direction: column;
+    gap: var(--spacing-xxs);
+    width: 72px;
+    height: auto;
+    padding-top: var(--spacing-xs);
+    border: 0;
+    border-right: 1px solid var(--color-hairline-soft);
+  }
+  .tab-bar-pill__tab {
+    flex: none;
+    height: 64px;
+    gap: var(--spacing-xxs);
+    color: var(--color-ink-soft);
+    font-weight: var(--font-label-weight);
+  }
+  .tab-bar-pill__tab .icon { width: 20px !important; height: 20px !important; } /* Icon은 인라인 크기(24)를 써서 덮어써요 */
+  .tab-bar-pill__tab[aria-current='page'] { background: var(--color-accent-soft); border-left: 3px solid var(--color-accent); } /* 시안: 막대만큼 아이콘·이름이 오른쪽으로 */
+  .tab-bar-pill__tab[aria-current='page'] .icon { color: inherit; }
 }
 
 /* ── PC ── */

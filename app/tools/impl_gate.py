@@ -329,10 +329,10 @@ def figma_frame(entry):
     inside = lambda a, b: a is not b and a["name"] == b["name"] and b["x"] - 1 <= a["x"] and b["y"] - 1 <= a["y"] \
         and a["x"] + a["w"] <= b["x"] + b["w"] + 1 and a["y"] + a["h"] <= b["y"] + b["h"] + 1 and a["w"] * a["h"] < b["w"] * b["h"]
     blocks[:] = [a for a in blocks if not any(inside(a, b) for b in blocks)]
-    # PC 사이드바 폭(248) 안 글자는 셸(인스턴스가 아닌 사이드바를 그린 시안도 있어서 위치로 뺀다)
+    # PC 사이드바 폭(248) · 태블릿 레일 폭(72, design.md 태블릿) 안 글자는 셸(인스턴스가 아닌 사이드바를 그린 시안도 있어서 위치로 뺀다)
     has_side = any(n.get("name", "").startswith("sidebar") for n in _iter(doc))
-    # shortcut: 태블릿 레일(72) 셸 글자는 아직 빼지 않아요. 태블릿 셸 시안이 나오면 레일 이름으로 여기서 뺍니다.
-    side = 248 if has_side and doc["absoluteBoundingBox"]["width"] >= 1000 else 0
+    fw = doc["absoluteBoundingBox"]["width"]
+    side = (248 if fw >= 1000 else 72 if fw >= 600 else 0) if has_side else 0
     content = [t for t in texts if not set(t["comps"]) & SHELL and t["w"] > 0 and t["x"] >= side]
     metrics["text_left"] = min((t["x"] for t in content), default=None)
     if "sidebar" in shell:

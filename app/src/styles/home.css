@@ -112,4 +112,18 @@ div.home-heading > p { margin-top: 4px; font-size: var(--font-body-lg-size); fon
   .home-shortcuts__list { grid-auto-flow: row; gap: 0; padding: 0 20px; background: var(--color-canvas); }
   .home-note { align-items: center; }
 }
+/* 태블릿(home/768 1497:7065): 위 24 · 구역 사이 32 · 5 to 9 카드(399)와 D-day 두 칸을 나란히 · 바로가기는 줄바꿈(HUG, 줄 사이 12) */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .shell__content:has(.home-dashboard) { padding: var(--spacing-lg); }
+  .student-screen.home-dashboard { grid-template-columns: 399px minmax(0, 1fr); column-gap: var(--spacing-md); row-gap: var(--spacing-xl); }  /* student.css gap 24보다 앞서게 */
+  .home-dashboard > *, .home-left > *, .home-right > * { grid-column: 1 / -1; }
+  .home-dashboard .home-range { grid-column: 1; }
+  .home-dashboard .home-dday { grid-column: 2; grid-template-columns: none; grid-template-rows: 1fr 1fr; gap: var(--spacing-md); }
+  .home-dashboard > .home-heading { margin-bottom: -16px; }
+  div.home-heading > p { line-height: 26px; } .home-stat > p { line-height: 23px; } /* 시안 글 상자 높이(25.5→26 · 22.5→23)대로 아래 구역 y를 맞춰요 */
+  .home-shortcuts__list { display: flex; flex-wrap: wrap; gap: 12px var(--spacing-lg); padding: 4px 20px; }
+  .home-shortcuts__list a { min-height: 24px; }
+  .home-shortcuts__list a > span:not(.icon) { flex: none; padding-right: 1px; } /* 시안 HUG 글자 상자는 정수로 올림(90·71·111) → 소수 폭이 쌓여 뒤 칸이 1~2px 당겨지지 않게 */
+  .home-tile { align-content: start; } /* 늘어난 칸(133)에서 글줄이 벌어지지 않게 */
+}
 .home-empty .icon svg { stroke-width: 1; } /* 48px에서도 선 굵기 2px(시안) */
