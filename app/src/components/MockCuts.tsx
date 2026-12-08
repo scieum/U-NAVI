@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { cutExams, cutTableFor, mockExams } from '../data/mock-exams';
-import { areasFor, cutGrade, examGrade, isReviewed, orderedTables, reviewedAt, reviewedTables, type Area, type CutTable, type MockScore, type ProviderTable } from '../domain/mock';
+import { areasFor, cutGrade, examGrade, isReviewed, orderedTables, reviewedAt, reviewedTables, tableKinds, type Area, type CutTable, type MockScore, type ProviderTable } from '../domain/mock';
 import { Icon } from './Icon';
 import { Modal } from './Modal';
 import { SegmentedControl } from './SegmentedControl';
@@ -21,7 +21,7 @@ const examsOf = (g: number, extra: string) => [...new Set([...cutExams, ...mockE
 const monthOf = (exam: string) => new Set(examsOf(examGrade(exam), exam).map(year)).size > 1 ? `${year(exam)}년 ${month(exam)}` : month(exam);
 const defaultProvider = (t: CutTable | undefined) => { const list = orderedTables(t); return (list.find(x => x.kind === 'official') ?? list.find(x => x.provider === '대성마이맥') ?? list[0])?.provider ?? null; };
 const sourceLine = (t: ProviderTable) => [`${t.provider} ${t.kind === 'official' ? '공식' : t.kind === 'analysis' ? '분석' : '예상'}${t.as_of ? ` · ${t.as_of} 기준` : ''}`, t.reviewed_at ? `검수 ${t.reviewed_at}` : ''].filter(Boolean);
-const caption = (t: CutTable | undefined) => { const n = reviewedTables(t).length, d = reviewedAt(t); return n ? `업체 예상 ${n}곳${d ? ` · 검수 ${d}` : ''}` : t ? '검수 중' : '아직 없어요'; };
+const caption = (t: CutTable | undefined) => { const n = reviewedTables(t).length, d = reviewedAt(t); return n ? `${tableKinds(reviewedTables(t))}${d ? ` · 검수 ${d}` : ''}` : t ? '검수 중' : '아직 없어요'; };
 const GRADES = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 
 /** 모의고사 화면의 고르기 목록(시험 바꾸기 · 등급컷 칩 공용): 행 = 이름 + caption 설명, 고른 행 = Selected + 오른쪽 체크. */
@@ -94,7 +94,7 @@ export function MockCuts({ exam, mocks, desktop, note }: { exam: string; mocks: 
       <tbody>{GRADES.map(g => <tr key={g}><th scope="row" className={g === 9 ? 'text-muted' : ''}>{g}</th>{cell(t, subj, g, 'raw')}</tr>)}</tbody></table> : empty('이 회차의 등급컷은 아직 없어요');
   } else {
     const ok = tables.filter(isReviewed), wait = tables.length - ok.length, times = ok.map(t => t.as_of ?? '').filter(Boolean).sort(), my = mine(subj);
-    source = [`업체 예상 ${ok.length}곳${times.length ? ` · 기준 ${times[0]}${times.length > 1 ? ` ~ ${times.at(-1)}` : ''}` : ''}`, `${reviewedAt(table) ? `검수 ${reviewedAt(table)}` : ''}${wait ? ` · 검수 전 업체 ${wait}곳은 준비 중이에요` : ''}`.replace(/^ · /, '')];
+    source = [`${tableKinds(ok)}${times.length ? ` · 기준 ${times[0]}${times.length > 1 ? ` ~ ${times.at(-1)}` : ''}` : ''}`, `${reviewedAt(table) ? `검수 ${reviewedAt(table)}` : ''}${wait ? ` · 검수 전 업체 ${wait}곳은 준비 중이에요` : ''}`.replace(/^ · /, '')];
     body = <table className="data-table ms-cut-table" style={{ ['--cols' as string]: tables.length }}><thead><tr><th scope="col">등급</th>{tables.map(t => isReviewed(t)
       ? head(t.kind === 'official' ? '공식' : t.provider, () => setDetail({ t, area: subj }))
       : head(t.provider, null, <span className="ms-badge">준비 중</span>))}</tr></thead>

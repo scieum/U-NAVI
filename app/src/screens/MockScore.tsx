@@ -12,7 +12,7 @@ import { dataAsOf } from '../data/catalog';
 import { cutTableFor, mockExams } from '../data/mock-exams';
 import { sampleMinimums, sampleScreenMocks, type MinimumCriterion } from '../data/sample/mockScore';
 import { isSampleMode, useSampleMode } from '../data/sample/mode';
-import { AREAS, OPTIONAL_AREAS, areasFor, pendingTables, readGrade, readProviders, reviewedAt, reviewedTables, spanText, validRaw, type Area, type CutTable, type GradeRead, type MockScore as Mock } from '../domain/mock';
+import { AREAS, OPTIONAL_AREAS, areasFor, pendingTables, readGrade, readProviders, reviewedAt, reviewedTables, spanText, tableKinds, validRaw, type Area, type CutTable, type GradeRead, type MockScore as Mock } from '../domain/mock';
 import { CORE, examsByRecent, gradesForMinimum, judgeMinimum, minimumSum, type Core, type Verdict } from '../domain/minimum';
 import type { MockGrades } from '../domain/scoreImport';
 import { passesReview } from '../engine/types';
@@ -91,7 +91,7 @@ function steps(card: Card, table: CutTable, g: MockGrades | null, mock: Mock | u
     : `국 ${grade('국어')} · 수 ${grade('수학')} · 영 ${grade('영어')}\n탐 ${grade('탐구')}(${pair} 중 좋은 쪽)`;
   const ok = reviewedTables(table), times = ok.map(t => t.as_of ?? '').filter(Boolean).sort(), at = reviewedAt(table);
   const out: [string, string][] = [
-    ['등급 읽은 표', `업체 예상 ${ok.length}곳\n${ok.map(t => t.provider).join(' · ')}`],
+    ['등급 읽은 표', `${tableKinds(ok)}\n${ok.map(t => t.provider).join(' · ')}`],
     ['기준 시각 · 검수일', `${times[0] ?? '—'}${times.length > 1 ? ` ~ ${times.at(-1)}` : ''}${at ? `\n검수 ${at}` : ''}`],
   ];
   if (!desktop) out.push(['영역별 범위', areas.filter(a => mock?.raw[a] !== undefined).map(a => {
@@ -232,7 +232,7 @@ function MockScoreForm({ requestedExam }: { requestedExam: string | null }) {
   /** 펼친 업체별 값(3-19): 가나다순(공식 맨 위), 강조 · 순위 · 판정 색 없음. */
   const expand = (a: Area) => {
     const rows = readProviders(saved?.raw[a], a, table);
-    return <div className="ms-expand"><p className="t-caption text-muted">{official ? `공식 · 업체 예상 ${reviewed.length - 1}곳` : `업체 예상 ${reviewed.length}곳 · 공식 발표 전이에요`}</p>
+    return <div className="ms-expand"><p className="t-caption text-muted">{official ? tableKinds(reviewed) : `${tableKinds(reviewed)} · 공식 발표 전이에요`}</p>
       <table className="data-table ms-expand__table"><thead><tr><th scope="col">업체</th><th scope="col">등급</th><th scope="col">표준점수</th><th scope="col">백분위</th>{desktop && <><th scope="col">기준 시각</th><th scope="col">검수일</th></>}</tr></thead>
         <tbody>{rows.map(r => <tr key={r.table.provider}><th scope="row">{r.table.kind === 'official' ? <Badge>공식</Badge> : r.table.provider}{!desktop && r.table.as_of && <small className="t-caption text-muted">{r.table.as_of}</small>}</th>
           <td className="num">{r.grade}</td><td className={`num${r.std === null ? ' text-muted' : ''}`}>{r.std ?? '준비 중'}</td><td className={`num${r.pct === null ? ' text-muted' : ''}`}>{r.pct ?? '준비 중'}</td>
@@ -325,7 +325,7 @@ function MockScoreForm({ requestedExam }: { requestedExam: string | null }) {
   const cuts = <MockCuts key={exam} exam={exam} mocks={mocks} desktop={desktop} note={<Note>업체 예상 등급컷은 실제 성적과 다를 수 있어요 · 성적 통지표가 최종 기준이에요</Note>} />;
 
   const examDesc = (e: string) => { const t = cutTableFor(e), n = AREAS.filter(a => mocks.find(m => m.exam === e)?.raw[a.key] !== undefined).length, r = reviewedTables(t).length, d = reviewedAt(t);
-    return `${r ? `업체 예상 ${r}곳${d ? ` · 검수 ${d}` : ''}` : t ? '업체 예상 검수 중' : '등급컷 준비 중'} · ${n ? `원점수 ${n}개` : '원점수 없음'}`; };
+    return `${r ? `${tableKinds(reviewedTables(t))}${d ? ` · 검수 ${d}` : ''}` : t ? '업체 예상 검수 중' : '등급컷 준비 중'} · ${n ? `원점수 ${n}개` : '원점수 없음'}`; };
   const examList = <PickList label="시험 고르기" items={exams.map(e => ({ value: e, label: e, desc: examDesc(e) }))} current={exam} onPick={changeExam} />;
   const closePick = () => setPicking(false);
   const send = <ButtonPrimary disabled={!anyRaw} onClick={() => setSending(true)}>선생님께 보내기</ButtonPrimary>;

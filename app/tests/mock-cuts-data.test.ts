@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { cutTableFor, cutTables } from '../src/data/mock-exams';
-import { readGrade, reviewedTables } from '../src/domain/mock';
+import { readGrade, reviewedTables, tableKinds } from '../src/domain/mock';
 
 // 2026-12-08 사용자 승인 학평 등급컷(app/tools/build_cuts.py가 만든 mock-cuts.json)
 describe('승인된 학평 등급컷', () => {
@@ -21,5 +21,9 @@ describe('승인된 학평 등급컷', () => {
     const read = readGrade(cut1, '국어', t);
     expect(read.status).toBe('ready');
     if (read.status === 'ready') expect([read.min, read.max]).toEqual([1, 1]);
+  });
+  it('표 묶음 이름은 종류대로(공식 · 분석 · 업체 예상)', () => {
+    expect(tableKinds(reviewedTables(cutTableFor('2026년 3월 학력평가(고2)')))).toBe('공식 · 분석 5곳');
+    expect(tableKinds(reviewedTables(cutTableFor('2025년 3월 학력평가(고1)')))).toBe('공식 · 분석 1곳 · 업체 예상 1곳');
   });
 });

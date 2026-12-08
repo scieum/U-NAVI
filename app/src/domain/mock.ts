@@ -40,6 +40,11 @@ export const orderedTables = (table: CutTable | undefined) => [...(table?.tables
 export const reviewedTables = (table: CutTable | undefined) => orderedTables(table).filter(usable);
 export const pendingTables = (table: CutTable | undefined) => orderedTables(table).filter(t => !usable(t));
 export const isReviewed = usable;
+/** 표 묶음 이름: "공식 · 분석 5곳 · 업체 예상 2곳"(있는 것만). 업체 예상만 있으면 예전 문구 "업체 예상 n곳" 그대로예요. */
+export const tableKinds = (list: readonly ProviderTable[]) => {
+  const n = (k: ProviderTable['kind']) => list.filter(t => t.kind === k).length;
+  return [n('official') ? '공식' : '', n('analysis') ? `분석 ${n('analysis')}곳` : '', n('expected') ? `업체 예상 ${n('expected')}곳` : ''].filter(Boolean).join(' · ');
+};
 
 /** 한 업체 표에서 원점수가 들어가는 등급: 원점수 이상인 가장 낮은 컷의 등급. 컷보다 낮으면 컷 없는 다음 등급. */
 export function cutGrade(raw: number, s: SubjectCuts): number {
