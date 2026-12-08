@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { cutTableFor, mockExams } from '../data/mock-exams';
+import { cutExams, cutTableFor, mockExams } from '../data/mock-exams';
 import { areasFor, cutGrade, examGrade, isReviewed, orderedTables, reviewedAt, reviewedTables, type Area, type CutTable, type MockScore, type ProviderTable } from '../domain/mock';
 import { Icon } from './Icon';
 import { Modal } from './Modal';
@@ -14,7 +14,11 @@ const ABSOLUTE: readonly Area[] = ['영어', '한국사', '제2외국어/한문'
 const final = (w: string) => { const c = w.charCodeAt(w.length - 1) - 0xac00; return c >= 0 && c <= 11171 && c % 28 !== 0; };
 const topic = (w: string) => w + (final(w) ? '은' : '는');
 const month = (exam: string) => exam.includes('수능') ? '수능' : `${exam.match(/(\d+)월/)?.[1] ?? ''}월`;
-const examsOf = (g: number, extra: string) => [...new Set([...mockExams, extra])].filter(e => examGrade(e) === g).reverse(); // 최근 회차가 위
+const year = (exam: string) => { const m = exam.match(/(\d{4})(년|학년도)/); return m ? Number(m[1]) - (m[2] === '학년도' ? 1 : 0) : 0; }; // 2028학년도 수능 = 2027년 11월
+const examsOf = (g: number, extra: string) => [...new Set([...cutExams, ...mockExams, extra])].filter(e => e && examGrade(e) === g)
+  .sort((a, b) => year(b) - year(a) || Number(b.match(/(\d+)월/)?.[1] ?? 99) - Number(a.match(/(\d+)월/)?.[1] ?? 99)); // 최근 회차가 위
+/** 같은 학년 목록에 여러 해가 섞이면 회차 이름에 연도를 붙여요(2025 고1 · 2026 고1). */
+const monthOf = (exam: string) => new Set(examsOf(examGrade(exam), exam).map(year)).size > 1 ? `${year(exam)}년 ${month(exam)}` : month(exam);
 const defaultProvider = (t: CutTable | undefined) => { const list = orderedTables(t); return (list.find(x => x.kind === 'official') ?? list.find(x => x.provider === '대성마이맥') ?? list[0])?.provider ?? null; };
 const sourceLine = (t: ProviderTable) => [`${t.provider} ${t.kind === 'official' ? '공식' : '예상'}${t.as_of ? ` · ${t.as_of} 기준` : ''}`, t.reviewed_at ? `검수 ${t.reviewed_at}` : ''].filter(Boolean);
 const caption = (t: CutTable | undefined) => { const n = reviewedTables(t).length, d = reviewedAt(t); return n ? `업체 예상 ${n}곳${d ? ` · 검수 ${d}` : ''}` : t ? '검수 중' : '아직 없어요'; };
@@ -53,7 +57,7 @@ export function MockCuts({ exam, mocks, desktop, note }: { exam: string; mocks: 
     if (kind === 'subject') setSubject(value as Area);
   };
   const options: Record<Picker, { title: string; items: PickItem[]; current: string }> = {
-    month: { title: '회차 고르기', current: cutExam, items: examsOf(grade, cutExam).map(e => ({ value: e, label: month(e), desc: caption(cutTableFor(e)) })) },
+    month: { title: '회차 고르기', current: cutExam, items: examsOf(grade, cutExam).map(e => ({ value: e, label: monthOf(e), desc: caption(cutTableFor(e)) })) },
     grade: { title: '학년 고르기', current: String(grade), items: [1, 2, 3].map(g => ({ value: String(g), label: `고${g}` })) },
     provider: { title: '업체 고르기', current: chosen?.provider ?? '', items: tables.map(t => ({ value: t.provider, label: t.kind === 'official' ? '공식' : t.provider, desc: isReviewed(t) ? `${t.as_of ?? ''} 기준` : '검수 중', pending: !isReviewed(t) })) },
     subject: { title: '과목 고르기', current: subj, items: areas.map(a => ({ value: a.key, label: a.key, desc: absolute(a.key) ? '절대평가 · 업체와 상관없이 같아요' : undefined })) },
@@ -119,7 +123,7 @@ export function MockCuts({ exam, mocks, desktop, note }: { exam: string; mocks: 
     <div className="ms-cuts__title"><h3 className="ms-scores__title">등급컷 표 보기</h3><p className="t-caption text-muted">관리자가 검수한 표만 보여 줘요</p></div>
     <div className="ms-cuts__controls">
       <SegmentedControl label="등급컷 보기" value={view} onChange={setView} options={[{ value: 'vendor', label: '업체별' }, { value: 'subject', label: '과목별' }]} />
-      <div className="ms-cuts__chips">{chip('month', month(cutExam), '회차')}{chip('grade', `고${grade}`, '학년')}
+      <div className="ms-cuts__chips">{chip('month', monthOf(cutExam), '회차')}{chip('grade', `고${grade}`, '학년')}
         {view === 'vendor' ? chip('provider', chosen ? (chosen.kind === 'official' ? '공식' : chosen.provider) : '업체', '업체') : chip('subject', subj, '과목')}</div>
     </div>
     {source.length > 0 && <div className="ms-cuts__source t-caption text-muted">{view === 'vendor' && chosen?.kind === 'official' && <span className="ms-badge">공식</span>}{desktop ? <p>{source.join(' · ')}</p> : source.map(l => <p key={l}>{l}</p>)}</div>}

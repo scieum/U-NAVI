@@ -73,7 +73,7 @@ describe('모의고사 화면', () => {
     fireEvent.change(kor, { target: { value: '87' } }); fireEvent.blur(kor);
     await waitFor(async () => expect((await studentDb.mocks.toArray())[0].raw).toEqual({ 국어: 87 }));
     expect(await screen.findByText('6개 중 1개 입력')).toBeTruthy();
-    expect(screen.getAllByText('등급컷 준비 중').length).toBeGreaterThan(0);
+    expect(screen.getByText('표준점수 136 · 백분위 96')).toBeTruthy(); // 2026-03 고2 EBSi 공식 국어 87 = 1등급(승인 데이터)
     const social = screen.getByLabelText('통합사회 원점수');
     fireEvent.change(social, { target: { value: '60' } }); fireEvent.blur(social);
     expect((await screen.findByRole('alert')).textContent).toContain('통합사회 원점수는 0~50 사이 정수로 적어 주세요');

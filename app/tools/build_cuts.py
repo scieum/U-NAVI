@@ -1,0 +1,60 @@
+"""work/mock-score/cuts/*.json(원본 수집, 로컬 전용) → app/src/data/mock-cuts.json(검수 끝난 앱 데이터).
+
+2026-12-08 사용자 결정: EBSi 확정컷만 '공식', 다른 업체 확정·예상표는 업체 표, 블로그 출처는 뺌, 나머지 전부 승인.
+새 학평 표를 cuts/에 넣고 `python app/tools/build_cuts.py <검수일 YYYY-MM-DD>`로 다시 만든다.
+"""
+import glob
+import json
+import os
+import sys
+from collections import Counter
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+SRC = os.path.join(ROOT, "work", "mock-score", "cuts")
+OUT = os.path.join(ROOT, "app", "src", "data", "mock-cuts.json")
+
+
+def complete(s):
+    """1~8등급 원점수가 모두 있는 과목만(빈 칸이 있으면 등급 읽기가 틀어져요)."""
+    raws = {r["grade"]: r.get("raw") for r in s.get("rows", [])}
+    return all(raws.get(g) is not None for g in range(1, 9))
+
+
+def convert(path, reviewed_at):
+    d = json.load(open(path, encoding="utf-8"))
+    key = os.path.basename(path)[:-5]
+    tables, seen = [], set()
+    # 같은 업체 · 같은 종류 표가 여럿이면 과목이 가장 많은 것 하나만(예: 2025-10 EBSi 예상 두 시점)
+    for t in sorted(d["tables"], key=lambda t: -len(t.get("subjects", {}))):
+        if "블로그" in t["provider"]:
+            continue
+        official = t["kind"] == "official" and t["provider"] == "EBSi"
+        provider = t["provider"] if official or t["provider"] != "EBSi" else "EBSi(가채점)"
+        if provider in seen:
+            continue
+        subjects = {k: {"absolute": bool(s.get("absolute")),
+                        "rows": [{"grade": r["grade"], "raw": r["raw"], "std": r.get("std"), "pct": r.get("pct")} for r in sorted(s["rows"], key=lambda r: r["grade"]) if r["grade"] <= 8]}
+                    for k, s in t.get("subjects", {}).items() if complete(s)}
+        if not subjects:
+            continue
+        seen.add(provider)
+        tables.append({"id": f"cut-{key}-{provider}", "source": f"{t['provider']} · {t.get('source_title') or ''} {t.get('source_url') or ''}".strip(),
+                       "review_status": "verified", "provider": provider, "kind": "official" if official else "expected",
+                       "source_url": t.get("source_url"), "source_title": t.get("source_title"), "as_of": t.get("as_of"),
+                       "reviewed_at": reviewed_at, "subjects": subjects})
+    return {"exam": d["exam"], "tables": tables} if tables else None
+
+
+def main():
+    reviewed_at = sys.argv[1] if len(sys.argv) > 1 else "2026-12-08"
+    out = [c for f in sorted(glob.glob(os.path.join(SRC, "*.json"))) if os.path.basename(f) != "review.json" for c in [convert(f, reviewed_at)] if c]
+    for c in out:  # self-check: 시험마다 공식은 하나 이하, 업체 이름은 겹치지 않음
+        assert sum(t["kind"] == "official" for t in c["tables"]) <= 1, c["exam"]
+        assert not [p for p, n in Counter(t["provider"] for t in c["tables"]).items() if n > 1], c["exam"]
+    json.dump(out, open(OUT, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
+    for c in out:
+        print(c["exam"], [(t["provider"], t["kind"], len(t["subjects"])) for t in c["tables"]])
+
+
+if __name__ == "__main__":
+    main()

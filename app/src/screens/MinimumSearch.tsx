@@ -9,8 +9,7 @@ import { ScreenActions } from '../components/ScreenActions';
 import { UniversityLogo } from '../components/UniversityLogo';
 import { loadAdmissionPlans } from '../data/admissionPlans';
 import { dataAsOf } from '../data/catalog';
-import { cutTables as releasedCuts } from '../data/mock-exams';
-import { sampleCutTables } from '../data/sample/mockScore';
+import { cutTableFor } from '../data/mock-exams';
 import { SAMPLE_MINIMUM_PENDING, sampleMinimumRules } from '../data/sample/minimumSearch';
 import { isSampleMode, useSampleMode } from '../data/sample/mode';
 import { sampleTrendMocks } from '../data/sample/scoreTrend';
@@ -77,7 +76,7 @@ function compareText(row: SearchRow) {
 }
 const reasonText = (row: SearchRow) => row.judged.verdict === '근접' ? '한 영역이 1등급 오르면 기준 안이에요' : row.judged.verdict === '충족' ? '지금 등급으로 기준 안이에요' : row.judged.reason;
 
-export function MinimumSearch({ load = loadMinimumSource, cuts = [...releasedCuts, ...sampleCutTables] }: { load?: () => Promise<MinimumSource>; cuts?: readonly CutTable[] }) {
+export function MinimumSearch({ load = loadMinimumSource, cuts }: { load?: () => Promise<MinimumSource>; cuts?: readonly CutTable[] }) {
   const sample = useSampleMode();
   const student = useStudent();
   const desktop = useDesktop();
@@ -94,7 +93,7 @@ export function MinimumSearch({ load = loadMinimumSource, cuts = [...releasedCut
   // 성적 추이와 같아요: 샘플 모드에서만 9·10월 샘플 모의고사를 덧붙여 봐요(저장하지 않아요).
   const mocks = sample ? [...stored, ...sampleTrendMocks.filter(s => !stored.some(m => m.exam === s.exam))] : stored;
   const exam = examsByRecent(mocks.map(m => m.exam))[0] ?? '';
-  const table = cuts.find(t => t.exam === exam); // 검수 여부는 readGrade가 업체 표마다 봐요
+  const table = cuts ? cuts.find(t => t.exam === exam) : cutTableFor(exam); // 모의고사 화면과 같은 표(샘플 모드면 샘플만). 검수 여부는 readGrade가 봐요
   const mock = mocks.find(m => m.exam === exam);
   const grades = mock && table ? gradesForMinimum(mock, table) : null;
   const month = exam.match(/(\d{1,2})월/)?.[1];
