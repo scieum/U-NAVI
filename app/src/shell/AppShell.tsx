@@ -6,6 +6,7 @@ import { BrandLogo } from '../components/BrandLogo';
 import { ModeSwitch } from './ModeSwitch';
 import { DETAILS, MORE_PATH, NAV, locate, modeOf, type NavGroup } from './nav';
 import { workspaceOf } from './workspace';
+import { isDesktop, teacherAllowed } from './desktop';
 import { TeacherLockButton, TeacherLockGate } from '../components/TeacherLock';
 import { StudentLockButton, StudentLockGate } from '../components/StudentLock';
 import { TeacherBackupButton } from '../components/TeacherBackup';
@@ -31,8 +32,10 @@ export function AppShell() {
   const mode = workspaceOf(pathname);
   const adminName = useAdminName();
   const isMore = pathname === MORE_PATH[mode];
-  // 교사 셸은 교사 메뉴만(v2 시안, 2026-11-24 사용자 결정). 학생 화면은 모드 전환으로 간다.
-  const sections: [string | null, NavGroup[]][] = [[null, NAV[mode]]];
+  // 교사 셸은 교사 메뉴만(v2 시안, 2026-11-24 사용자 결정). PC 프로그램은 학생 기능도 함께(2026-12-09 사용자 요청).
+  const sections: [string | null, NavGroup[]][] = isDesktop() && mode === 'teacher' ? [[null, NAV.teacher], ['학생 기능', NAV.student]] : [[null, NAV[mode]]];
+  // 모드 전환: 웹은 학생만, PC 프로그램은 교사만이라 개발·G5 빌드에서만 보여요
+  const canSwitch = mode !== 'admin' && teacherAllowed() && !isDesktop();
   const title = item?.label ?? detail?.label ?? (isMore ? '더보기' : 'U:NAVI');
   const parent = detail?.parent ? group?.items.find((i) => i.path === detail.parent) : undefined;
   const breadcrumb = group && !isSingle(group) ? `${group.label} › ${parent ? `${parent.label} › ` : ''}${title}` : null;
@@ -122,7 +125,7 @@ export function AppShell() {
             <p className="t-caption text-muted">{breadcrumb ?? title}</p>
             <h1 className="t-heading-3">{title}</h1>
           </div>
-          <div className="topbar__actions"><div id="topbar-screen-actions" />{mode === 'teacher' && <span className="data-status-badge topbar__asof">데이터 기준일 {dataAsOf}</span>}{mode !== 'admin' && <ModeSwitch mode={mode} />}{modeOf(pathname) === 'teacher' && <TeacherLockButton />}{modeOf(pathname) === 'student' && <StudentLockButton />}</div>
+          <div className="topbar__actions"><div id="topbar-screen-actions" />{mode === 'teacher' && <span className="data-status-badge topbar__asof">데이터 기준일 {dataAsOf}</span>}{canSwitch && <ModeSwitch mode={mode} />}{modeOf(pathname) === 'teacher' && <TeacherLockButton />}{modeOf(pathname) === 'student' && <StudentLockButton />}</div>
         </header>
 
         <header className="appbar">

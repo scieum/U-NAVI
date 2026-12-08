@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { NAV, type Mode } from '../shell/nav';
 import { ModeSwitch } from '../shell/ModeSwitch';
+import { isDesktop, teacherAllowed } from '../shell/desktop';
 import { useState } from 'react';
 import { ButtonOutline, ButtonPrimary } from '../components/Buttons';
 import { Modal } from '../components/Modal';
@@ -14,7 +15,7 @@ export function More({ mode }: { mode: Mode }) {
   const [busy, setBusy] = useState(false);
   return (
     <section className="student-screen">
-      {mode !== 'admin' && <ModeSwitch mode={mode} />}
+      {mode !== 'admin' && teacherAllowed() && !isDesktop() && <ModeSwitch mode={mode} />}
       <Link className="t-link more-link" to="/login">
         교사·관리자 로그인
       </Link>

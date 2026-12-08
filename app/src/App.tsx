@@ -41,7 +41,8 @@ import { StudentRecord } from './screens/StudentRecord';
 import { ResultSummary } from './screens/ResultSummary';
 import { ClassCalendar } from './screens/ClassCalendar';
 import { Login, Signup } from './screens/Auth';
-import { About, PublicNotice } from './screens/About';
+import { About, PublicNotice, TeacherOnDesktop } from './screens/About';
+import { isDesktop, teacherAllowed } from './shell/desktop';
 // 처음 온 사람(소개를 본 적 없는 기기)은 루트에서 서비스 소개로 보냄. 저장소가 막히면 소개를 다시 보여줘도 무해.
 function seenAbout() { try { return localStorage.getItem('jinhak-navi-seen-about') === '1'; } catch { return false; } }
 import { AdminRules as RuleEditorScreen } from './screens/AdminRules';
@@ -73,6 +74,7 @@ const implemented: Record<string, React.ReactNode> = {
 };
 
 export function App() {
+  const teacher = teacherAllowed();
   return (
     <Routes>
       {/* 로그인 전 화면에는 탭바·사이드바·sub-nav가 없다 */}
@@ -82,17 +84,19 @@ export function App() {
       <Route path="/about" element={<About />} />
       <Route path="/privacy" element={<PublicNotice title="개인정보 처리방침" />} />
       <Route path="/guide" element={<PublicNotice title="사용 가이드" />} />
+      {/* 2026-12-09 사용자 결정: 웹에서는 교사 화면 대신 PC 프로그램 안내 */}
+      {!teacher && <Route path="/teacher/*" element={<TeacherOnDesktop />} />}
       <Route element={<AppShell />}>
-        <Route path="/" element={<Navigate to={seenAbout() ? MODE_HOME.student : '/about'} replace />} />
-        <Route path="/teacher" element={<Navigate to={MODE_HOME.teacher} replace />} />
+        <Route path="/" element={<Navigate to={isDesktop() ? MODE_HOME.teacher : seenAbout() ? MODE_HOME.student : '/about'} replace />} />
+        {teacher && <Route path="/teacher" element={<Navigate to={MODE_HOME.teacher} replace />} />}
         <Route path="/admin" element={<Navigate to={MODE_HOME.admin} replace />} />
-        {[...allItems(), ...DETAILS.filter((d) => !allItems().some((i) => i.path === d.path))].map((s) => (
+        {[...allItems(), ...DETAILS.filter((d) => !allItems().some((i) => i.path === d.path))].filter((s) => teacher || !s.path.startsWith('/teacher')).map((s) => (
           <Route key={s.path} path={s.path} element={implemented[s.slug] ?? <Placeholder title={s.label} slug={s.slug} />} />
         ))}
-        {(Object.keys(MORE_PATH) as Mode[]).map((m) => (
+        {(Object.keys(MORE_PATH) as Mode[]).filter((m) => teacher || m !== 'teacher').map((m) => (
           <Route key={m} path={MORE_PATH[m]} element={<More mode={m} />} />
         ))}
-        <Route path="*" element={<Navigate to={MODE_HOME.student} replace />} />
+        <Route path="*" element={<Navigate to={isDesktop() ? MODE_HOME.teacher : MODE_HOME.student} replace />} />
       </Route>
     </Routes>
   );

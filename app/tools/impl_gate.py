@@ -490,7 +490,9 @@ class App:
             for old in (ROOT / "work/_cache").glob("impl-dist-*"):
                 if old.name != DIST and time.time() - old.stat().st_mtime > 7200:
                     shutil.rmtree(old, ignore_errors=True)
-            r = subprocess.run(vite + ["build", *dist, "--emptyOutDir", "--logLevel", "error"], cwd=os.path.relpath(ROOT / "app"), capture_output=True)
+            # 웹 배포본은 교사 화면을 막지만(2026-12-09) 시안 대조는 교사 화면·모드 전환까지 봐야 해서 켜요
+            r = subprocess.run(vite + ["build", *dist, "--emptyOutDir", "--logLevel", "error"], cwd=os.path.relpath(ROOT / "app"), capture_output=True,
+                               env={**os.environ, "VITE_TEACHER_WEB": "1"})
             if r.returncode:
                 raise RuntimeError("앱 빌드 실패: " + r.stderr.decode("utf-8", "replace")[-500:])
             self.proc = subprocess.Popen(vite + ["preview", *dist, "--port", str(port), "--strictPort"], cwd=os.path.relpath(ROOT / "app"),
