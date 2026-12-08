@@ -7,7 +7,7 @@ import { studentDb } from '../src/store/studentDb';
 import { newApplication } from '../src/domain/planner';
 import { addToBoard, boardWarnings, moveSlot, newBoard, parseBoards, updateSlot } from '../src/domain/board';
 import { parseStudentBackup } from '../src/domain/student';
-import { recentYears } from '../src/screens/Susiro';
+import { planSummary, recentYears } from '../src/screens/Susiro';
 
 beforeEach(async () => { await studentDb.clearStudentData(); });
 afterEach(cleanup);
@@ -99,4 +99,13 @@ it('PDF 리포트 3개년 입결: 학년도마다 한 줄(컷 있는 줄 먼저)
   const r = (result_year: string, cut_70 = '') => ({ result_year, cut_70, cut_50: '', metric: '교과등급', grade_system: '9' }) as never;
   const got = recentYears([r('2023', '2.1'), r('2026'), r('2026', '1.9'), r('2025', '2.0'), r('2024', '2.2')]);
   expect(got.map((x: { result_year: string; cut_70: string }) => `${x.result_year}:${x.cut_70}`)).toEqual(['2026:1.9', '2025:2.0', '2024:2.2']);
+});
+
+it('PDF 리포트 시행계획 요약: 같은 대학 수시 전형이 하나로 정해질 때만, 학과 인원을 함께', () => {
+  const pr = (name: string, units?: [string, number, number[]][]) => ({ name, round: '수시', type: '교과', quota: '580명', method: '교과 100%', minimum: '없음', eligibility: '', pages: [], document_id: 'd', interview: '없음', units });
+  const plans = [{ university: '가온대학교', year: 2028, programs: [pr('지역균형', [['행정학과', 12, [3]]]), pr('네오르네상스'), pr('학교장추천'), pr('학교장추천Ⅱ')] }] as never;
+  expect(planSummary(plans, { university: '가온대학교', program: '학생부교과(지역균형)', department: '행정학과' }))
+    .toEqual({ year: 2028, quota: '행정학과 12명 · 전형 전체 580명', method: '교과 100%', minimum: '없음', interview: '없음' });
+  expect(planSummary(plans, { university: '가온대학교', program: '학생부교과', department: '' })).toBeNull(); // 애매하면 비워 둬요
+  expect(planSummary(plans, { university: '다른대학교', program: '지역균형', department: '' })).toBeNull();
 });
