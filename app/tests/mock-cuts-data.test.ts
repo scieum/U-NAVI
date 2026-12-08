@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cutTableFor, cutTables } from '../src/data/mock-exams';
+import { cutExams, cutTableFor, cutTables, defaultExam, mockExams } from '../src/data/mock-exams';
 import { readGrade, reviewedTables, tableKinds } from '../src/domain/mock';
 
 // 2026-12-08 사용자 승인 학평 등급컷(app/tools/build_cuts.py가 만든 mock-cuts.json)
@@ -22,5 +22,10 @@ describe('승인된 학평 등급컷', () => {
   it('표 묶음 이름은 종류대로(공식 · 분석 · 업체 예상)', () => {
     expect(tableKinds(reviewedTables(cutTableFor('2026년 3월 학력평가(고2)')))).toBe('분석 6곳');
     expect(tableKinds(reviewedTables(cutTableFor('2025년 3월 학력평가(고1)')))).toBe('분석 2곳 · 업체 예상 1곳');
+  });
+  it('학생 시험 목록 = 실제 학평(고1 · 고2는 11월 없음), 등급컷 있는 시험은 모두 고를 수 있음', () => {
+    expect(mockExams.filter(e => /11월 학력평가\(고[12]\)/.test(e))).toEqual([]);
+    cutExams.forEach(e => expect(mockExams).toContain(e));
+    expect(defaultExam).toBe('2026년 10월 학력평가(고2)');
   });
 });

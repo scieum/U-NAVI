@@ -9,7 +9,7 @@ import { ScreenActions } from '../components/ScreenActions';
 import { SendToTeacher } from '../components/SendToTeacher';
 import { UniversityLogo } from '../components/UniversityLogo';
 import { dataAsOf } from '../data/catalog';
-import { cutTableFor, mockExams } from '../data/mock-exams';
+import { cutTableFor, defaultExam, mockExams } from '../data/mock-exams';
 import { sampleMinimums, sampleScreenMocks, type MinimumCriterion } from '../data/sample/mockScore';
 import { isSampleMode, useSampleMode } from '../data/sample/mode';
 import { AREAS, OPTIONAL_AREAS, areasFor, pendingTables, readGrade, readProviders, reviewedAt, reviewedTables, spanText, tableKinds, validRaw, type Area, type CutTable, type GradeRead, type MockScore as Mock } from '../domain/mock';
@@ -154,8 +154,8 @@ function MockScoreForm({ requestedExam }: { requestedExam: string | null }) {
   // 샘플 모드: 저장하지 않은 11월 시안 데모 기록을 덧붙여 보여요(data/sample/mockScore sampleScreenMocks).
   const mocks = [...stored, ...(isSampleMode() ? sampleScreenMocks.filter(s => !stored.some(m => m.exam === s.exam)) : [])];
   const exams = examsByRecent([...mockExams, ...mocks.map(m => m.exam)]);
-  const latestSaved = [...mockExams].reverse().find(e => mocks.some(m => m.exam === e && Object.keys(m.raw).length));
-  const exam = chosenExam ?? (requestedExam && exams.includes(requestedExam) ? requestedExam : latestSaved ?? mocks[0]?.exam ?? mockExams[0]);
+  const latestSaved = exams.find(e => mocks.some(m => m.exam === e && Object.keys(m.raw).length));
+  const exam = chosenExam ?? (requestedExam && exams.includes(requestedExam) ? requestedExam : latestSaved ?? mocks[0]?.exam ?? defaultExam);
   const activeExam = useRef(exam); activeExam.current = exam;
   const lead = head && createPortal(<p className="t-body-lg ms-lead">{LEAD}</p>, head);
 
