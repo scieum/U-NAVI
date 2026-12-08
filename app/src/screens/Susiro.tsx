@@ -19,6 +19,11 @@ import { dataAsOf } from '../data/catalog';
 import { isSampleMode, useSampleMode } from '../data/sample/mode';
 import { addInterestToBoard, useDoelgakResults } from '../data/doelgakLink';
 import type { Interest } from '../domain/interests';
+import { loadSusiIndex, loadSusiRows } from '../data/susiResults';
+import { collectedUniversityCandidates } from '../domain/universityIdentity';
+import { interestRows } from '../domain/interestRows';
+import { gradeCut } from '../domain/universityResultPlot';
+import type { ResultRow } from '../domain/resultReview';
 import '../styles/susiro.css';
 
 /** .jnavi counsel_card payload. 판정은 검수된 판정이 생기기 전까지 null(NEVER-1). */
@@ -95,6 +100,14 @@ export function Susiro() {
   // 훅은 아래 조기 반환보다 먼저 불러요(관심 전형·될각 연계)
   const NONE = useMemo(() => [] as never[], []);
   const doelgak = useDoelgakResults(state?.data?.grades ?? NONE, state?.data?.attendance ?? NONE, state?.data?.interests ?? NONE);
+  // PDF 리포트의 최근 3개년 입결(2026-12-08 사용자 요청): 인쇄는 동기라 지원 준비 대학의 수시 입결을 미리 읽어 둬요(관심 전형 비교와 같은 자료·매칭)
+  const [results, setResults] = useState<Record<string, ResultRow[]>>({});
+  const wanted = [...new Set((state?.data?.planning?.applications ?? []).map(a => a.university))].sort().join('|');
+  useEffect(() => { if (!wanted) return; let live = true;
+    loadSusiIndex().then(index => { const names = index.universities.map(e => e.university);
+      for (const u of wanted.split('|')) Promise.all(index.universities.filter(e => collectedUniversityCandidates(u, names).includes(e.university)).map(e => loadSusiRows(e)))
+        .then(all => { if (live) setResults(p => ({ ...p, [u]: all.flat() })); }).catch(() => { /* 입결을 못 읽으면 리포트에 '입결 자료 없음' */ }); }).catch(() => {});
+    return () => { live = false; }; }, [wanted]);
   if (!state) return <section className="student-screen susiro" data-slug="susiro"><p role="status" className="t-body-sm text-muted">기기에 저장된 기록을 읽고 있어요.</p></section>;
   if (!state.data) return <section className="student-screen susiro" data-slug="susiro">
     <div role="alert" className="susi-error"><Icon name="triangle-alert" size={20} /><p>기기에 저장된 기록을 읽지 못했어요. 브라우저 저장 권한을 확인해 주세요.</p></div>
@@ -358,12 +371,17 @@ export function Susiro() {
         ['소신·위험 쏠림', !allJudged ? '판정 기준 검수 전이라 점검하지 않아요' : balance ? shortTitle(balance) : '쏠림 경고 없음', !!balance]]}
       row={s => { const a = app(s.application_id), st = status(s.application_id);
         return { title: a?.university ?? '지운 전형', program: a ? [a.program, a.department].filter(Boolean).join(' · ') : '', judge: a ? judgeBadge(s.application_id) : null, exam: examText(s, true), csat: csatStates[s.csat],
-          deadline: st?.deadline ?? '-', eligibility: st?.eligibility ?? '-', done: st && !st.empty ? [st.done, st.total] : null }; }} />}
+          deadline: st?.deadline ?? '-', eligibility: st?.eligibility ?? '-', done: st && !st.empty ? [st.done, st.total] : null,
+          history: a ? recentYears(interestRows({ program: a.program, department: a.department }, results[a.university] ?? []).rows) : [] }; }} />}
   </section>;
 }
 
 const printDay = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-type PrintRow = { title: string; program: string; judge: ReactNode; exam: string; csat: string; deadline: string; eligibility: string; done: [number, number] | null };
+type PrintRow = { title: string; program: string; judge: ReactNode; exam: string; csat: string; deadline: string; eligibility: string; done: [number, number] | null; history: ResultRow[] };
+/** 학년도마다 한 줄(같은 해 여러 줄이면 컷이 있는 줄 먼저), 최근 3개년. */
+export const recentYears = (rows: readonly ResultRow[]) => [...new Set(rows.map(r => r.result_year))].sort().reverse().slice(0, 3)
+  .map(y => { const same = rows.filter(r => r.result_year === y); return same.find(r => gradeCut(r) !== null || gradeCut(r, 'cut_50') !== null) ?? same[0]; });
+const cell = (v: string, unit = '') => v.trim() ? (/^[\d.]+$/.test(v.trim()) ? `${v.trim()}${unit}` : v.trim()) : '-';
 
 /** print-summary(design.md, 2026-12-08 승인 시안 print-report): 학부모·상담 공유용 A4 리포트.
  *  표지 · 한눈에 보기 · 카드별 상세(쪽당 3장) · 점검·일정. 화면에서는 숨고 인쇄할 때만 그려요.
@@ -372,7 +390,7 @@ function PrintSummary({ board, printed, types, checks, warnings, schedule, name,
   checks: [string, string, boolean][]; warnings: CardWarning[]; schedule: ReturnType<typeof examSchedule>; name: (id: string) => string; row: (s: BoardSlot) => PrintRow;
   dist: [Verdict, number][]; refs: number; pending: number; badge: (v: Verdict, compact?: boolean) => ReactNode }) {
   const cards = [...board.slots.map((s, i) => [String(i + 1), s] as const), ...board.exempt.map(s => ['6회 제외', s] as const)];
-  const groups = Array.from({ length: Math.ceil(cards.length / 3) }, (_, i) => cards.slice(i * 3, i * 3 + 3));
+  const groups = Array.from({ length: Math.ceil(cards.length / 2) }, (_, i) => cards.slice(i * 2, i * 2 + 2)); // 입결 표가 들어가 쪽당 2장
   const total = 3 + groups.length, last = total;
   const memos = cards.filter(([, s]) => s.memo.trim());
   const typeLine = types.filter(([, n]) => n).map(([t, n]) => `${t} ${n}`).join(' · ');
@@ -391,6 +409,9 @@ function PrintSummary({ board, printed, types, checks, warnings, schedule, name,
       <dl><div><dt>고사 · 수능최저</dt><dd className="num">{r.exam}<br />{r.csat}</dd></div><div><dt>마감</dt><dd className="num">{r.deadline}</dd></div><div><dt>자격</dt><dd>{r.eligibility}</dd></div></dl>
       <div className="susi-pcard__prep"><p><span>준비 진행</span><strong className="num">{r.done ? `완료 ${r.done[0]} / ${r.done[1]}` : '체크리스트 항목 없음'}</strong></p>
         <span className="susi-pcard__bar"><span style={{ width: `${r.done && r.done[1] ? (r.done[0] / r.done[1]) * 100 : 0}%` }} /></span></div>
+      <div className="susi-pcard__hist"><p>최근 3개년 입결 <small>대학 공개 자료{r.history[0]?.metric.trim() && ` · 컷 기준 ${r.history[0].metric.trim()}`}</small></p>{r.history.length ? <table><thead><tr><th>학년도</th><th>모집</th><th>경쟁률</th><th>충원</th><th>50% 컷</th><th>70% 컷</th></tr></thead>
+        <tbody>{r.history.map(h => <tr key={h.result_year} className="num"><td>{h.result_year}</td><td>{cell(h.quota, '명')}</td><td>{cell(h.competition_rate, ' : 1')}</td><td>{cell(h.fill_count, '명')}</td><td>{cell(h.cut_50)}</td><td>{cell(h.cut_70)}</td></tr>)}</tbody></table>
+        : <span>이 전형·학과의 공개 입결 자료가 아직 없어요.</span>}</div>
       <p className="susi-pcard__memo"><span>상담 메모</span>{s.memo.trim() || '칸에 적은 메모가 없어요.'}</p></article>; };
   const tiles = [...dist.map(([v, n]) => [v, n] as const), ...(refs ? [['될각 참고', refs] as const] : []), ...(pending ? [['판정 준비 중', pending] as const] : [])];
   const cls = (v: string) => v === '경계' ? 'judge-edge' : v in JUDGE ? JUDGE[v as keyof typeof JUDGE][0] : 'judge-none';
@@ -403,7 +424,7 @@ function PrintSummary({ board, printed, types, checks, warnings, schedule, name,
         <div><dt>담은 카드</dt><dd className="num">6회 제한 {board.slots.length}/{LIMIT}장 · 6회 제외 {board.exempt.length}장{typeLine && ` · ${typeLine}`}</dd></div></dl></div>
       <div className="susi-toc"><h2>이 리포트에 담긴 것</h2><ul>
         <li><strong>한눈에 보기</strong><span>6회 요약 · 판정 분포 · 6장 목록</span><span className="num">2쪽</span></li>
-        <li><strong>카드별 상세</strong><span>순위별 판정 · 고사 · 마감 · 자격 · 준비 · 메모</span><span className="num">{pages(3, 2 + groups.length)}</span></li>
+        <li><strong>카드별 상세</strong><span>순위별 판정 · 고사 · 마감 · 자격 · 준비 · 3개년 입결 · 메모</span><span className="num">{pages(3, 2 + groups.length)}</span></li>
         <li><strong>점검 · 일정</strong><span>조합 점검 · 경고 · 고사 일정 · 상담 메모</span><span className="num">{last}쪽</span></li></ul></div></>, ' susi-page--cover')}
     {page(2, <><h2>한눈에 보기</h2>
       {head(1, '6회 요약')}<div className="susi-p-sum"><p><strong className="num">{board.slots.length}/{LIMIT}장</strong><span className="num">6회 제외 {board.exempt.length}장 · 빈 칸 {LIMIT - board.slots.length}칸</span></p>

@@ -127,7 +127,8 @@
 .about__footer nav { display: flex; flex-wrap: wrap; gap: 8px; }
 .about__footer a { color: var(--color-text-faint); text-decoration: none; }
 .about__footer a:hover, .about__footer a:focus-visible { color: #fff; text-decoration: underline; }
-.about__footer-copy { padding-top: 16px; border-top: 1px solid var(--color-ink-soft); }
+/* .about p 의 padding 0 보다 앞서도록 footer로 한정 */
+.about__footer .about__footer-copy { padding-top: 20px; border-top: 1px solid var(--color-ink-soft); }
 .about[data-slug="public-notice"] { display: flex; flex-direction: column; }
 .about[data-slug="public-notice"] > main { flex: 1; }
 

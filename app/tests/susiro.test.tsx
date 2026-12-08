@@ -7,6 +7,7 @@ import { studentDb } from '../src/store/studentDb';
 import { newApplication } from '../src/domain/planner';
 import { addToBoard, boardWarnings, moveSlot, newBoard, parseBoards, updateSlot } from '../src/domain/board';
 import { parseStudentBackup } from '../src/domain/student';
+import { recentYears } from '../src/screens/Susiro';
 
 beforeEach(async () => { await studentDb.clearStudentData(); });
 afterEach(cleanup);
@@ -92,4 +93,10 @@ describe('수시로 화면', () => {
     expect(apps.map(x => [x.university, x.program, x.department])).toEqual([['다솜대', '학생부교과', '화학과']]);
     expect((await studentDb.boards.toArray())[0].slots.map(s => s.application_id)).toEqual([apps[0].id]);
   });
+});
+
+it('PDF 리포트 3개년 입결: 학년도마다 한 줄(컷 있는 줄 먼저), 최근 3개년만', () => {
+  const r = (result_year: string, cut_70 = '') => ({ result_year, cut_70, cut_50: '', metric: '교과등급', grade_system: '9' }) as never;
+  const got = recentYears([r('2023', '2.1'), r('2026'), r('2026', '1.9'), r('2025', '2.0'), r('2024', '2.2')]);
+  expect(got.map((x: { result_year: string; cut_70: string }) => `${x.result_year}:${x.cut_70}`)).toEqual(['2026:1.9', '2025:2.0', '2024:2.2']);
 });

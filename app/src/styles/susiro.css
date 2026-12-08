@@ -279,14 +279,15 @@ button.susi-check, .susi-check--link { cursor: pointer; }
   .susi-print p, .susi-print dl, .susi-print dd { margin: 0; }
   .susi-page { box-sizing: border-box; display: flex; flex-direction: column; min-height: 296mm; padding: 40pt 40pt 24pt; break-after: page; }
   .susi-page--last { break-after: auto; }
-  .susi-page > h2 { margin: 0 0 14pt; font-size: 18pt; font-weight: 700; }
+  .susi-page > h2 { margin: 0 0 6pt; font-size: 18pt; font-weight: 700; }
   .susi-page__foot { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 10pt; border-top: 1px solid var(--color-hairline); color: var(--color-text-muted); font-size: 8pt; }
   .susi-page .brand-logo { display: block; width: auto; height: 12pt; }
   .susi-page--cover > .brand-logo { height: 34pt; }
-  .susi-print__h { display: flex; align-items: center; gap: 8pt; margin: 16pt 0 10pt; font-size: 13pt; font-weight: 700; }
+  /* .susiro h3 { margin: 0 } 보다 앞서도록 .susi-page로 한정 */
+  .susi-page .susi-print__h { display: flex; align-items: center; gap: 8pt; margin: 28pt 0 12pt; font-size: 13pt; font-weight: 700; }
   .susi-print__h > span { display: inline-grid; place-items: center; width: 20pt; height: 20pt; background: var(--color-ink); color: #fff; font-size: 10pt; }
   .susi-print__h small { color: var(--color-ink-soft); font-size: 8pt; font-weight: 400; }
-  .susi-print__sub { margin: -10pt 0 4pt; color: var(--color-ink-soft); font-size: 8pt; }
+  .susi-print__sub { margin: 0; color: var(--color-ink-soft); font-size: 8pt; }
   .susi-print .judge-badge { white-space: nowrap; }
   /* 표지 */
   .susi-cover { margin-top: 96pt; }
@@ -304,8 +305,8 @@ button.susi-check, .susi-check--link { cursor: pointer; }
   .susi-toc li { display: grid; grid-template-columns: 108pt 1fr auto; align-items: center; min-height: 40pt; border-bottom: 1px solid var(--color-hairline); font-size: 8.5pt; }
   .susi-toc strong { font-size: 10pt; }
   /* 한눈에 보기 */
-  .susi-p-sum { display: grid; grid-template-columns: 124pt repeat(4, 1fr); gap: 8pt; }
-  .susi-p-sum strong { display: block; font-size: 24pt; font-weight: 700; line-height: 1.2; }
+  .susi-p-sum { display: grid; grid-template-columns: 124pt repeat(4, 1fr); gap: 8pt; align-items: center; }
+  .susi-p-sum strong { display: block; margin-bottom: 4pt; font-size: 24pt; font-weight: 700; line-height: 1.2; }
   .susi-p-sum p > span { font-size: 8pt; }
   .susi-p-sum ul { display: contents; }
   .susi-p-sum li { padding: 10pt 12pt; background: var(--color-canvas-soft); font-size: 8pt; }
@@ -318,7 +319,7 @@ button.susi-check, .susi-check--link { cursor: pointer; }
   .susi-p-dist .susi-p-dist__seg.judge-risk { background: var(--color-judge-risk); }
   .susi-p-dist .susi-p-dist__seg.judge-edge { background: var(--color-judge-edge-bg); color: var(--color-judge-edge); outline: 1px dashed var(--color-judge-edge); outline-offset: -1px; }
   .susi-p-dist .susi-p-dist__seg.judge-none { background: var(--color-canvas-soft); color: var(--color-ink); }
-  .susi-p-legend { display: flex; flex-wrap: wrap; gap: 6pt 18pt; margin-top: 10pt; }
+  .susi-p-legend { display: flex; flex-wrap: wrap; gap: 6pt 18pt; margin-top: 12pt; }
   .susi-p-legend li { display: flex; align-items: center; gap: 6pt; font-size: 8.5pt; font-weight: 600; }
   .susi-print table { width: 100%; border-collapse: collapse; font-size: 8.5pt; }
   .susi-print th { padding: 6pt; background: var(--color-canvas-soft); font-size: 8pt; font-weight: 600; text-align: left; }
@@ -345,6 +346,14 @@ button.susi-check, .susi-check--link { cursor: pointer; }
   .susi-pcard__prep p { display: flex; justify-content: space-between; margin-bottom: 6pt; font-size: 7.5pt; font-weight: 600; }
   .susi-pcard__bar { display: block; height: 6pt; background: #fff; }
   .susi-pcard__bar > span { display: block; height: 100%; background: var(--color-ink); }
+  .susi-pcard__hist { margin-top: 12pt; }
+  .susi-pcard__hist > p { margin-bottom: 6pt; font-size: 7.5pt; font-weight: 600; }
+  .susi-pcard__hist small { margin-left: 6pt; color: var(--color-ink-soft); font-weight: 400; }
+  .susi-pcard__hist > span { font-size: 8pt; color: var(--color-ink-soft); }
+  .susi-print .susi-pcard__hist table { table-layout: fixed; background: #fff; font-size: 8pt; }
+  .susi-print .susi-pcard__hist th { padding: 4pt 8pt; background: var(--color-hairline-soft); font-size: 7.5pt; }
+  .susi-print .susi-pcard__hist td { padding: 4pt 8pt; }
+  .susi-print .susi-pcard__hist tr:last-child td { border-bottom: 0; }
   .susi-pcard__memo { display: flex; gap: 12pt; margin-top: 12pt; padding: 10pt 12pt; background: #fff; color: var(--color-ink-soft); font-size: 8.5pt; }
   .susi-pcard__memo span { flex: none; color: var(--color-ink); font-weight: 600; }
   /* 점검 · 일정 */
