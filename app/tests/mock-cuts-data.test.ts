@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { cutExams, cutTableFor, cutTables, defaultExam, mockExams } from '../src/data/mock-exams';
 import { readGrade, reviewedTables, tableKinds } from '../src/domain/mock';
+import { examsByRecent } from '../src/domain/minimum';
 
 // 2026-12-08 사용자 승인 학평 등급컷(app/tools/build_cuts.py가 만든 mock-cuts.json)
 describe('승인된 학평 등급컷', () => {
@@ -27,5 +28,8 @@ describe('승인된 학평 등급컷', () => {
     expect(mockExams.filter(e => /11월 학력평가\(고[12]\)/.test(e))).toEqual([]);
     cutExams.forEach(e => expect(mockExams).toContain(e));
     expect(defaultExam).toBe('2026년 10월 학력평가(고2)');
+  });
+  it('수능은 최근 순 목록에서 그해 학평보다 위(2028학년도 수능 = 2027년 11월)', () => {
+    expect(examsByRecent([...mockExams])[0]).toBe('2028학년도 수능');
   });
 });

@@ -204,7 +204,7 @@ function MockScoreForm({ requestedExam }: { requestedExam: string | null }) {
   const active = cards.find(c => c.no === selected && c.judged) ?? cards.find(c => c.judged?.verdict === '근접') ?? cards.find(c => c.judged);
   const empty = !anyRaw && !started;
   const noCut = !reviewed.length;
-  const examCaption = official ? `공식 등급컷${official.reviewed_at ? ` · 검수 ${official.reviewed_at}` : ''}` : `업체 예상 ${reviewed.length}곳${checked ? ` · 검수 ${checked}` : ''}`;
+  const examCaption = official ? `공식 등급컷${official.reviewed_at ? ` · 검수 ${official.reviewed_at}` : ''}` : `${tableKinds(reviewed)}${checked ? ` · 검수 ${checked}` : ''}`;
 
   // ── 숫자 타일
   const tile = !board ? { value: '0장', sub: '수시로에 담은 카드가 없어요' }

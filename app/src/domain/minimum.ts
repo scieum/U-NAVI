@@ -77,7 +77,7 @@ export const verdictText = (v: Verdict) => `${ICON[v] ?? ''}${v}`;
 
 /** "2026년 10월 학평" 순서대로(최근이 앞). */
 export function examsByRecent(names: Iterable<string>): string[] {
-  const key = (n: string) => { const m = n.match(/(\d{4})년 (\d{1,2})월/); return m ? Number(m[1]) * 100 + Number(m[2]) : 0; };
+  const key = (n: string) => { const m = n.match(/(\d{4})년 (\d{1,2})월/), s = n.match(/(\d{4})학년도 수능/); return m ? Number(m[1]) * 100 + Number(m[2]) : s ? (Number(s[1]) - 1) * 100 + 11 : 0; }; // 2028학년도 수능 = 2027년 11월
   return [...new Set(names)].sort((a, b) => key(b) - key(a));
 }
 
