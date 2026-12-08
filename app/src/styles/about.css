@@ -55,6 +55,8 @@
 /* 05 대상 · 11 시작 순서 */
 .about__sec--audience { gap: 48px; }
 .about__pair { display: grid; gap: 24px; }
+.about__caption { font-size: 12px; line-height: 17px; color: var(--color-ink-soft); }
+.about__download { color: var(--color-accent); text-decoration: none; }
 .about__audience { display: flex; flex-direction: column; gap: 24px; padding: 32px; background: var(--color-accent-soft); }
 .about__steps { display: grid; gap: 48px; }
 

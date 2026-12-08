@@ -79,7 +79,7 @@
       "shortcutName": "U-NAVI 교사용"
     },
     "executableName": "unavi-teacher",
-    "artifactName": "unavi-teacher-setup-${version}.${ext}",
+    "artifactName": "unavi-teacher-setup.${ext}",
     "publish": {
       "provider": "github",
       "owner": "scieum",

@@ -21,6 +21,8 @@ const AUDIENCE = [
   ['FOR STUDENTS', '나에게 맞는 방향을\n찾고 싶은 학생', 'gilkong-explore-v1', '내 성적의 위치를 이해하고,\n궁금한 대학을 비교하며,\n나만의 지원 계획을 준비해요.'],
   ['FOR TEACHERS', '학생의 다음 선택을\n함께하는 선생님', 'gilkong-practice-v1', '학생의 성적과 관심 대학을 살펴보고,\n상담에서 나눈 이야기를\n다음 지원 계획으로 이어가요.'],
 ];
+/** 교사용 Windows 프로그램(Electron) 최신 설치 파일. 이름이 고정이라 새 버전을 올려도 링크는 그대로예요(2026-12-08 사용자 요청). */
+export const TEACHER_DOWNLOAD = 'https://github.com/scieum/jinhak_gwe/releases/latest/download/unavi-teacher-setup.exe';
 const PLAN_CARDS = ['A', 'B', 'C', 'D', 'E', 'F'].map((u, i) => [`0${i + 1}  관심 카드`, `관심 대학 ${u}`, i % 2 ? '학생부종합' : '학생부교과']);
 const STUDENTS = [
   ['01  학생 A', '관심 대학 확인', '희망 학과와 전형의 지원 조건을 살펴봐요.'],
@@ -39,6 +41,7 @@ const FAQ = [
   ['대학별 환산과 등급 해석은 다른가요?', '5→9등급 해석은 다른 등급제에서 내 위치를 살펴보는 과정이에요. 대학별 환산은 대학·전형별 반영 교과, 비율 등 검수된 규칙을 적용해 점수를 계산하는 과정이에요.'],
   ['수시 6장 보드에서는 무엇을 할 수 있나요?', '관심 대학·전형을 배치하고 수능최저, 고사 일정, 고민 메모를 함께 정리해요. 지원 조합을 살펴본 뒤 선생님과 상담할 자료로 활용할 수 있어요.'],
   ['선생님과 상담할 때 어떻게 활용하나요?', '성적과 관심 대학, 지원 카드, 고민을 먼저 정리해 보세요. 상담카드 파일이나 QR로 전달하고, 선생님과 전형 조건 및 계획을 함께 검토할 수 있어요.'],
+  ['선생님은 PC 프로그램으로도 쓸 수 있나요?', 'Windows용 교사 프로그램을 내려받아 설치해 쓸 수 있어요. 학급 자료는 그 PC 안에만 저장되고, 서버에는 ‘서버에 저장’을 누를 때만 백업돼요. 새 버전은 프로그램을 켜면 받아 두었다가 닫을 때 설치돼요. 처음 실행할 때 ‘Windows PC 보호’ 창이 뜨면 ‘추가 정보 → 실행’을 눌러 주세요.'],
   ['입력한 학생 성적은 어디에 저장되나요?', '학생 모드의 성적과 지원 계획은 이용하는 기기의 브라우저에 저장돼요. 다른 기기로 옮기거나 브라우저 데이터를 지우기 전에는 백업 파일을 보관해 주세요.'],
   ['모든 대학·전형의 점수를 계산할 수 있나요?', '검수가 완료된 환산 규칙이 있는 전형만 계산해요. 자료가 없거나 검수 전이라면 준비 중으로 안내하며, 지원 전에는 대학의 최신 모집 요강도 함께 확인해 주세요.'],
 ];
@@ -85,7 +88,7 @@ export function About() {
     <header className="about__nav">
       <Link to="/about" aria-label="U:NAVI 서비스 소개"><BrandLogo /></Link>
       <nav className="about__links" aria-label="서비스 소개 목차">
-        <a href="#about-intro">서비스 소개</a><a href="#about-audience">학생과 선생님</a><a href="#about-faq">자주 묻는 질문</a>
+        <a href="#about-intro">서비스 소개</a><a href="#about-audience">학생과 선생님</a><a href="#about-faq">자주 묻는 질문</a><a href="#about-download">교사용 다운로드</a>
       </nav>
       <Link className="about__cta about__cta--nav" to={START}>시작하기</Link>
     </header>
@@ -102,6 +105,16 @@ export function About() {
           <p className="about__body about__pc-only">다음 선택을 준비해요</p>
         </div>
         <p className="about__eyebrow about__eyebrow--ink about__center">SCROLL TO EXPLORE</p>
+      </section>
+
+      <section id="about-download" className="about__sec about__muted">
+        <div className="about__stack about__center">
+          <Eyebrow center>DOWNLOAD FOR TEACHERS</Eyebrow>
+          <h2 className="about__h2">선생님은 PC 프로그램으로도{'\n'}쓸 수 있어요.</h2>
+          <p className="about__body">학급 자료는 설치한 PC 안에만 저장되고,{'\n'}서버에는 ‘서버에 저장’을 누를 때만 백업돼요.{'\n'}새 버전은 프로그램을 켜면 저절로 받아요.</p>
+          <a className="about__cta" href={TEACHER_DOWNLOAD}>Windows용 내려받기</a>
+          <p className="about__caption">Windows 10·11 64비트 · 약 300MB · 처음 실행할 때 ‘Windows PC 보호’ 창이 뜨면 ‘추가 정보 → 실행’</p>
+        </div>
       </section>
 
       <section id="about-intro" className="about__sec">
@@ -137,6 +150,7 @@ export function About() {
         <div className="about__pair">
           {AUDIENCE.map(([k, t, m, d]) => <article key={k} className="about__audience">
             <Eyebrow>{k}</Eyebrow><h3 className="about__h3">{t}</h3><Mascot name={m} size={180} /><p className="about__body">{d}</p>
+            {k === 'FOR TEACHERS' && <a className="t-link about__download" href={TEACHER_DOWNLOAD}>Windows용 교사 프로그램 내려받기 ›</a>}
           </article>)}
         </div>
       </section>
