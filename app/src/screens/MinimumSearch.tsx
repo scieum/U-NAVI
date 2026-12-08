@@ -94,7 +94,7 @@ export function MinimumSearch({ load = loadMinimumSource, cuts = [...releasedCut
   // 성적 추이와 같아요: 샘플 모드에서만 9·10월 샘플 모의고사를 덧붙여 봐요(저장하지 않아요).
   const mocks = sample ? [...stored, ...sampleTrendMocks.filter(s => !stored.some(m => m.exam === s.exam))] : stored;
   const exam = examsByRecent(mocks.map(m => m.exam))[0] ?? '';
-  const table = cuts.find(t => t.exam === exam && reviewed(t));
+  const table = cuts.find(t => t.exam === exam); // 검수 여부는 readGrade가 업체 표마다 봐요
   const mock = mocks.find(m => m.exam === exam);
   const grades = mock && table ? gradesForMinimum(mock, table) : null;
   const month = exam.match(/(\d{1,2})월/)?.[1];

@@ -8,9 +8,9 @@ import type { CutTable, MockScore } from '../src/domain/mock';
 // Synthetic tables stay in tests; product data remains empty.
 vi.mock('../src/data/mock-exams', () => {
   const cutTables = ['첫 시험', '셋째 시험'].map(exam => ({
-    id: 'test', source: 'test', review_status: 'verified', exam, version: 'test', as_of: '2026-11-20', areas: {
-      국어: { absolute: false, cuts: [{ grade: 1, min: 90, max: 90 }, { grade: 2, min: 80, max: 85 }] },
-    },
+    exam, tables: [80, 85].map(two => ({ id: `test-${two}`, source: 'test', review_status: 'verified', provider: `업체 ${two}`, kind: 'expected', as_of: '2026-11-20', subjects: {
+      국어: { absolute: false, rows: [{ grade: 1, raw: 90 }, { grade: 2, raw: two }] },
+    } })),
   }));
   return { mockExams: ['첫 시험', '둘째 시험', '셋째 시험'], cutTables, cutTableFor: (exam: string) => cutTables.find(t => t.exam === exam) };
 });
@@ -32,9 +32,10 @@ test('orders known exams by catalog, retains unknown exams and zero, ignores emp
 });
 
 test('never derives a grade from a draft table or a different exam', () => {
-  const table: CutTable = { id: 'test', source: 'test', review_status: 'draft', exam: '첫 시험', version: 'test', as_of: '', areas: { 국어: { absolute: false, cuts: [{ grade: 1, min: 90, max: 90 }] } } };
+  const vendor = { id: 'test', source: 'test', review_status: 'draft' as const, provider: '업체', kind: 'expected' as const, as_of: null, subjects: { 국어: { absolute: false, rows: [{ grade: 1, raw: 90 }] } } };
+  const table: CutTable = { exam: '첫 시험', tables: [vendor] };
   expect(mockTrend([score('첫 시험', { 국어: 95 })], [table], ['첫 시험'])[0].areas[0].grade.status).toBe('pending');
-  expect(mockTrend([score('다른 시험', { 국어: 95 })], [{ ...table, review_status: 'verified' }], ['다른 시험'])[0].areas[0].grade.status).toBe('pending');
+  expect(mockTrend([score('다른 시험', { 국어: 95 })], [{ ...table, tables: [{ ...vendor, review_status: 'verified' }] }], ['다른 시험'])[0].areas[0].grade.status).toBe('pending');
 });
 
 test('empty and cleared records lead to score entry', () => {

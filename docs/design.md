@@ -377,7 +377,7 @@ data-status-badge — 시행계획 기준 · 모집요강 반영 · 환산 규�
 
 data-table — 대학별 환산, 학급 대시보드, 카드 수합, 결과 집계
 
-흰 카드 안에 둡니다(2026-11-22 v2). 머리글 {colors.canvas-soft}, 행 구분 1px {colors.hairline}, 본문 {typography.table} 고정폭 숫자, 숫자 열 오른쪽 정렬
+흰 카드 안에 둡니다(2026-11-22 v2). 머리글 {colors.canvas-soft}, 행 구분 1px {colors.hairline}, 본문 {typography.table} 고정폭 숫자, 숫자 열 오른쪽 정렬. 예외: 모의고사 등급컷 표(업체별 · 과목별 보기 · 상세 시트)는 숫자 칸과 그 열 머리글을 가운데 정렬합니다(2026-12-08 사용자 요청). 첫 열 등급은 그대로 왼쪽입니다
 판정 칸이 한 화면에 10개를 넘으면 judge-badge compact를 씁니다. 주의가 필요한 행(위험·미충족·미제출)은 행 첫 칸 앞에 판정 아이콘을 둬서 먼저 읽히게 합니다.
 기준 행(2026-11-23 대학 상세 위키): 채움 없이 Elevation 3(1px {colors.ink} 안쪽 테두리) + 첫 칸 위 "지금 보고 있는 학과" {typography.caption} {colors.text-muted}. 비교 목록의 기준 항목에만 쓰고 선택 행과 함께 쓰지 않습니다.
 수시 결과 값(2026-11-23 결과 집계 · 우리 반 입시 일정): 합격 · 충원 합격 · 불합격 · 1단계 통과 · 1단계 불합격 · 미등록은 판정 색 · 판정 아이콘 · 배지 없이 {colors.ink} 흑백 글자로, 미입력만 {colors.text-muted}로 씁니다. 결과를 고르는 칸은 text-input 변형 select입니다.

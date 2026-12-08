@@ -15,9 +15,10 @@ import { setSampleFlag } from '../src/data/sample/mode';
 
 // Test-only cut table and criteria; not product data.
 const EXAM = '2027년 10월 학력평가';
-const band = (top: number, step: number) => ({ absolute: true, cuts: [1, 2, 3, 4].map((grade, i) => ({ grade, min: top - step * i, max: top - step * i })) });
-const table: CutTable = { id: 'cut', source: 'test', review_status: 'verified', exam: EXAM, version: 'v1', as_of: '2026-11-20',
-  areas: { 국어: band(90, 10), 수학: band(90, 10), 영어: band(90, 10), 한국사: band(45, 5), 통합사회: band(45, 5), 통합과학: band(45, 5) } };
+const band = (top: number, step: number) => ({ absolute: true, rows: [1, 2, 3, 4].map((grade, i) => ({ grade, raw: top - step * i })) });
+const vendor = { id: 'cut', source: 'test', review_status: 'verified' as const, provider: '업체', kind: 'expected' as const, as_of: '2026-11-20',
+  subjects: { 국어: band(90, 10), 수학: band(90, 10), 영어: band(90, 10), 한국사: band(45, 5), 통합사회: band(45, 5), 통합과학: band(45, 5) } };
+const table: CutTable = { exam: EXAM, tables: [vendor] };
 const ALL = ['국어', '수학', '영어', '탐구'] as Criterion['areas'];
 const rule = (id: string, university: string, unit: string, criterion: Partial<Criterion>, extra: Partial<MinimumRule> = {}): MinimumRule => ({
   id, source: '2028 모집요강', review_status: 'verified', reviewed_at: '2026-11-12', university, unit, admission: '교과', kind: '교과', field: '사회', region: '서울',
@@ -42,7 +43,7 @@ describe('최저로 찾기 판정', () => {
   const g = gradesForMinimum(mock, table)!;
   it('검수된 등급컷의 불리한 쪽 등급으로 읽고 검수 전 등급컷은 읽지 않는다', () => {
     expect(g.grades).toEqual({ 국어: 3, 수학: 2, 영어: 2, 탐구1: 2, 탐구2: 3 });
-    expect(gradesForMinimum(mock, { ...table, review_status: 'draft' })).toBeNull();
+    expect(gradesForMinimum(mock, { ...table, tables: [{ ...vendor, review_status: 'draft' }] })).toBeNull();
   });
   it('검수 전 기준은 빼고 판정 순 → 대학 이름 순으로 줄 세운다', () => {
     const rows = searchMinimum(rules, g);
