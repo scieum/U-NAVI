@@ -1,0 +1,25 @@
+{
+  "slug": "mock-score",
+  "gate": "G5",
+  "pass": true,
+  "errors": [],
+  "back_to": null,
+  "same_fail_streak": 0,
+  "route": "/mock-score",
+  "allowed": [],
+  "notes": [
+    "390: F 글자 짝 174/180 (짝 없는 글자는 T만 본다)",
+    "768: F 글자 짝 174/181 (짝 없는 글자는 T만 본다)",
+    "1440: F 글자 짝 195/201 (짝 없는 글자는 T만 본다)"
+  ],
+  "images": {
+    "390": "work/_cache/impl/mock-score-390.png",
+    "768": "work/_cache/impl/mock-score-768.png",
+    "1440": "work/_cache/impl/mock-score-1440.png"
+  },
+  "ssim": {
+    "390": 0.9679,
+    "768": 0.9826,
+    "1440": 0.979
+  }
+}

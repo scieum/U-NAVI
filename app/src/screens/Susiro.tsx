@@ -57,16 +57,17 @@ const shortTitle = (w: CardWarning) => w.title.replace('이 겹쳐요', ' 겹침
 const PENDING = '판정 기준이 검수되면 소신·위험 쏠림도 함께 점검해요.';
 const SCENARIO_HINT = '최대 5개 안을 만들 수 있어요. 복사한 안의 카드·메모·일정은 원래 안과 따로 수정돼요.';
 
-/** PC(≥1024)는 왼쪽 요약 · 가운데 카드 2열 · 오른쪽 점검 · 일정 패널 3단, 모바일은 요약 카드 · 6칸 목록 · 고사 일정 · 경고 요약 바 · 시트예요. */
-function useDesktop() {
-  const [desktop, setDesktop] = useState(false);
+/** PC(≥1024)는 왼쪽 요약 · 가운데 카드 2열 · 오른쪽 점검 · 일정 패널 3단, 모바일은 요약 카드 · 6칸 목록 · 고사 일정 · 경고 요약 바 · 시트예요.
+ *  태블릿(600~1023, Figma susiro/768 1505:141384)은 모바일 흐름(경고 바 · 점검 카드 · 고사 일정 · 하단 버튼)에 PC 요소(새 안 · 안 관리 ▾ · PDF · 요약 2칸 · 카드 2열)를 섞어요. */
+function useMedia(query: string) {
+  const [on, setOn] = useState(false);
   useEffect(() => {
     if (typeof matchMedia !== 'function') return;
-    const media = matchMedia('(min-width: 1024px)'), update = () => setDesktop(media.matches);
+    const media = matchMedia(query), update = () => setOn(media.matches);
     update(); media.addEventListener('change', update);
     return () => media.removeEventListener('change', update);
-  }, []);
-  return desktop;
+  }, [query]);
+  return on;
 }
 
 function SheetHead({ title, sub, onClose }: { title: string; sub?: string; onClose: () => void }) {
@@ -85,7 +86,7 @@ type Sheet = 'pick' | 'warnings' | 'reorder' | 'scenario' | null;
 export function Susiro() {
   const state = useStudent();
   useSampleMode(); // 샘플 전형·판정 규칙이 켜고 끌 때 바뀌어요
-  const desktop = useDesktop();
+  const desktop = useMedia('(min-width: 1024px)'), tablet = useMedia('(min-width: 600px) and (max-width: 1023px)'), wide = desktop || tablet;
   const [query, setQuery] = useSearchParams();
   // 아직 저장하지 않은 안(탭은 늘 A안 · B안 · C안부터 보여요). 처음 담을 때 그 이름으로 저장돼요.
   const [drafts] = useState(() => Object.fromEntries(SCENARIO_NAMES.map(n => [n, newBoard(n)])) as Record<string, Board>);
@@ -241,12 +242,12 @@ export function Susiro() {
   // 요약: hero(n/6장) · 전형 유형 · 판정 분포(판정 / 될각 참고 / 판정 준비 따로 셈) · 점검 행
   const hero = <div className="stat-tile susi-hero"><span>{board.name} · 6회 제한</span><strong className="num">{board.slots.length}/{LIMIT}장</strong><span className="num">6회 제외 {board.exempt.length}장 · 빈 칸 {LIMIT - board.slots.length}칸</span></div>;
   const types: [string, number][] = [...TYPES.map(t => [t, typeCount(t)] as [string, number]), ['기타', others]];
-  const typesView = <section className="susi-types" aria-label="전형 유형"><h4>전형 유형</h4><ul>{types.map(([t, n]) => desktop
+  const typesView = <section className="susi-types" aria-label="전형 유형"><h4>전형 유형</h4><ul>{types.map(([t, n]) => wide
     ? <li key={t}><span>{t}</span>{bar(n, LIMIT)}<strong className="num">{n}장</strong></li>
     : <li key={t}><p><span>{t}</span><strong className="num">{n}</strong></p>{bar(n, LIMIT)}</li>)}</ul></section>;
   const tally = `판정 ${judgedN}장 · 될각 참고 ${refs.length}장 · 판정 준비 ${pendingN}장`;
   const refCount = (['안정', '적정', '소신', '위험'] as const).map(v => [v, refs.filter(r => r === v).length] as const).filter(([, n]) => n);
-  const distView = desktop ? <section className="susi-dist" aria-label="판정 분포"><h4>판정 분포</h4>
+  const distView = wide ? <section className="susi-dist" aria-label="판정 분포"><h4>판정 분포</h4>
     {filled ? <><ul>{dist.map(([v, n]) => <li key={v}>{badge(v)}<strong className="num">{n}</strong></li>)}</ul>
       <ul className="susi-dist__more"><li><span>될각 참고</span><strong className="num">{refs.length}장</strong></li><li><span className="data-status-badge">판정 준비 중</span><strong className="num">{pendingN}장</strong></li></ul>
       {refs.length > 0 && <p className="t-caption text-muted">될각 참고는 과거 입결과 비교한 참고 판정이라 쏠림 점검에 넣지 않아요.</p>}</>
@@ -287,6 +288,8 @@ export function Susiro() {
 
   return <section className="student-screen susiro" data-slug="susiro" aria-label="수시로">
     <ScreenActions><span className="data-status-badge susi-asof">시행계획 기준 · {dataAsOf}</span></ScreenActions>
+    {/* 태블릿 앱바 오른쪽 배지(시안 768). tablet은 마운트 뒤 effect로 켜져서 그때는 셸 앱바가 이미 그려져 있어요 */}
+    {tablet && (slot => slot && createPortal(<span className="data-status-badge susi-asof-bar">시행계획 기준</span>, slot))(document.getElementById('appbar-actions'))}
     {!desktop && <div className="susi-check-bar">
       {warnings.length ? <button type="button" className="warning-callout susi-check-bar__button" onClick={() => setSheet('warnings')}><Icon name="triangle-alert" size={20} />
         <strong>경고 {warnings.length}개 · {shortTitle(warnings[0])}{warnings.length > 1 && ` 외 ${warnings.length - 1}개`}</strong><Icon name="chevron-down" size={20} /></button>
@@ -296,20 +299,22 @@ export function Susiro() {
 
     <div className="susi-top">
       <fieldset className="susi-scenarios" disabled={busy}><legend className="sr-only">시나리오 관리</legend>{scenarioTabs}
-        {desktop && <button type="button" className="button-pill-soft" disabled={full} onClick={() => addScenario()}><Icon name="plus" size={20} />새 안</button>}
-        {!desktop && <button type="button" className="button-pill-soft" onClick={() => setSheet('scenario')}>안 관리</button>}</fieldset>
-      {desktop && <><div className="susi-menu"><button type="button" className="button-pill-soft" aria-expanded={menu} disabled={busy} onClick={() => setMenu(!menu)}>안 관리 ▾</button>
+        {wide && <button type="button" className="button-pill-soft" disabled={full} onClick={() => addScenario()}><Icon name="plus" size={20} />새 안</button>}
+        {!wide && <button type="button" className="button-pill-soft" onClick={() => setSheet('scenario')}>안 관리</button>}</fieldset>
+      {wide && <><div className="susi-menu"><button type="button" className="button-pill-soft" aria-expanded={menu} disabled={busy} onClick={() => setMenu(!menu)}>안 관리 ▾</button>
         {menu && <div className="susi-menu__list" onKeyDown={e => { if (e.key === 'Escape') setMenu(false); }}>
           <button type="button" disabled={full || draft} onClick={() => addScenario(true)}>현재 안 복사</button>
           <button type="button" disabled={draft} onClick={askDelete}>현재 안 삭제</button></div>}</div>
         <ButtonOutline disabled={!filled} onClick={exportPdf}><Icon name="download" size={20} />PDF로 내보내기</ButtonOutline></>}
     </div>
-    {desktop && (menu || full) && <p className="t-caption text-muted">{full ? '최대 5개 안을 만들 수 있어요. 사용하지 않는 안을 삭제한 뒤 다시 시도해 주세요.' : SCENARIO_HINT}</p>}
+    {wide && (menu || full) && <p className="t-caption text-muted">{full ? '최대 5개 안을 만들 수 있어요. 사용하지 않는 안을 삭제한 뒤 다시 시도해 주세요.' : SCENARIO_HINT}</p>}
     {fromPlan}
     {error && !anyOpen && <p role="alert" className="error-note">{error}</p>}
 
     <div className="susi-columns">
       {desktop ? <div className="susi-summary">{hero}{typesView}{distView}</div>
+        : tablet ? <><div className="susi-sum-row"><div className="susi-summary">{hero}{typesView}</div>{distView}</div>
+          <section className="susi-sum" aria-label="조합 점검">{checksView}</section></>
         : <>{hero}<section className="susi-sum" aria-label="조합 요약">{typesView}{distView}{checksView}</section></>}
       <div className="susi-main">
         {!desktop && <div className="susi-cards-head"><h3>6장 순위</h3>

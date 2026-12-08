@@ -138,7 +138,7 @@
   .topbar__heading .um-lead { margin: 4px 0 0; font-size: 18px; line-height: 27px; font-weight: 300; color: var(--color-ink); }
   .shell:has(.univ-map) #topbar-screen-actions > .data-status-badge { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; background: var(--color-canvas); font-size: 12px; font-weight: 600; line-height: 16.8px; }
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) { /* 390 · 768 공통: 지도 한 장 배치(태블릿 768 시안 1505:140845도 같은 간격) */
   .shell__content:has(.univ-map) { padding-top: 16px; }
   .student-screen.univ-map { gap: 12px; }
   .univ-map .um-search .text-input { height: 44px; background: var(--color-canvas); }
@@ -153,6 +153,16 @@
   .univ-map .disclaimer-note > span:not(.icon) { flex: 1; word-break: keep-all; }
   .um-sources { gap: 12px; }
   .um-controls { gap: 12px; }
+}
+@media (min-width: 600px) and (max-width: 1023px) { /* 태블릿: 넓은 지도(636×540)를 카드 안 6px 띄워 두고, 목록 보기는 지도 아래 16 */
+  .shell:has(.univ-map) .appbar-title { padding-left: var(--spacing-lg); } /* 시안 제목 x 96(레일 72 + 24) */
+  .um-map-card { height: auto; }
+  .um-map { width: calc(100% - 12px); height: 540px; margin-inline: 6px; }
+  .um-stage { padding-bottom: 84px; }
+  .um-toggle { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; }
+  .um-toggle--fixed { position: sticky; left: auto; bottom: 16px; justify-self: center; transform: none; }
+  .um-islands { right: 22px; }
+  .um-pin-card { bottom: 100px; }
 }
 .um-islands { position: absolute; top: 16px; right: 16px; display: grid; justify-items: center; width: 80px; height: 56px; padding-top: 4px; box-sizing: border-box; border: 1px solid var(--color-hairline); background: var(--color-canvas); color: var(--color-text-muted); font-size: 12px; line-height: 16.8px; pointer-events: none; }
 .um-islands svg { display: block; }

@@ -78,3 +78,11 @@
 .f2n .f2n-reference-methods thead th:nth-child(2) { text-indent: 0; }
 .f2n .f2n-reference-methods td { font-weight: 700; }
 .f2n-reference-methods tbody tr { height: 45px; }
+
+/* 태블릿(five-to-nine/768 1500:137499): 제목 글자 x 96 · sub-nav 아래 20에서 본문 · 표 값 칸 108 오른쪽 정렬 */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .shell:has(.f2n) .appbar-title { padding-inline: var(--spacing-lg); }
+  .shell__content:has(.f2n) { padding-top: 20px; }
+  .f2n .f2n-reference-methods thead th:first-child { width: auto; }
+  .f2n .f2n-reference-methods th:nth-child(2), .f2n .f2n-reference-methods td { width: 108px; text-align: right; }
+}

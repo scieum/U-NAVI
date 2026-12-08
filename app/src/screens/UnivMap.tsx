@@ -27,6 +27,7 @@ const PX = { compact: { w: 350, h: 440 }, wide: { w: 636, h: 540 } }; // 지도 
 const NATIONAL = { compact: { x: -54.98, y: -15.38, w: 528.71, h: 664.67 }, wide: { x: -205.44, y: -9.34, w: 768.59, h: 652.58 } };
 const KINDS_SHOWN: Kind[] = ['일반대학', '교육대학', '산업대학', '특별법 대학'];
 const FIRST = 4, MORE = 20;
+const TABLET = '(min-width: 600px) and (max-width: 1023px)';
 const Caret = () => <span className="um-caret" aria-hidden="true">▾</span>;
 const LEAD = '전국 4년제 대학이 어디 있는지 지도로 봐요 · 시·도를 고르면 그 지역 대학만 따로 보여 드려요';
 const facts = (c: Campus) => `${c.founding} · ${c.school_kind} · ${c.sido} ${c.sigungu}`;
@@ -42,12 +43,20 @@ function viewOf(region: Sido | null, compact = false, pins: Campus[] = []): View
 }
 
 export function UnivMap() {
-  const [loaded, retry] = useUnivMap(), compact = useCompactResults();
+  const [loaded, retry] = useUnivMap(), phone = useCompactResults();
+  // 태블릿(600~1023, Figma univ-map/768 1505:140845): 배치는 모바일식(지도 한 장 + 목록 보기), 지도 칸은 넓은 지도(636×540 · 이름표)
+  const [tablet, setTablet] = useState(() => typeof matchMedia === 'function' && matchMedia(TABLET).matches);
+  useEffect(() => {
+    if (typeof matchMedia !== 'function') return;
+    const media = matchMedia(TABLET), update = () => setTablet(media.matches);
+    update(); media.addEventListener('change', update); return () => media.removeEventListener('change', update);
+  }, []);
+  const compact = phone || tablet;
   // 대학 위치는 개인 성적의 샘플 모드와 별개인 공개 자료다. 시안 대조 빌드에서만 고정 예시를 사용한다.
   const sampleMode = useSampleMode();
   const sample = sampleMode && import.meta.env.VITE_MAP_DESIGN_FIXTURE === 'true', state = sample ? sampleUnivMap : loaded;
   const [top, setTop] = useState<Element | null>(null);
-  useEffect(() => { setTop(compact ? null : document.querySelector('.topbar__heading')); }, [compact]);
+  useEffect(() => { setTop(phone ? null : document.querySelector('.topbar__heading')); }, [phone]);
   const [region, setRegion] = useState<Sido | null>(null), [filters, setFilters] = useState<Filters>(NO_FILTERS);
   const [query, setQuery] = useState(''), [selected, setSelected] = useState<string | null>(null);
   const [mode, setMode] = useState<'map' | 'list'>('map'), [sort, setSort] = useState<'가나다' | '시군'>('가나다');
@@ -125,8 +134,8 @@ export function UnivMap() {
     {head}{compact && baseBadge}
     {!data ? <p className="t-body-sm text-muted um-loading" role="status">대학 위치를 읽고 있어요.</p>
       : <div className="um-stage">
-        <RegionMap region={region} counts={counts} raw={raw} pendingOf={pendingOf} pins={scope} selected={pick?.id ?? null} px={compact ? PX.compact : PX.wide} total={filtered.length}
-          labels={!compact} onSido={goRegion} onPin={selectCampus}
+        <RegionMap region={region} counts={counts} raw={raw} pendingOf={pendingOf} pins={scope} selected={pick?.id ?? null} px={phone ? PX.compact : PX.wide} total={filtered.length}
+          labels={!phone} onSido={goRegion} onPin={selectCampus}
           onCluster={ids => { if (compact) setSheet({ cluster: ids }); else { setOnly(ids); setSelected(null); } }} />
         {!region && <div className="um-islands" aria-hidden="true"><svg viewBox="0 0 80 32" width={80} height={32}><path d="M24 14l4-3 5 1 2 5-3 4-5 1-4-3z" /><circle cx={46} cy={19} r={1.6} /><circle cx={51} cy={19} r={1.6} /></svg><span>울릉도 · 독도</span></div>}
         {band}

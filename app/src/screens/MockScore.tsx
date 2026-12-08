@@ -28,15 +28,14 @@ const SHORT: Record<Core, string> = { 국어: '국', 수학: '수', 영어: '영
 const MARK: Partial<Record<Verdict, string>> = { 충족: '●', 근접: '▲', 미충족: '✕' };
 const BADGE: Record<Verdict, string> = { 충족: 'safe', 근접: 'fit', 미충족: 'risk', '자료 부족': 'none', '판정 불가': 'none' };
 
-function useDesktop() {
-  const query = '(min-width: 1024px)';
+function useMedia(query: string) {
   const [desktop, setDesktop] = useState(() => typeof matchMedia === 'function' && matchMedia(query).matches);
   useEffect(() => {
     if (typeof matchMedia !== 'function') return;
     const media = matchMedia(query), update = () => setDesktop(media.matches);
     update(); media.addEventListener('change', update);
     return () => media.removeEventListener('change', update);
-  }, []);
+  }, [query]);
   return desktop;
 }
 
@@ -130,7 +129,7 @@ export function MockScore() {
 function MockScoreForm({ requestedExam }: { requestedExam: string | null }) {
   useSampleMode();
   const state = useStudent();
-  const desktop = useDesktop();
+  const desktop = useMedia('(min-width: 1024px)'), wide = useMedia('(min-width: 600px)'); // wide: 태블릿 768 시안도 보내기 버튼이 시험 행 오른쪽
   const [chosenExam, setExam] = useState<string | null>(null), [drafts, setDrafts] = useState<Partial<Record<Area, string>>>({});
   const [error, setError] = useState(''), [saveFailed, setSaveFailed] = useState<{ area: Area; text: string } | null>(null);
   const [toast, setToast] = useState(''), [sending, setSending] = useState(false), [picking, setPicking] = useState(false), [photo, setPhoto] = useState(false);
@@ -339,7 +338,7 @@ function MockScoreForm({ requestedExam }: { requestedExam: string | null }) {
           <div className="ms-exam__name"><h3 className="ms-exam__title">{exam}</h3>{noCut ? <Badge>등급컷 준비 중</Badge> : <p className="t-caption text-muted">{examCaption}</p>}</div>
           <div className="ms-exam__pick"><button type="button" className="button-pill-soft" aria-haspopup="listbox" aria-expanded={picking} onClick={() => setPicking(!picking)}><Icon name="chevron-down" size={20} />시험 바꾸기</button>
             {picking && desktop && <PickPop onClose={closePick}>{examList}</PickPop>}</div>
-          {desktop && <div className="ms-exam__send">{!anyRaw && <span className="t-caption text-muted">원점수를 하나 이상 넣으면 보낼 수 있어요</span>}{send}</div>}
+          {wide && <div className="ms-exam__send">{!anyRaw && <span className="t-caption text-muted">원점수를 하나 이상 넣으면 보낼 수 있어요</span>}{send}</div>}
         </div>
         {saveError}
         {!empty && <div className="stat-tile ms-tile"><span className="ms-tile__label">수능 최저 충족 현황</span><strong className={`ms-tile__value num${tile.muted ? ' text-muted' : ''}`}>{tile.value}</strong><span className="ms-tile__sub">{tile.sub}</span></div>}
@@ -349,7 +348,7 @@ function MockScoreForm({ requestedExam }: { requestedExam: string | null }) {
       {!empty && panel}
       {!desktop && cuts}
     </div>
-    {!desktop && <div className="ms-cta">{!anyRaw && <span className="t-caption text-muted">원점수를 하나 이상 넣으면 보낼 수 있어요</span>}{send}</div>}
+    {!wide && <div className="ms-cta">{!anyRaw && <span className="t-caption text-muted">원점수를 하나 이상 넣으면 보낼 수 있어요</span>}{send}</div>}
 
     {picking && !desktop && <Modal label="시험 고르기" onClose={() => setPicking(false)}><div className="ms-sheet"><span className="ms-sheet__handle" aria-hidden="true" /><h3 className="t-heading-4">시험 고르기</h3>{examList}</div></Modal>}
     {photo && <Modal label="성적표 사진으로 채울까요?" onClose={() => setPhoto(false)}><div className="ms-sheet ms-photo-consent">

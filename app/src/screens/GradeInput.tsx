@@ -262,7 +262,7 @@ function AttendanceFields({ initial, onSave }: { initial: AttendanceRecord; onSa
 }
 
 function useNarrow() {
-  const query = '(max-width: 767px)';
+  const query = '(max-width: 1023px)';
   const [narrow, setNarrow] = useState(() => typeof matchMedia === 'function' && matchMedia(query).matches);
   useEffect(() => { if (typeof matchMedia !== 'function') return; const m = matchMedia(query), on = () => setNarrow(m.matches); m.addEventListener('change', on); return () => m.removeEventListener('change', on); }, []);
   return narrow;

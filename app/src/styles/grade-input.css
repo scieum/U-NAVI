@@ -11,6 +11,7 @@
 .grade-input__academic { display: grid; gap: 0; }
 .grade-input__academic > * { min-width: 0; margin: 0; }
 @media (max-width: 767px) { .shell__content:has(.grade-input) { padding-top: 0; padding-inline: var(--spacing-md); } }
+@media (min-width: 600px) and (max-width: 1023px) { .shell__content:has(.grade-input) { padding-top: 0; } .shell:has(.grade-input) .appbar-title { padding-inline: var(--spacing-lg); } } /* 시안 768: 제목 글자 x 96 · sub-nav 바로 아래 패널, 좌우 24 */
 @media (min-width: 1024px) { .student-screen.grade-input { padding-top: 24px; } } /* 시안 body 프레임(143) 안 위 24에서 머리 줄 */
 .grade-input > * { margin: 0; }
 .grade-input__head { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-xs); min-height: 44px; }
@@ -37,10 +38,10 @@
 .gi-error .icon { flex: none; }
 
 /* 모바일 */
-.shell:has(.grade-input) .appbar { padding-inline: var(--spacing-md); }
+@media (max-width: 767px) { .shell:has(.grade-input) .appbar { padding-inline: var(--spacing-md); } } /* 태블릿은 셸 기본(로고 x 20) */
 .shell:has(.grade-input) .appbar-title { min-height: 40px; }
 .appbar__actions .gi-files { width: auto; height: 44px; padding: 0 var(--spacing-md); background: var(--color-canvas); color: var(--color-ink); font: inherit; font-size: 15px; font-weight: 600; line-height: 23px; white-space: nowrap; }
-@media (max-width: 767px) {
+@media (max-width: 1023px) { /* 태블릿(grade-input/768 1500:137333)도 모바일과 같은 카드 목록 */
   .grade-input__academic > .grade-input__pick { margin-top: var(--spacing-md); }
   .grade-input__pick > .segmented-control { width: 100%; padding: 2px 4px; background: var(--color-canvas); }
   .grade-input__academic > .grade-input__headgroup { margin-top: var(--spacing-md); gap: 4px; }
@@ -66,7 +67,7 @@
 }
 
 /* PC */
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .grade-input__academic > .grade-input__headgroup { gap: var(--spacing-xs); }
   .grade-input__academic > .grade-input__pick { margin-top: var(--spacing-lg); }
   .grade-input__pick > .segmented-control { width: 620px; height: 48px; }
@@ -140,7 +141,7 @@
 .topbar .gi-asof { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; font-size: 12px; font-weight: 600; line-height: 16.8px; white-space: nowrap; }
 .shell:has(.grade-input) .topbar__actions { gap: 12px; } /* 시안 page-header 동작 간격 12 */
 /* 2026-11-25 사용자 요청 "시안 개선": 표는 본문 폭을 다 쓰고(넓은 화면에서 오른쪽이 비지 않게), 안내 글은 칩 바로 뒤, 표 아래 오류 · 요약은 표에 붙지 않게 */
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .grade-input__academic > .grade-input__tablegroup { justify-items: stretch; }
   .grade-input .table-scroll { width: 100%; }
   .grade-input .grade-input-table { width: 100%; min-width: 1018px; }

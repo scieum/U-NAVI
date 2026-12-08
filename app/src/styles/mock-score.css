@@ -243,3 +243,16 @@ span.ms-cuts__head { cursor: default; }
 }
 /* 시안은 12px 글자 줄 높이를 17로 그려요(16.8이 쌓이면 아래 섹션이 몇 px씩 밀려요) */
 .mock-score .t-caption, .mock-score .disclaimer-note, .ms-cuts__source { line-height: 17px; }
+
+/* ── 태블릿 768(시안 1505:137912): 모바일 구성 + 보내기 버튼은 시험 행 오른쪽(고정 바 없음), 섹션 사이 32, 등급컷 표는 폭 FILL(첫 열 120 · 과목 88) ── */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .shell:has(.mock-score) .appbar-title { min-height: 40px; padding-left: var(--spacing-lg); } /* 시안 제목 x 96(레일 72 + 24) */ /* 시안 제목 줄 40 → sub-nav y 96 */
+  .shell:has(.mock-score) .sub-nav__tab { padding-inline: 12.5px; } /* 시안 탭 폭은 글자 폭 올림값(82·82·64·95·78) */
+  .ms-field--50 .ms-input { padding-right: 61px !important; } /* 시안 768: /50 칸도 값 위치는 /100 칸과 같아요 */
+  .mock-score { margin: 0; }
+  .ms-layout, .ms-main { gap: 32px; }
+  .mock-score .ms-layout { padding-bottom: 0; }
+  .ms-exam__send .button-primary { height: 44px; } /* 시안 44(모바일 기본 52) */
+  .ms-cuts .ms-cut-table { width: 100%; }
+  .ms-cuts .ms-cut-table th:first-child { width: 96px; }
+}

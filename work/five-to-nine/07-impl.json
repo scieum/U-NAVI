@@ -1,0 +1,25 @@
+{
+  "slug": "five-to-nine",
+  "gate": "G5",
+  "pass": true,
+  "errors": [],
+  "back_to": null,
+  "same_fail_streak": 0,
+  "route": "/five-to-nine",
+  "allowed": [],
+  "notes": [
+    "390: F 글자 짝 55/55 (짝 없는 글자는 T만 본다)",
+    "768: F 글자 짝 55/55 (짝 없는 글자는 T만 본다)",
+    "1440: F 글자 짝 81/83 (짝 없는 글자는 T만 본다)"
+  ],
+  "images": {
+    "390": "work/_cache/impl/five-to-nine-390.png",
+    "768": "work/_cache/impl/five-to-nine-768.png",
+    "1440": "work/_cache/impl/five-to-nine-1440.png"
+  },
+  "ssim": {
+    "390": 0.9721,
+    "768": 0.9874,
+    "1440": 0.9875
+  }
+}
