@@ -6,7 +6,7 @@
 work/<화면-slug>/
   01-research.md    S1 레퍼런스 목록 + 반영 포인트
   02-spec.md        S2 화면 설계서
-  03-draft.json     S3 Figma 파일 키 + 390·1440 프레임 node id
+  03-draft.json     S3 Figma 파일 키 + 390·768·1440 프레임 node id
   04-approval.md    승인/반려 기록 (사람이 채팅으로 승인 → 오케스트레이터가 기록)
   05-build.json     S4 최종 화면 node id
   06-judge.json     S5 위반 리포트 (항목별 건수, 통과 여부)
@@ -28,5 +28,5 @@ work/<화면-slug>/
 ## Figma
 
 - 파일 1개("진학 내비 디자인"), 화면마다 페이지 1개.
-- 프레임 이름: `<slug>/390`, `<slug>/1440`.
+- 프레임 이름: `<slug>/390`, `<slug>/768`, `<slug>/1440`.
 - 첫 실행 때 새로 만들고, 파일 키는 `work/figma.json`에 저장한다 (R6: rules/는 사람만 수정).

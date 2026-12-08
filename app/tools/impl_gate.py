@@ -1,4 +1,4 @@
-"""G5 시안↔코드 구현 일치 게이트(엄격): Figma 최종 화면(05-build.json 기본 프레임 390·1440)과 앱 렌더를 비교한다.
+"""G5 시안↔코드 구현 일치 게이트(엄격): Figma 최종 화면(05-build.json 기본 프레임 390·768·1440)과 앱 렌더를 비교한다.
 
 사용: python app/tools/impl_gate.py <slug> | --all [--refresh]
 종료코드 0 = 통과. 결과는 work/<slug>/07-impl.json(same_fail_streak · 비교 이미지 경로 포함).
@@ -39,7 +39,7 @@ ROOT = Path(__file__).resolve().parents[2]
 WORK = ROOT / "work"
 CACHE = WORK / "_cache" / "figma"
 SHOTS = WORK / "_cache" / "impl"
-FRAMES = ("390", "1440")
+FRAMES = ("390", "768", "1440")  # 768 = 태블릿 세로(2026-12-08 사용자 결정)
 CACHE_V = 2  # 캐시 형식(필드를 늘리면 올려서 다시 받는다)
 # 여러 에이전트가 동시에 게이트를 돌려도 빌드 폴더·포트가 겹치지 않게 프로세스마다 따로 쓴다
 DIST = f"impl-dist-{os.getpid()}"
@@ -331,6 +331,7 @@ def figma_frame(entry):
     blocks[:] = [a for a in blocks if not any(inside(a, b) for b in blocks)]
     # PC 사이드바 폭(248) 안 글자는 셸(인스턴스가 아닌 사이드바를 그린 시안도 있어서 위치로 뺀다)
     has_side = any(n.get("name", "").startswith("sidebar") for n in _iter(doc))
+    # shortcut: 태블릿 레일(72) 셸 글자는 아직 빼지 않아요. 태블릿 셸 시안이 나오면 레일 이름으로 여기서 뺍니다.
     side = 248 if has_side and doc["absoluteBoundingBox"]["width"] >= 1000 else 0
     content = [t for t in texts if not set(t["comps"]) & SHELL and t["w"] > 0 and t["x"] >= side]
     metrics["text_left"] = min((t["x"] for t in content), default=None)
@@ -571,7 +572,7 @@ TOL_SHELL = 2
 TOL_FS, TOL_LH, TOL_RGB, TOL_A = 0.5, 1, 1, 0.02
 TOL_Z, TOL_Z_HUG, TOL_ICON, TOL_BW = 2, 4, 4, 0.5
 SHORT_TEXT_REACH = 120
-DEVICE_H = {390: 844, 1440: 900}  # 시안 프레임이 이보다 많이 길면(스크롤 화면) 뷰포트는 기기 높이, 스크린샷은 전체 페이지
+DEVICE_H = {390: 844, 768: 1024, 1440: 900}  # 시안 프레임이 이보다 많이 길면(스크롤 화면) 뷰포트는 기기 높이, 스크린샷은 전체 페이지
 # V 기준(근거: 2026-11-24 G5 통과 6화면 home·doelgak·univ-score·susiro·login·signup 실측 — impl-audit-2026-11-24.md "엄격 게이트 재검사")
 V_BLUR, V_SSIM, V_DIFF, V_CELL, V_FRAC, V_MIN_CELLS = 1.5, 0.88, 48, 8, 0.2, 6
 
