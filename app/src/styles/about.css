@@ -57,7 +57,7 @@
 .about__pair { display: grid; gap: 24px; }
 .about__sec--download { gap: 32px; }
 .about__sec--download > h3 { margin-top: 32px; }
-.about__sec--download h3 { word-break: keep-all; }
+.about__sec--download h3, .about__sec--download .about__body { word-break: keep-all; }
 .about__caption { font-size: 12px; line-height: 17px; color: var(--color-ink-soft); }
 .about__download { color: var(--color-accent); text-decoration: none; }
 .about__audience { display: flex; flex-direction: column; gap: 24px; padding: 32px; background: var(--color-accent-soft); }
@@ -138,6 +138,8 @@
 .about[data-slug="public-notice"] > main { flex: 1; }
 
 @media (min-width: 1024px) {
+  /* 세 카드가 한 줄일 때 제목 줄 수가 달라도 설명 시작 높이를 맞춰요(2026-12-08 사용자 요청) */
+  .about__sec--download .about__feature .about__h3s { min-height: 68px; }
   .about__pc-only { display: inline; }
   p.about__pc-only { display: block; }
   .about__mo-only { display: none; }
