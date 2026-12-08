@@ -14,8 +14,8 @@ test('/about: 셸 밖 서비스 소개 상세페이지를 시안 문구·순서�
   // 섹션 순서 = 시안 02~13
   const h2 = screen.getAllByRole('heading', { level: 2 }).map(h => h.textContent!.split('\n')[0]);
   expect(h2).toEqual(['선생님은 PC 프로그램으로도', '막막한 진학 준비를,', '흩어져 있던 진학 준비,', '같은 목표,', '등급 하나로는', '궁금한 대학부터,', '정보는 차근차근,', '여섯 번의 선택을,', '혼자 고민하던 선택을,', '판단의 근거까지,', '처음이라도,', '자주 묻는 질문', '2028 대입 준비,']);
-  expect(container.querySelectorAll('.about__feature')).toHaveLength(6);
-  expect(container.querySelectorAll('.about__faq li')).toHaveLength(9);
+  expect(container.querySelectorAll('.about__sec--features .about__feature')).toHaveLength(6);
+  expect(container.querySelectorAll('#about-faq .about__faq li')).toHaveLength(9);
   // 숫자 예시에는 예시 표기가 붙는다(NEVER-1)
   expect(screen.getByText('이해를 돕기 위한 예시 화면입니다.')).toBeTruthy();
   expect(screen.getByText('실제 대학 및 판정 결과가 아닌 구성 예시입니다.')).toBeTruthy();

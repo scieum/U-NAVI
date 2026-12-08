@@ -23,6 +23,18 @@ const AUDIENCE = [
 ];
 /** 교사용 Windows 프로그램(Electron) 최신 설치 파일. 이름이 고정이라 새 버전을 올려도 링크는 그대로예요(2026-12-08 사용자 요청). */
 export const TEACHER_DOWNLOAD = 'https://github.com/scieum/jinhak_gwe/releases/latest/download/unavi-teacher-setup.exe';
+const DL_REASONS = [
+  ['01  PRIVACY', '학생 자료가 PC 밖으로 나가지 않아요', '학급 명단, 성적, 상담 메모가 설치한 PC 안에만 저장돼요. 서버에는 선생님이 ‘서버에 저장’을 누를 때만 백업으로 올라가요.'],
+  ['02  STABLE', '브라우저를 정리해도 그대로예요', '인터넷 사용 기록이나 캐시를 지워도 학급 자료는 지워지지 않아요. 대학·전형 자료도 프로그램 안에 들어 있어 바로 열려요.'],
+  ['03  UP TO DATE', '새 버전은 저절로 받아요', '프로그램을 켜면 새 버전을 확인해 받아 두고, 닫을 때 설치해요. 다시 내려받을 필요가 없어요.'],
+];
+const DL_STEPS = [
+  ['내려받기', '위의 ‘Windows용 내려받기’를 눌러 설치 파일(unavi-teacher-setup.exe, 약 300MB)을 받아요.'],
+  ['설치 파일 실행하기', '받은 파일을 열어요. ‘Windows PC 보호’ 창이 뜨면 ‘추가 정보’를 누른 뒤 ‘실행’을 눌러요. 전자 서명 전 시범판이라 나오는 안내예요.'],
+  ['설치 폴더 고르기', '기본 폴더 그대로 ‘설치’를 눌러도 돼요. 관리자 권한은 필요 없어요.'],
+  ['실행하고 학급 만들기', '바탕 화면의 ‘U-NAVI 교사용’을 열고 교사 모드에서 학급을 만들면 바로 쓸 수 있어요.'],
+  ['다른 PC로 옮길 때', '로그인한 뒤 ‘서버에 저장’으로 백업하고, 새 PC에 설치해 ‘서버에서 불러오기’를 눌러요.'],
+];
 const PLAN_CARDS = ['A', 'B', 'C', 'D', 'E', 'F'].map((u, i) => [`0${i + 1}  관심 카드`, `관심 대학 ${u}`, i % 2 ? '학생부종합' : '학생부교과']);
 const STUDENTS = [
   ['01  학생 A', '관심 대학 확인', '희망 학과와 전형의 지원 조건을 살펴봐요.'],
@@ -107,14 +119,27 @@ export function About() {
         <p className="about__eyebrow about__eyebrow--ink about__center">SCROLL TO EXPLORE</p>
       </section>
 
-      <section id="about-download" className="about__sec about__muted">
+      <section id="about-download" className="about__sec about__muted about__sec--download">
         <div className="about__stack about__center">
           <Eyebrow center>DOWNLOAD FOR TEACHERS</Eyebrow>
           <h2 className="about__h2">선생님은 PC 프로그램으로도{'\n'}쓸 수 있어요.</h2>
           <p className="about__body">학급 자료는 설치한 PC 안에만 저장되고,{'\n'}서버에는 ‘서버에 저장’을 누를 때만 백업돼요.{'\n'}새 버전은 프로그램을 켜면 저절로 받아요.</p>
           <a className="about__cta" href={TEACHER_DOWNLOAD}>Windows용 내려받기</a>
-          <p className="about__caption">Windows 10·11 64비트 · 약 300MB · 처음 실행할 때 ‘Windows PC 보호’ 창이 뜨면 ‘추가 정보 → 실행’</p>
+          <p className="about__caption">Windows 10·11 64비트 · 약 300MB · 무료</p>
         </div>
+        <h3 className="about__h3s about__center">왜 PC 프로그램으로 쓰면 좋을까요?</h3>
+        <ul className="about__features">
+          {DL_REASONS.map(([k, t, d]) => <li key={k} className="about__feature">
+            <Eyebrow>{k}</Eyebrow><h3 className="about__h3s">{t}</h3><p className="about__body">{d}</p>
+          </li>)}
+        </ul>
+        <h3 className="about__h3s about__center">내려받아 설치하는 방법</h3>
+        <ol className="about__faq about__dl-steps">
+          {DL_STEPS.map(([t, d], i) => <li key={t}>
+            <span className="about__badge">{String(i + 1).padStart(2, '0')}</span>
+            <div><h4 className="about__title">{t}</h4><p className="about__body">{d}</p></div>
+          </li>)}
+        </ol>
       </section>
 
       <section id="about-intro" className="about__sec">
