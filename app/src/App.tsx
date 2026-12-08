@@ -42,6 +42,7 @@ import { ResultSummary } from './screens/ResultSummary';
 import { ClassCalendar } from './screens/ClassCalendar';
 import { Login, Signup } from './screens/Auth';
 import { About, PublicNotice, TeacherOnDesktop } from './screens/About';
+import { Guide } from './screens/Guide';
 import { isDesktop, teacherAllowed } from './shell/desktop';
 // 처음 온 사람(소개를 본 적 없는 기기)은 루트에서 서비스 소개로 보냄. 저장소가 막히면 소개를 다시 보여줘도 무해.
 function seenAbout() { try { return localStorage.getItem('jinhak-navi-seen-about') === '1'; } catch { return false; } }
@@ -83,7 +84,7 @@ export function App() {
       ))}
       <Route path="/about" element={<About />} />
       <Route path="/privacy" element={<PublicNotice title="개인정보 처리방침" />} />
-      <Route path="/guide" element={<PublicNotice title="사용 가이드" />} />
+      <Route path="/guide" element={<Guide />} />
       {/* 2026-12-09 사용자 결정: 웹에서는 교사 화면 대신 PC 프로그램 안내 */}
       {!teacher && <Route path="/teacher/*" element={<TeacherOnDesktop />} />}
       <Route element={<AppShell />}>

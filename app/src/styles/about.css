@@ -199,3 +199,26 @@
   .about__final-mascot { --size: 200px !important; }
   .about__footer { padding: 48px max(80px, calc((100% - 1104px) / 2)); }
 }
+
+/* 사용 가이드(/guide) — 서비스 소개와 같은 글자·색, 새 토큰 없음 */
+.guide__roles { display: flex; justify-content: center; }
+.guide__roles .segmented-control { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; width: 100%; max-width: 360px; padding: 4px; background: var(--color-canvas); box-sizing: border-box; }
+.guide__roles .segmented-control__option { min-height: 44px; }
+.guide__desktop .about__h3s, .guide .about__body { word-break: keep-all; }
+.guide__card { gap: 12px; }
+.guide__layout { display: flex; flex-direction: column; gap: 24px; }
+.guide__toc { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+.guide__toc a { flex: none; padding: 8px 12px; background: var(--color-canvas); color: var(--color-ink); font-size: 13px; line-height: 20px; text-decoration: none; white-space: nowrap; }
+.guide__tasks { display: flex; flex-direction: column; gap: 16px; }
+.guide__tasks > li { scroll-margin-top: 16px; }
+.guide__steps { display: flex; flex-direction: column; gap: 8px; }
+.guide__steps li { display: flex; gap: 12px; }
+.guide__steps li > span { flex: none; width: 16px; font-weight: 600; line-height: 23px; font-variant-numeric: tabular-nums; }
+
+@media (min-width: 1024px) {
+  .guide__layout { display: grid; grid-template-columns: 240px minmax(0, 720px); justify-content: center; gap: 48px; align-items: start; }
+  .guide__toc { position: sticky; top: 24px; flex-direction: column; gap: 0; overflow: visible; padding: 0; border-left: 1px solid var(--color-hairline); }
+  .guide__toc a { padding: 8px 16px; background: none; white-space: normal; }
+  .guide__toc a:hover, .guide__toc a:focus-visible { color: var(--color-accent); }
+  .guide__narrow { align-self: center; width: 100%; max-width: 800px; }
+}

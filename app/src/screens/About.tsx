@@ -51,7 +51,7 @@ const STEPS = [
   ['02', '궁금한 대학으로', '관심 있는 대학과 전형을 비교해 보세요.'],
   ['03', '나만의 계획까지', '후보를 정리하며 지원 계획을 준비하세요.'],
 ];
-const FAQ = [
+export const FAQ: [string, string][] = [
   ['어떤 학생에게 도움이 되나요?', '2028학년도 대입을 준비하며 내 성적의 위치, 관심 대학의 전형, 수시 지원 계획을 살펴보고 싶은 학생을 위한 서비스예요. 선생님도 학생과 함께 상담에 활용할 수 있어요.'],
   ['처음에는 무엇부터 하면 되나요?', '관심 있는 대학의 전형계획부터 둘러보세요. 성적을 입력하면 내 위치와 대학별 환산을 살펴보고, 관심 대학을 수시 지원 계획으로 연결할 수 있어요.'],
   ['5등급을 9등급으로 바꾸면 확정 등급인가요?', '확정 등급이 아닌 추정 범위예요. 등급제 사이의 위치를 이해하기 위한 참고 정보이며, 입력한 학기와 과목, 계산 방법에 따라 달라질 수 있어요.'],
@@ -65,7 +65,7 @@ const FAQ = [
 // 범위 막대 16칸(시안 track): 1등급 1칸, 2~8등급 2칸씩, 9등급 1칸
 const TRACK = [1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9];
 
-const Eyebrow = ({ children, center }: { children: string; center?: boolean }) => <p className={`about__eyebrow${center ? ' about__center' : ''}`}>{children}</p>;
+export const Eyebrow = ({ children, center }: { children: string; center?: boolean }) => <p className={`about__eyebrow${center ? ' about__center' : ''}`}>{children}</p>;
 const Mascot = ({ name, size, className }: { name: string; size: number; className?: string }) =>
   <img className={['about__mascot', className].filter(Boolean).join(' ')} src={img(name)} alt="" width={size} height={size} style={{ ['--size' as string]: `${size}px` }} />;
 const Cta = () => <Link className="about__cta" to={START}>U:NAVI 시작하기</Link>;
