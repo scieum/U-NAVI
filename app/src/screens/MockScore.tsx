@@ -232,7 +232,7 @@ function MockScoreForm({ requestedExam }: { requestedExam: string | null }) {
   /** 펼친 업체별 값(3-19): 가나다순(공식 맨 위), 강조 · 순위 · 판정 색 없음. */
   const expand = (a: Area) => {
     const rows = readProviders(saved?.raw[a], a, table);
-    return <div className="ms-expand"><p className="t-caption text-muted">{official ? tableKinds(reviewed) : `${tableKinds(reviewed)} · 공식 발표 전이에요`}</p>
+    return <div className="ms-expand"><p className="t-caption text-muted">{official ? tableKinds(reviewed) : `${tableKinds(reviewed)}${reviewed.every(t => t.kind === 'expected') ? ' · 공식 발표 전이에요' : ''}`}</p>
       <table className="data-table ms-expand__table"><thead><tr><th scope="col">업체</th><th scope="col">등급</th><th scope="col">표준점수</th><th scope="col">백분위</th>{desktop && <><th scope="col">기준 시각</th><th scope="col">검수일</th></>}</tr></thead>
         <tbody>{rows.map(r => <tr key={r.table.provider}><th scope="row">{r.table.kind === 'official' ? <Badge>공식</Badge> : r.table.provider}{!desktop && r.table.as_of && <small className="t-caption text-muted">{r.table.as_of}</small>}</th>
           <td className="num">{r.grade}</td><td className={`num${r.std === null ? ' text-muted' : ''}`}>{r.std ?? '준비 중'}</td><td className={`num${r.pct === null ? ' text-muted' : ''}`}>{r.pct ?? '준비 중'}</td>

@@ -1,6 +1,6 @@
 """work/mock-score/cuts/*.json(원본 수집, 로컬 전용) → app/src/data/mock-cuts.json(검수 끝난 앱 데이터).
 
-2026-12-08 사용자 결정: EBSi 확정컷만 '공식', 다른 업체 확정컷과 시험일 7일 뒤 갱신된 업체 표는 '분석'(kind analysis), 시험 당일 가채점은 '예상', 블로그 출처는 뺌, 나머지 전부 승인.
+2026-12-08 사용자 결정: 학평은 공식 등급컷이 없어 '공식'을 쓰지 않음(EBSi 확정컷도 분석), 다른 업체 확정컷과 시험일 7일 뒤 갱신된 업체 표는 '분석'(kind analysis), 시험 당일 가채점은 '예상', 블로그 출처는 뺌, 나머지 전부 승인.
 새 학평 표를 cuts/에 넣고 `python app/tools/build_cuts.py <검수일 YYYY-MM-DD>`로 다시 만든다.
 """
 import glob
@@ -38,8 +38,8 @@ def convert(path, reviewed_at):
     for t in sorted(d["tables"], key=lambda t: -len(t.get("subjects", {}))):
         if "블로그" in t["provider"]:
             continue
-        official = t["kind"] == "official" and t["provider"] == "EBSi"
-        provider = t["provider"] if official or t["provider"] != "EBSi" else "EBSi(가채점)"
+        official = False  # 학평은 교육청 공식 등급컷이 없어요(2026-12-08 사용자 확인). EBSi 확정컷도 분석
+        provider = "EBSi(가채점)" if t["provider"] == "EBSi" and t["kind"] == "expected" else t["provider"]
         if provider in seen:
             continue
         subjects = {k: {"absolute": bool(s.get("absolute")),
