@@ -55,7 +55,9 @@
 /* 05 대상 · 11 시작 순서 */
 .about__sec--audience { gap: 48px; }
 .about__pair { display: grid; gap: 24px; }
-.about__sec--download { gap: 32px; }
+.about__sec--download, .about__sec--print { gap: 32px; }
+.about__sec--print .about__feature { background: var(--color-canvas-soft); }
+.about__sec--print .about__h3s, .about__sec--print .about__body { word-break: keep-all; }
 .about__sec--download > h3 { margin-top: 32px; }
 .about__sec--download h3, .about__sec--download .about__body { word-break: keep-all; }
 .about__caption { font-size: 12px; line-height: 17px; color: var(--color-ink-soft); }

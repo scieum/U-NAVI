@@ -17,6 +17,11 @@ const FEATURES = [
   ['05  CHECK', '모의고사·최저', '모의고사 성적과 목표 전형의 수능최저 기준을 함께 살펴 준비할 부분을 찾아요.', '목표 기준과 현재 성적 비교'],
   ['06  CONNECT', '선생님과 상담', '지원 계획과 고민을 상담카드로 정리하고 선생님과 다음 선택을 준비해요.', '탐색에서 상담까지 연결'],
 ];
+// 리포트 = 수시로 PDF 리포트(Susiro print-summary), 처방전 = 상담 처방전(CounselRx) — 2026-12-08 사용자 요청
+const PRINTS = [
+  ['FOR STUDENTS & PARENTS', '수시로 리포트', '수시 6장 계획을 A4 리포트로 묶어요. 한눈에 보기, 내 위치 비교, 카드별 최근 3개년 입결과 2028 시행계획 요약, 조합 점검과 고사 일정까지 담아 부모님·선생님과 함께 봐요.', '학부모 · 상담 공유용 PDF'],
+  ['FOR TEACHERS', '상담 처방전', '학생 상담을 마치고 A4 한 장으로 건네요. 지금 위치 진단, 수능 최저와의 차이, 다음 상담까지 할 일과 확인할 질문을 담아요.', 'A4 1장 · 인쇄 · PDF 저장'],
+];
 const AUDIENCE = [
   ['FOR STUDENTS', '나에게 맞는 방향을\n찾고 싶은 학생', 'gilkong-explore-v1', '내 성적의 위치를 이해하고,\n궁금한 대학을 비교하며,\n나만의 지원 계획을 준비해요.'],
   ['FOR TEACHERS', '학생의 다음 선택을\n함께하는 선생님', 'gilkong-practice-v1', '학생의 성적과 관심 대학을 살펴보고,\n상담에서 나눈 이야기를\n다음 지원 계획으로 이어가요.'],
@@ -161,6 +166,19 @@ export function About() {
         </div>
         <ul className="about__features">
           {FEATURES.map(([k, t, d, n]) => <li key={k} className="about__feature">
+            <Eyebrow>{k}</Eyebrow><h3 className="about__h3s">{t}</h3><p className="about__body">{d}</p><p className="about__small about__accent">{n}</p>
+          </li>)}
+        </ul>
+      </section>
+
+      <section className="about__sec about__sec--print">
+        <div className="about__stack about__center">
+          <Eyebrow center>PRINT & SHARE</Eyebrow>
+          <h2 className="about__h2">정리한 계획을{'\n'}종이로 건네요.</h2>
+          <p className="about__body">수시 계획은 리포트로, 상담은 처방전으로.{'\n'}A4로 인쇄하거나 PDF로 저장해요.</p>
+        </div>
+        <ul className="about__pair">
+          {PRINTS.map(([k, t, d, n]) => <li key={k} className="about__feature">
             <Eyebrow>{k}</Eyebrow><h3 className="about__h3s">{t}</h3><p className="about__body">{d}</p><p className="about__small about__accent">{n}</p>
           </li>)}
         </ul>
