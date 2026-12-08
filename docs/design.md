@@ -168,6 +168,8 @@ App Shell
 
 왼쪽 아이콘 레일 72px(아이콘 + 짧은 이름)과 상단 앱바를 씁니다. 하단 탭바는 숨깁니다.
 
+레일 항목(2026-12-08 사용자 결정, home/768 기준): 칸 72×64, 아이콘 20 위 · 이름 {typography.label} 12 아래, 가운데 정렬. 선택 항목은 sidebar-item selected(accent-soft 채움 + 왼쪽 3px accent 막대), 나머지는 sidebar-group 접힘(chevron 숨김)을 같은 72×64로 씁니다. 항목은 학생 홈 · 성적 · 대학 찾기 · 수시 전략 · 더보기(교사 모드는 모바일 탭바와 같은 대분류). 레일 맨 위에 로고를 두지 않고, 로고는 상단 앱바 왼쪽에 둡니다(76px 로고가 72 레일에 들어가지 않음). 레일 바탕 {colors.canvas} + 오른쪽 1px {colors.hairline-soft}.
+
 PC (desktop · wide)
 
 왼쪽 사이드바 248px, {colors.canvas} 배경 + 오른쪽 1px {colors.hairline-soft}입니다(2026-11-22 v2). 접으면 72px 레일이 됩니다.
