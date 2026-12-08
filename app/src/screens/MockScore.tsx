@@ -23,7 +23,7 @@ import '../styles/mock-score.css';
    예상 등급 · 표준점수 · 백분위는 검수된(또는 샘플 모드의 sample 표식) 업체 표에서 내 원점수 행을 읽은 업체 간 범위예요(계산 · 보간 없음, NEVER-1).
    수능 최저는 검수된 기준만 판정하고, 교사 입력 · 미검수 기준은 "준비 중"으로 개수만 보여요. 판정 = 색 + 아이콘 + 이름. */
 
-const LEAD = '원점수를 넣으면 업체 예상표로 등급 범위를 보고, 수능 최저 충족 현황을 보여 줘요.';
+const LEAD = '원점수를 넣으면 업체 분석표로 등급 범위를 보고, 수능 최저 충족 현황을 보여 줘요.';
 const SHORT: Record<Core, string> = { 국어: '국', 수학: '수', 영어: '영', 탐구: '탐' };
 const MARK: Partial<Record<Verdict, string>> = { 충족: '●', 근접: '▲', 미충족: '✕' };
 const BADGE: Record<Verdict, string> = { 충족: 'safe', 근접: 'fit', 미충족: 'risk', '자료 부족': 'none', '판정 불가': 'none' };
@@ -225,9 +225,9 @@ function MockScoreForm({ requestedExam }: { requestedExam: string | null }) {
   const fieldError = error && <p className="ms-field-error" role="alert"><Icon name="triangle-alert" size={14} />{error}</p>;
   const saveError = saveFailed && <div className="ms-error" role="alert"><Icon name="triangle-alert" size={20} /><p>원점수를 저장하지 못했어요. 저장 공간을 확인한 뒤 다시 넣어 주세요.</p>
     <button type="button" className="button-outline" onClick={() => void save(saveFailed.area, saveFailed.text)}>다시 저장</button></div>;
-  const disclaimer = noCut ? <p className="t-body-sm ms-nocut">이 시험의 업체 예상표는 검수 중이에요. 원점수는 이 기기에 저장되고, 검수가 끝나면 예상 등급 · 표준점수 · 백분위를 보여 드려요.</p>
+  const disclaimer = noCut ? <p className="t-body-sm ms-nocut">이 시험의 업체 분석표는 검수 중이에요. 원점수는 이 기기에 저장되고, 검수가 끝나면 예상 등급 · 표준점수 · 백분위를 보여 드려요.</p>
     : official ? <Note>가채점 원점수를 공식 등급컷에 대어 본 값이에요 · 성적 통지표가 최종 기준이에요</Note>
-    : <Note>예상 등급 · 표준점수 · 백분위는 가채점 원점수를 업체 예상표에 대어 본 추정이에요 · 성적 통지표가 최종 기준이에요{checked && ` · 검수 ${checked}`}</Note>;
+    : <Note>예상 등급 · 표준점수 · 백분위는 가채점 원점수를 업체 분석표에 대어 본 추정이에요 · 성적 통지표가 최종 기준이에요{checked && ` · 검수 ${checked}`}</Note>;
   const photoButton = <button type="button" className="button-outline ms-photo" onClick={() => setPhoto(true)}><Icon name="upload" size={20} />성적표 사진으로 채우기</button>;
   /** 펼친 업체별 값(3-19): 가나다순(공식 맨 위), 강조 · 순위 · 판정 색 없음. */
   const expand = (a: Area) => {
@@ -322,10 +322,10 @@ function MockScoreForm({ requestedExam }: { requestedExam: string | null }) {
     {(board && cards.length > 0) && trace(desktop && !noCut)}
     {!desktop && <Note>수능 최저 기준은 대학 모집요강이 최종 기준이에요 · 데이터 기준일 {dataAsOf}{isSampleMode() && ' · 샘플의 대학·숫자는 예시예요'}</Note>}
   </aside>;
-  const cuts = <MockCuts key={exam} exam={exam} mocks={mocks} desktop={desktop} note={<Note>업체 예상 등급컷은 실제 성적과 다를 수 있어요 · 성적 통지표가 최종 기준이에요</Note>} />;
+  const cuts = <MockCuts key={exam} exam={exam} mocks={mocks} desktop={desktop} note={<Note>업체 분석 등급컷은 실제 성적과 다를 수 있어요 · 성적 통지표가 최종 기준이에요</Note>} />;
 
   const examDesc = (e: string) => { const t = cutTableFor(e), n = AREAS.filter(a => mocks.find(m => m.exam === e)?.raw[a.key] !== undefined).length, r = reviewedTables(t).length, d = reviewedAt(t);
-    return `${r ? `${tableKinds(reviewedTables(t))}${d ? ` · 검수 ${d}` : ''}` : t ? '업체 예상 검수 중' : '등급컷 준비 중'} · ${n ? `원점수 ${n}개` : '원점수 없음'}`; };
+    return `${r ? `${tableKinds(reviewedTables(t))}${d ? ` · 검수 ${d}` : ''}` : t ? '업체 분석 검수 중' : '등급컷 준비 중'} · ${n ? `원점수 ${n}개` : '원점수 없음'}`; };
   const examList = <PickList label="시험 고르기" items={exams.map(e => ({ value: e, label: e, desc: examDesc(e) }))} current={exam} onPick={changeExam} />;
   const closePick = () => setPicking(false);
   const send = <ButtonPrimary disabled={!anyRaw} onClick={() => setSending(true)}>선생님께 보내기</ButtonPrimary>;
