@@ -1,0 +1,938 @@
+{
+ "exam": "2025년 6월 학력평가(고1)",
+ "year": 2025,
+ "month": 6,
+ "grade_level": 1,
+ "exam_date": "2025-06-04",
+ "tables": [
+  {
+   "provider": "EBSi",
+   "kind": "official",
+   "source_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202506041&targetCd=D100&cookieGradeVal=high1",
+   "source_title": "EBSi 풀서비스 확정 등급컷(고1) — 표 데이터는 /ebs/xip/xipa/retrieveGrdCutList.ajax 응답",
+   "as_of": null,
+   "subjects": {
+    "국어": {
+     "absolute": false,
+     "rows": [
+      {
+       "grade": 1,
+       "raw": 86,
+       "std": 136,
+       "pct": 96
+      },
+      {
+       "grade": 2,
+       "raw": 76,
+       "std": 127,
+       "pct": 88
+      },
+      {
+       "grade": 3,
+       "raw": 65,
+       "std": 116,
+       "pct": 76
+      },
+      {
+       "grade": 4,
+       "raw": 54,
+       "std": 105,
+       "pct": 59
+      },
+      {
+       "grade": 5,
+       "raw": 42,
+       "std": 93,
+       "pct": 40
+      },
+      {
+       "grade": 6,
+       "raw": 31,
+       "std": 83,
+       "pct": 23
+      },
+      {
+       "grade": 7,
+       "raw": 23,
+       "std": 75,
+       "pct": 10
+      },
+      {
+       "grade": 8,
+       "raw": 16,
+       "std": 68,
+       "pct": 3
+      }
+     ]
+    },
+    "수학": {
+     "absolute": false,
+     "rows": [
+      {
+       "grade": 1,
+       "raw": 81,
+       "std": 137,
+       "pct": 96
+      },
+      {
+       "grade": 2,
+       "raw": 70,
+       "std": 126,
+       "pct": 88
+      },
+      {
+       "grade": 3,
+       "raw": 59,
+       "std": 116,
+       "pct": 77
+      },
+      {
+       "grade": 4,
+       "raw": 47,
+       "std": 105,
+       "pct": 59
+      },
+      {
+       "grade": 5,
+       "raw": 35,
+       "std": 94,
+       "pct": 41
+      },
+      {
+       "grade": 6,
+       "raw": 22,
+       "std": 81,
+       "pct": 22
+      },
+      {
+       "grade": 7,
+       "raw": 15,
+       "std": 75,
+       "pct": 11
+      },
+      {
+       "grade": 8,
+       "raw": 10,
+       "std": 70,
+       "pct": 4
+      }
+     ]
+    },
+    "영어": {
+     "absolute": true,
+     "rows": [
+      {
+       "grade": 1,
+       "raw": 90,
+       "std": null,
+       "pct": null
+      },
+      {
+       "grade": 2,
+       "raw": 80,
+       "std": null,
+       "pct": null
+      },
+      {
+       "grade": 3,
+       "raw": 70,
+       "std": null,
+       "pct": null
+      },
+      {
+       "grade": 4,
+       "raw": 60,
+       "std": null,
+       "pct": null
+      },
+      {
+       "grade": 5,
+       "raw": 50,
+       "std": null,
+       "pct": null
+      },
+      {
+       "grade": 6,
+       "raw": 40,
+       "std": null,
+       "pct": null
+      },
+      {
+       "grade": 7,
+       "raw": 30,
+       "std": null,
+       "pct": null
+      },
+      {
+       "grade": 8,
+       "raw": 20,
+       "std": null,
+       "pct": null
+      }
+     ]
+    },
+    "한국사": {
+     "absolute": true,
+     "rows": [
+      {
+       "grade": 1,
+       "raw": 40,
+       "std": null,
+       "pct": null
+      },
+      {
+       "grade": 2,
+       "raw": 35,
+       "std": null,
+       "pct": null
+      },
+      {
+       "grade": 3,
+       "raw": 30,
+       "std": null,
+       "pct": null
+      },
+      {
+       "grade": 4,
+       "raw": 25,
+       "std": null,
+       "pct": null
+      },
+      {
+       "grade": 5,
+       "raw": 20,
+       "std": null,
+       "pct": null
+      },
+      {
+       "grade": 6,
+       "raw": 15,
+       "std": null,
+       "pct": null
+      },
+      {
+       "grade": 7,
+       "raw": 10,
+       "std": null,
+       "pct": null
+      },
+      {
+       "grade": 8,
+       "raw": 5,
+       "std": null,
+       "pct": null
+      }
+     ]
+    },
+    "통합사회": {
+     "absolute": false,
+     "rows": [
+      {
+       "grade": 1,
+       "raw": 47.5,
+       "std": 64,
+       "pct": 96
+      },
+      {
+       "grade": 2,
+       "raw": 44,
+       "std": 61,
+       "pct": 89
+      },
+      {
+       "grade": 3,
+       "raw": 40.5,
+       "std": 58,
+       "pct": 76
+      },
+      {
+       "grade": 4,
+       "raw": 37,
+       "std": 55,
+       "pct": 62
+      },
+      {
+       "grade": 5,
+       "raw": 31.5,
+       "std": 50,
+       "pct": 40
+      },
+      {
+       "grade": 6,
+       "raw": 23.5,
+       "std": 43,
+       "pct": 22
+      },
+      {
+       "grade": 7,
+       "raw": 12.5,
+       "std": 33,
+       "pct": 9
+      },
+      {
+       "grade": 8,
+       "raw": 9,
+       "std": 30,
+       "pct": 3
+      }
+     ]
+    },
+    "통합과학": {
+     "absolute": false,
+     "rows": [
+      {
+       "grade": 1,
+       "raw": 47,
+       "std": 67,
+       "pct": 96
+      },
+      {
+       "grade": 2,
+       "raw": 43.5,
+       "std": 64,
+       "pct": 89
+      },
+      {
+       "grade": 3,
+       "raw": 37.5,
+       "std": 59,
+       "pct": 77
+      },
+      {
+       "grade": 4,
+       "raw": 30,
+       "std": 53,
+       "pct": 60
+      },
+      {
+       "grade": 5,
+       "raw": 21.5,
+       "std": 46,
+       "pct": 39
+      },
+      {
+       "grade": 6,
+       "raw": 15.5,
+       "std": 41,
+       "pct": 23
+      },
+      {
+       "grade": 7,
+       "raw": 10.5,
+       "std": 37,
+       "pct": 10
+      },
+      {
+       "grade": 8,
+       "raw": 8,
+       "std": 35,
+       "pct": 4
+      }
+     ]
+    }
+   }
+  },
+  {
+   "provider": "종로학원",
+   "kind": "official",
+   "source_url": "https://www.jongro.co.kr/service/examResult/ex20250604/go1_resultCut.asp",
+   "source_title": "종로학원 2025년 고1 학평 서비스 — 확정 등급컷 (한국사 표 없음)",
+   "as_of": null,
+   "subjects": {
+    "국어": {
+     "absolute": false,
+     "rows": [
+      {
+       "grade": 1,
+       "raw": 86,
+       "std": 136,
+       "pct": 96
+      },
+      {
+       "grade": 2,
+       "raw": 76,
+       "std": 127,
+       "pct": 89
+      },
+      {
+       "grade": 3,
+       "raw": 65,
+       "std": 116,
+       "pct": 76
+      },
+      {
+       "grade": 4,
+       "raw": 54,
+       "std": 105,
+       "pct": 60
+      },
+      {
+       "grade": 5,
+       "raw": 42,
+       "std": 93,
+       "pct": 40
+      },
+      {
+       "grade": 6,
+       "raw": 31,
+       "std": 83,
+       "pct": 23
+      },
+      {
+       "grade": 7,
+       "raw": 23,
+       "std": 75,
+       "pct": 11
+      },
+      {
+       "grade": 8,
+       "raw": 16,
+       "std": 68,
+       "pct": 4
+      }
+     ]
+    },
+    "수학": {
+     "absolute": false,
+     "rows": [
+      {
+       "grade": 1,
+       "raw": 81,
+       "std": 137,
+       "pct": 96
+      },
+      {
+       "grade": 2,
+       "raw": 70,
+       "std": 126,
+       "pct": 89
+      },
+      {
+       "grade": 3,
+       "raw": 59,
+       "std": 116,
+       "pct": 78
+      },
+      {
+       "grade": 4,
+       "raw": 47,
+       "std": 105,
+       "pct": 60
+      },
+      {
+       "grade": 5,
+       "raw": 35,
+       "std": 94,
+       "pct": 41
+      },
+      {
+       "grade": 6,
+       "raw": 22,
+       "std": 81,
+       "pct": 22
+      },
+      {
+       "grade": 7,
+       "raw": 15,
+       "std": 75,
+       "pct": 11
+      },
+      {
+       "grade": 8,
+       "raw": 10,
+       "std": 70,
+       "pct": 4
+      }
+     ]
+    },
+    "영어": {
+     "absolute": true,
+     "rows": [
+      {
+       "grade": 1,
+       "raw": 90,
+       "std": null,
+       "pct": null
+      },
+      {
+       "grade": 2,
+       "raw": 80,
+       "std": null,
+       "pct": null
+      },
+      {
+       "grade": 3,
+       "raw": 70,
+       "std": null,
+       "pct": null
+      },
+      {
+       "grade": 4,
+       "raw": 60,
+       "std": null,
+       "pct": null
+      },
+      {
+       "grade": 5,
+       "raw": 50,
+       "std": null,
+       "pct": null
+      },
+      {
+       "grade": 6,
+       "raw": 40,
+       "std": null,
+       "pct": null
+      },
+      {
+       "grade": 7,
+       "raw": 30,
+       "std": null,
+       "pct": null
+      },
+      {
+       "grade": 8,
+       "raw": 20,
+       "std": null,
+       "pct": null
+      }
+     ]
+    },
+    "통합사회": {
+     "absolute": false,
+     "rows": [
+      {
+       "grade": 1,
+       "raw": 47.5,
+       "std": 64,
+       "pct": 97
+      },
+      {
+       "grade": 2,
+       "raw": 44,
+       "std": 61,
+       "pct": 89
+      },
+      {
+       "grade": 3,
+       "raw": 40.5,
+       "std": 58,
+       "pct": 77
+      },
+      {
+       "grade": 4,
+       "raw": 37,
+       "std": 55,
+       "pct": 63
+      },
+      {
+       "grade": 5,
+       "raw": 31.5,
+       "std": 50,
+       "pct": 41
+      },
+      {
+       "grade": 6,
+       "raw": 23.5,
+       "std": 43,
+       "pct": 23
+      },
+      {
+       "grade": 7,
+       "raw": 12.5,
+       "std": 33,
+       "pct": 10
+      },
+      {
+       "grade": 8,
+       "raw": 9,
+       "std": 30,
+       "pct": 4
+      }
+     ]
+    },
+    "통합과학": {
+     "absolute": false,
+     "rows": [
+      {
+       "grade": 1,
+       "raw": 47,
+       "std": 67,
+       "pct": 96
+      },
+      {
+       "grade": 2,
+       "raw": 43.5,
+       "std": 64,
+       "pct": 89
+      },
+      {
+       "grade": 3,
+       "raw": 37.5,
+       "std": 59,
+       "pct": 77
+      },
+      {
+       "grade": 4,
+       "raw": 30,
+       "std": 53,
+       "pct": 61
+      },
+      {
+       "grade": 5,
+       "raw": 21.5,
+       "std": 46,
+       "pct": 39
+      },
+      {
+       "grade": 6,
+       "raw": 15.5,
+       "std": 41,
+       "pct": 23
+      },
+      {
+       "grade": 7,
+       "raw": 10.5,
+       "std": 37,
+       "pct": 10
+      },
+      {
+       "grade": 8,
+       "raw": 8,
+       "std": 35,
+       "pct": 4
+      }
+     ]
+    }
+   }
+  },
+  {
+   "provider": "EBSi",
+   "kind": "expected",
+   "source_url": "https://m.blog.naver.com/endiary/223888799980",
+   "source_title": "고1 6모 등급컷 6월 모의고사 6모고 예상 등급 (EBSi)_2025 체감 난이도 — 네이버 블로그 '드림하이'(EBSi 화면 캡처)",
+   "as_of": "2025-06-04 22:07 블로그 게시",
+   "subjects": {
+    "국어": {
+     "absolute": false,
+     "rows": [
+      {
+       "grade": 1,
+       "raw": 86,
+       "std": 135,
+       "pct": 96
+      },
+      {
+       "grade": 2,
+       "raw": 78,
+       "std": 127,
+       "pct": 89
+      },
+      {
+       "grade": 3,
+       "raw": 68,
+       "std": 117,
+       "pct": 77
+      },
+      {
+       "grade": 4,
+       "raw": 57,
+       "std": 106,
+       "pct": 61
+      },
+      {
+       "grade": 5,
+       "raw": 44,
+       "std": 94,
+       "pct": 41
+      },
+      {
+       "grade": 6,
+       "raw": 34,
+       "std": 84,
+       "pct": 24
+      },
+      {
+       "grade": 7,
+       "raw": 23,
+       "std": 73,
+       "pct": 11
+      },
+      {
+       "grade": 8,
+       "raw": 17,
+       "std": 67,
+       "pct": 4
+      }
+     ]
+    },
+    "수학": {
+     "absolute": false,
+     "rows": [
+      {
+       "grade": 1,
+       "raw": 80,
+       "std": 136,
+       "pct": 96
+      },
+      {
+       "grade": 2,
+       "raw": 70,
+       "std": 126,
+       "pct": 89
+      },
+      {
+       "grade": 3,
+       "raw": 59,
+       "std": 116,
+       "pct": 77
+      },
+      {
+       "grade": 4,
+       "raw": 47,
+       "std": 105,
+       "pct": 61
+      },
+      {
+       "grade": 5,
+       "raw": 34,
+       "std": 93,
+       "pct": 41
+      },
+      {
+       "grade": 6,
+       "raw": 22,
+       "std": 82,
+       "pct": 24
+      },
+      {
+       "grade": 7,
+       "raw": 15,
+       "std": 76,
+       "pct": 12
+      },
+      {
+       "grade": 8,
+       "raw": 10,
+       "std": 71,
+       "pct": 5
+      }
+     ]
+    },
+    "영어": {
+     "absolute": true,
+     "rows": [
+      {
+       "grade": 1,
+       "raw": 90,
+       "std": null,
+       "pct": null
+      },
+      {
+       "grade": 2,
+       "raw": 80,
+       "std": null,
+       "pct": null
+      },
+      {
+       "grade": 3,
+       "raw": 70,
+       "std": null,
+       "pct": null
+      },
+      {
+       "grade": 4,
+       "raw": 60,
+       "std": null,
+       "pct": null
+      },
+      {
+       "grade": 5,
+       "raw": null,
+       "std": null,
+       "pct": null
+      },
+      {
+       "grade": 6,
+       "raw": 40,
+       "std": null,
+       "pct": null
+      },
+      {
+       "grade": 7,
+       "raw": 30,
+       "std": null,
+       "pct": null
+      },
+      {
+       "grade": 8,
+       "raw": 20,
+       "std": null,
+       "pct": null
+      }
+     ]
+    },
+    "한국사": {
+     "absolute": true,
+     "rows": [
+      {
+       "grade": 1,
+       "raw": 40,
+       "std": null,
+       "pct": null
+      },
+      {
+       "grade": 2,
+       "raw": 35,
+       "std": null,
+       "pct": null
+      },
+      {
+       "grade": 3,
+       "raw": 30,
+       "std": null,
+       "pct": null
+      },
+      {
+       "grade": 4,
+       "raw": 25,
+       "std": null,
+       "pct": null
+      },
+      {
+       "grade": 5,
+       "raw": 20,
+       "std": null,
+       "pct": null
+      },
+      {
+       "grade": 6,
+       "raw": 15,
+       "std": null,
+       "pct": null
+      },
+      {
+       "grade": 7,
+       "raw": 10,
+       "std": null,
+       "pct": null
+      },
+      {
+       "grade": 8,
+       "raw": 5,
+       "std": null,
+       "pct": null
+      }
+     ]
+    },
+    "통합사회": {
+     "absolute": false,
+     "rows": [
+      {
+       "grade": 1,
+       "raw": 47,
+       "std": 65,
+       "pct": 97
+      },
+      {
+       "grade": 2,
+       "raw": 44,
+       "std": 62,
+       "pct": 90
+      },
+      {
+       "grade": 3,
+       "raw": 40,
+       "std": 59,
+       "pct": 79
+      },
+      {
+       "grade": 4,
+       "raw": 34,
+       "std": 54,
+       "pct": 62
+      },
+      {
+       "grade": 5,
+       "raw": 26,
+       "std": 47,
+       "pct": 41
+      },
+      {
+       "grade": 6,
+       "raw": 19,
+       "std": 42,
+       "pct": 25
+      },
+      {
+       "grade": 7,
+       "raw": 10,
+       "std": 35,
+       "pct": 12
+      },
+      {
+       "grade": 8,
+       "raw": 8,
+       "std": 33,
+       "pct": 6
+      }
+     ]
+    },
+    "통합과학": {
+     "absolute": false,
+     "rows": [
+      {
+       "grade": 1,
+       "raw": 47,
+       "std": 68,
+       "pct": 97
+      },
+      {
+       "grade": 2,
+       "raw": 43,
+       "std": 65,
+       "pct": 90
+      },
+      {
+       "grade": 3,
+       "raw": 36,
+       "std": 59,
+       "pct": 78
+      },
+      {
+       "grade": 4,
+       "raw": 28,
+       "std": 52,
+       "pct": 61
+      },
+      {
+       "grade": 5,
+       "raw": 20,
+       "std": 45,
+       "pct": 41
+      },
+      {
+       "grade": 6,
+       "raw": 14,
+       "std": 40,
+       "pct": 25
+      },
+      {
+       "grade": 7,
+       "raw": 10,
+       "std": 37,
+       "pct": 13
+      },
+      {
+       "grade": 8,
+       "raw": 8,
+       "std": 36,
+       "pct": 8
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "notes": "시험일 6/4. 출처 간 차이(확정): EBSi와 종로학원 확정컷은 원점수·표준점수는 같고 백분위가 15곳에서 1씩 다름(종로가 1 높음. 예: 국어 2등급 EBSi 88/종로 89, 통합사회 1등급 96/97, 통합사회 8등급 3/4) — 둘 다 표로 둠. 종로학원 확정 표에는 한국사가 없음. expected: EBSi 예상컷은 블로그의 EBSi 화면 캡처 이미지에서 읽음. 블로그 영어 표의 5등급이 '0'으로 적혀 있어(오기로 보임) null 처리. 다음 카페 글(2025년 6월 고1 예상 등급 컷)에 업체명을 'A사, B사'로만 적은 예상컷이 있으나 업체를 알 수 없어 넣지 않음. 메가스터디·이투스·대성마이맥·유웨이·종로 6월 고1 예상컷은 찾지 못함. 조회일 2026-12-08."
+}
