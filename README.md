@@ -36,7 +36,7 @@
 
 **학생** — [u-navi.vercel.app](https://u-navi.vercel.app)에 접속하면 설치 없이 쓸 수 있어요. 홈 화면에 추가하면 앱처럼 열려요(PWA). 휴대폰·태블릿·PC를 모두 지원해요.
 
-**선생님** — 교사 기능은 Windows 교사용 프로그램에서만 써요. 프로그램에는 학생 기능도 모두 들어 있어요(웹은 학생 기능만).
+**선생님** — 교사 기능은 Windows 교사용 프로그램에서만 써요. 프로그램에는 공통 기능(학생 화면)도 모두 들어 있어요(웹은 공통 기능만).
 
 1. [Releases](https://github.com/scieum/U-NAVI/releases/latest)에서 `unavi-teacher-setup.exe`를 내려받아요.
 2. ‘Windows PC 보호’ 창이 뜨면 **추가 정보 → 실행**을 눌러요(전자 서명 전 시범판이라 나오는 안내예요).

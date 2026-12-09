@@ -23,7 +23,7 @@ export function More({ mode }: { mode: Mode }) {
       <Link className="t-link more-link" to="/about">서비스 소개 보기</Link>
       {mode === 'student' && <><StudentLockButton className="button-outline" /><Link to="/grade-input?backup=1" className="button-outline">학생 기록 백업·복원</Link><ButtonOutline onClick={() => setConfirm(true)}>이 기기의 학생 데이터 지우기</ButtonOutline><p role="status">{message}</p></>}
       <SampleReshowButton />
-      {mode === 'teacher' && <nav className="more-features" aria-label="학생 기능"><h2 className="t-heading-3">학생 기능</h2>
+      {mode === 'teacher' && <nav className="more-features" aria-label="공통 기능"><h2 className="t-heading-3">공통 기능</h2>
         <p className="t-caption text-muted">교사 모드에서도 학생 화면을 모두 쓸 수 있어요. 여기 기록은 이 기기의 학생 저장소에 남아요.</p>
         {NAV.student.map(g => <div key={g.label}><h3 className="t-heading-4">{g.label}</h3><ul>{g.items.map(i => <li key={i.path}><Link to={i.path}>{i.label}</Link></li>)}</ul></div>)}</nav>}
       {confirm && <Modal label="학생 데이터 삭제 확인" onClose={() => { if (!busy) setConfirm(false); }}><h3 className="t-heading-3">이 기기의 학생 기록을 지울까요?</h3><p>성적·출결·모의고사, 관심 전형, 지원 전형·수시로·체크리스트·자격 확인, 상담 질문·할 일을 모두 지워요. 이 작업은 되돌릴 수 없으니 필요한 기록은 먼저 암호화 백업으로 내려받아 주세요.</p><ButtonPrimary disabled={busy} onClick={async () => {

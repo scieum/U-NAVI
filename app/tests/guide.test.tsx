@@ -57,7 +57,7 @@ test('할 일마다 캡처가 대체 텍스트와 함께 나온다(학생 = 휴�
     }
     cleanup();
   }
-  // 학생 할 일은 전부 캡처가 있다(선생님 ‘학생 기능’은 PC 프로그램 사이드바라 웹 빌드로 찍을 수 없어 빠짐)
+  // 학생 할 일은 전부 캡처가 있다(선생님 ‘공통 기능’은 PC 프로그램 사이드바라 웹 빌드로 찍을 수 없어 빠짐)
   expect(GUIDE.student.tasks.every(t => t.alt)).toBe(true);
   expect(GUIDE.teacher.tasks.filter(t => !t.alt).map(t => t.id)).toEqual(['t-student']);
 });

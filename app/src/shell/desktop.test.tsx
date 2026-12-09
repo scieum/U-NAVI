@@ -20,12 +20,12 @@ test('웹: 교사 주소는 PC 프로그램 안내, 모드 전환 없음', () =>
   expect(screen.queryByText('모드 전환')).toBeNull();
 });
 
-test('PC 프로그램: 학생 화면도 교사 셸, 사이드바에 학생 기능', () => {
+test('PC 프로그램: 학생 화면도 교사 셸, 사이드바에 공통 기능', () => {
   Object.assign(env, { desktop: true, allowed: true });
   renderAt('/grade-input');
   const sidebar = screen.getByRole('navigation', { name: '주 메뉴' });
   expect(within(sidebar).getByText('우리 반')).toBeTruthy();
-  expect(within(sidebar).getByText('학생 기능')).toBeTruthy();
+  expect(within(sidebar).getByText('공통 기능')).toBeTruthy();
   expect(within(sidebar).getByText('교사 기능').parentElement?.className).toBe('sidebar__section--teacher');
   expect(within(sidebar).getByText('홈')).toBeTruthy();
   expect(within(sidebar).getByText('성적 입력').closest('a')?.getAttribute('aria-current')).toBe('page');

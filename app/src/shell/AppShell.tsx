@@ -33,9 +33,9 @@ export function AppShell() {
   const adminName = useAdminName();
   const isMore = pathname === MORE_PATH[mode];
   // 교사 셸은 교사 메뉴만(v2 시안, 2026-11-24 사용자 결정). PC 프로그램은 학생 기능도 함께(2026-12-09 사용자 요청).
-  // 2026-12-09 사용자 결정: 교사 기능은 옅은 회색(canvas-soft) 상자로 묶어 학생 기능과 갈라 보여요
+  // 2026-12-09 사용자 결정: 학생 화면 묶음 이름은 '공통 기능'. 교사 기능은 옅은 회색(canvas-soft) 상자로 묶어 공통 기능(학생 화면)과 갈라 보여요
   const desktopTeacher = isDesktop() && mode === 'teacher';
-  const sections: [string | null, NavGroup[]][] = desktopTeacher ? [['교사 기능', NAV.teacher], ['학생 기능', NAV.student]] : [[null, NAV[mode]]];
+  const sections: [string | null, NavGroup[]][] = desktopTeacher ? [['교사 기능', NAV.teacher], ['공통 기능', NAV.student]] : [[null, NAV[mode]]];
   // 모드 전환: 웹은 학생만, PC 프로그램은 교사만이라 개발·G5 빌드에서만 보여요
   const canSwitch = mode !== 'admin' && teacherAllowed() && !isDesktop();
   const title = item?.label ?? detail?.label ?? (isMore ? '더보기' : 'U:NAVI');

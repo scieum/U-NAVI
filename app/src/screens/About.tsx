@@ -344,7 +344,7 @@ export function TeacherOnDesktop() {
   return <div className="about" data-slug="teacher-on-desktop">
     <header className="about__nav"><Link to="/about" aria-label="U:NAVI 서비스 소개"><BrandLogo /></Link><Link className="about__cta about__cta--nav" to={START}>시작하기</Link></header>
     <main><section className="about__sec about__notice"><h1 className="about__h2">교사 기능은 PC 프로그램에서 써요</h1>
-      <p className="about__body">학급 명단·성적·상담 메모를 선생님 PC 안에만 두려고, 교사 기능은 Windows용 교사 프로그램으로 옮겼어요. 프로그램에는 학생 기능도 모두 들어 있어요.</p>
+      <p className="about__body">학급 명단·성적·상담 메모를 선생님 PC 안에만 두려고, 교사 기능은 Windows용 교사 프로그램으로 옮겼어요. 프로그램에는 공통 기능(학생 화면)도 모두 들어 있어요.</p>
       <p className="about__body">웹에서 ‘서버에 저장’해 둔 학급 자료는 프로그램에서 로그인한 뒤 ‘서버에서 불러오기’를 눌러 옮겨요.</p>
       <a className="about__cta" href={TEACHER_DOWNLOAD}>Windows용 내려받기</a>
       <Link className="t-link" to="/about">서비스 소개로 돌아가기 ›</Link></section></main>

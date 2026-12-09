@@ -37,7 +37,7 @@ TEACHER_EMPTY = [
     ("t-install", "/teacher/teacher-dashboard", []),
     ("t-class", "/teacher/teacher-dashboard", ["학급 만들기"]),
 ]
-# t-student 는 PC 프로그램(app:// 주소)에서만 사이드바에 '학생 기능' 묶음이 보여 웹 빌드로는 찍을 수 없어요.
+# t-student 는 PC 프로그램(app:// 주소)에서만 사이드바에 '공통 기능' 묶음이 보여 웹 빌드로는 찍을 수 없어요.
 
 
 def click(p, name):
