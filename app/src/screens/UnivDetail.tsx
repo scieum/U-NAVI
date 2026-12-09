@@ -186,7 +186,7 @@ const Card = ({ title, children, className = '' }: { title: string; children: Re
   <section className={`ud-card pd-card ${className}`} aria-label={title}><h2 className="pd-h2">{title}</h2>{children}</section>;
 
 function PlanDetail({ view: v, sample }: { view: PdView; sample: boolean }) {
-  const compact = useCompactResults(), { head, bar } = useShellSlots(compact), achievements = useAchievementRules();
+  const compact = useCompactResults('(max-width: 1023px)'), { head, bar } = useShellSlots(compact), achievements = useAchievementRules();
   const heart = <InterestButton key={interestId(v.university, v.program)} university={v.university} program={v.program} compact askDepartment />;
   const tile = <div className="stat-tile ud-tile">
     <p className="ud-tile__caption">{compact ? '' : `${v.university} · `}2028 {v.round} · 모집인원</p>
