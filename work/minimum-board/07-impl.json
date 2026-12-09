@@ -19,15 +19,19 @@
   "notes": [
     "390: 앱 표식 없는 블록(구조 미검사) student-row-card",
     "390: F 글자 짝 43/44 (짝 없는 글자는 T만 본다)",
+    "768: 앱 표식 없는 블록(구조 미검사) student-row-card",
+    "768: F 글자 짝 43/44 (짝 없는 글자는 T만 본다)",
     "1440: 앱 표식 없는 블록(구조 미검사) student-row-card",
     "1440: F 글자 짝 101/106 (짝 없는 글자는 T만 본다)"
   ],
   "images": {
     "390": "work/_cache/impl/minimum-board-390.png",
+    "768": "work/_cache/impl/minimum-board-768.png",
     "1440": "work/_cache/impl/minimum-board-1440.png"
   },
   "ssim": {
     "390": 0.9678,
+    "768": 0.9851,
     "1440": 0.9734
   }
 }

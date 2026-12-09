@@ -68,3 +68,9 @@
 /* 앱 글꼴 폭이 시안보다 0.6~0.9px 좁아 숫자 칸이 왼쪽으로 밀려요: 시안 표식 폭(미충족 45 · 근접 35)에 맞춰요 */
 .mb .tb-today__row > .mb-mark--unmet { min-width: 45px; }
 .mb .tb-today__row > .mb-mark--near { min-width: 35px; }
+
+/* 태블릿 768(1564:146478): 390 틀을 본문 폭 648로 넓혀 써요. 대분류 제목 줄 40 → sub-nav y 96, 화면 제목은 시안에 없어요 */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .shell:has(.mb) .appbar-title { min-height: 40px; padding-left: var(--spacing-lg); } /* 시안 제목 x 96 */
+  .teacher-screen:has(> .mb) > .screen-heading { display: none; }
+}
