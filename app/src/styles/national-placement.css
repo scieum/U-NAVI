@@ -87,7 +87,7 @@
 .dialog .filter-chip { display: inline-flex; align-items: center; height: 36px; padding: 0 12px; border: 1px solid var(--color-hairline); background: var(--color-canvas); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
 .dialog .filter-chip[aria-pressed='true'] { border-color: var(--color-accent); background: var(--color-accent-soft); }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .student-screen.national-placement { gap: 24px; margin-top: 0; }
   .national-placement .filter-chip { letter-spacing: 0.012em; }
   .national-placement .text-input { height: 40px; background: var(--color-field); }
@@ -183,3 +183,12 @@
 .np-dot--thin .np-mark, .np-legend__thin .np-mark { opacity: .35; }
 .np-thin-tag { display: inline-block; margin-left: 6px; font-size: 12px; color: var(--color-text-muted); }
 .np-thin-note { margin-top: 4px; font-size: 13px; color: var(--color-text-muted); }
+
+/* 태블릿 768(시안 1532:148058): 390과 같은 배치를 콘텐츠 x 96 · 폭 648로. 제목은 sub-nav 아래 16,
+   '5 to 9에서 근거 보기'는 내 위치 다음 줄, '수집 대학에서 원문 보기'는 준비 중 안내와 같은 줄 */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .shell:has(.national-placement) .appbar-title { padding-left: var(--spacing-lg); }
+  .student-screen.national-placement { margin-top: 0; }
+  .np-mine > .np-link { flex-basis: 100%; text-align: left; }
+  .np-pending > .np-link { flex-basis: auto; }
+}

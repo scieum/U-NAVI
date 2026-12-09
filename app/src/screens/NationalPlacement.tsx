@@ -38,7 +38,7 @@ const grade = (value: string) => { const n = gradeCoordinate(value); return n ==
 
 export function NationalPlacement() {
   // 2026-11-25 사용자 요청: 전국 배치표는 공개 입결이라 샘플 모드에서도 실제 자료(전체 대학)를 보여 줘요.
-  const compact = useCompactResults(), sample = false;
+  const compact = useCompactResults('(max-width: 1023px)'), sample = false; // 태블릿 768 시안(1532:148058)도 390과 같은 배치
   // 2026-11-26 사용자 요청: 수시 입결처럼 내 참고 추정 범위(5 to 9 · 전 교과)를 배치표 위에 띠로 보여 줘요
   const student = useStudent();
   const mine = useMemo(() => { const g = student?.data?.grades; const r = g?.length ? fiveToNineFor(g, '전 교과') : null;
