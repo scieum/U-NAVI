@@ -4,10 +4,13 @@ export const RECORD_AREAS = ['교과 세특', '창체 자율', '창체 동아리
 export type RecordArea = typeof RECORD_AREAS[number];
 export const AREA_MAX = 1500;
 export const MASK = '■■■';
-export interface Sentence { index: number; area: RecordArea; text: string }
+/** label: 화면에 보일 영역 이름(예: "2학년 화학Ⅰ 세특"). 없으면 area를 써요. */
+export interface Sentence { index: number; area: RecordArea; text: string; label?: string }
 export interface Classified extends Sentence { item: string | null }
 export interface InterviewQuestion { question: string; intent: string; quote: string }
-export interface Analysis { mode: 'ai' | 'auto'; sentences: Classified[]; questions: InterviewQuestion[]; gaps: string[] }
+/** 보완점. item = 관련 평가항목(모를 때 null). */
+export interface Gap { text: string; item: string | null }
+export interface Analysis { mode: 'ai' | 'auto'; sentences: Classified[]; questions: InterviewQuestion[]; gaps: Gap[] }
 
 /** Patterns hidden before anything leaves the device (PRD 6-8). Names cannot be detected reliably, so the student also lists words. */
 const AUTO_PATTERNS = [
@@ -67,7 +70,7 @@ export function validateAi(value: unknown, sentences: readonly Sentence[]): Anal
   const sent = sentences.map(s => s.text).join('\n');
   const questions = (v.interview_questions as InterviewQuestion[]).filter(q => q && typeof q.question === 'string' && typeof q.intent === 'string' && typeof q.quote === 'string'
     && q.quote.trim().length > 4 && sent.includes(q.quote.trim()) && !PREDICTION.test(q.question + q.intent)).slice(0, 10).map(q => ({ question: q.question.trim(), intent: q.intent.trim(), quote: q.quote.trim() }));
-  const gaps = (v.gaps as unknown[]).filter((g): g is string => typeof g === 'string' && !!g.trim() && !PREDICTION.test(g)).slice(0, 5);
+  const gaps = (v.gaps as unknown[]).filter((g): g is string => typeof g === 'string' && !!g.trim() && !PREDICTION.test(g)).slice(0, 5).map(g => ({ text: g.trim(), item: null }));
   return { mode: 'ai', questions, gaps, sentences: sentences.map(s => ({ ...s, item: items.get(s.index) ?? null })) };
 }
 

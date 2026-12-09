@@ -27,7 +27,7 @@ describe('AI 응답 검증 (R-AI-002~004)', () => {
     const r = validateAi(ok, sentences)!;
     expect(r.sentences.map(s => s.item)).toEqual(['탐구력', null, null]);
     expect(r.questions.map(q => q.question)).toEqual(['실험을 다시 한 이유는?']);
-    expect(r.gaps).toEqual(['발표 기회를 찾아봐요']);
+    expect(r.gaps).toEqual([{ text: '발표 기회를 찾아봐요', item: null }]);
     expect(validateAi({ sentences: 'x' }, sentences)).toBeNull();
   });
   it('형식 오류면 1회 다시 요청하고, 그래도 실패하면 오류를 낸다', async () => {
@@ -107,5 +107,20 @@ describe('생기부 AI 결과(AI 모드)', () => {
     fireEvent.click(screen.getByRole('button', { name: '보완점' }));
     expect(screen.getByText('발표 기회를 찾아봐요')).toBeTruthy();
     fetchSpy.mockRestore();
+  });
+});
+
+describe('생기부 AI 샘플 데모', () => {
+  it('샘플 모드면 결과 데모부터 보여 주고, 새로 분석을 누르면 빈 붙여넣기로 간다', () => {
+    localStorage.setItem('jinhak-navi-sample', 'on');
+    try {
+      render(<MemoryRouter><SaenggibuAi /></MemoryRouter>);
+      expect(screen.getByRole('heading', { name: '내 기록을 역량별로 나눴어요' })).toBeTruthy();
+      expect(screen.getByText('희망 전공 정책·행정 기준으로 나눴어요.')).toBeTruthy();
+      expect(screen.getAllByText('AI 분석 · 참고용').length).toBeGreaterThan(0);
+      expect(screen.getAllByLabelText('가린 낱말').length).toBe(2);
+      fireEvent.click(screen.getByRole('button', { name: '새로 분석' }));
+      expect((screen.getByLabelText('희망 계열·학과') as HTMLInputElement).value).toBe('');
+    } finally { localStorage.removeItem('jinhak-navi-sample'); }
   });
 });
