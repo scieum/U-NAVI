@@ -12,8 +12,9 @@ const ORIGIN = 'app://unavi';
 // standard+secure라야 localStorage·IndexedDB·fetch가 https 사이트처럼 동작해요. 서비스 워커는 막아 두고(등록 실패는 앱이 무시해요).
 protocol.registerSchemesAsPrivileged([{ scheme: 'app', privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true, stream: true } }]);
 
+// 창 최소 너비 600 = design.md 태블릿 구간(600~1023) 시작. 그보다 좁은 모바일 배치는 PC 창에서 쓰지 않아요.
 function createWindow() {
-  const win = new BrowserWindow({ width: 1440, height: 900, minWidth: 1024, minHeight: 700, autoHideMenuBar: true, title: 'U:NAVI 교사용',
+  const win = new BrowserWindow({ width: 1440, height: 900, minWidth: 600, minHeight: 700, autoHideMenuBar: true, title: 'U:NAVI 교사용',
     webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true } });
   // 바깥 링크(대학 누리집 등)는 기본 브라우저로 열어요.
   win.webContents.setWindowOpenHandler(({ url }) => { if (/^https?:/.test(url)) void shell.openExternal(url); return { action: 'deny' }; });
