@@ -184,10 +184,11 @@ function CounselBody(c: ClassState & { info: NonNullable<ClassState['info']> }) 
   </aside> : <section className="cs-card cs-summary" aria-label="학생 요약">
     <div className="cs-head"><div><h3 className="t-heading-4">{name}</h3><p className="t-caption text-muted num">{meta(true)}</p></div>
       <button type="button" className="button-pill-soft" onClick={() => setPicking(true)}>학생 바꾸기</button></div>
-    {statTile}
-    {latest && <p className="t-body-sm num">수시로 {slots.length}장{countLine ? ` · ${countLine}` : ''}</p>}
-    {minLine}
-    {trace}
+    {/* 태블릿 시안(1564:146404): 왼쪽 stat-tile · 오른쪽 수시로 줄 · 최저 줄 · 계산 과정. 모바일은 감싸개 없이 한 줄로(display: contents) */}
+    <div className="cs-summary__body">{statTile}
+      <div className="cs-summary__side">{latest && <p className="t-body-sm num">수시로 {slots.length}장{countLine ? ` · ${countLine}` : ''}</p>}
+        {minLine}
+        {trace}</div></div>
     <Link className="button-outline cs-rx" to={rxPath}>처방전 만들기</Link>
   </section>;
 
