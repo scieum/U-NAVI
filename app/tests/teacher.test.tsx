@@ -1,7 +1,7 @@
 import 'fake-indexeddb/auto';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { MemoryRouter, useLocation } from 'react-router-dom';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../src/App';
 import { packExchange, readExchange } from '../src/io/exchange';
 import { nextState, parseRoster, receiveCards, submissionRows, type CardRecord, type CounselPayload } from '../src/domain/classroom';
@@ -210,5 +210,30 @@ describe('결과 집계 · 최저 판정 · 학생 기록 화면', () => {
     expect(await screen.findByRole('heading', { name: '7번 하늘' })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: '수능 최저' }));
     expect(screen.getByText('국어 1등급만 오르면 충족')).toBeTruthy();
+  });
+  it('학생 기록: 이름을 눌러 다른 학생으로 바로 가고, 이력 없이 연 뒤로는 우리 반 홈으로 간다', async () => {
+    vi.stubGlobal('matchMedia', vi.fn(() => ({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() })));
+    const Where = () => { const l = useLocation(); return <output data-testid="where">{l.pathname + l.search}</output>; };
+    try {
+      render(<MemoryRouter initialEntries={['/teacher/student-record?n=07']}><App /><Where /></MemoryRouter>);
+      const sw = await screen.findByRole('button', { name: '7번 하늘' });
+      expect(sw.getAttribute('aria-haspopup')).toBe('listbox');
+      fireEvent.click(sw);
+      expect(sw.getAttribute('aria-expanded')).toBe('true');
+      const list = screen.getByRole('listbox', { name: '학생 고르기' });
+      expect(within(list).getByRole('option', { name: '7번 · 하늘' }).getAttribute('aria-selected')).toBe('true');
+      fireEvent.keyDown(list, { key: 'Escape' });
+      expect(screen.queryByRole('listbox')).toBeNull();
+      expect(document.activeElement).toBe(sw);
+      fireEvent.click(sw);
+      fireEvent.click(within(screen.getByRole('listbox')).getByRole('option', { name: '15번 · 바다' }));
+      expect(screen.getByTestId('where').textContent).toBe('/teacher/student-record?n=15');
+      expect(await screen.findByRole('button', { name: '15번 바다' })).toBeTruthy();
+      cleanup();
+      render(<MemoryRouter initialEntries={['/teacher/student-record?n=07']}><App /><Where /></MemoryRouter>);
+      const backBtn = await within(document.querySelector('.topbar') as HTMLElement).findByRole('button', { name: '뒤로' });
+      fireEvent.click(backBtn);
+      expect(screen.getByTestId('where').textContent).toBe('/teacher/teacher-dashboard');
+    } finally { vi.unstubAllGlobals(); }
   });
 });

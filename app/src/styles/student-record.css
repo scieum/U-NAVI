@@ -6,6 +6,16 @@
 /* 학생 머리 · 숫자 칸 */
 .srec-head, .srec-hero { display: grid; gap: 16px; }
 .srec-name { font-size: 19px; line-height: 26px; font-weight: 700; }
+
+/* 학생 바꾸기(시안 student-switch 1556:24882 · 1556:32655 · 목록 1556:40597): 이름 + chevron-down 한 버튼, 목록 = Overlay 떠 있는 목록 */
+.srec-switch-wrap { position: relative; display: inline-block; }
+.srec-switch { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; color: var(--color-ink); cursor: pointer; }
+.srec-switch__backdrop { position: fixed; inset: 0; z-index: 9; }
+.srec-switch__list { position: absolute; top: calc(100% + 4px); left: -16px; z-index: 10; width: 240px; max-height: 332px; overflow-y: auto; margin: 0; padding: 0; list-style: none; border: 1px solid var(--color-hairline); background: var(--color-canvas); box-shadow: var(--shadow-overlay); } /* 7.5행 + 테두리 2 */
+.srec-switch__list button { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 44px; padding: 0 12px 0 16px; border: 0; background: none; color: var(--color-ink); font-size: 15px; line-height: 22.5px; font-weight: 400; text-align: left; cursor: pointer; }
+.srec-switch__list button:hover { background: var(--color-canvas-soft); }
+.srec-switch__list button[aria-selected='true'] { padding-left: 19px; background: var(--color-accent-soft); box-shadow: inset 3px 0 0 var(--color-accent); }
+.srec-switch__list button[aria-selected='true'] .icon { color: var(--color-accent); }
 .srec-meta, .srec-label, .srec-subs dt { font-size: 12px; line-height: 17px; color: var(--color-text-muted); }
 .srec-meta { margin-top: 4px; }
 .srec-hero .stat-tile { display: grid; gap: 4px; min-width: 0; }
@@ -64,8 +74,13 @@
 
 @media (min-width: 1024px) {
   .teacher-screen[data-slug='student-record'] { gap: 24px; }
-  .topbar__heading .srec-title { margin-top: 4px; font-size: 32px; line-height: 42px; font-weight: 700; }
-  .topbar__heading .srec-lead { margin-top: 4px; font-size: 18px; line-height: 27px; font-weight: 300; color: var(--color-ink); }
+  /* 시안 page-header-row: 뒤로 44 · 8 · page-header. 뒤로 · 학생 바꾸기(44)는 제목 줄(y 52)에 나란히, 설명은 3 아래 */
+  .topbar__heading:has(.srec-title) { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 8px; align-items: start; }
+  .topbar__heading:has(.srec-title) > * { grid-column: 2; }
+  .topbar__heading > .srec-back { grid-column: 1; grid-row: 2; margin-top: 3px; color: var(--color-ink); }
+  .topbar__heading .srec-title { margin-top: 3px; font-size: 32px; line-height: 42px; font-weight: 700; }
+  .srec-title .srec-switch { gap: 8px; }
+  .topbar__heading .srec-lead { margin-top: 3px; font-size: 18px; line-height: 27px; font-weight: 300; color: var(--color-ink); }
   .srec-hero { display: flex; align-items: flex-end; gap: 64px; }
   .srec-hero .stat-tile { width: 320px; }
   .srec-key { font-size: 44px; line-height: 57px; }

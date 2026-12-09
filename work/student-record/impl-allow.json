@@ -19,6 +19,30 @@
     {
       "error": "Z 1440 #346:57315: disclaimer-note[1] w",
       "reason": "글꼴 렌더 차이: 안내문은 글자 길이에 맞춰지는 상자(justify-self: start)이고 긴 한 줄 문구라 브라우저 글자 폭 합이 Figma보다 약 1.3%(11px) 좁아요. 위치(x 280, y 1117.8/1118.1)·글자 크기·아이콘은 시안과 같아요."
+    },
+    {
+      "error": "P 1440: page-header 왼쪽(사이드바 248+패딩 32)",
+      "reason": "2026-12-09 시안 개정(page-header-row 1556:24877): 뒤로 버튼 44 + 간격 8을 page-header 앞에 두어 시안에서도 page-header 글자(경로·제목·설명)가 x 332예요. 앱도 332로 시안과 같아요. 게이트 기준 280은 뒤로 버튼이 없는 page-header 규칙이라 생기는 차이예요."
+    },
+    {
+      "error": "P 1440-switch-open: page-header 왼쪽(사이드바 248+패딩 32)",
+      "reason": "1440과 같은 원인: 시안(1556:32662)도 뒤로 버튼 때문에 page-header 글자가 x 332예요."
+    },
+    {
+      "error": "P 1440: page-header 글자→첫 블록 간격(시안)",
+      "reason": "게이트 측정 한계: 시안은 student-switch 프레임(1556:24882, y 52)을 page-header 인스턴스 위에 형제로 겹쳐 그려서, 시안 기준값이 'page-header 다음 형제 = student-switch'로 잡혀 -74가 돼요. 실제 시안의 page-header 글자 아래(y 126) → hero(y 174) 간격은 48이고 앱도 48이에요."
+    },
+    {
+      "error": "P 1440-switch-open: page-header 글자→첫 블록 간격(시안)",
+      "reason": "열린 목록(학생 28명, 위치 absolute · 7.5행만 보이고 나머지는 목록 안 스크롤)이 topbar 안에 있어 게이트가 스크롤로 가려진 행까지 page-header 아래끝으로 재요. 닫힌 1440에서 같은 간격은 48로 시안과 같아요. 시안 기준값 -74도 위 1440 항목과 같은 겹침 측정 한계예요."
+    },
+    {
+      "error": "P 1440-switch-open: page-header 아래 여백",
+      "reason": "위와 같은 원인: 열린 떠 있는 목록의 가려진 행(스크롤 안)이 topbar 아래끝 계산에 들어가 음수가 돼요. 닫힌 1440에서 page-header 아래 여백은 통과(24)해요."
+    },
+    {
+      "error": "F 1440-switch-open #I1556:32695;91:1920: '2-2'",
+      "reason": "1440 '2-2' 항목과 같은 게이트 측정 한계(앱 차트 눈금은 SVG <text>라 표 머리 '2-2'와 짝지어져요). 열린 상태 프레임의 같은 노드예요."
     }
   ]
 }

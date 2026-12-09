@@ -1,1 +1,10 @@
-{"file_key": "AqkVdYZ4hvPYuAlewoBs4W", "frames": {"390": "346:64549", "1440": "346:57235"}, "states": {}}
+{
+  "file_key": "AqkVdYZ4hvPYuAlewoBs4W",
+  "frames": {
+    "390": "346:64549",
+    "1440": "346:57235"
+  },
+  "states": {
+    "1440-switch-open": "1556:32658"
+  }
+}

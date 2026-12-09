@@ -1,7 +1,7 @@
 import { formatScenarioRange } from '../engine/scenarioReference';
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { createPortal } from 'react-dom';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { ClassGate } from '../components/ClassGate';
 import { Icon } from '../components/Icon';
 import { SegmentedControl } from '../components/SegmentedControl';
@@ -42,6 +42,9 @@ function Record(c: ClassState & { info: NonNullable<ClassState['info']> }) {
   const { info, students, school, mocks, memos, cards } = c;
   const desktop = useDesktop(), sample = useSampleMode();
   const [params] = useSearchParams();
+  const navigate = useNavigate(), location = useLocation();
+  // 앱 안에서 들어왔으면 이전 화면으로, 주소로 바로 열었으면(이력 없음) 우리 반 홈으로
+  const back = () => location.key === 'default' ? navigate('/teacher/teacher-dashboard') : navigate(-1);
   const [tab, setTab] = useState<Tab>('trend');
   // 주소에 번호가 없으면 상담 화면처럼 다음 상담이 가장 이른 학생, 없으면 성적이 있는 첫 학생(없으면 첫 학생)으로 열어요.
   const scored = (n: string) => school.some(g => g.number === n) || mocks.some(m => m.number === n);
@@ -68,15 +71,17 @@ function Record(c: ClassState & { info: NonNullable<ClassState['info']> }) {
     ? [range && '환산 9등급은 추정 범위예요', lastExam && `수능 최저는 ${examMonth(lastExam)} 모의고사 기준 충족 현황이에요`, '대학 공식 자료가 최종 기준이에요', sample && '샘플 숫자는 예시예요', `데이터 기준일 ${dataAsOf}`].filter(Boolean).join(' · ')
     : `불러온 성적표 기준이에요. 학교·평가기관 공식 성적표가 최종 기준이에요 · 데이터 기준일 ${dataAsOf}`;
 
-  const headSlot = desktop ? document.querySelector('.topbar__heading') : null;
-  const actionSlot = document.getElementById(desktop ? 'topbar-screen-actions' : 'appbar-actions');
+  // 셸 자리는 그린 뒤에 찾아요(처음 그릴 때 셸이 아직 DOM에 없으면 뒤로 · 제목이 빠졌어요)
+  const [{ headSlot, actionSlot }, setSlots] = useState<{ headSlot: Element | null; actionSlot: Element | null }>({ headSlot: null, actionSlot: null });
+  useEffect(() => setSlots({ headSlot: desktop ? document.querySelector('.topbar__heading') : null, actionSlot: document.getElementById(desktop ? 'topbar-screen-actions' : 'appbar-actions') }), [desktop]);
 
   return <>
-    {headSlot && createPortal(<><h1 className="srec-title">{name}</h1>{(meta || count) && <p className="srec-lead">{[meta, count].filter(Boolean).join(' · ')}</p>}</>, headSlot)}
+    {headSlot && createPortal(<><button type="button" className="icon-button srec-back" aria-label="뒤로" onClick={back}><Icon name="chevron-left" size={24} /></button>
+      <h1 className="srec-title"><StudentSwitch students={students} current={s.number} label={name} /></h1>{(meta || count) && <p className="srec-lead">{[meta, count].filter(Boolean).join(' · ')}</p>}</>, headSlot)}
     {actionSlot && createPortal(desktop ? <span className="data-status-badge srec-asof">데이터 기준일 {dataAsOf}</span>
       : <Link className="icon-button" to={counselPath(s.number)} aria-label="상담 쓰기"><Icon name="message-square" /></Link>, actionSlot)}
     <div className="srec-head">
-      {!desktop && <div><h2 className="srec-name">{name}</h2>{meta && <p className="srec-meta">{meta}</p>}</div>}
+      {!desktop && <div><h2 className="srec-name"><StudentSwitch students={students} current={s.number} label={name} /></h2>{meta && <p className="srec-meta">{meta}</p>}</div>}
       <div className="srec-hero">
         <div className="stat-tile">
           <span className="srec-label">{average === null ? '내신' : ['내신 5등급 평균', desktop ? (records.length ? '학점 가중' : '') : count].filter(Boolean).join(' · ')}</span>
@@ -108,6 +113,29 @@ function Record(c: ClassState & { info: NonNullable<ClassState['info']> }) {
 
     <p className="disclaimer-note"><Icon name="info" size={16} /><span>{note}</span></p>
   </>;
+}
+
+/** 학생 이름 = 다른 학생으로 바로 가는 버튼(v2 시안 student-switch). 목록은 이름 아래 4px에 떠요(select 떠 있는 목록 규칙). */
+function StudentSwitch({ students, current, label }: { students: Student[]; current: string; label: string }) {
+  const navigate = useNavigate();
+  const [open, setOpen] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null), list = useRef<HTMLUListElement>(null);
+  useEffect(() => { if (open) list.current?.querySelector<HTMLElement>('[aria-selected="true"]')?.focus(); }, [open]);
+  const close = () => { setOpen(false); trigger.current?.focus(); };
+  const pick = (n: string) => { close(); if (n !== current) navigate(`/teacher/student-record?n=${n}`); };
+  const onKey = (e: KeyboardEvent) => {
+    const opts = [...list.current!.querySelectorAll<HTMLElement>('[role="option"]')], i = opts.indexOf(document.activeElement as HTMLElement);
+    const to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: opts.length - 1 }[e.key];
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
+    else if (e.key === 'Tab') setOpen(false);
+    else if (to !== undefined) { e.preventDefault(); opts[Math.max(0, Math.min(opts.length - 1, to))]?.focus(); }
+  };
+  return <span className="srec-switch-wrap">
+    <button ref={trigger} type="button" className="srec-switch" aria-haspopup="listbox" aria-expanded={open} onClick={() => setOpen(!open)}>{label}<Icon name="chevron-down" size={20} /></button>
+    {open && <><div className="srec-switch__backdrop" onClick={() => setOpen(false)} />
+      <ul ref={list} className="srec-switch__list" role="listbox" aria-label="학생 고르기" onKeyDown={onKey}>{students.map(x => <li key={x.number} role="none">
+        <button type="button" role="option" aria-selected={x.number === current} onClick={() => pick(x.number)}><span>{Number(x.number)}번 · {x.alias}</span>{x.number === current && <Icon name="check" size={20} />}</button></li>)}</ul></>}
+  </span>;
 }
 
 function MinimumTab({ student, c, exams }: { student: Student; c: ClassState; exams: string[] }) {
