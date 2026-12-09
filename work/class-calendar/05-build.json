@@ -41,6 +41,26 @@
     "1440-schedule-leave": "496:76403",
     "1440-schedule-saved": "496:76555",
     "1440-save-list": "491:72902",
-    "1440-save-done": "491:73514"
+    "1440-save-done": "491:73514",
+    "768-loading": "1570:160638",
+    "768-error": "1570:160779",
+    "768-no-cards": "1570:160928",
+    "768-no-schedule": "1570:161073",
+    "768-day-empty": "1570:161938",
+    "768-filter-empty": "1570:162805",
+    "768-list": "1570:163664",
+    "768-period": "1570:164018",
+    "768-result-sheet": "1570:164886",
+    "768-result-done": "1570:165894",
+    "768-student-sheet": "1570:167293",
+    "768-month-sheet": "1570:168311",
+    "768-schedule-sheet": "1570:169326",
+    "768-schedule-date": "1570:170338",
+    "768-schedule-date-error": "1570:171361",
+    "768-schedule-edit": "1570:172369",
+    "768-schedule-delete": "1570:173382",
+    "768-schedule-leave": "1570:174378",
+    "768-save-sheet": "1570:175374",
+    "768-save-done": "1570:176385"
   }
 }

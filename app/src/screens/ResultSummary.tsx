@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { ButtonOutline, ButtonPrimary } from '../components/Buttons';
 import { ClassGate } from '../components/ClassGate';
 import { Icon } from '../components/Icon';
@@ -9,6 +9,7 @@ import { SegmentedControl } from '../components/SegmentedControl';
 import { QrScanner } from '../components/QrScanner';
 import { UniversityLogo, universityLogoFile } from '../components/UniversityLogo';
 import { admissionYear, dataAsOf } from '../data/catalog';
+import { useSampleMode } from '../data/sample';
 import { studentLabel, type Student } from '../domain/classroom';
 import { AREAS } from '../domain/mock';
 import { examsByRecent } from '../domain/minimum';
@@ -63,9 +64,11 @@ const md = (iso: string) => iso.slice(0, 10);
 
 export function ResultSummary() {
   const mock = useLocation().pathname.endsWith('/mock'), navigate = useNavigate(), desktop = useDesktop();
+  // 샘플 데모(result-summary 시안 empty): ?sample=empty면 모은 결과가 없는 화면을 보여 줘요(샘플 모드에서만)
+  const [params] = useSearchParams(), empty = useSampleMode() && params.get('sample') === 'empty';
   const tabs = <SegmentedControl label="결과 집계 탭" value={mock ? 'mock' : 'results'} onChange={v => navigate(v === 'mock' ? '/teacher/result-summary/mock' : '/teacher/result-summary')}
     options={[{ value: 'results', label: '수시 결과' }, { value: 'mock', label: '가채점 수합' }]} />;
-  return <ClassGate slug="result-summary" title={mock ? '가채점 수합' : '결과 집계'}>{c => mock ? <MockTab {...c} desktop={desktop} tabs={tabs} /> : <ResultsTab {...c} desktop={desktop} tabs={tabs} />}</ClassGate>;
+  return <ClassGate slug="result-summary" title={mock ? '가채점 수합' : '결과 집계'}>{c => mock ? <MockTab {...c} desktop={desktop} tabs={tabs} /> : <ResultsTab {...c} outcomes={empty ? [] : c.outcomes} desktop={desktop} tabs={tabs} />}</ClassGate>;
 }
 
 function StatBand({ tiles, className = '' }: { tiles: [string, string, string, boolean?][]; className?: string }) {
@@ -146,7 +149,7 @@ function ResultsTab({ info, students, outcomes, cards, desktop, tabs }: Ready & 
       const headers = which === 'univ' ? ['전형 유형', '대학', '전형', '지원', '1단계 통과', '합격', '충원 합격', '불합격', '미등록', '미입력'] : ['학생', '최종 합격', ...[1, 2, 3, 4, 5, 6].map(i => `지원 ${i}`)];
       const head = `결과 집계 · ${info.name} · ${admissionYear}학년도 수시 · ${name} 보기 · 저장일 ${new Date().toISOString().slice(0, 10)}`;
       const lines = ['학생 개인정보가 들어 있어요 · 학교 밖으로 보내지 마세요', ...(filterCount ? [`필터: ${[...types, ...statuses, q].filter(Boolean).join(', ')}`] : [])];
-      if (fmt === 'hwpx') { downloadFile(await hwpxOf(head, [...lines, SOURCE_NOTE], headers, rows), file.replace(/\.xlsx$/, '.hwpx'), 'application/hwp+zip'); setToast('결과 집계를 한글(hwpx)로 저장했어요'); return; }
+      if (fmt === 'hwpx') { downloadFile(await hwpxOf(head, [...lines, SOURCE_NOTE], headers, rows), file.replace(/\.xlsx$/, '.hwpx'), 'application/hwp+zip'); setToast('결과 집계를 hwpx로 저장했어요'); return; }
       if (fmt === 'pdf') { printTable(head, [...lines, SOURCE_NOTE], headers, rows); setToast("인쇄 창에서 'PDF로 저장'을 고르면 파일로 남아요"); return; }
       downloadFile(await xlsxOf(name, [head], [...lines.map(l => [l]), [], headers, ...rows, [], [SOURCE_NOTE]]), file, XLSX);
       setToast('결과 집계를 xlsx로 저장했어요');
@@ -188,6 +191,7 @@ function ResultsTab({ info, students, outcomes, cards, desktop, tabs }: Ready & 
         </section>
         <Note>{SOURCE_NOTE}</Note></>}
       {sheet && <Modal label="결과 저장" onClose={() => setSheet(false)}>
+        <div className="rs-sheet__handle" aria-hidden="true" />
         <div className="rs-sheet__head"><h2>결과 저장</h2><button type="button" className="rs-sheet__close" aria-label="닫기" onClick={() => setSheet(false)}><Icon name="x" size={24} /></button></div>
         <ul className="rs-sheet__list">{FORMATS.map(f => <li key={f.key}><button type="button" className="rs-format" aria-pressed={f.key === fmt} disabled={!f.ready} onClick={f.ready ? () => setFmt(f.key) : undefined}><span className="rs-format__name">{f.key}</span><span className="rs-format__note">{f.note}</span></button></li>)}</ul>
         <p className="rs-sheet__note">지금 보기와 필터를 그대로 담아요. 학생은 번호·별칭으로 들어가요.</p>

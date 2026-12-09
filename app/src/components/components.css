@@ -89,6 +89,8 @@
 .toast { position: fixed; right: var(--spacing-lg); bottom: var(--spacing-lg); z-index: 20; margin: 0; padding: var(--spacing-sm) var(--spacing-md); background: var(--color-ink); color: var(--color-on-primary); box-shadow: var(--shadow-overlay); }
 .toast strong { display: inline-flex; align-items: center; gap: var(--spacing-xs); }
 @media (max-width: 600px) { .toast { left: var(--spacing-md); right: var(--spacing-md); bottom: 80px; } }
+/* 태블릿(레일 72): 레일 오른쪽 본문 가로 가운데, 바닥에서 24 */
+@media (min-width: 600px) and (max-width: 1023px) { .toast { left: calc(50% + 36px); right: auto; bottom: var(--spacing-lg); width: max-content; max-width: calc(100vw - 72px - 2 * var(--spacing-lg)); transform: translateX(-50%); } }
 
 /* promo-banner (design.md 2026-11-24): 카드 전체가 링크 하나, 모서리 0, 그림자 없음, 흑백(색은 길콩 그림 안에만) */
 .promo-banner-wrap { display: grid; min-width: 0; }

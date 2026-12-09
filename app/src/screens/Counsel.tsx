@@ -79,7 +79,10 @@ function CounselBody(c: ClassState & { info: NonNullable<ClassState['info']> }) 
   useEffect(() => { if (latest && !latest.seen) teacherDb.cards.update(latest.id!, { seen: true }); }, [latest]);
 
   const rows = submissionRows(students, cards), rowOf = (n: string) => rows.find(r => r.student.number === n)!;
-  const grade = (n: string) => school.find(g => g.number === n);
+  // 샘플 데모(counsel 시안 one-semester): ?sample=one-semester면 고른 학생 성적을 1-1 한 학기만 남겨요(샘플 모드에서만)
+  const oneSemester = sampleMode && params.get('sample') === 'one-semester';
+  const grade = (n: string) => { const g = school.find(x => x.number === n);
+    return oneSemester && g && n === current.number ? { ...g, semesters: { '1-1': g.semesters['1-1'] }, records: g.records?.filter(r => r.semester === '1-1') } : g; };
   const lastExam = (n: string) => examsByRecent(mocks.filter(m => m.number === n).map(m => m.exam))[0];
   const minOf = (n: string) => latestMinimum(n, c);
   // 상담 필요 = 우리 반 홈과 같은 신호(최저 근접·미충족 · 카드 경고 · 성적 하락)
@@ -138,10 +141,12 @@ function CounselBody(c: ClassState & { info: NonNullable<ClassState['info']> }) 
       {!list.length && <li className="t-body-sm text-muted cs-students__empty">{listFilter === 'need' ? '상담이 필요한 학생이 없어요' : '찾는 학생이 없어요'}</li>}</ul>
   </>;
 
-  const statTile = <div className="stat-tile cs-stat"><span className="t-caption text-muted">환산 9등급 (추정)</span>
+  const tile = <div className="stat-tile cs-stat"><span className="t-caption text-muted">환산 9등급 (추정)</span>
     <strong className="num key-number">{g ? g.range : '–'}</strong>
-    <span className="t-body num">{g ? `${g.sub} · 내신 5등급 ${g.g5.toFixed(1)}` : '내신 학기 평균을 불러오면 보여요'}</span>
-    {g && g.count <= 2 && <p className="t-body-sm text-muted num cs-stat__note">{g.count}개 학기 성적이에요. 학기가 쌓이면 같은 평균이라도 환산 범위가 지금보다 불리하게(숫자가 크게) 나올 수 있어요.</p>}</div>;
+    <span className="t-body num">{g ? `${g.sub} · 내신 5등급 ${g.g5.toFixed(1)}` : '내신 학기 평균을 불러오면 보여요'}</span></div>;
+  // 반영 학기 1~2개(02-spec E): stat-tile 바로 아래 8 간격에 한 줄(태블릿 시안 1570:155944 stat-tile-group)
+  const statTile = g && g.count <= 2 ? <div className="cs-stat-group">{tile}
+    <p className="t-body-sm text-muted num cs-stat__note">{g.count}개 학기 성적이에요. 학기가 쌓이면 같은 평균이라도 환산 범위가 지금보다 불리하게(숫자가 크게) 나올 수 있어요.</p></div> : tile;
   const trace = <details className="trace-accordion cs-trace"><summary>어떻게 계산했나요?<Icon name="chevron-down" size={20} /></summary>
     {g ? <ol className="t-body-sm num">{g.steps.map((x, i) => <li key={i}>{x}</li>)}</ol>
       : <p className="t-body-sm">성적 불러오기에서 내신 학기 평균을 올리면 계산 단계가 여기에 보여요.</p>}</details>;

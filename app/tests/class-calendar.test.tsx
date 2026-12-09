@@ -138,8 +138,9 @@ describe('우리 반 입시 일정 화면', () => {
   it('결과를 고르면 outcomes에 바로 저장되고 결과 집계에도 보인다', async () => {
     await seed();
     const { unmount } = open();
-    const select = await screen.findByRole('combobox', { name: '25 · 숲 연세대학교 미래캠퍼스 학교생활우수자 1단계 발표 결과, 미입력' });
-    fireEvent.change(select, { target: { value: '1단계 불합격' } });
+    // 좁은 화면(태블릿 시안): 결과 칸을 누르면 결과 시트에서 고른다
+    fireEvent.click(await screen.findByRole('button', { name: '25 · 숲 연세대학교 미래캠퍼스 학교생활우수자 1단계 발표 결과, 미입력' }));
+    fireEvent.click(within(screen.getByRole('dialog', { name: '1단계 발표 결과' })).getByRole('option', { name: '1단계 불합격' }));
     expect(await screen.findByText(/25 · 숲 · 1단계 불합격로 저장했어요/)).toBeTruthy();
     const saved = await teacherDb.outcomes.toArray();
     expect(saved).toMatchObject([{ number: '25', ...YONSEI, stage1: false, result: '1단계 불합격' }]);
@@ -158,12 +159,15 @@ describe('우리 반 입시 일정 화면', () => {
     const [univ, kind] = within(dialog).getAllByRole('combobox');
     fireEvent.change(univ, { target: { value: JSON.stringify([YONSEI.university, YONSEI.program]) } });
     fireEvent.change(kind, { target: { value: '최종 발표' } });
-    fireEvent.change(within(dialog).getByLabelText('날짜'), { target: { value: today } });
+    fireEvent.click(within(dialog).getByRole('button', { name: '날짜' }));
+    const picker = screen.getByRole('dialog', { name: '최종 발표 날짜' });
+    fireEvent.click(within(picker).getByRole('button', { name: longDate(today) }));
+    fireEvent.click(within(picker).getByRole('button', { name: '적용' }));
     expect(within(dialog).getByText(/지원한 2명 모두에게 들어가요/)).toBeTruthy();
     fireEvent.click(within(dialog).getByRole('button', { name: '저장' }));
     expect(await screen.findByText('최종 발표 일정을 2명에게 넣었어요')).toBeTruthy();
     const group = await screen.findByRole('article', { name: '연세대학교 미래캠퍼스 학교생활우수자 최종 발표' });
-    expect(within(group).getAllByRole('combobox').map(c => c.getAttribute('aria-label')?.split(' 연세')[0])).toEqual(['07 · 하늘', '25 · 숲']);
+    expect(within(group).getAllByRole('button', { name: / 결과, / }).map(c => c.getAttribute('aria-label')?.split(' 연세')[0])).toEqual(['07 · 하늘', '25 · 숲']);
 
     fireEvent.click(within(screen.getByRole('article', { name: '연세대학교 미래캠퍼스 학교생활우수자 1단계 발표' })).getByRole('button', { name: '연세대학교 미래캠퍼스 학교생활우수자 1단계 발표 일정 고치기' }));
     const edit = screen.getByRole('dialog', { name: '대학 일정 고치기' });
@@ -190,16 +194,18 @@ describe('우리 반 입시 일정 화면', () => {
   it('필터가 맞지 않으면 끄는 링크, 저장은 xlsx · hwpx · pdf 모두 돼요', async () => {
     await seed();
     open();
-    fireEvent.change(await screen.findByRole('combobox', { name: '학생' }), { target: { value: '07' } });
+    fireEvent.click(await screen.findByRole('button', { name: /^학생: / }));
+    fireEvent.click(within(screen.getByRole('dialog', { name: '학생 고르기' })).getByRole('option', { name: /^07 · 하늘/ }));
     fireEvent.click(screen.getByRole('button', { name: '서류 제출' }));
     expect(await screen.findByText('조건에 맞는 일정이 없어요')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: '필터 모두 끄기' }));
     expect(await screen.findByRole('heading', { name: `${longDate(today)} 일정 · 3건` })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: '저장' }));
     const sheet = screen.getByRole('dialog', { name: '저장할 형식을 골라요' });
-    expect(within(sheet).getByRole('button', { name: /한글 \(hwpx\)/ }).hasAttribute('disabled')).toBe(false);
-    expect(within(sheet).getByRole('button', { name: /PDF \(pdf\)/ }).hasAttribute('disabled')).toBe(false);
-    expect(within(sheet).getByRole('button', { name: /엑셀 \(xlsx\)/ }).hasAttribute('disabled')).toBe(false);
+    expect(within(sheet).getAllByRole('option').map(o => o.textContent)).toEqual(['xlsx엑셀 표', 'hwpx한글 문서', 'pdf인쇄용']);
+    fireEvent.click(within(sheet).getByRole('option', { name: /hwpx/ }));
+    expect(within(sheet).getByRole('option', { name: /hwpx/ }).getAttribute('aria-selected')).toBe('true');
+    expect(within(sheet).getByRole('button', { name: '저장' }).hasAttribute('disabled')).toBe(false);
   });
 
   it('금지 표현 · 판정 색 · 퍼센트가 없다', async () => {

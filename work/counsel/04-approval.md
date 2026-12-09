@@ -1,5 +1,5 @@
 상태: 승인
-승인자: 사용자(채팅 승인 — "teacher-dashboard, student-record, counsel, minimum-board, score-import 승인했어")
+승인자: 사용자(채팅 승인 — "counsel, result-summary, class-calendar 상태 화면 승인했어")
 날짜: 2026-12-09
 반려 사유:
 체크리스트:

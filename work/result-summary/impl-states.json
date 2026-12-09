@@ -1,0 +1,5 @@
+{
+  "768-save-sheet": {"actions": [".rs-caprow .button-outline", ".rs-sheet__list li:nth-child(2) .rs-format"]},
+  "768-toast": {"actions": [".rs-caprow .button-outline", ".rs-sheet__list li:nth-child(2) .rs-format", ".rs-sheet__actions .button-primary"]},
+  "768-empty": {"route": "/teacher/result-summary?sample=empty"}
+}

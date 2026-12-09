@@ -96,13 +96,14 @@
 
 .rs .rs-note { display: flex; justify-self: start; align-items: flex-start; gap: 4px; margin: 0; color: var(--color-text-muted); font-size: 12px; line-height: 17px; }
 .rs-note .icon { flex: none; margin-top: 1px; }
-.rs-toast { padding: 12px 16px; font-size: 15px; line-height: 22px; }
+.rs-toast { padding: 12px 16px; font-size: 15px; line-height: 23px; } /* 시안 toast 47 = 12 + 23 + 12 */
 
 /* 빈 상태: 흰 카드 가운데 empty-state */
 .rs-card--empty { display: grid; place-items: center; min-height: max(320px, calc(100vh - 278px)); }
 .rs .rs-empty { display: grid; justify-items: center; gap: 4px; max-width: 480px; padding: 32px 0; background: none; text-align: center; }
+.rs-empty .icon svg { stroke-width: 1; } /* 48px에서도 선 굵기 2px(시안) */
 .rs-empty h2 { margin: 12px 0 0; font-size: 17px; font-weight: 700; line-height: 23px; }
-.rs-empty p { margin: 0; color: var(--color-text-muted); font-size: 13px; line-height: 20px; }
+.rs .rs-empty p { margin: 0; color: var(--color-text-muted); font-size: 13px; line-height: 20px; }
 .rs-empty .button-primary { height: 52px; margin-top: 12px; }
 
 /* 모바일 보기 전용 요약 */
@@ -126,20 +127,26 @@
 .rs-src__line2 { margin: 0; color: var(--color-text-muted); font-size: 13px; line-height: 20px; }
 .rs--mobile .rs-empty { padding-top: 64px; }
 
-/* 모바일 저장 시트(bottom-sheet) */
-.rs-sheet__head { display: flex; align-items: center; justify-content: space-between; }
+/* 모바일·태블릿 저장 시트(bottom-sheet, 768 시안 1570:156064): 손잡이 20 · 머리 44 · 형식 48씩 · 안내 · 버튼 52 · 아래 32. 화면 아래에 붙고 가림막은 화면 전체 */
+.dialog-backdrop:has(.rs-sheet__head) { align-items: flex-end; padding: 0; }
+.dialog:has(.rs-sheet__head) { width: 100%; max-width: none; gap: 0; padding: 0 20px 32px; box-shadow: none; }
+.rs-sheet__handle { display: flex; justify-content: center; height: 20px; padding-top: 8px; box-sizing: border-box; }
+.rs-sheet__handle::before { content: ''; width: 36px; height: 4px; background: var(--color-hairline); }
+.rs-sheet__head { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
 .rs-sheet__head h2 { margin: 0; font-size: 17px; font-weight: 700; line-height: 23px; }
-.rs-sheet__close { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; padding: 0; border: 0; background: none; color: var(--color-ink); cursor: pointer; }
-.rs-sheet__list { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--color-hairline); }
-.rs-format { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 48px; padding: 0 16px; border: 0; background: none; text-align: left; }
+.rs-sheet__close { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -12px; padding: 0; border: 0; background: none; color: var(--color-ink); cursor: pointer; }
+.rs-sheet__list { margin: 16px 0 0; padding: 0; list-style: none; }
+.rs-format { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 48px; padding: 0 16px; border: 0; border-bottom: 1px solid var(--color-hairline); background: none; text-align: left; }
 .rs-format[aria-pressed='true'] { background: var(--color-accent-soft); }
 .rs-format__name { color: var(--color-ink); font-size: 15px; line-height: 22px; }
 .rs-format:disabled .rs-format__name { color: var(--color-text-muted); }
-.rs-format__note { color: var(--color-text-muted); font-size: 12px; line-height: 17px; }
-.rs-sheet__note { margin: 0; color: var(--color-text-muted); font-size: 12px; line-height: 17px; }
+.rs-format__note { color: var(--color-text-muted); font-size: 13px; line-height: 19.5px; }
+.rs-sheet__note { margin: 0 0 16px; padding-top: 12px; color: var(--color-text-muted); font-size: 12px; line-height: 17px; }
+/* 태블릿(레일 72): 시트는 레일 오른쪽 본문 폭(x 72 · 폭 696) */
+@media (min-width: 600px) and (max-width: 1023px) { .dialog-backdrop:has(.rs-sheet__head) { padding-left: 72px; } }
 .rs-sheet__actions { display: flex; gap: 8px; }
 .rs-sheet__actions .button-primary { flex: 1; }
-.rs-sheet__actions > * { height: 52px; }
+.rs .rs-sheet__actions > * { height: 52px; } /* .rs 버튼 44보다 앞서게 */
 .shell:has(.rs) .topbar__actions { gap: 12px; }
 
 /* 태블릿 768(1565:147568): 390 보기 전용을 폭 648로 펼치고 stat-tile은 한 줄 4칸 */
@@ -148,6 +155,8 @@
   .teacher-screen:has(> .rs--mobile) > .screen-heading { display: none; } /* 시안: 제목은 셸 머리 '수합·집계'만 */
   .rs--mobile .rs-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .rs--mobile .rs-note { justify-self: stretch; }
+  .rs-caprow:not(:has(.button-outline)) { min-height: 0; } /* 빈 상태(1570:156463): 저장 버튼 없으면 캡션 줄 17 */
+  .rs--mobile .rs-empty { max-width: none; padding-top: 32px; } /* 빈 상태: 본문 폭 648 가운데, 위아래 32 */
   .shell:has(.rs--mobile) .sub-nav__tab { padding-top: 5px; } /* 시안 탭 글자 y 112(sub-nav 위 + 16), 가운데 정렬이면 109 */
   .shell:has(.rs--mobile) .sub-nav__tab[aria-current='page'] { padding-top: 2px; } /* 시안 선택 탭 글자만 y 110 */
 }

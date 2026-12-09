@@ -1,0 +1,121 @@
+{
+  "768-loading": {
+    "route": "/teacher/class-calendar?sample=loading"
+  },
+  "768-error": {
+    "route": "/teacher/class-calendar?sample=error"
+  },
+  "768-no-cards": {
+    "route": "/teacher/class-calendar?sample=no-cards"
+  },
+  "768-no-schedule": {
+    "route": "/teacher/class-calendar?sample=no-schedule",
+    "scroll": 336
+  },
+  "768-day-empty": {
+    "actions": [
+      ".cc-month [data-date='2026-11-25']"
+    ],
+    "scroll": 360
+  },
+  "768-filter-empty": {
+    "actions": [
+      ".cc-chips .ac-plan",
+      ".cc-options li:nth-child(2) button",
+      ".cc-chips button:has-text('면접·실기')"
+    ],
+    "scroll": 316
+  },
+  "768-list": {
+    "actions": [
+      ".class-calendar .segmented-control__option:has-text('목록')"
+    ],
+    "scroll": 284
+  },
+  "768-period": {
+    "actions": [
+      "button[aria-label='다음 달']",
+      ".cc-month [data-date='2026-12-21']"
+    ],
+    "scroll": 401,
+    "route": "/teacher/class-calendar?sample=period"
+  },
+  "768-result-sheet": {
+    "actions": [
+      "button.cc-result"
+    ],
+    "scroll": 1072
+  },
+  "768-result-done": {
+    "actions": [
+      "button.cc-result",
+      ".cc-options li:first-child button"
+    ],
+    "scroll": 1072
+  },
+  "768-student-sheet": {
+    "actions": [
+      ".cc-chips .ac-plan"
+    ]
+  },
+  "768-month-sheet": {
+    "actions": [
+      "button.ac-month-title"
+    ]
+  },
+  "768-schedule-sheet": {
+    "route": "/teacher/class-calendar?sample=form",
+    "actions": [
+      ".cc-add"
+    ]
+  },
+  "768-schedule-date": {
+    "route": "/teacher/class-calendar?sample=period-form",
+    "actions": [
+      ".cc-add",
+      ".cc-date-end",
+      ".cc-date-grid [data-date='2026-12-24']"
+    ]
+  },
+  "768-schedule-date-error": {
+    "route": "/teacher/class-calendar?sample=period-form",
+    "actions": [
+      ".cc-add",
+      ".cc-date-end",
+      ".cc-date-grid [data-date='2026-12-15']",
+      "button:has-text('적용')"
+    ]
+  },
+  "768-schedule-edit": {
+    "actions": [
+      ".cc-edit"
+    ]
+  },
+  "768-schedule-delete": {
+    "actions": [
+      ".cc-edit",
+      ".button-danger-text"
+    ]
+  },
+  "768-schedule-leave": {
+    "route": "/teacher/class-calendar?sample=form",
+    "actions": [
+      ".cc-add",
+      ".cc-date-date",
+      ".cc-date-grid [data-date='2026-12-12']",
+      "button:has-text('적용')",
+      ".cc-sheet__close"
+    ]
+  },
+  "768-save-sheet": {
+    "actions": [
+      ".cc-save"
+    ]
+  },
+  "768-save-done": {
+    "actions": [
+      ".cc-save",
+      ".cc-sheet__foot .button-primary"
+    ]
+  }
+}
