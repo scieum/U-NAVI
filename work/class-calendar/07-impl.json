@@ -18,14 +18,17 @@
   ],
   "notes": [
     "390: F 글자 짝 91/91 (짝 없는 글자는 T만 본다)",
+    "768: F 글자 짝 91/91 (짝 없는 글자는 T만 본다)",
     "1440: F 글자 짝 100/100 (짝 없는 글자는 T만 본다)"
   ],
   "images": {
     "390": "work/_cache/impl/class-calendar-390.png",
+    "768": "work/_cache/impl/class-calendar-768.png",
     "1440": "work/_cache/impl/class-calendar-1440.png"
   },
   "ssim": {
     "390": 0.9824,
+    "768": 0.9892,
     "1440": 0.9886
   }
 }

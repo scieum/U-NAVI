@@ -1,0 +1,31 @@
+{
+  "slug": "class-calendar",
+  "gate": "G5",
+  "pass": true,
+  "errors": [],
+  "back_to": null,
+  "same_fail_streak": 0,
+  "route": "/teacher/class-calendar",
+  "allowed": [
+    {
+      "error": "P 1440: page-header 아래 여백 2 (기준 24±2)",
+      "reason": "구조 표현 차이: 시안의 '대학 일정 입력' button-outline(487:72593, 1258,108 150×40)은 page-header 인스턴스(487:68237, 높이 150) 밖 content 프레임의 자유 배치 자식이라 시안 머리 아래 여백은 lead(아래끝 126) 기준 24예요. 앱은 같은 버튼을 셸 머리(.topbar) 안에 절대 위치(1259,108 149×40)로 넣어 게이트가 머리 안 요소 아래끝을 148로 재요(150-148=2). 머리 높이 150 · lead 위치 · 버튼 위치는 시안과 같아요."
+    },
+    {
+      "error": "P 1440: page-header 글자→첫 블록 간격(시안) 22 (기준 48±2)",
+      "reason": "같은 구조 표현 차이: 앱은 머리 안 '대학 일정 입력' 버튼 아래끝(148)부터 첫 블록 segmented-control(y 170)까지를 재서 22예요. 시안 기준(toolbar 487:72600 y 174 − lead 아래끝 126 = 48)과 달라 보이지만 toolbar · 칩 · segmented-control 위치는 Z 검사에서 시안과 같아요(segmented-control 1071,170 240×48 — 학생 입시 일정 allow의 44와 같은 4 넘침 포함)."
+    }
+  ],
+  "notes": [
+    "390: F 글자 짝 91/91 (짝 없는 글자는 T만 본다)",
+    "1440: F 글자 짝 100/100 (짝 없는 글자는 T만 본다)"
+  ],
+  "images": {
+    "390": "work/_cache/impl/class-calendar-390.png",
+    "1440": "work/_cache/impl/class-calendar-1440.png"
+  },
+  "ssim": {
+    "390": 0.9824,
+    "1440": 0.9886
+  }
+}

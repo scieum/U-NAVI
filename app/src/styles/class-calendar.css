@@ -153,3 +153,16 @@
   .dialog-backdrop:has(.cc-sheet) .dialog { width: 100%; max-height: 90dvh; }
 }
 @media (prefers-reduced-motion: reduce) { .class-calendar * { transition: none !important; } }
+
+/* 태블릿 768 시안(1565:148087): 모바일 순서 그대로, 본문 x 96 폭 648 · 블록 사이 24. 칩은 줄바꿈(남은 일만은 둘째 줄), 달력 칸 72 */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .teacher-screen[data-slug='class-calendar'] > .screen-heading { display: none; } /* 시안: 제목은 셸 머리 '수합·집계'만 */
+  .shell:has(.class-calendar) .appbar-title { min-height: 40px; padding-left: var(--spacing-lg); } /* 시안 제목 줄 40 → sub-nav y 96 · 제목 x 96 */
+  .class-calendar { gap: 24px; }
+  .cc-lead { min-height: 0; } /* 한 줄 20 */
+  .class-calendar .ac-chips { flex-wrap: wrap; row-gap: 8px; overflow: visible; }
+  .class-calendar .ac-grid td { height: 72px; }
+  .class-calendar .ac-grid button { min-height: 71px; }
+  .class-calendar .ac-grid button[aria-pressed='true'] { padding: 5px; } /* 시안: 고른 칸은 테두리 1만큼 안쪽(날짜 286,898) */
+  .class-calendar .ac-marks { align-self: stretch; justify-content: center; padding-left: 0; } /* 시안: 표식 줄 = 칸 안쪽 폭, 가운데 */
+}
