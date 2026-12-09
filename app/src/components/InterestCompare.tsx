@@ -242,6 +242,6 @@ function AddModal({ index, interests, onClose }: { index: CollectedIndex; intere
         : units.map(u => <li key={u.name}><span><strong>{u.name}</strong><span className="t-caption text-muted">{u.types}</span></span>
           <button type="button" className="interest-heart ic-heart" aria-pressed={saved(u.name).length > 0} aria-label={`${currentUniversityName(university)} ${u.name} ${saved(u.name).length ? '관심에서 빼기' : '관심에 담기'}`} onClick={() => void toggle(u)}><Icon name="heart" size={20} /></button></li>)}</ul>
     </div>
-    <div className="toolbar"><button type="button" className="button-primary" onClick={onClose}>다 담았어요</button></div>
+    <div className="toolbar sheet-actions"><button type="button" className="button-primary" onClick={onClose}>다 담았어요</button></div>
   </Modal>;
 }

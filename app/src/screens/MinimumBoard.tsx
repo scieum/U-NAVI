@@ -207,6 +207,6 @@ function CriterionEditor({ student, target, suggested, onClose }: { student: Stu
       <label>탐구 반영<select value={c.tamgu} onChange={e => setC({ ...c, tamgu: e.target.value as Criterion['tamgu'] })}><option value="avg">2과목 평균</option><option value="best">좋은 1과목</option></select></label>
     </div>
     {error && <p role="alert" className="error-note">{error}</p>}
-    <div className="toolbar">{target && <ButtonOutline onClick={async () => { await teacherDb.targets.delete(student.number); onClose(); }}>기준 지우기</ButtonOutline>}
+    <div className="toolbar sheet-actions">{target && <ButtonOutline onClick={async () => { await teacherDb.targets.delete(student.number); onClose(); }}>기준 지우기</ButtonOutline>}
       <ButtonOutline onClick={onClose}>닫기</ButtonOutline><ButtonPrimary onClick={save}>저장</ButtonPrimary></div></Modal>;
 }

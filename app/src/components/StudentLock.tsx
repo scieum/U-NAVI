@@ -34,7 +34,7 @@ export function StudentLockButton({ className = 'button-outline teacher-lock__bu
         <label>잠금 번호(숫자 4~8자리)<input autoFocus type="password" inputMode="numeric" autoComplete="new-password" maxLength={8} value={pin} onChange={e => setPin(e.target.value)} /></label>
         <label>잠금 번호 확인<input type="password" inputMode="numeric" autoComplete="new-password" maxLength={8} value={confirm} onChange={e => setConfirm(e.target.value)} /></label>
         {error && <p role="alert" className="error-note">{error}</p>}
-        <div className="sample-confirm__actions"><ButtonOutline disabled={busy} onClick={() => setSetup(false)}>취소</ButtonOutline><ButtonPrimary type="submit" disabled={busy || !pin}>정하고 잠그기</ButtonPrimary></div>
+        <div className="sample-confirm__actions sheet-actions"><ButtonOutline disabled={busy} onClick={() => setSetup(false)}>취소</ButtonOutline><ButtonPrimary type="submit" disabled={busy || !pin}>정하고 잠그기</ButtonPrimary></div>
       </form>
     </Modal>}
   </>;

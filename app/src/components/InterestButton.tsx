@@ -54,7 +54,7 @@ export function InterestButton({ university, program, department, compact = fals
       <p>학과를 고르면 될각에서 그 학과 입결과 바로 비교해요.</p>
       <label className="interest-pick"><span className="t-caption text-muted">학과</span>
         <select className="text-input" value={unit} onChange={e => setUnit(e.target.value)}><option value="">학과를 골라 주세요</option>{units.map(u => <option key={u}>{u}</option>)}</select></label>
-      <div className="toolbar"><ButtonOutline onClick={() => { setUnits(null); void save(true); }}>학과 없이 담기</ButtonOutline>
+      <div className="toolbar sheet-actions"><ButtonOutline onClick={() => { setUnits(null); void save(true); }}>학과 없이 담기</ButtonOutline>
         <ButtonPrimary disabled={!unit} onClick={() => { setUnits(null); void save(true, unit); }}>이 학과로 담기</ButtonPrimary></div></Modal>}
     {message && <p className={compact ? 'sr-only' : 't-caption text-muted'} role="status">{message}{!compact && saved && routed && <> <Link className="t-link" to="/doelgak">될각에서 보기 ›</Link></>}</p>}
   </div>;

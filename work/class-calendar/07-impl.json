@@ -224,6 +224,54 @@
       "reason": "셸 공통 머리 방식: 앱은 app-bar만 고정하고 제목은 스크롤로 올라가며 sub-nav(카드 수합·우리 반 입시 일정·결과 집계)는 y 56에 sticky예요. 시안은 스크롤 상태에서도 제목·탭 머리 전체(y 0~139)를 고정으로 그렸어요. 모든 화면이 같은 셸(shell.css)을 써서 이 화면만 바꿀 수 없어요. 머리 아래 본문 블록 위치는 시안과 같아요."
     },
     {
+      "error": "P 768-student-sheet: 본문 왼쪽 여백(시안) 95 (기준 92±2)",
+      "reason": "게이트 한계: impl_gate MEASURE_JS는 [role=dialog] 안 블록을 재지 않아요. 그래서 시트 안 안내 상자(앱 .cc-callout, 시안 warning-callout)를 못 찾고, 본문 왼쪽 여백을 시트 글자 x로 잡아 95가 돼요(시트 x 72 + 안쪽 20 + 글자 3). 시트 위치 x 72·폭 696·안쪽 20은 시안과 같아요."
+    },
+    {
+      "error": "P 768-month-sheet: 본문 왼쪽 여백(시안) 95 (기준 92±2)",
+      "reason": "게이트 한계: impl_gate MEASURE_JS는 [role=dialog] 안 블록을 재지 않아요. 그래서 시트 안 안내 상자(앱 .cc-callout, 시안 warning-callout)를 못 찾고, 본문 왼쪽 여백을 시트 글자 x로 잡아 95가 돼요(시트 x 72 + 안쪽 20 + 글자 3). 시트 위치 x 72·폭 696·안쪽 20은 시안과 같아요."
+    },
+    {
+      "error": "S 768-schedule-sheet: 블록 없음 warning-callout",
+      "reason": "게이트 한계: impl_gate MEASURE_JS는 [role=dialog] 안 블록을 재지 않아요. 그래서 시트 안 안내 상자(앱 .cc-callout, 시안 warning-callout)를 못 찾고, 본문 왼쪽 여백을 시트 글자 x로 잡아 95가 돼요(시트 x 72 + 안쪽 20 + 글자 3). 시트 위치 x 72·폭 696·안쪽 20은 시안과 같아요."
+    },
+    {
+      "error": "P 768-schedule-sheet: 본문 왼쪽 여백(시안) 95 (기준 92±2)",
+      "reason": "게이트 한계: impl_gate MEASURE_JS는 [role=dialog] 안 블록을 재지 않아요. 그래서 시트 안 안내 상자(앱 .cc-callout, 시안 warning-callout)를 못 찾고, 본문 왼쪽 여백을 시트 글자 x로 잡아 95가 돼요(시트 x 72 + 안쪽 20 + 글자 3). 시트 위치 x 72·폭 696·안쪽 20은 시안과 같아요."
+    },
+    {
+      "error": "P 768-schedule-date: 본문 왼쪽 여백(시안) 95 (기준 92±2)",
+      "reason": "게이트 한계: impl_gate MEASURE_JS는 [role=dialog] 안 블록을 재지 않아요. 그래서 시트 안 안내 상자(앱 .cc-callout, 시안 warning-callout)를 못 찾고, 본문 왼쪽 여백을 시트 글자 x로 잡아 95가 돼요(시트 x 72 + 안쪽 20 + 글자 3). 시트 위치 x 72·폭 696·안쪽 20은 시안과 같아요."
+    },
+    {
+      "error": "P 768-schedule-date-error: 본문 왼쪽 여백(시안) 95 (기준 92±2)",
+      "reason": "게이트 한계: impl_gate MEASURE_JS는 [role=dialog] 안 블록을 재지 않아요. 그래서 시트 안 안내 상자(앱 .cc-callout, 시안 warning-callout)를 못 찾고, 본문 왼쪽 여백을 시트 글자 x로 잡아 95가 돼요(시트 x 72 + 안쪽 20 + 글자 3). 시트 위치 x 72·폭 696·안쪽 20은 시안과 같아요."
+    },
+    {
+      "error": "S 768-schedule-edit: 블록 없음 warning-callout",
+      "reason": "게이트 한계: impl_gate MEASURE_JS는 [role=dialog] 안 블록을 재지 않아요. 그래서 시트 안 안내 상자(앱 .cc-callout, 시안 warning-callout)를 못 찾고, 본문 왼쪽 여백을 시트 글자 x로 잡아 95가 돼요(시트 x 72 + 안쪽 20 + 글자 3). 시트 위치 x 72·폭 696·안쪽 20은 시안과 같아요."
+    },
+    {
+      "error": "P 768-schedule-edit: 본문 왼쪽 여백(시안) 95 (기준 92±2)",
+      "reason": "게이트 한계: impl_gate MEASURE_JS는 [role=dialog] 안 블록을 재지 않아요. 그래서 시트 안 안내 상자(앱 .cc-callout, 시안 warning-callout)를 못 찾고, 본문 왼쪽 여백을 시트 글자 x로 잡아 95가 돼요(시트 x 72 + 안쪽 20 + 글자 3). 시트 위치 x 72·폭 696·안쪽 20은 시안과 같아요."
+    },
+    {
+      "error": "P 768-schedule-delete: 본문 왼쪽 여백(시안) 95 (기준 92±2)",
+      "reason": "게이트 한계: impl_gate MEASURE_JS는 [role=dialog] 안 블록을 재지 않아요. 그래서 시트 안 안내 상자(앱 .cc-callout, 시안 warning-callout)를 못 찾고, 본문 왼쪽 여백을 시트 글자 x로 잡아 95가 돼요(시트 x 72 + 안쪽 20 + 글자 3). 시트 위치 x 72·폭 696·안쪽 20은 시안과 같아요."
+    },
+    {
+      "error": "P 768-schedule-leave: 본문 왼쪽 여백(시안) 95 (기준 92±2)",
+      "reason": "게이트 한계: impl_gate MEASURE_JS는 [role=dialog] 안 블록을 재지 않아요. 그래서 시트 안 안내 상자(앱 .cc-callout, 시안 warning-callout)를 못 찾고, 본문 왼쪽 여백을 시트 글자 x로 잡아 95가 돼요(시트 x 72 + 안쪽 20 + 글자 3). 시트 위치 x 72·폭 696·안쪽 20은 시안과 같아요."
+    },
+    {
+      "error": "P 768-save-sheet: 본문 왼쪽 여백(시안) 95 (기준 92±2)",
+      "reason": "게이트 한계: impl_gate MEASURE_JS는 [role=dialog] 안 블록을 재지 않아요. 그래서 시트 안 안내 상자(앱 .cc-callout, 시안 warning-callout)를 못 찾고, 본문 왼쪽 여백을 시트 글자 x로 잡아 95가 돼요(시트 x 72 + 안쪽 20 + 글자 3). 시트 위치 x 72·폭 696·안쪽 20은 시안과 같아요."
+    },
+    {
+      "error": "V 768-save-done: 차이 영역 x 552 y 912 8×88",
+      "reason": "글자 렌더 차이: 토스트는 글 폭에 맞춰 넓어지는데(안쪽 12·16, 본문 가운데 바닥 24는 시안과 같음) Figma와 Chrome의 한글 글자 폭이 1~3px 달라 토스트 좌우 끝과 글자 칸이 어긋나요. 앱에서 맞추려면 토스트 폭을 숫자로 박아야 해요."
+    },
+    {
       "error": "S 768-result-done: 블록 순서 다름 시안 [segmented-control > stat-tile > filter-chip > data-table > text-input > disclaimer-note > sub-nav] / 앱 [sub-nav > segmented-control > stat-tile > filter-chip > data-table > text-input > disclaimer-note]",
       "reason": "셸 공통 머리 방식: 앱은 app-bar만 고정하고 제목은 스크롤로 올라가며 sub-nav(카드 수합·우리 반 입시 일정·결과 집계)는 y 56에 sticky예요. 시안은 스크롤 상태에서도 제목·탭 머리 전체(y 0~139)를 고정으로 그렸어요. 모든 화면이 같은 셸(shell.css)을 써서 이 화면만 바꿀 수 없어요. 머리 아래 본문 블록 위치는 시안과 같아요."
     },
@@ -278,82 +326,6 @@
     {
       "error": "V 768-result-done: 차이 영역 x 432 y 944 24×16",
       "reason": "글자 렌더 차이: 토스트는 글 폭에 맞춰 넓어지는데(안쪽 12·16, 본문 가운데 바닥 24는 시안과 같음) Figma와 Chrome의 한글 글자 폭이 1~3px 달라 토스트 좌우 끝과 글자 칸이 어긋나요. 앱에서 맞추려면 토스트 폭을 숫자로 박아야 해요."
-    },
-    {
-      "error": "P 768-student-sheet: 본문 왼쪽 여백(시안) 95 (기준 92±2)",
-      "reason": "게이트 한계: impl_gate MEASURE_JS는 [role=dialog] 안 블록을 재지 않아요. 그래서 시트 안 안내 상자(앱 .cc-callout, 시안 warning-callout)를 못 찾고, 본문 왼쪽 여백을 시트 글자 x로 잡아 95가 돼요(시트 x 72 + 안쪽 20 + 글자 3). 시트 위치 x 72·폭 696·안쪽 20은 시안과 같아요."
-    },
-    {
-      "error": "P 768-month-sheet: 본문 왼쪽 여백(시안) 95 (기준 92±2)",
-      "reason": "게이트 한계: impl_gate MEASURE_JS는 [role=dialog] 안 블록을 재지 않아요. 그래서 시트 안 안내 상자(앱 .cc-callout, 시안 warning-callout)를 못 찾고, 본문 왼쪽 여백을 시트 글자 x로 잡아 95가 돼요(시트 x 72 + 안쪽 20 + 글자 3). 시트 위치 x 72·폭 696·안쪽 20은 시안과 같아요."
-    },
-    {
-      "error": "S 768-schedule-sheet: 블록 없음 warning-callout",
-      "reason": "게이트 한계: impl_gate MEASURE_JS는 [role=dialog] 안 블록을 재지 않아요. 그래서 시트 안 안내 상자(앱 .cc-callout, 시안 warning-callout)를 못 찾고, 본문 왼쪽 여백을 시트 글자 x로 잡아 95가 돼요(시트 x 72 + 안쪽 20 + 글자 3). 시트 위치 x 72·폭 696·안쪽 20은 시안과 같아요."
-    },
-    {
-      "error": "P 768-schedule-sheet: 본문 왼쪽 여백(시안) 95 (기준 92±2)",
-      "reason": "게이트 한계: impl_gate MEASURE_JS는 [role=dialog] 안 블록을 재지 않아요. 그래서 시트 안 안내 상자(앱 .cc-callout, 시안 warning-callout)를 못 찾고, 본문 왼쪽 여백을 시트 글자 x로 잡아 95가 돼요(시트 x 72 + 안쪽 20 + 글자 3). 시트 위치 x 72·폭 696·안쪽 20은 시안과 같아요."
-    },
-    {
-      "error": "P 768-schedule-date: 본문 왼쪽 여백(시안) 95 (기준 92±2)",
-      "reason": "게이트 한계: impl_gate MEASURE_JS는 [role=dialog] 안 블록을 재지 않아요. 그래서 시트 안 안내 상자(앱 .cc-callout, 시안 warning-callout)를 못 찾고, 본문 왼쪽 여백을 시트 글자 x로 잡아 95가 돼요(시트 x 72 + 안쪽 20 + 글자 3). 시트 위치 x 72·폭 696·안쪽 20은 시안과 같아요."
-    },
-    {
-      "error": "F 768-schedule-date #I1570:170488;485:3798;100:16013: '토' font-size 12 (시안 14±0.5) · font-weight 600 (시안 400) · line-height 16.8 (시안 19.6±1)",
-      "reason": "시안 오류(디자이너 확인 필요): 768-schedule-date 프레임의 배경 달력 요일 글자에만 글자 스타일 덮어쓰기(14/400/19.6)가 남아 있어요. 같은 달력의 기본 768 프레임과 다른 상태 프레임 19개는 12/600/16.8이고 앱도 12/600이에요."
-    },
-    {
-      "error": "F 768-schedule-date #I1570:170488;485:3787;100:16013: '금' font-size 12 (시안 14±0.5) · font-weight 600 (시안 400) · line-height 16.8 (시안 19.6±1)",
-      "reason": "시안 오류(디자이너 확인 필요): 768-schedule-date 프레임의 배경 달력 요일 글자에만 글자 스타일 덮어쓰기(14/400/19.6)가 남아 있어요. 같은 달력의 기본 768 프레임과 다른 상태 프레임 19개는 12/600/16.8이고 앱도 12/600이에요."
-    },
-    {
-      "error": "F 768-schedule-date #I1570:170488;485:3776;100:16013: '목' font-size 12 (시안 14±0.5) · font-weight 600 (시안 400) · line-height 16.8 (시안 19.6±1)",
-      "reason": "시안 오류(디자이너 확인 필요): 768-schedule-date 프레임의 배경 달력 요일 글자에만 글자 스타일 덮어쓰기(14/400/19.6)가 남아 있어요. 같은 달력의 기본 768 프레임과 다른 상태 프레임 19개는 12/600/16.8이고 앱도 12/600이에요."
-    },
-    {
-      "error": "F 768-schedule-date #I1570:170488;485:3765;100:16013: '수' font-size 12 (시안 14±0.5) · font-weight 600 (시안 400) · line-height 16.8 (시안 19.6±1)",
-      "reason": "시안 오류(디자이너 확인 필요): 768-schedule-date 프레임의 배경 달력 요일 글자에만 글자 스타일 덮어쓰기(14/400/19.6)가 남아 있어요. 같은 달력의 기본 768 프레임과 다른 상태 프레임 19개는 12/600/16.8이고 앱도 12/600이에요."
-    },
-    {
-      "error": "F 768-schedule-date #I1570:170488;485:3754;100:16013: '화' font-size 12 (시안 14±0.5) · font-weight 600 (시안 400) · line-height 16.8 (시안 19.6±1)",
-      "reason": "시안 오류(디자이너 확인 필요): 768-schedule-date 프레임의 배경 달력 요일 글자에만 글자 스타일 덮어쓰기(14/400/19.6)가 남아 있어요. 같은 달력의 기본 768 프레임과 다른 상태 프레임 19개는 12/600/16.8이고 앱도 12/600이에요."
-    },
-    {
-      "error": "F 768-schedule-date #I1570:170488;485:3743;100:16013: '월' font-size 12 (시안 14±0.5) · font-weight 600 (시안 400) · line-height 16.8 (시안 19.6±1)",
-      "reason": "시안 오류(디자이너 확인 필요): 768-schedule-date 프레임의 배경 달력 요일 글자에만 글자 스타일 덮어쓰기(14/400/19.6)가 남아 있어요. 같은 달력의 기본 768 프레임과 다른 상태 프레임 19개는 12/600/16.8이고 앱도 12/600이에요."
-    },
-    {
-      "error": "F 768-schedule-date #I1570:170488;485:3728;100:16013: '일' font-size 12 (시안 14±0.5) · font-weight 600 (시안 400) · line-height 16.8 (시안 19.6±1)",
-      "reason": "시안 오류(디자이너 확인 필요): 768-schedule-date 프레임의 배경 달력 요일 글자에만 글자 스타일 덮어쓰기(14/400/19.6)가 남아 있어요. 같은 달력의 기본 768 프레임과 다른 상태 프레임 19개는 12/600/16.8이고 앱도 12/600이에요."
-    },
-    {
-      "error": "P 768-schedule-date-error: 본문 왼쪽 여백(시안) 95 (기준 92±2)",
-      "reason": "게이트 한계: impl_gate MEASURE_JS는 [role=dialog] 안 블록을 재지 않아요. 그래서 시트 안 안내 상자(앱 .cc-callout, 시안 warning-callout)를 못 찾고, 본문 왼쪽 여백을 시트 글자 x로 잡아 95가 돼요(시트 x 72 + 안쪽 20 + 글자 3). 시트 위치 x 72·폭 696·안쪽 20은 시안과 같아요."
-    },
-    {
-      "error": "S 768-schedule-edit: 블록 없음 warning-callout",
-      "reason": "게이트 한계: impl_gate MEASURE_JS는 [role=dialog] 안 블록을 재지 않아요. 그래서 시트 안 안내 상자(앱 .cc-callout, 시안 warning-callout)를 못 찾고, 본문 왼쪽 여백을 시트 글자 x로 잡아 95가 돼요(시트 x 72 + 안쪽 20 + 글자 3). 시트 위치 x 72·폭 696·안쪽 20은 시안과 같아요."
-    },
-    {
-      "error": "P 768-schedule-edit: 본문 왼쪽 여백(시안) 95 (기준 92±2)",
-      "reason": "게이트 한계: impl_gate MEASURE_JS는 [role=dialog] 안 블록을 재지 않아요. 그래서 시트 안 안내 상자(앱 .cc-callout, 시안 warning-callout)를 못 찾고, 본문 왼쪽 여백을 시트 글자 x로 잡아 95가 돼요(시트 x 72 + 안쪽 20 + 글자 3). 시트 위치 x 72·폭 696·안쪽 20은 시안과 같아요."
-    },
-    {
-      "error": "P 768-schedule-delete: 본문 왼쪽 여백(시안) 95 (기준 92±2)",
-      "reason": "게이트 한계: impl_gate MEASURE_JS는 [role=dialog] 안 블록을 재지 않아요. 그래서 시트 안 안내 상자(앱 .cc-callout, 시안 warning-callout)를 못 찾고, 본문 왼쪽 여백을 시트 글자 x로 잡아 95가 돼요(시트 x 72 + 안쪽 20 + 글자 3). 시트 위치 x 72·폭 696·안쪽 20은 시안과 같아요."
-    },
-    {
-      "error": "P 768-schedule-leave: 본문 왼쪽 여백(시안) 95 (기준 92±2)",
-      "reason": "게이트 한계: impl_gate MEASURE_JS는 [role=dialog] 안 블록을 재지 않아요. 그래서 시트 안 안내 상자(앱 .cc-callout, 시안 warning-callout)를 못 찾고, 본문 왼쪽 여백을 시트 글자 x로 잡아 95가 돼요(시트 x 72 + 안쪽 20 + 글자 3). 시트 위치 x 72·폭 696·안쪽 20은 시안과 같아요."
-    },
-    {
-      "error": "P 768-save-sheet: 본문 왼쪽 여백(시안) 95 (기준 92±2)",
-      "reason": "게이트 한계: impl_gate MEASURE_JS는 [role=dialog] 안 블록을 재지 않아요. 그래서 시트 안 안내 상자(앱 .cc-callout, 시안 warning-callout)를 못 찾고, 본문 왼쪽 여백을 시트 글자 x로 잡아 95가 돼요(시트 x 72 + 안쪽 20 + 글자 3). 시트 위치 x 72·폭 696·안쪽 20은 시안과 같아요."
-    },
-    {
-      "error": "V 768-save-done: 차이 영역 x 552 y 912 8×88",
-      "reason": "글자 렌더 차이: 토스트는 글 폭에 맞춰 넓어지는데(안쪽 12·16, 본문 가운데 바닥 24는 시안과 같음) Figma와 Chrome의 한글 글자 폭이 1~3px 달라 토스트 좌우 끝과 글자 칸이 어긋나요. 앱에서 맞추려면 토스트 폭을 숫자로 박아야 해요."
     }
   ],
   "notes": [
@@ -363,23 +335,23 @@
     "768-loading: F 글자 짝 12/12 (짝 없는 글자는 T만 본다)",
     "768-error: F 글자 짝 13/13 (짝 없는 글자는 T만 본다)",
     "768-no-cards: F 글자 짝 14/14 (짝 없는 글자는 T만 본다)",
-    "768-no-schedule: F 글자 짝 75/76 (짝 없는 글자는 T만 본다)",
-    "768-day-empty: F 글자 짝 77/78 (짝 없는 글자는 T만 본다)",
-    "768-filter-empty: F 글자 짝 77/78 (짝 없는 글자는 T만 본다)",
-    "768-list: F 글자 짝 58/59 (짝 없는 글자는 T만 본다)",
-    "768-period: F 글자 짝 80/81 (짝 없는 글자는 T만 본다)",
-    "768-result-sheet: F 글자 짝 99/100 (짝 없는 글자는 T만 본다)",
-    "768-result-done: F 글자 짝 91/92 (짝 없는 글자는 T만 본다)",
-    "768-student-sheet: F 글자 짝 93/95 (짝 없는 글자는 T만 본다)",
-    "768-month-sheet: F 글자 짝 104/106 (짝 없는 글자는 T만 본다)",
-    "768-schedule-sheet: F 글자 짝 101/107 (짝 없는 글자는 T만 본다)",
-    "768-schedule-date: F 글자 짝 140/146 (짝 없는 글자는 T만 본다)",
-    "768-schedule-date-error: F 글자 짝 100/104 (짝 없는 글자는 T만 본다)",
-    "768-schedule-edit: F 글자 짝 102/108 (짝 없는 글자는 T만 본다)",
-    "768-schedule-delete: F 글자 짝 92/95 (짝 없는 글자는 T만 본다)",
-    "768-schedule-leave: F 글자 짝 93/95 (짝 없는 글자는 T만 본다)",
-    "768-save-sheet: F 글자 짝 99/102 (짝 없는 글자는 T만 본다)",
-    "768-save-done: F 글자 짝 89/92 (짝 없는 글자는 T만 본다)"
+    "768-no-schedule: F 글자 짝 74/76 (짝 없는 글자는 T만 본다)",
+    "768-day-empty: F 글자 짝 78/78 (짝 없는 글자는 T만 본다)",
+    "768-filter-empty: F 글자 짝 78/78 (짝 없는 글자는 T만 본다)",
+    "768-list: F 글자 짝 59/59 (짝 없는 글자는 T만 본다)",
+    "768-period: F 글자 짝 81/81 (짝 없는 글자는 T만 본다)",
+    "768-result-sheet: F 글자 짝 100/100 (짝 없는 글자는 T만 본다)",
+    "768-student-sheet: F 글자 짝 95/95 (짝 없는 글자는 T만 본다)",
+    "768-month-sheet: F 글자 짝 106/106 (짝 없는 글자는 T만 본다)",
+    "768-schedule-sheet: F 글자 짝 103/107 (짝 없는 글자는 T만 본다)",
+    "768-schedule-date: F 글자 짝 142/146 (짝 없는 글자는 T만 본다)",
+    "768-schedule-date-error: F 글자 짝 102/104 (짝 없는 글자는 T만 본다)",
+    "768-schedule-edit: F 글자 짝 104/108 (짝 없는 글자는 T만 본다)",
+    "768-schedule-delete: F 글자 짝 94/95 (짝 없는 글자는 T만 본다)",
+    "768-schedule-leave: F 글자 짝 95/95 (짝 없는 글자는 T만 본다)",
+    "768-save-sheet: F 글자 짝 100/102 (짝 없는 글자는 T만 본다)",
+    "768-save-done: F 글자 짝 91/92 (짝 없는 글자는 T만 본다)",
+    "768-result-done: F 글자 짝 91/92 (짝 없는 글자는 T만 본다)"
   ],
   "images": {
     "390": "work/_cache/impl/class-calendar-390.png",
@@ -394,7 +366,6 @@
     "768-list": "work/_cache/impl/class-calendar-768-list.png",
     "768-period": "work/_cache/impl/class-calendar-768-period.png",
     "768-result-sheet": "work/_cache/impl/class-calendar-768-result-sheet.png",
-    "768-result-done": "work/_cache/impl/class-calendar-768-result-done.png",
     "768-student-sheet": "work/_cache/impl/class-calendar-768-student-sheet.png",
     "768-month-sheet": "work/_cache/impl/class-calendar-768-month-sheet.png",
     "768-schedule-sheet": "work/_cache/impl/class-calendar-768-schedule-sheet.png",
@@ -404,7 +375,8 @@
     "768-schedule-delete": "work/_cache/impl/class-calendar-768-schedule-delete.png",
     "768-schedule-leave": "work/_cache/impl/class-calendar-768-schedule-leave.png",
     "768-save-sheet": "work/_cache/impl/class-calendar-768-save-sheet.png",
-    "768-save-done": "work/_cache/impl/class-calendar-768-save-done.png"
+    "768-save-done": "work/_cache/impl/class-calendar-768-save-done.png",
+    "768-result-done": "work/_cache/impl/class-calendar-768-result-done.png"
   },
   "ssim": {
     "390": 0.9824,
@@ -419,16 +391,16 @@
     "768-list": 0.969,
     "768-period": 0.9705,
     "768-result-sheet": 0.976,
-    "768-result-done": 0.9628,
     "768-student-sheet": 0.9921,
     "768-month-sheet": 0.992,
-    "768-schedule-sheet": 0.9862,
-    "768-schedule-date": 0.9919,
-    "768-schedule-date-error": 0.9883,
-    "768-schedule-edit": 0.9861,
-    "768-schedule-delete": 0.9898,
-    "768-schedule-leave": 0.99,
-    "768-save-sheet": 0.9892,
-    "768-save-done": 0.9862
+    "768-schedule-sheet": 0.986,
+    "768-schedule-date": 0.9921,
+    "768-schedule-date-error": 0.9881,
+    "768-schedule-edit": 0.9858,
+    "768-schedule-delete": 0.9894,
+    "768-schedule-leave": 0.9897,
+    "768-save-sheet": 0.9891,
+    "768-save-done": 0.9863,
+    "768-result-done": 0.9628
   }
 }

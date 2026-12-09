@@ -195,7 +195,7 @@ function ResultsTab({ info, students, outcomes, cards, desktop, tabs }: Ready & 
         <div className="rs-sheet__head"><h2>결과 저장</h2><button type="button" className="rs-sheet__close" aria-label="닫기" onClick={() => setSheet(false)}><Icon name="x" size={24} /></button></div>
         <ul className="rs-sheet__list">{FORMATS.map(f => <li key={f.key}><button type="button" className="rs-format" aria-pressed={f.key === fmt} disabled={!f.ready} onClick={f.ready ? () => setFmt(f.key) : undefined}><span className="rs-format__name">{f.key}</span><span className="rs-format__note">{f.note}</span></button></li>)}</ul>
         <p className="rs-sheet__note">지금 보기와 필터를 그대로 담아요. 학생은 번호·별칭으로 들어가요.</p>
-        <div className="rs-sheet__actions"><ButtonOutline onClick={() => setSheet(false)}>취소</ButtonOutline><ButtonPrimary onClick={() => save(fmt, 'student')}>{fmt}로 저장</ButtonPrimary></div>
+        <div className="rs-sheet__actions sheet-actions"><ButtonOutline onClick={() => setSheet(false)}>취소</ButtonOutline><ButtonPrimary onClick={() => save(fmt, 'student')}>{fmt}로 저장</ButtonPrimary></div>
       </Modal>}
       <Toast text={toast} />
     </div>;

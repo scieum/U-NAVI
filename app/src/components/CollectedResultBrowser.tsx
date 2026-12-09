@@ -117,7 +117,7 @@ export function CollectedResultBrowser({ tabs, initialUniversity = '', initialPr
       <div className="section-row"><h3 className="t-heading-3">조회 조건</h3><ButtonOutline onClick={() => setDraft(null)}>닫기</ButtonOutline></div>
       <p className="t-body-sm">{university}</p>
       <div className="collection-sheet-fields"><ResultFilterFields rows={rows ?? []} value={draft} onChange={setDraft} search /></div>
-      <div className="collection-sheet-actions"><ButtonOutline onClick={() => setDraft({ ...emptyResultFilters })}>초기화</ButtonOutline><ButtonPrimary onClick={() => { updateFilters(draft); setDraft(null); }}>{filterCollectedRows(scopedRows, draft).length.toLocaleString()}건 결과 보기</ButtonPrimary></div>
+      <div className="collection-sheet-actions sheet-actions"><ButtonOutline onClick={() => setDraft({ ...emptyResultFilters })}>초기화</ButtonOutline><ButtonPrimary onClick={() => { updateFilters(draft); setDraft(null); }}>{filterCollectedRows(scopedRows, draft).length.toLocaleString()}건 결과 보기</ButtonPrimary></div>
     </Modal>}
     {opened && <Modal wide label="수집 입결 원문 상세" onClose={() => setOpened(null)}>
       <div className="section-row"><h3 className="t-heading-3">{opened.university} · {opened.result_year}학년도</h3><ButtonOutline onClick={() => setOpened(null)}>닫기</ButtonOutline></div>

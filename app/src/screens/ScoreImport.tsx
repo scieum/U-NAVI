@@ -156,7 +156,7 @@ function ImportBody({ info, students, mocks }: ClassState & { info: NonNullable<
 
     {confirming && <Modal label="다시 반영" onClose={() => setConfirming(false)}><h3 className="t-heading-3">{exam}은 이미 {already}명 반영돼 있어요</h3>
       <p>다시 반영하면 {ready.length}명의 값이 새 값으로 바뀌어요.</p>
-      <div className="toolbar"><ButtonOutline onClick={() => setConfirming(false)}>취소</ButtonOutline><ButtonPrimary onClick={() => void apply()}>새 값으로 반영</ButtonPrimary></div></Modal>}
+      <div className="toolbar sheet-actions"><ButtonOutline onClick={() => setConfirming(false)}>취소</ButtonOutline><ButtonPrimary onClick={() => void apply()}>새 값으로 반영</ButtonPrimary></div></Modal>}
   </div>;
 }
 

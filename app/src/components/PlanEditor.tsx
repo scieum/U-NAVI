@@ -34,6 +34,6 @@ export function PlanEditor({ initial, existing, busy, error, onSave, onClose, ap
     {identityChanged && <p className="error-note">대학·전형·모집단위·학년도를 바꾸면 기존 체크 항목과 자격 조건의 확인 상태·기한·근거·메모를 초기화해요. 다른 전형을 준비하려면 ‘지원 전형 추가’를 이용해 주세요.</p>}
     {duplicate && <p className="notice">같은 학년도·대학·전형·모집단위의 준비 기록이 있어요. 기존 체크리스트와 메모를 유지하고 그 기록을 열어요.</p>}
     {error && <p role="alert" className="error-note">{error}</p>}
-    <div className="toolbar"><ButtonPrimary type="submit" disabled={busy || saveDisabled}>{busy ? '저장 중' : duplicate ? '기존 준비 기록 열기' : '저장'}</ButtonPrimary><ButtonOutline disabled={busy} onClick={onClose}>취소</ButtonOutline></div>
+    <div className="toolbar sheet-actions"><ButtonPrimary type="submit" disabled={busy || saveDisabled}>{busy ? '저장 중' : duplicate ? '기존 준비 기록 열기' : '저장'}</ButtonPrimary><ButtonOutline disabled={busy} onClick={onClose}>취소</ButtonOutline></div>
   </form></Modal>;
 }

@@ -211,7 +211,7 @@ function ComparisonPicker({ items, selected, onApply, onClose }: { items: Intere
     {!items.length && <div className="empty-state"><p>저장한 관심 전형이 없어요. 입결에서 원하는 학과의 하트를 눌러 주세요.</p><Link className="button-outline" to="/admission-results?view=collected">입결에서 관심 학과 담기</Link></div>}
     {!!items.length && !shown.length && <p>검색한 관심 전형이 없어요. 검색어를 바꿔 주세요.</p>}
     <ul className="comparison-picker-list">{shown.map(item => <li key={item.id}><label><input type="checkbox" aria-label={`${item.university} ${item.program} · ${item.department || '학과 미지정'}`} checked={valid.includes(item.id)} disabled={!item.department || (!valid.includes(item.id) && valid.length >= MAX_COMPARISON)} onChange={event => setDraft(previous => event.target.checked ? [...previous, item.id] : previous.filter(id => id !== item.id))} /><span><strong>{item.university}</strong><span>{item.program} · {item.department || '학과 미지정'}</span></span></label>{!item.department && <Link to={collectedProgramPath(item.university, item.program)}>학과 선택하기</Link>}</li>)}</ul>
-    <div className="toolbar"><button className="button-outline" onClick={onClose}>취소</button><button className="button-primary" disabled={valid.length < 2 || valid.length > MAX_COMPARISON} onClick={() => onApply(valid)}>선택한 {valid.length}개 비교</button></div>
+    <div className="toolbar sheet-actions"><button className="button-outline" onClick={onClose}>취소</button><button className="button-primary" disabled={valid.length < 2 || valid.length > MAX_COMPARISON} onClick={() => onApply(valid)}>선택한 {valid.length}개 비교</button></div>
   </Modal>;
 }
 

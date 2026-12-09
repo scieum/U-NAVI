@@ -139,11 +139,11 @@ function ReviewDetail({ unit, record, reviewer, onClose }: { unit: ReviewUnit; r
       <label>반려 사유(필수)<textarea maxLength={200} rows={4} value={reason} onChange={e => setReason(e.target.value)} placeholder="무엇을 어떻게 고치면 되는지 적어 주세요." /></label>
       <p className="t-caption text-muted num">{reason.length}/200</p>
       {error && <p role="alert" className="error-note">{error}</p>}
-      <div className="toolbar"><ButtonOutline onClick={() => setMode('view')}>취소</ButtonOutline><ButtonPrimary onClick={() => save(() => reject(record, reviewer, reason), true)}>반려하기</ButtonPrimary></div>
+      <div className="toolbar sheet-actions"><ButtonOutline onClick={() => setMode('view')}>취소</ButtonOutline><ButtonPrimary onClick={() => save(() => reject(record, reviewer, reason), true)}>반려하기</ButtonPrimary></div>
     </> : <>
       {error && <p role="alert" className="error-note">{error}</p>}
       {mine ? <p className="notice">ⓘ 내가 승인한 자료예요. 다른 검수자가 확인해요(검수자 2명이 서로 달라야 해요).</p>
-        : <div className="toolbar"><ButtonOutline onClick={onClose}>닫기</ButtonOutline><ButtonOutline onClick={() => setMode('reject')}>반려</ButtonOutline>
+        : <div className="toolbar sheet-actions"><ButtonOutline onClick={onClose}>닫기</ButtonOutline><ButtonOutline onClick={() => setMode('reject')}>반려</ButtonOutline>
           <ButtonPrimary disabled={!!unit.errors.length || status === '검수 완료' || !allChecked} onClick={() => save(() => approve(unit, record, reviewer, new Date(), checked), true)}>{allChecked ? `${unit.rows.length}행 전체 승인` : `표본 ${SAMPLE_SIZE > sample.length ? sample.length : SAMPLE_SIZE}행 대조 후 승인`}</ButtonPrimary></div>}
     </>}
   </Modal>;

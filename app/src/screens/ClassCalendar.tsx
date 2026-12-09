@@ -237,7 +237,7 @@ function Sheet({ title, onClose, close, list = false, foot, children }: { title:
       {close === 'x' && <button type="button" className="cc-sheet__x" aria-label="닫기" onClick={onClose}><Icon name="x" size={24} /></button>}
       {close === 'button' && <ButtonOutline className="cc-sheet__close" onClick={onClose}>닫기</ButtonOutline>}</div>
     <div className="cc-sheet__body">{children}</div>
-    {foot && <div className="cc-sheet__foot">{foot}</div>}
+    {foot && <div className="cc-sheet__foot sheet-actions">{foot}</div>}
   </div></Modal>;
 }
 

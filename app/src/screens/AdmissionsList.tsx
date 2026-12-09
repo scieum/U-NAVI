@@ -305,7 +305,7 @@ export function AdmissionsList() {
           {k === 'type' ? TYPES.map(t => chip(t, draftType === t, () => setDraftType(draftType === t ? '' : t)))
             : (k === 'founding' ? [...FILTERS.founding.map(v => ['founding', v] as const), ...FILTERS.campus.map(v => ['campus', v] as const), ...FILTERS.women.map(v => ['women', v] as const)] : FILTERS[k].map(v => [k, v] as const)).map(([key, v]) => key === 'region' ? chip(v, draft.region.includes(v), () => setDraft(flipRegion(draft, v))) : key === 'cond' ? condChip(v, draft.cond.includes(v), () => setDraft(flip(draft, key, v))) : chip(v, draft[key].includes(v), () => setDraft(flip(draft, key, v)), undefined, key === 'founding' && !hasFounding))}{k === 'region' && subChips(draft, setDraft)}</div></section>)}
         {dropped(draft, draftType)}
-        <div className="al-sheet__actions"><button type="button" className="button-outline" onClick={() => { setDraft(NO_FILTERS); setDraftType(''); }}>초기화</button><button type="button" className="button-primary" onClick={() => { setFilters(draft); setType(draftType); setSheet(''); }}>전형 {base(draft).filter(r => r.program && (!draftType || r.type === draftType)).length}개 보기</button></div></div>
+        <div className="al-sheet__actions sheet-actions"><button type="button" className="button-outline" onClick={() => { setDraft(NO_FILTERS); setDraftType(''); }}>초기화</button><button type="button" className="button-primary" onClick={() => { setFilters(draft); setType(draftType); setSheet(''); }}>전형 {base(draft).filter(r => r.program && (!draftType || r.type === draftType)).length}개 보기</button></div></div>
     </Modal>}
     {sheet === 'sort' && <Modal label="정렬" onClose={() => setSheet('')}>
       <div className="al-sheet"><div className="al-sheet__head"><h3 className="t-heading-4">정렬</h3><button type="button" className="al-sheet__close" aria-label="닫기" onClick={() => setSheet('')}><Icon name="x" size={24} /></button></div>
@@ -314,7 +314,7 @@ export function AdmissionsList() {
     {confirm && <Modal label="관심에서 뺄까요?" onClose={() => setConfirm(null)}>
       <h3 className="t-heading-4">관심에서 뺄까요?</h3>
       <p>{confirm.plan.university} {confirm.program?.name}가 관심 목록에서 빠져요. 대학 상세 · 될각의 관심 표시도 함께 꺼져요.</p>
-      <div className="al-confirm__actions"><button type="button" className="button-outline" onClick={() => setConfirm(null)}>취소</button><button type="button" className="button-primary" onClick={() => { const row = confirm; setConfirm(null); void toggle(row, true); }}>빼기</button></div>
+      <div className="al-confirm__actions sheet-actions"><button type="button" className="button-outline" onClick={() => setConfirm(null)}>취소</button><button type="button" className="button-primary" onClick={() => { const row = confirm; setConfirm(null); void toggle(row, true); }}>빼기</button></div>
     </Modal>}
     {toast && <p role="status" className="toast al-toast"><strong><Icon name="check" size={20} />{toast.text}</strong>{toast.sub && <span className="t-body-sm">{toast.sub}</span>}</p>}
   </section>;

@@ -357,11 +357,11 @@ function MockScoreForm({ requestedExam }: { requestedExam: string | null }) {
       <ul className="ms-photo-tips t-body-sm"><li>성적표 전체가 보이게</li><li>흔들리지 않게</li><li>빛 반사 없이</li><li>이름과 학교는 가리고 찍어도 돼요</li></ul>
       {/* shortcut: 성적표 읽기 서버(사진 → 값, 하루 한도)는 아직 없어요. 서버 함수가 생기면 이 버튼에 파일 고르기 → 읽는 중 → 확인 · 수정(3-23~3-27)을 붙여요. */}
       <p className="t-caption text-muted">성적표 읽기 서버를 준비하고 있어요. 지금은 원점수를 직접 넣어 주세요.</p>
-      <div className="ms-confirm__actions"><button type="button" className="button-outline" onClick={() => setPhoto(false)}>취소</button><button type="button" className="button-primary" disabled>{desktop ? '동의하고 파일 고르기' : '동의하고 사진 고르기'}</button></div>
+      <div className="ms-confirm__actions sheet-actions"><button type="button" className="button-outline" onClick={() => setPhoto(false)}>취소</button><button type="button" className="button-primary" disabled>{desktop ? '동의하고 파일 고르기' : '동의하고 사진 고르기'}</button></div>
     </div></Modal>}
     {confirm && <Modal label={`${confirm} 원점수를 지울까요?`} onClose={() => { setDrafts(d => { const { [confirm]: _, ...rest } = d; return rest; }); setConfirm(null); }}>
       <div className="ms-confirm"><h3 className="t-heading-4">{confirm} 원점수를 지울까요?</h3><p>이 기기에 저장한 {saved?.raw[confirm]}점과 {confirm} 예상 등급, {josa(confirm, '이', '가')} 들어간 수능 최저 충족 현황이 함께 지워져요.</p>
-        <div className="ms-confirm__actions"><button type="button" className="button-outline" onClick={() => { setDrafts(d => { const { [confirm]: _, ...rest } = d; return rest; }); setConfirm(null); }}>취소</button>
+        <div className="ms-confirm__actions sheet-actions"><button type="button" className="button-outline" onClick={() => { setDrafts(d => { const { [confirm]: _, ...rest } = d; return rest; }); setConfirm(null); }}>취소</button>
           <button type="button" className="button-primary" onClick={() => { const a = confirm; setConfirm(null); void save(a, ''); }}>지우기</button></div></div>
     </Modal>}
     {sending && saved && <SendToTeacher title="모의고사" kind="mock_score" payload={{ exam, raw: saved.raw, cut_table: noCut ? null : examCaption }} filename={`모의고사_${exam}`} onClose={() => setSending(false)} onDone={setToast}>

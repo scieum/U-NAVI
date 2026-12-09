@@ -164,7 +164,7 @@ function ClassAdmin({ info }: { info: NonNullable<ClassState['info']> }) {
       <ButtonOutline onClick={() => setClearing(true)}>이 기기에서 학급 데이터 지우기</ButtonOutline></details>
     {clearing && <Modal label="학급 데이터 지우기" onClose={() => setClearing(false)}><h3 className="t-heading-3">학급 데이터를 지울까요?</h3>
       <p>{info.name} 명단·받은 카드·상담 메모를 이 기기에서 모두 지워요. 되돌릴 수 없어요.</p>
-      <div className="toolbar"><ButtonOutline onClick={() => setClearing(false)}>취소</ButtonOutline>
+      <div className="toolbar sheet-actions"><ButtonOutline onClick={() => setClearing(false)}>취소</ButtonOutline>
         <ButtonPrimary onClick={async () => { await teacherDb.clearClass(); clearLock(); announceLockChange(); setClearing(false); }}>모두 지우기</ButtonPrimary></div></Modal>}
   </>;
 }

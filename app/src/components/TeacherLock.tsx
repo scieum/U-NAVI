@@ -68,7 +68,7 @@ export function TeacherLockButton() {
         <label>잠금 번호 확인<input type="password" inputMode="numeric" autoComplete="new-password" maxLength={8} value={confirm} onChange={e => setConfirm(e.target.value)} /></label>
         <label>쓰지 않으면 잠그기까지<select value={minutes} onChange={e => setMinutes(Number(e.target.value))}>{LOCK_MINUTES.map(m => <option key={m} value={m}>{m}분</option>)}</select></label>
         {error && <p role="alert" className="error-note">{error}</p>}
-        <div className="sample-confirm__actions"><ButtonOutline disabled={busy} onClick={() => setSetup(false)}>취소</ButtonOutline><ButtonPrimary type="submit" disabled={busy || !pin}>정하고 잠그기</ButtonPrimary></div>
+        <div className="sample-confirm__actions sheet-actions"><ButtonOutline disabled={busy} onClick={() => setSetup(false)}>취소</ButtonOutline><ButtonPrimary type="submit" disabled={busy || !pin}>정하고 잠그기</ButtonPrimary></div>
       </form>
     </Modal>}
   </>;

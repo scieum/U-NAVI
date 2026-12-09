@@ -121,7 +121,7 @@ function MapEditor({ draft, all, reviewer, onClose }: { draft: MapDraft; all: re
     {error && <p role="alert" className="error-note">{error}</p>}
     {!saved && <p className="t-caption text-muted">저장하지 않은 내용이 있어요 · 저장하면 지금까지의 승인이 지워져요</p>}
     {mine && saved && <p className="notice">ⓘ 내가 승인한 캠퍼스예요. 다른 검수자가 확인해요(검수자 2명이 서로 달라야 해요).</p>}
-    <div className="toolbar"><ButtonOutline onClick={onClose}>닫기</ButtonOutline>
+    <div className="toolbar sheet-actions"><ButtonOutline onClick={onClose}>닫기</ButtonOutline>
       <ButtonOutline disabled={saved} onClick={() => put(() => edited)}>저장</ButtonOutline>
       {!mine && <ButtonPrimary disabled={!saved || !!problems.length || status === '검수 완료'} onClick={() => put(() => approveMap(draft, reviewer, all))}>승인</ButtonPrimary>}</div>
   </Modal>;

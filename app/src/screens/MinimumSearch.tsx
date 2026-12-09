@@ -236,7 +236,7 @@ function Results({ source, grades, examName, exam, desktop }: { source: MinimumS
         <div className="mns-conditions">{([['field', '계열'], ['region', '지역'], ['kind', '전형 유형']] as const).map(([k, label]) => <div className="mns-condition" role="group" aria-label={label} key={k}>
           <span className="mns-condition__label">{label}</span>
           <div className="mns-chips">{['', ...options(k)].map(o => <button key={o || 'all'} type="button" className="filter-chip" aria-pressed={filters[k] === o} onClick={() => setFilters({ ...filters, [k]: o })}>{o || '전체'}</button>)}</div></div>)}</div>
-        <div className="mns-sheet__actions"><button type="button" className="button-outline" onClick={() => setFilters({ field: '', region: '', kind: '' })}>초기화</button><button type="button" className="button-primary" onClick={() => setSheet(false)}>결과 {matched.filter(r => !tile || r.judged.verdict === tile).length}개 보기</button></div></div>
+        <div className="mns-sheet__actions sheet-actions"><button type="button" className="button-outline" onClick={() => setFilters({ field: '', region: '', kind: '' })}>초기화</button><button type="button" className="button-primary" onClick={() => setSheet(false)}>결과 {matched.filter(r => !tile || r.judged.verdict === tile).length}개 보기</button></div></div>
     </Modal>}
   </>;
 }

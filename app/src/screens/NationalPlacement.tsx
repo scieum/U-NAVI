@@ -159,7 +159,7 @@ export function NationalPlacement() {
           </div>
           {viewTabs}
           {sheet && <Modal label="조회 조건" onClose={() => setSheet(false)}><div className="section-row"><h3 className="t-heading-3">조회 조건</h3><button className="button-outline" onClick={() => setSheet(false)}>닫기</button></div>
-            {querySearch}{detail}<div className="toolbar"><button className="button-outline" onClick={reset}>조건 초기화</button><button className="button-primary" onClick={() => setSheet(false)}>대학 {groups.length}곳 보기</button></div></Modal>}
+            {querySearch}{detail}<div className="toolbar sheet-actions"><button className="button-outline" onClick={reset}>조건 초기화</button><button className="button-primary" onClick={() => setSheet(false)}>대학 {groups.length}곳 보기</button></div></Modal>}
         </> : <section className="np-card np-conditions" aria-label="배치표 조회 조건">
           <div className="np-search-row">{universitySearch}{querySearch}<button className="button-outline" onClick={reset}>조건 초기화</button></div>
           <div className="np-toggle"><button type="button" aria-expanded={detailOpen} onClick={() => setDetailOpen(o => !o)}>상세 조건 {detailOpen ? '▴' : '▾'}</button><span>{year}학년도 · {filters.round} · {filters.metric} · {cutLabel} · {range}</span></div>

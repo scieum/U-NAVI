@@ -33,7 +33,7 @@ export function AddToSusiro({ interest, boards }: { interest: Interest; boards: 
       {error && <p role="alert" className="error-note">{error}</p>}
       <ul className="susi-actions">{choices.map(c => <li key={c.name}><button type="button" disabled={busy || (c.count >= LIMIT && !isExempt(interest.university))} onClick={() => void add(c)}>{c.name} · {c.count}/{LIMIT}장{c.create ? ' (새로 만들어요)' : ''}</button></li>)}</ul>
       <p className="t-caption text-muted">지원 준비(원서·서류 체크리스트)에 없으면 함께 등록돼요.</p>
-      <div className="susi-confirm-actions susi-confirm-actions--row"><Link className="button-outline" to="/susiro">수시로 보기</Link><ButtonOutline disabled={busy} onClick={() => setOpen(false)}>닫기</ButtonOutline></div>
+      <div className="susi-confirm-actions susi-confirm-actions--row sheet-actions"><Link className="button-outline" to="/susiro">수시로 보기</Link><ButtonOutline disabled={busy} onClick={() => setOpen(false)}>닫기</ButtonOutline></div>
     </Modal>}
     {message && <p role="status" className="toast">{message} <Link className="t-link" to="/susiro">수시로 보기 ›</Link></p>}
   </>;

@@ -78,7 +78,7 @@ function SheetHead({ title, sub, onClose }: { title: string; sub?: string; onClo
 function Confirm({ title, body, action, error, busy, onCancel, onConfirm, cancel = '취소' }: { title: string; body: string; action: string; error?: string; busy: boolean; onCancel: () => void; onConfirm: () => void; cancel?: string }) {
   return <><h3 className="t-heading-4">{title}</h3><p>{body}</p>
     {error && <p role="alert" className="error-note">{error}</p>}
-    <div className="susi-confirm-actions"><ButtonOutline disabled={busy} onClick={onCancel}>{cancel}</ButtonOutline><ButtonPrimary disabled={busy} onClick={onConfirm}>{action}</ButtonPrimary></div></>;
+    <div className="susi-confirm-actions sheet-actions"><ButtonOutline disabled={busy} onClick={onCancel}>{cancel}</ButtonOutline><ButtonPrimary disabled={busy} onClick={onConfirm}>{action}</ButtonPrimary></div></>;
 }
 
 type Sheet = 'pick' | 'warnings' | 'reorder' | 'scenario' | null;
@@ -355,7 +355,7 @@ export function Susiro() {
         <span><strong>{i.university}</strong><span className="t-body-sm text-muted">{[i.program, i.department].filter(Boolean).join(' · ')} · 담으면 지원 준비에도 등록돼요</span></span>{exempt && <span className="data-status-badge">6회 제외</span>}</button></li>; })}</ul></>}
       {!apps.length && !interestPickable.length && <p>먼저 원서·서류 체크리스트에서 지원할 전형을 등록하거나, 수시 입결·전형계획에서 하트를 눌러 관심 전형을 담아 주세요.</p>}
       {apps.length > 0 && !pickable.length && !interestPickable.length && <p>등록한 전형을 모두 이 안에 담았어요.</p>}
-      <div className="susi-confirm-actions susi-confirm-actions--row">{!busy && <Link className={apps.length ? 'button-outline' : 'button-primary'} to="/application-checklist">전형 등록하러 가기</Link>}<ButtonOutline disabled={busy} onClick={() => setSheet(null)}>닫기</ButtonOutline></div></Modal>}
+      <div className="susi-confirm-actions susi-confirm-actions--row sheet-actions">{!busy && <Link className={apps.length ? 'button-outline' : 'button-primary'} to="/application-checklist">전형 등록하러 가기</Link>}<ButtonOutline disabled={busy} onClick={() => setSheet(null)}>닫기</ButtonOutline></div></Modal>}
     {sheet === 'reorder' && <ReorderSheet slots={board.slots} name={name} busy={busy} error={error} onClose={() => setSheet(null)} onApply={ids => void reorder(ids)} />}
     {sheet === 'scenario' && <Modal label="안 관리" onClose={() => setSheet(null)}><SheetHead title="안 관리" onClose={() => setSheet(null)} />
       <ul className="susi-actions">
@@ -516,7 +516,7 @@ function ReorderSheet({ slots, name, busy, error, onClose, onApply }: { slots: B
       <button type="button" className="button-outline" aria-label={`${i + 1}순위 위로`} disabled={busy || i === 0} onClick={() => shift(i, -1)}>↑</button>
       <button type="button" className="button-outline" aria-label={`${i + 1}순위 아래로`} disabled={busy || i === ids.length - 1} onClick={() => shift(i, 1)}>↓</button>
       <Icon name="grip-vertical" /></li>)}</ol>
-    <div className="susi-confirm-actions susi-confirm-actions--row susi-confirm-actions--grow"><ButtonOutline disabled={busy} onClick={onClose}>취소</ButtonOutline><ButtonPrimary disabled={busy} onClick={() => changed ? onApply(ids) : onClose()}>적용하기</ButtonPrimary></div></Modal>;
+    <div className="susi-confirm-actions susi-confirm-actions--row susi-confirm-actions--grow sheet-actions"><ButtonOutline disabled={busy} onClick={onClose}>취소</ButtonOutline><ButtonPrimary disabled={busy} onClick={() => changed ? onApply(ids) : onClose()}>적용하기</ButtonPrimary></div></Modal>;
 }
 
 function SlotEditor({ slot, title, program, doelgak, prep, busy, error, onSave, onClear, onClose }: { slot: BoardSlot; title: string; program: string; doelgak: string; prep?: ReactNode; busy: boolean; error: string; onSave: (s: BoardSlot) => void; onClear: () => void; onClose: () => void }) {
@@ -539,6 +539,6 @@ function SlotEditor({ slot, title, program, doelgak, prep, busy, error, onSave, 
       <label>메모<textarea maxLength={200} rows={4} value={draft.memo} onChange={e => setDraft({ ...draft, memo: e.target.value })} /></label>
       <p className="t-caption text-muted num">{draft.memo.length}/200</p>
     </fieldset>
-    <div className="susi-confirm-actions susi-confirm-actions--row susi-editor__actions"><ButtonOutline disabled={busy} onClick={() => setConfirm('clear')}>이 칸 비우기</ButtonOutline><ButtonOutline disabled={busy} onClick={close}>취소</ButtonOutline><ButtonPrimary disabled={busy} onClick={() => onSave(draft)}>{busy ? '저장 중' : '저장'}</ButtonPrimary></div></>;
+    <div className="susi-confirm-actions susi-confirm-actions--row susi-editor__actions sheet-actions"><ButtonOutline disabled={busy} onClick={() => setConfirm('clear')}>이 칸 비우기</ButtonOutline><ButtonOutline disabled={busy} onClick={close}>취소</ButtonOutline><ButtonPrimary disabled={busy} onClick={() => onSave(draft)}>{busy ? '저장 중' : '저장'}</ButtonPrimary></div></>;
   return <Modal label={`${title} 칸 상세`} onClose={close}>{body}</Modal>;
 }

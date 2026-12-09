@@ -38,7 +38,7 @@ export function ServerSync() {
     {error && <p role="alert" className="error-note">{error}</p>}{message && <p role="status">{message}</p>}
     {confirm && <Modal label="서버에서 불러오기" onClose={() => setConfirm(null)}><h3 className="t-heading-3">{confirm.class_name}을 불러올까요?</h3>
       <p>이 기기의 학급 데이터(명단·카드·메모·성적)를 {when(confirm.updated_at)}에 서버에 저장한 내용으로 바꿔요. 이 기기에서 그 뒤에 고친 내용은 사라져요.</p>
-      <div className="toolbar"><ButtonOutline onClick={() => setConfirm(null)}>취소</ButtonOutline>
+      <div className="toolbar sheet-actions"><ButtonOutline onClick={() => setConfirm(null)}>취소</ButtonOutline>
         <ButtonPrimary disabled={busy} onClick={() => { const c = confirm; setConfirm(null); void run(async () => { await loadClassFromServer(c.class_code); setList(null); setMessage(`${c.class_name}을 불러왔어요.`); }); }}>바꿔서 불러오기</ButtonPrimary></div></Modal>}
   </fieldset>;
 }

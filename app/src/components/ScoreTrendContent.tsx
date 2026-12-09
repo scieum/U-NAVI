@@ -416,11 +416,11 @@ function TargetPicker({ apps, ids, desktop, onClose, onSave }: { apps: Applicati
   };
   if (confirm) return <Modal label="저장하지 않고 닫을까요?" onClose={() => setConfirm(false)}><div className="trd-dialog">
     <h3 className="t-heading-4">저장하지 않고 닫을까요?</h3><p>바꾼 목표 대학 순위가 사라져요.</p>
-    <div className="trd-dialog__actions"><button type="button" className="button-outline" onClick={() => setConfirm(false)}>계속 고르기</button><button type="button" className="button-primary" onClick={onClose}>닫기</button></div></div></Modal>;
+    <div className="trd-dialog__actions sheet-actions"><button type="button" className="button-outline" onClick={() => setConfirm(false)}>계속 고르기</button><button type="button" className="button-primary" onClick={onClose}>닫기</button></div></div></Modal>;
   return <Modal label="목표 대학 정하기" onClose={close}><div className={`trd-dialog${desktop ? '' : ' trd-dialog--sheet'}`}>
     <div className="trd-dialog__head"><h3 className="t-heading-4">목표 대학 정하기</h3>{desktop && <button type="button" className="trd-dialog__close" aria-label="목표 대학 정하기 닫기" onClick={close}><Icon name="x" /></button>}</div>
     {!apps.length ? <><div className="empty-state"><h4 className="t-heading-4">지원 준비에 등록한 전형이 없어요</h4><p>원서·서류 체크리스트에서 대학과 전형을 먼저 추가해 주세요.</p><Link className="button-primary" to="/application-checklist">지원 준비로 가기</Link></div>
-      <div className="trd-dialog__actions"><button type="button" className="button-outline" onClick={onClose}>닫기</button></div></>
+      <div className="trd-dialog__actions sheet-actions"><button type="button" className="button-outline" onClick={onClose}>닫기</button></div></>
       : <><p className="t-caption text-muted">지원 준비에 등록한 전형 중에서 골라요</p>
         {['1순위', '2순위', '3순위(선택)'].map((label, i) => <label key={label} className="trd-field">{label}
           <select className="text-input" aria-label={label} disabled={busy} value={draft[i]} onChange={e => setDraft(d => d.map((v, k) => k === i ? e.target.value : v))}>
@@ -429,6 +429,6 @@ function TargetPicker({ apps, ids, desktop, onClose, onSave }: { apps: Applicati
           </select></label>)}
         <Link className="t-link" to="/application-checklist">지원할 대학·전형 관리 ›</Link>
         {error && <p role="alert">{error}</p>}
-        <div className="trd-dialog__actions"><button type="button" disabled={busy} className="button-outline" onClick={close}>취소</button><button type="button" className="button-primary" disabled={busy || !draft[0]} onClick={() => void save()}>{busy ? '저장 중' : '저장'}</button></div></>}
+        <div className="trd-dialog__actions sheet-actions"><button type="button" disabled={busy} className="button-outline" onClick={close}>취소</button><button type="button" className="button-primary" disabled={busy || !draft[0]} onClick={() => void save()}>{busy ? '저장 중' : '저장'}</button></div></>}
   </div></Modal>;
 }

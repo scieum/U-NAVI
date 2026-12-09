@@ -46,13 +46,6 @@
     ],
     "scroll": 1010
   },
-  "768-result-done": {
-    "actions": [
-      "button.cc-result",
-      ".cc-options li:first-child button"
-    ],
-    "scroll": 1010
-  },
   "768-student-sheet": {
     "actions": [
       ".cc-chips .ac-plan"
@@ -117,5 +110,12 @@
       ".cc-save",
       ".cc-sheet__foot .button-primary"
     ]
+  },
+  "768-result-done": {
+    "actions": [
+      "button.cc-result",
+      ".cc-options li:first-child button"
+    ],
+    "scroll": 1010
   }
 }

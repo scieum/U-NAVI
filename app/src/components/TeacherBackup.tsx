@@ -66,7 +66,7 @@ export function TeacherBackupButton() {
         <label>백업 암호<input autoFocus type="password" autoComplete="current-password" value={password} onChange={e => typePassword(e.target.value)} /></label>
         <input hidden ref={fileRef} aria-label="학급 백업 파일" type="file" accept=".jnavi" onChange={e => { const f = e.target.files?.[0]; e.target.value = ''; if (f) void openFile(f); }} />
         {error && <p role="alert" className="error-note">{error}</p>}
-        <div className="sample-confirm__actions"><ButtonOutline disabled={busy} onClick={() => { setStep('backup'); setPassword(''); setError(''); }}>취소</ButtonOutline><ButtonPrimary type="submit" disabled={busy || password.length < 8}>백업 파일 열기</ButtonPrimary></div>
+        <div className="sample-confirm__actions sheet-actions"><ButtonOutline disabled={busy} onClick={() => { setStep('backup'); setPassword(''); setError(''); }}>취소</ButtonOutline><ButtonPrimary type="submit" disabled={busy || password.length < 8}>백업 파일 열기</ButtonPrimary></div>
       </form>
     </Modal>}
     {open && picked && <Modal label="되살리기 확인" onClose={close}>
@@ -76,7 +76,7 @@ export function TeacherBackupButton() {
       {picked.sample && <p>샘플 데이터는 지우고 샘플 보기를 꺼요.</p>}
       <p className="t-caption text-muted">고른 파일: {picked.file}</p>
       {error && <p role="alert" className="error-note">{error}</p>}
-      <div className="sample-confirm__actions"><ButtonOutline disabled={busy} onClick={() => { setPicked(null); setError(''); }}>취소</ButtonOutline><ButtonPrimary disabled={busy} onClick={() => void restore()}>되살리기</ButtonPrimary></div>
+      <div className="sample-confirm__actions sheet-actions"><ButtonOutline disabled={busy} onClick={() => { setPicked(null); setError(''); }}>취소</ButtonOutline><ButtonPrimary disabled={busy} onClick={() => void restore()}>되살리기</ButtonPrimary></div>
     </Modal>}
     {toast}
   </>;

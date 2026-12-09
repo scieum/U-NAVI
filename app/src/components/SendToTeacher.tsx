@@ -34,7 +34,7 @@ export function SendToTeacher({ title, kind, payload, filename, children, onClos
       {children}
       <SenderFields value={sender} onChange={v => { setSender(v); setError(''); }} />
       {error && <p role="alert" className="error-note">{error}</p>}
-      <div className="toolbar"><ButtonOutline onClick={onClose}>닫기</ButtonOutline>
+      <div className="toolbar sheet-actions"><ButtonOutline onClick={onClose}>닫기</ButtonOutline>
         {mode === 'qr' ? <ButtonPrimary onClick={showQr}>QR 보여주기</ButtonPrimary> : <ButtonPrimary onClick={save}>파일로 저장</ButtonPrimary>}</div></>}
   </Modal>;
 }

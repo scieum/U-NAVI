@@ -29,7 +29,7 @@ export function SampleBanner() {
       <h3 className="t-heading-4">샘플 데이터를 지울까요?</h3>
       <p>샘플 성적·출결, 관심 전형, 지원 전형·체크리스트·상담 할 일, 수시로 A안, 샘플 학급(2학년 3반), 관리자 검수 예시가 함께 지워져요. 내가 직접 넣은 기록은 그대로예요.</p>
       {error && <p role="alert" className="error-note">{error}</p>}
-      <div className="sample-confirm__actions"><ButtonOutline disabled={busy} onClick={() => setConfirm(false)}>취소</ButtonOutline><ButtonPrimary disabled={busy} onClick={() => void run()}>지우기</ButtonPrimary></div>
+      <div className="sample-confirm__actions sheet-actions"><ButtonOutline disabled={busy} onClick={() => setConfirm(false)}>취소</ButtonOutline><ButtonPrimary disabled={busy} onClick={() => void run()}>지우기</ButtonPrimary></div>
     </Modal>}
     {toast}
   </>;

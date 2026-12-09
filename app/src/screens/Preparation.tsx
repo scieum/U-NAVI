@@ -26,7 +26,7 @@ function useNow() { const [now, setNow] = useState(new Date()); useEffect(() => 
 const stamp = (iso: string | null) => iso ? new Date(iso).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' }) : '아직 확인하지 않음';
 function Feedback({ error, message }: { error: string; message: string }) { return <>{error && <p role="alert" className="error-note">{error}</p>}{message && <p role="status">{message}</p>}</>; }
 function DeleteConfirm({ title, children, busy, error, onClose, onDelete }: { title: string; children: ReactNode; busy: boolean; error: string; onClose: () => void; onDelete: () => void }) {
-  return <Modal label={title} onClose={() => { if (!busy) onClose(); }}><h3 className="t-heading-3">{title}</h3><p>{children}</p><Feedback error={error} message="" /><div className="toolbar"><ButtonPrimary disabled={busy} onClick={onDelete}>삭제</ButtonPrimary><ButtonOutline disabled={busy} onClick={onClose}>취소</ButtonOutline></div></Modal>;
+  return <Modal label={title} onClose={() => { if (!busy) onClose(); }}><h3 className="t-heading-3">{title}</h3><p>{children}</p><Feedback error={error} message="" /><div className="toolbar sheet-actions"><ButtonPrimary disabled={busy} onClick={onDelete}>삭제</ButtonPrimary><ButtonOutline disabled={busy} onClick={onClose}>취소</ButtonOutline></div></Modal>;
 }
 
 export function Preparation({ view }: { view: 'checklist' | 'eligibility' }) {
@@ -75,8 +75,8 @@ export function Preparation({ view }: { view: 'checklist' | 'eligibility' }) {
 }
 
 interface EditorProps<T> { initial: T; busy: boolean; error: string; onSave: (value: T) => unknown; onClose: () => void }
-function EditorActions({ busy, error, onClose }: Pick<EditorProps<unknown>, 'busy' | 'error' | 'onClose'>) {
-  return <><Feedback error={error} message="" /><div className="toolbar"><ButtonPrimary type="submit" disabled={busy}>저장</ButtonPrimary><ButtonOutline disabled={busy} onClick={onClose}>취소</ButtonOutline></div></>;
+function EditorActions({ busy, error, onClose, last = true }: Pick<EditorProps<unknown>, 'busy' | 'error' | 'onClose'> & { last?: boolean }) {
+  return <><Feedback error={error} message="" /><div className={last ? 'toolbar sheet-actions' : 'toolbar'}><ButtonPrimary type="submit" disabled={busy}>저장</ButtonPrimary><ButtonOutline disabled={busy} onClick={onClose}>취소</ButtonOutline></div></>;
 }
 function StepEditor({ initial, busy, error, onSave, onClose }: EditorProps<ChecklistStep>) {
   const [draft, set] = useState(initial);
@@ -161,10 +161,10 @@ export function CounselTasks() {
       {questions.length ? <ul className="ct-pick">{questions.map(q => <li key={q.id}><strong>{q.title}</strong><small>{planOf(q)}</small></li>)}</ul> : <p>진행 중인 상담 전 질문이 없어요.</p>}
       {/* shortcut: 상담카드 형식에 질문 칸이 아직 없어 목록만 보여 줘요. 상담카드 · 카드 수합 형식 변경(K1)이 정해지면 담기를 구현 */}
       <p className="t-caption text-muted">질문을 상담카드에 함께 담아 보내는 기능은 준비 중이에요. 지금은 수시로에서 상담카드를 보내고, 상담 때 이 목록을 함께 보여 주세요.</p>
-      <div className="toolbar"><ButtonOutline onClick={() => setPicking(false)}>닫기</ButtonOutline><Link className="button-primary" to="/susiro">수시로로 가기</Link></div></Modal>}
+      <div className="toolbar sheet-actions"><ButtonOutline onClick={() => setPicking(false)}>닫기</ButtonOutline><Link className="button-primary" to="/susiro">수시로로 가기</Link></div></Modal>}
   </section>;
 }
 function TaskEditor({ initial, applications, busy, error, onSave, onClose, onDelete }: EditorProps<CounselTask> & { applications: ApplicationPlan[]; onDelete?: () => void }) {
   const [draft, set] = useState(initial);
-  return <Modal label="상담 항목 편집" onClose={() => { if (!busy) onClose(); }}><h3 className="t-heading-3">상담 질문·할 일</h3><form className="prep-form" onSubmit={e => { e.preventDefault(); void onSave(draft); }}><label>구분<select value={draft.kind} onChange={e => set({ ...draft, kind: e.target.value as CounselTask['kind'] })}><option value="question">상담 전 질문</option><option value="action">상담 후 할 일</option></select></label><label>제목<input required maxLength={200} value={draft.title} onChange={e => set({ ...draft, title: e.target.value })} /></label><label>연결할 전형<select value={draft.application_id ?? ''} onChange={e => set({ ...draft, application_id: e.target.value || null })}><option value="">공통 상담</option>{applications.map(a => <option key={a.id} value={a.id}>{a.year} · {a.university} · {a.program}</option>)}</select></label><div className="form-grid"><label>상담일(선택)<input type="date" value={draft.session_date ?? ''} onChange={e => set({ ...draft, session_date: e.target.value || null })} /></label><label>기한(선택)<input type="date" value={draft.due_date ?? ''} onChange={e => set({ ...draft, due_date: e.target.value || null })} /></label></div><label>상담 메모·다음 행동<textarea maxLength={2000} rows={4} value={draft.note} onChange={e => set({ ...draft, note: e.target.value })} /></label><EditorActions {...{ busy, error, onClose }} />{onDelete && <button type="button" className="prep-danger" disabled={busy} onClick={onDelete}>삭제</button>}</form></Modal>;
+  return <Modal label="상담 항목 편집" onClose={() => { if (!busy) onClose(); }}><h3 className="t-heading-3">상담 질문·할 일</h3><form className="prep-form" onSubmit={e => { e.preventDefault(); void onSave(draft); }}><label>구분<select value={draft.kind} onChange={e => set({ ...draft, kind: e.target.value as CounselTask['kind'] })}><option value="question">상담 전 질문</option><option value="action">상담 후 할 일</option></select></label><label>제목<input required maxLength={200} value={draft.title} onChange={e => set({ ...draft, title: e.target.value })} /></label><label>연결할 전형<select value={draft.application_id ?? ''} onChange={e => set({ ...draft, application_id: e.target.value || null })}><option value="">공통 상담</option>{applications.map(a => <option key={a.id} value={a.id}>{a.year} · {a.university} · {a.program}</option>)}</select></label><div className="form-grid"><label>상담일(선택)<input type="date" value={draft.session_date ?? ''} onChange={e => set({ ...draft, session_date: e.target.value || null })} /></label><label>기한(선택)<input type="date" value={draft.due_date ?? ''} onChange={e => set({ ...draft, due_date: e.target.value || null })} /></label></div><label>상담 메모·다음 행동<textarea maxLength={2000} rows={4} value={draft.note} onChange={e => set({ ...draft, note: e.target.value })} /></label><EditorActions {...{ busy, error, onClose }} last={!onDelete} />{onDelete && <button type="button" className="prep-danger" disabled={busy} onClick={onDelete}>삭제</button>}</form></Modal>;
 }

@@ -350,7 +350,7 @@ export function UniversityScores() {
     </Modal>}
     {confirm && <Modal label="관심 대학에서 뺄까요?" onClose={() => setConfirm(null)}>
       <div className="us-confirm"><h3 className="t-heading-4">관심 대학에서 뺄까요?</h3><p>{confirm.university} {confirm.program}가 이 목록에서 사라져요. 될각 · 전형계획의 관심 표시도 함께 꺼져요.</p>
-        <div className="us-confirm__actions"><button type="button" className="button-outline" onClick={() => setConfirm(null)}>취소</button><button type="button" className="button-primary" onClick={() => void remove(confirm)}>빼기</button></div></div>
+        <div className="us-confirm__actions sheet-actions"><button type="button" className="button-outline" onClick={() => setConfirm(null)}>취소</button><button type="button" className="button-primary" onClick={() => void remove(confirm)}>빼기</button></div></div>
     </Modal>}
     {toast && <p className="toast" role="status">{toast}</p>}
   </section>;

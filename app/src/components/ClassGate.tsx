@@ -39,5 +39,5 @@ export function ClassSetup({ onClose }: { onClose: () => void }) {
     <label>명단(한 줄에 한 명 · 번호 별칭)<textarea rows={8} value={roster} onChange={e => setRoster(e.target.value)} placeholder={'1 구름\n2 바람\n3 솔'} /></label>
     <p className="t-caption text-muted">실명 대신 별칭을 써요. 학급 데이터는 이 기기에만 저장돼요.</p>
     {error && <p role="alert" className="error-note">{error}</p>}
-    <div className="toolbar"><ButtonOutline onClick={onClose}>닫기</ButtonOutline><ButtonPrimary onClick={save}>학급 만들기</ButtonPrimary></div></Modal>;
+    <div className="toolbar sheet-actions"><ButtonOutline onClick={onClose}>닫기</ButtonOutline><ButtonPrimary onClick={save}>학급 만들기</ButtonPrimary></div></Modal>;
 }

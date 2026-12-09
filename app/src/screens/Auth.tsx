@@ -139,6 +139,6 @@ export function Signup() {
     </form>
     {reading && <Modal label={reading.label} onClose={() => setReading(null)}><h3 className="t-heading-4">{reading.label.replace(' (필수)', '')}</h3>
       <p className="t-body-sm">약관 전문은 서비스를 공개하기 전에 확정해 여기에 실어요.</p>
-      <div className="toolbar"><ButtonOutline onClick={() => setReading(null)}>닫기</ButtonOutline><ButtonPrimary onClick={() => { set({ terms: { ...f.terms, [reading.key]: true } }); setReading(null); }}>동의하기</ButtonPrimary></div></Modal>}
+      <div className="toolbar sheet-actions"><ButtonOutline onClick={() => setReading(null)}>닫기</ButtonOutline><ButtonPrimary onClick={() => { set({ terms: { ...f.terms, [reading.key]: true } }); setReading(null); }}>동의하기</ButtonPrimary></div></Modal>}
   </AuthShell>;
 }

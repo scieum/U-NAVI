@@ -176,7 +176,7 @@ function RuleEditor({ draft, me, desktop, published, onClose, onOpen }: { draft:
 
     {confirm && <Modal label={confirm === 'request' ? '검수 요청' : '승인'} onClose={() => setConfirm(null)}><h3 className="t-heading-3">{confirm === 'request' ? '검수를 요청할까요?' : '승인할까요?'}</h3>
       <p>{confirm === 'request' ? `테스트 ${d.tests.length}개가 모두 통과했어요. 요청하면 검수가 끝날 때까지 편집을 잠가요.` : `승인하면 v${r.version}이 검수 완료가 되고 배포 파일에 들어갈 수 있어요.`}</p>
-      <div className="toolbar"><ButtonOutline onClick={() => setConfirm(null)}>취소</ButtonOutline>
+      <div className="toolbar sheet-actions"><ButtonOutline onClick={() => setConfirm(null)}>취소</ButtonOutline>
         <ButtonPrimary onClick={() => { setConfirm(null); act(() => confirm === 'request' ? requestReview({ ...d, rule: { ...r, max_score: r.grade_max_score + (r.attendance_rule?.max_score ?? 0) } }, me) : approve(d, me), confirm === 'request' ? '검수를 요청했어요' : '승인했어요'); }}>{confirm === 'request' ? '검수 요청하기' : '승인하기'}</ButtonPrimary></div></Modal>}
     {rejecting && <RejectModal author={d.author} onClose={() => setRejecting(false)} onReject={reason => { setRejecting(false); act(() => reject(d, me, reason), '반려했어요'); }} />}
     </div>
@@ -188,7 +188,7 @@ function RejectModal({ author, onClose, onReject }: { author: string; onClose: (
   return <Modal label="반려" onClose={onClose}><h3 className="t-heading-3">반려할까요?</h3><p className="t-body-sm">사유는 작성자({author})에게 그대로 전달돼요. 무엇을 어떻게 고치면 되는지 적어 주세요.</p>
     <label>반려 사유(필수)<textarea rows={4} maxLength={200} value={reason} aria-invalid={!!error} onChange={e => { setReason(e.target.value); setError(''); }} /></label>
     <p className="t-caption text-muted num">{reason.length}/200</p>{error && <p role="alert" className="error-note">{error}</p>}
-    <div className="toolbar"><ButtonOutline onClick={onClose}>취소</ButtonOutline><ButtonPrimary onClick={() => reason.trim() ? onReject(reason) : setError('반려 사유를 적어야 반려할 수 있어요.')}>반려하기</ButtonPrimary></div></Modal>;
+    <div className="toolbar sheet-actions"><ButtonOutline onClick={onClose}>취소</ButtonOutline><ButtonPrimary onClick={() => reason.trim() ? onReject(reason) : setError('반려 사유를 적어야 반려할 수 있어요.')}>반려하기</ButtonPrimary></div></Modal>;
 }
 
 /** "전 과목 2등급 · 성취도 A · 결석 0일" / "1학년 1등급 A, 2·3학년 2등급 B · 결석 0일" */

@@ -128,7 +128,7 @@
 .rs--mobile .rs-empty { padding-top: 64px; }
 
 /* 모바일·태블릿 저장 시트(bottom-sheet, 768 시안 1570:156064): 손잡이 20 · 머리 44 · 형식 48씩 · 안내 · 버튼 52 · 아래 32. 화면 아래에 붙고 가림막은 화면 전체 */
-.dialog-backdrop:has(.rs-sheet__head) { align-items: flex-end; padding: 0; }
+.dialog-backdrop:has(.rs-sheet__head) { align-items: flex-end; padding: 0; container: sheet / inline-size; } /* 아래 고정 줄 버튼은 student.css sheet-actions */
 .dialog:has(.rs-sheet__head) { width: 100%; max-width: none; gap: 0; padding: 0 20px 32px; box-shadow: none; }
 .rs-sheet__handle { display: flex; justify-content: center; height: 20px; padding-top: 8px; box-sizing: border-box; }
 .rs-sheet__handle::before { content: ''; width: 36px; height: 4px; background: var(--color-hairline); }

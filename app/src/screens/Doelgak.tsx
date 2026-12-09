@@ -295,7 +295,7 @@ export function Doelgak() {
       {sheet && <Modal label="필터" onClose={() => setSheet(false)}>
         <div className="dg-sheet"><div className="dg-sheet__head"><h3 className="t-heading-4">필터</h3><button type="button" className="dg-sheet__close" aria-label="닫기" onClick={() => setSheet(false)}><Icon name="x" size={24} /></button></div>
           <FilterFields value={draft} onChange={setDraft} combo={combo} onCombo={setCombo} />
-          <div className="dg-sheet__actions"><button type="button" className="button-outline" onClick={() => setDraft(EMPTY)}>초기화</button><button type="button" className="button-primary" onClick={() => { setApplied(draft); setSheet(false); }}>결과 {sheetCount}개 보기</button></div></div>
+          <div className="dg-sheet__actions sheet-actions"><button type="button" className="button-outline" onClick={() => setDraft(EMPTY)}>초기화</button><button type="button" className="button-primary" onClick={() => { setApplied(draft); setSheet(false); }}>결과 {sheetCount}개 보기</button></div></div>
       </Modal>}
     </>;
   }}</StudentDataScreen>;
