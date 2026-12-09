@@ -277,6 +277,9 @@
   }
 }
 .sidebar__caption { padding: var(--spacing-md) var(--spacing-md) var(--spacing-xxs); }
+/* PC 프로그램 교사 기능 묶음(2026-12-09 사용자 결정): canvas-soft 상자, 모서리 0 · 그림자 없음 */
+.sidebar__section--teacher { margin: 0 var(--spacing-xs); padding-bottom: var(--spacing-xs); background: var(--color-canvas-soft); }
+.sidebar__section--teacher .sidebar__caption { padding-left: var(--spacing-xs); }
 .more-features { display: grid; gap: var(--spacing-md); }
 .more-features ul { list-style: none; padding: 0; display: grid; }
 .more-features a { display: block; min-height: 44px; padding: var(--spacing-sm) 0; border-bottom: 1px solid var(--color-hairline); }

@@ -33,7 +33,9 @@ export function AppShell() {
   const adminName = useAdminName();
   const isMore = pathname === MORE_PATH[mode];
   // 교사 셸은 교사 메뉴만(v2 시안, 2026-11-24 사용자 결정). PC 프로그램은 학생 기능도 함께(2026-12-09 사용자 요청).
-  const sections: [string | null, NavGroup[]][] = isDesktop() && mode === 'teacher' ? [[null, NAV.teacher], ['학생 기능', NAV.student]] : [[null, NAV[mode]]];
+  // 2026-12-09 사용자 결정: 교사 기능은 옅은 회색(canvas-soft) 상자로 묶어 학생 기능과 갈라 보여요
+  const desktopTeacher = isDesktop() && mode === 'teacher';
+  const sections: [string | null, NavGroup[]][] = desktopTeacher ? [['교사 기능', NAV.teacher], ['학생 기능', NAV.student]] : [[null, NAV[mode]]];
   // 모드 전환: 웹은 학생만, PC 프로그램은 교사만이라 개발·G5 빌드에서만 보여요
   const canSwitch = mode !== 'admin' && teacherAllowed() && !isDesktop();
   const title = item?.label ?? detail?.label ?? (isMore ? '더보기' : 'U:NAVI');
@@ -75,7 +77,7 @@ export function AppShell() {
           <BrandLogo />
         </Link>
         <nav aria-label="주 메뉴">
-          {sections.map(([caption, list]) => <div key={caption ?? 'main'}>{caption && <p className="sidebar__caption t-caption text-muted">{caption}</p>}{list.map((g) => {
+          {sections.map(([caption, list]) => <div key={caption ?? 'main'} className={caption === '교사 기능' ? 'sidebar__section--teacher' : undefined}>{caption && <p className="sidebar__caption t-caption text-muted">{caption}</p>}{list.map((g) => {
             if (isSingle(g)) {
               const i = g.items[0];
               return (
@@ -110,7 +112,7 @@ export function AppShell() {
             );
           })}</div>)}
         </nav>
-        <footer className="sidebar__footer">{mode === 'student' && <PromoBanner closable variant="sidebar" />}<p className="t-caption text-muted">데이터 기준일 {dataAsOf}{mode === 'admin' && adminName && <><br />{adminName}{withRo(adminName)} 로그인</>}</p>{mode === 'student' && <Link to="/grade-input?backup=1" className="button-pill-soft"><Icon name="download" size={20} />백업</Link>}{mode === 'teacher' && <TeacherBackupButton />}<SampleReshowButton className="text-button" />
+        <footer className="sidebar__footer">{mode === 'student' && <PromoBanner closable variant="sidebar" />}<p className="t-caption text-muted">데이터 기준일 {dataAsOf}{mode === 'admin' && adminName && <><br />{adminName}{withRo(adminName)} 로그인</>}</p>{(mode === 'student' || desktopTeacher) && <Link to="/grade-input?backup=1" className="button-pill-soft"><Icon name="download" size={20} />{desktopTeacher ? '학생 기록 백업' : '백업'}</Link>}{mode === 'teacher' && <TeacherBackupButton />}<SampleReshowButton className="text-button" />
           {/* 2026-12-08 사용자 요청: 서비스 소개(랜딩)로 가는 행을 눈에 보이게(로고와 같은 곳) */}
           <Link to="/about" className="sidebar-item sidebar__about"><Icon name="info" size={20} /><span>서비스 소개</span></Link>
           {/* 교사·관리자 셸 맨 아래 로그아웃(v2 시안 · design.md sidebar). 계정 세션이 없어도 로그인 화면으로 보내요. */}
