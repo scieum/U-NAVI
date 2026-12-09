@@ -102,3 +102,10 @@
   .shell:has([data-slug='student-record']) .appbar__actions { margin-right: -4px; }
 }
 .shell:has([data-slug='student-record']) .topbar__actions { gap: 12px; } /* 시안 page-header 동작 사이 12 */
+/* 태블릿 768 시안(1564:144646): 레일 72 + 본문 x 96 · 폭 648, 위 20 · 아래 40. 머리 숫자 줄만 1440처럼 가로(stat-tile 320 · 32 · 보조 숫자) */
+.teacher-screen[data-slug='student-record'] > .screen-heading { display: none; }
+@media (min-width: 600px) and (max-width: 1023px) {
+  .shell__content:has(> [data-slug='student-record']) { padding-top: 20px; padding-bottom: 40px; }
+  .srec-hero { display: flex; align-items: flex-end; gap: 32px; }
+  .srec-hero .stat-tile { flex: none; width: 320px; }
+}

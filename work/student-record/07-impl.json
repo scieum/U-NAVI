@@ -34,16 +34,19 @@
   ],
   "notes": [
     "390: F 글자 짝 98/129 (짝 없는 글자는 T만 본다)",
+    "768: F 글자 짝 98/130 (짝 없는 글자는 T만 본다)",
     "1440: F 글자 짝 112/142 (짝 없는 글자는 T만 본다)",
     "1440-switch-open: F 글자 짝 140/170 (짝 없는 글자는 T만 본다)"
   ],
   "images": {
     "390": "work/_cache/impl/student-record-390.png",
+    "768": "work/_cache/impl/student-record-768.png",
     "1440": "work/_cache/impl/student-record-1440.png",
     "1440-switch-open": "work/_cache/impl/student-record-1440-switch-open.png"
   },
   "ssim": {
     "390": 0.9715,
+    "768": 0.97,
     "1440": 0.9761,
     "1440-switch-open": 0.9778
   }
