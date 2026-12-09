@@ -1,0 +1,28 @@
+{
+  "slug": "score-import",
+  "gate": "G5",
+  "pass": true,
+  "errors": [],
+  "back_to": null,
+  "same_fail_streak": 0,
+  "route": "/teacher/score-import",
+  "allowed": [
+    {
+      "error": "V 1440: 차이 영역 x 1272 y 72 32×16",
+      "reason": "셸(공통) 요소 차이, 이 화면 코드 밖: 위 바 mode-switch '교사' 선택 칸(앱 .topbar .segmented-control__option x 1241.2 y 58.9 94×40)의 글자가 칸 안 세로 가운데(앱 글자 위 약 67.6)에 오지만, 시안 mode-switch-active 인스턴스는 글자를 칸 위 +7(시안 y 66, 칸 59)에 그려 약 1.6px 차이가 나요. 다른 화면 시안도 같은 +7이라 셸 공통 차이이고, 이 화면만 고치려면 셸 버튼에 화면 전용 예외를 넣어야 해서 고치지 않았어요(다른 영역은 SSIM 1440 0.980)."
+    }
+  ],
+  "notes": [
+    "390: 앱 표식 없는 블록(구조 미검사) student-row-card",
+    "390: F 글자 짝 50/50 (짝 없는 글자는 T만 본다)",
+    "1440: F 글자 짝 153/163 (짝 없는 글자는 T만 본다)"
+  ],
+  "images": {
+    "390": "work/_cache/impl/score-import-390.png",
+    "1440": "work/_cache/impl/score-import-1440.png"
+  },
+  "ssim": {
+    "390": 0.949,
+    "1440": 0.98
+  }
+}

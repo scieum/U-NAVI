@@ -5,6 +5,7 @@ import { ClassGate } from '../components/ClassGate';
 import { Icon } from '../components/Icon';
 import { Modal } from '../components/Modal';
 import { SegmentedControl } from '../components/SegmentedControl';
+import { useCompactResults } from '../components/ResultFilters';
 import { BoardHead, Mark, useDesktop } from '../components/TeacherBoard';
 import { isSampleMode } from '../data/sample/mode';
 import { sampleImport } from '../data/sample/teacher';
@@ -15,7 +16,7 @@ import { readSheetRows, xlsxOf } from '../io/grades';
 import { teacherDb, type ClassState } from '../store/teacherDb';
 import '../styles/score-import.css';
 
-// v2 시안(Figma 346:152228 PC · 346:155908 모바일) = 3 검증 단계. 샘플 모드는 시안의 샘플 파일(10월 학평 28행)을 연 상태로 시작해요.
+// v2 시안(Figma 346:152228 PC · 1564:146731 태블릿 · 346:155908 모바일) = 3 검증 단계. 샘플 모드는 시안의 샘플 파일(10월 학평 28행)을 연 상태로 시작해요.
 type Step = 'file' | 'map' | 'check' | 'done';
 const STEPS: [Step, string][] = [['file', '파일'], ['map', '열 맞추기'], ['check', '검증'], ['done', '반영']];
 const MONTHS = [3, 4, 6, 7, 9, 10, 11];
@@ -29,7 +30,7 @@ export function ScoreImport() {
 }
 
 function ImportBody({ info, students, mocks }: ClassState & { info: NonNullable<ClassState['info']> }) {
-  const desktop = useDesktop(), sample = useState(isSampleMode)[0];
+  const desktop = useDesktop(), tablet = useCompactResults('(min-width: 600px) and (max-width: 1023px)'), sample = useState(isSampleMode)[0];
   const [step, setStep] = useState<Step>(sample ? 'check' : 'file'), [kind, setKind] = useState<ImportKind>('mock');
   const [year, setYear] = useState(sample ? sampleImport.year : new Date().getFullYear()), [month, setMonth] = useState(sample ? sampleImport.month : 10), [examKind, setExamKind] = useState<string>('학평');
   const [fileName, setFileName] = useState(sample ? sampleImport.fileName : ''), [rows, setRows] = useState<unknown[][]>(sample ? sampleImport.rows : []);
@@ -75,13 +76,13 @@ function ImportBody({ info, students, mocks }: ClassState & { info: NonNullable<
   const steps = <ol className="si-steps" aria-label="단계">{STEPS.map(([s, l], i) => {
     const at = STEPS.findIndex(x => x[0] === step), done = i < at;
     return <Fragment key={s}>{i > 0 && <li aria-hidden="true" className="si-steps__sep"><Icon name="chevron-right" size={24} /></li>}
-      <li className={`si-step${s === step ? ' is-current' : ''}${done ? ' is-done' : ''}`} aria-current={s === step ? 'step' : undefined}>{done && <Icon name="check" size={24} />}{desktop ? `${i + 1} ${l}` : l.split(' ')[0]}</li></Fragment>;
+      <li className={`si-step${s === step ? ' is-current' : ''}${done ? ' is-done' : ''}`} aria-current={s === step ? 'step' : undefined}>{done && <Icon name="check" size={24} />}{desktop || tablet ? `${i + 1} ${l}` : l.split(' ')[0]}</li></Fragment>;
   })}</ol>;
   const callout = (warn.length > 0 || errors.length > 0) && <div className="warning-callout si-callout"><Icon name="triangle-alert" size={20} /><div>
     <p className="si-callout__title">{blocking ? `번호·별칭이 명단과 다른 행이 ${blocking}개 있어요` : `확인할 행이 ${warn.length + errors.length}개 있어요`}</p>
     <p className="si-callout__body">{blocking ? '고쳐서 다시 올려야 반영돼요' : <>
       {errors.length > 0 && <>■ 범위 오류 {errors.length}행{desktop && errors.length === 1 ? `(${Number(errors[0].number)}번 ${errors[0].bad.join(', ')})` : ''}은 빼고 반영해요</>}
-      {errors.length > 0 && warn.length > 0 && <br />}
+      {errors.length > 0 && warn.length > 0 && (tablet ? ' · ' : <br />)}
       {warn.length > 0 && <>▲ {kind === 'mock' ? `빈 칸 ${warn.length}행은 결시로 반영돼요` : `값이 없는 ${warn.length}행은 반영하지 않아요`}</>}</>}</p></div></div>;
   const subStat = (label: string, value: string) => <span className="si-substat"><span>{label}</span><strong className="num">{value}</strong></span>;
   const summary = <div className="si-summary"><div className="si-hero">
@@ -89,9 +90,19 @@ function ImportBody({ info, students, mocks }: ClassState & { info: NonNullable<
       <p>{blocking ? '명단과 다른 행을 고치면 반영할 수 있어요.' : errors.length ? `${checked.length}행 중 범위 오류 ${errors.length}행만 빼고 반영해요.` : `${checked.length}행을 모두 반영해요.`}</p></div>
     <p className="si-substats">{desktop && subStat('파일', `${checked.length}행`)}{subStat('확인 필요', `${warn.length}행`)}{subStat('오류', `${errors.length}행`)}</p></div>{callout}</div>;
   const applyButton = <ButtonPrimary disabled={!ready.length} onClick={tryApply}>{ready.length}명 반영하기</ButtonPrimary>;
+  const examCard = <section className="si-card si-exam" aria-label="시험과 파일">
+      {kind === 'mock' && <div className="si-exam__row"><ExamRow {...{ year, setYear, month, setMonth, examKind, setExamKind }} />
+        <div className="si-field"><span className="si-label">반영 항목</span><div className="segmented-control si-include" role="group" aria-label="반영 항목">
+          <button type="button" className="segmented-control__option" aria-pressed="true">등급만</button>
+          <button type="button" className="segmented-control__option" disabled title="원점수·백분위는 아직 받지 않아요">원점수·백분위 함께</button></div></div></div>}
+      <p className="si-caption">{kind === 'mock' ? '영역 등급(국어·수학·영어·한국사·탐구1·탐구2)은 꼭 있어야 하고, 원점수·백분위는 파일에 있을 때만 함께 반영할 수 있어요' : '학기별 5등급 평균(1-1~3-2)을 불러와요. 빈 학기는 그대로 둬요.'}</p>
+      <div className="si-file"><Icon name="file-text" size={24} /><span>{fileName} · {rows.length - 1}행 · 열 {mapped}개 맞춤</span>
+        <label className="button-pill-soft si-pill"><Icon name="upload" size={20} />다른 파일 올리기
+          <input type="file" accept=".xlsx,.csv" className="sr-only" aria-label="성적 파일 고르기" onChange={e => { read(e.target.files?.[0]); e.target.value = ''; }} /></label></div>
+    </section>;
   const note = <span className="si-caption">학급 데이터는 이 기기에만 암호화해서 저장돼요</span>;
 
-  return <div className={`si${desktop ? ' si--pc' : ' si--m'}`}>
+  return <div className={`si${desktop ? ' si--pc' : ' si--m'}${tablet ? ' si--t' : ''}`}>
     <BoardHead desktop={desktop} lead={lead} />
     {steps}
     {error && <p role="alert" className="error-note">{error}</p>}
@@ -115,16 +126,7 @@ function ImportBody({ info, students, mocks }: ClassState & { info: NonNullable<
     </section>}
 
     {step === 'check' && desktop && <>
-      <section className="si-card si-exam" aria-label="시험과 파일">
-        {kind === 'mock' && <div className="si-exam__row"><ExamRow {...{ year, setYear, month, setMonth, examKind, setExamKind }} />
-          <div className="si-field"><span className="si-label">반영 항목</span><div className="segmented-control si-include" role="group" aria-label="반영 항목">
-            <button type="button" className="segmented-control__option" aria-pressed="true">등급만</button>
-            <button type="button" className="segmented-control__option" disabled title="원점수·백분위는 아직 받지 않아요">원점수·백분위 함께</button></div></div></div>}
-        <p className="si-caption">{kind === 'mock' ? '영역 등급(국어·수학·영어·한국사·탐구1·탐구2)은 꼭 있어야 하고, 원점수·백분위는 파일에 있을 때만 함께' : '학기별 5등급 평균(1-1~3-2)을 불러와요. 빈 학기는 그대로 둬요.'}</p>
-        <div className="si-file"><Icon name="file-text" size={24} /><span>{fileName} · {rows.length - 1}행 · 열 {mapped}개 맞춤</span>
-          <label className="button-pill-soft si-pill"><Icon name="upload" size={20} />다른 파일 올리기
-            <input type="file" accept=".xlsx,.csv" className="sr-only" aria-label="성적 파일 고르기" onChange={e => { read(e.target.files?.[0]); e.target.value = ''; }} /></label></div>
-      </section>
+      {examCard}
       {summary}
       <section className="si-card si-tablecard" aria-label="검증 결과">
         <div className="si-filter"><SegmentedControl label="거르기" value={pcFilter} onChange={v => { setPcFilter(v); setAllRows(false); }} options={[{ value: 'all', label: `전체 ${checked.length}` }, { value: 'warn', label: `확인 필요 ${warn.length}` }, { value: 'error', label: `오류 ${errors.length}` }]} />
@@ -138,8 +140,8 @@ function ImportBody({ info, students, mocks }: ClassState & { info: NonNullable<
     </>}
 
     {step === 'check' && !desktop && <>
-      <div className="si-examsum"><p className="si-examsum__title"><span>{title}</span><span className="data-status-badge">{info.name} · {students.length}명</span></p>
-        <p className="si-caption">{fileName} · {rows.length - 1}행</p></div>
+      {tablet ? examCard : <div className="si-examsum"><p className="si-examsum__title"><span>{title}</span><span className="data-status-badge">{info.name} · {students.length}명</span></p>
+        <p className="si-caption">{fileName} · {rows.length - 1}행</p></div>}
       {summary}
       <section className="si-rows" aria-label="검증 결과">
         <SegmentedControl label="거르기" value={mFilter} onChange={setMFilter} options={[{ value: 'issues', label: `확인 필요·오류 ${warn.length + errors.length}` }, { value: 'all', label: `전체 ${checked.length}` }]} />
