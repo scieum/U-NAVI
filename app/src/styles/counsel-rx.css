@@ -82,7 +82,7 @@
 
 @media (max-width: 1023px) {
   .shell__content:has([data-slug^='counsel-rx']) { padding-top: 12px; padding-inline: 16px; }
-  .rx { justify-items: stretch; gap: 12px; }
+  .rx { grid-template-columns: minmax(0, 1fr); justify-items: stretch; gap: 12px; } /* 열을 화면 폭에 묶어 빈 상태(794)가 문서를 넓히지 않게 */
   .rx-guide { display: grid; gap: 4px; text-align: left; }
   .rx-guide .t-body-sm { font-size: 13px; line-height: 19.5px; }
   .rx-guide .t-caption { font-size: 12px; line-height: 16.8px; }
@@ -91,11 +91,21 @@
   .rx-paper { --k: 0.45088; padding-top: calc(41px * var(--k) - 1.2px); padding-bottom: calc(47px * var(--k) + 2.5px); } /* 시안 390은 줄인 글 상자를 반올림해 쌓아 본문이 약 1 위에서 시작하고 꼬리 묶음이 2.5 위(고지 y 593)예요 */
   /* 줄여 그린 종이의 행 구분선(0.45px)은 테두리로 그리면 1px로 올라가서 바탕 선으로 그려요 */
   .rx-paper .rx-row:not(.rx-row--head) { border-bottom-width: 0; background: linear-gradient(to top, var(--color-hairline) 0.5px, transparent 0.5px); }
-  .rx-actions { display: grid; grid-template-columns: 160px 72px 1fr; gap: 8px; margin-top: -4px; } /* 교사: 학생에게 보낼 파일 160 · 인쇄 72 · PDF로 저장 110, 종이 아래 8 */
+  .rx-actions { display: grid; grid-template-columns: minmax(0, 160fr) minmax(0, 72fr) minmax(0, 110fr); gap: 8px; margin-top: -4px; } /* 교사: 학생에게 보낼 파일 160 · 인쇄 72 · PDF로 저장 110, 종이 아래 8 */
   .rx-actions > * { min-width: 0; padding-inline: 10px; white-space: nowrap; }
   .rx--student .rx-actions { grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 13px; } /* 학생: 인쇄 · PDF로 저장 반반, 종이 아래 25(시안 y 652) */
   .rx--student .rx-guide .t-body-sm { font-size: 13px; }
   .rx-toast { left: 50%; right: auto; bottom: 96px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); box-sizing: border-box; padding: 12px 16px; font-size: 15px; line-height: 23px; }
+}
+
+/* 390보다 좁은 폰: 종이를 콘텐츠 폭(375 → 343, 360 → 328)에 맞춰 더 줄여요(390 모습은 그대로) */
+@media (max-width: 389px) {
+  .rx-sheet { width: 343px; height: calc(1123px * 343 / 794); }
+  .rx-paper { --k: calc(343 / 794); }
+}
+@media (max-width: 374px) {
+  .rx-sheet { width: 328px; height: calc(1123px * 328 / 794); }
+  .rx-paper { --k: calc(328 / 794); }
 }
 
 /* 학생 태블릿(counsel-rx/768 1551:139868): 앱바에 인쇄 · PDF로 저장, 1440 종이를 648 폭(--k 648/794)으로 줄여 그려요 */

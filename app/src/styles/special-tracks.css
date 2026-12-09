@@ -67,7 +67,7 @@
 .st-pick { display: grid; gap: var(--spacing-xs); }
 .st-pick__row { display: flex; align-items: center; gap: var(--spacing-xs); }
 .st-pick__row > .segmented-control { flex: none; width: 140px; background: var(--color-canvas); }
-.st-pick__row > .button-pill-soft { flex: 1; justify-content: center; min-height: 44px; border: 0; background: var(--color-canvas); font-size: 15px; line-height: 23px; }
+.st-pick__row > .button-pill-soft { flex: 1; min-width: 0; justify-content: center; white-space: nowrap; min-height: 44px; border: 0; background: var(--color-canvas); font-size: 15px; line-height: 23px; }
 
 /* trace-accordion v2 · disclaimer-note v2 */
 .special-tracks .trace-accordion { padding: 0; border: 0; background: var(--color-canvas-soft); }

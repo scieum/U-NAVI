@@ -34,8 +34,8 @@
 /* 시나리오 탭 */
 .susi-top { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .susiro .susi-scenarios { display: flex; align-items: center; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
-.susiro .susi-scenarios .segmented-control { gap: 4px; padding: 4px; background: transparent; }
-.susiro .susi-scenarios .segmented-control__option { width: 75px; min-height: 40px; padding: 0; }
+.susiro .susi-scenarios .segmented-control { min-width: 0; gap: 4px; padding: 4px; background: transparent; }
+.susiro .susi-scenarios .segmented-control__option { flex-shrink: 1; width: 75px; min-width: 0; min-height: 40px; padding: 0; } /* 좁은 폰에선 75보다 줄어요 */
 .susi-menu { position: relative; }
 .susi-menu__list { position: absolute; z-index: 5; top: calc(100% + 4px); left: 0; display: grid; width: 200px; background: var(--color-canvas); border: 1px solid var(--color-hairline); box-shadow: var(--shadow-overlay); }
 .susi-menu__list button { min-height: 40px; padding: 0 16px; border: 0; background: none; text-align: left; font: inherit; color: var(--color-ink); cursor: pointer; }

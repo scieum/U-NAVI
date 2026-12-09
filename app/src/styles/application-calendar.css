@@ -48,9 +48,11 @@
 /* 달력 카드 */
 .ac-calendar { padding-bottom: 12px; }
 .ac-month-head { display: flex; align-items: center; gap: 4px; padding: 16px 16px 8px; }
-.ac-month-head .button-outline { width: 44px; height: 44px; padding: 0; }
+.ac-month-head .button-outline { flex: none; width: 44px; height: 44px; padding: 0; }
 .ac-month-head .ac-today { width: auto; height: 36px; margin-left: auto; padding: 0 16px; }
-.application-calendar .ac-month-title { position: relative; display: inline-flex; align-items: center; gap: 2px; font-size: 22px; font-weight: 700; line-height: 29.7px; }
+.application-calendar .ac-month-title { position: relative; display: inline-flex; align-items: center; gap: 2px; font-size: 22px; font-weight: 700; line-height: 29.7px; white-space: nowrap; }
+/* 390보다 좁은 폰: 달 제목이 꺾이지 않고 이전·다음(44)이 줄지 않게 제목 글자·오늘 버튼 여백을 줄여요 */
+@media (max-width: 389px) { .application-calendar .ac-month-title { font-size: 20px; } .ac-month-head .ac-today { padding: 0 10px; } }
 .ac-grid { width: 100%; table-layout: fixed; border-collapse: collapse; background: var(--color-canvas); }
 .ac-grid th { height: 32px; padding: 0; background: var(--color-canvas-soft); color: var(--color-ink-soft); font-size: 14px; font-weight: 400; line-height: 19.6px; }
 .ac-grid td { height: 61px; padding: 0; border-bottom: 1px solid var(--color-hairline-soft); vertical-align: top; }

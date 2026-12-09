@@ -67,6 +67,12 @@
 .srec-table--mock thead th.num { width: 59px; }
 .srec-table--mock .num { padding-inline: 4px; }
 .srec-table { width: 100%; }
+/* 390보다 좁은 폰: 탭 머리가 잘리지 않게 칸 여백을 줄이고, 모의고사 표 첫 칸은 '탐구1'이 다 보이게 폭을 잡고 회차 머리는 낱말 단위로 줄바꿈해요 */
+@media (max-width: 389px) {
+  .teacher-screen[data-slug='student-record'] .segmented-control__option { padding: 0 12px; }
+  .srec-table--mock thead th:first-child { width: 60px; }
+  .srec-table--mock thead th.num { width: auto; white-space: normal; word-break: keep-all; }
+}
 
 /* 고지 */
 .teacher-screen[data-slug='student-record'] > .disclaimer-note { display: flex; align-items: center; gap: 4px; margin: 0; font-size: 12px; line-height: 17px; color: var(--color-text-muted); }

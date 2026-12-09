@@ -9,7 +9,7 @@
 
 .ach-table { --ach-col: 52px; --ach-pad: var(--spacing-sm); display: grid; min-width: 0; }
 .ach-row { display: grid; grid-template-columns: repeat(var(--ach-n), minmax(0, 1fr)); border-bottom: 1px solid var(--color-hairline); }
-.ach-table--matrix .ach-row { grid-template-columns: minmax(0, 1fr) repeat(var(--ach-n), var(--ach-col)); }
+.ach-table--matrix .ach-row { grid-template-columns: minmax(min-content, 1fr) repeat(var(--ach-n), minmax(0, var(--ach-col))); } /* 좁으면 첫 머리('등급')는 다 보이고 숫자 칸이 줄어요 */
 .ach-table .ach-cell { display: flex; align-items: center; justify-content: flex-end; box-sizing: border-box; width: auto; height: 44px; min-width: 0; padding: 0 var(--ach-pad); color: var(--color-ink); font-size: 14px; font-weight: 400; line-height: 19.6px; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
 .ach-table .ach-cell--head { background: var(--color-canvas-soft); color: var(--color-ink-soft); font-size: 12px; font-weight: 600; line-height: 16.8px; }
 .ach-table .ach-cell--start { justify-content: flex-start; text-align: left; }

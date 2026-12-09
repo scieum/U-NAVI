@@ -14,7 +14,8 @@
 .class-calendar .segmented-control { justify-self: start; padding: 4px; gap: 4px; background: var(--color-canvas); }
 .class-calendar .segmented-control__option { width: 64px; min-height: 40px; padding: 0; line-height: 22.5px; }
 .class-calendar .event-tag { line-height: 16.8px; }
-.class-calendar .ac-month-title { position: relative; display: inline-flex; align-items: center; gap: 2px; margin: 0; font-size: 22px; font-weight: 700; line-height: 29.7px; }
+.class-calendar .ac-month-title { position: relative; display: inline-flex; align-items: center; gap: 2px; margin: 0; font-size: 22px; font-weight: 700; line-height: 29.7px; white-space: nowrap; }
+@media (max-width: 389px) { .class-calendar .ac-month-title { font-size: 20px; } } /* 좁은 폰(application-calendar.css와 같이) */
 .cc-head { display: grid; justify-items: start; gap: 8px; }
 .cc-title-row { display: flex; height: 44px; }
 .cc-save { width: 44px; height: 44px; padding: 0; }

@@ -64,8 +64,9 @@
 .tb-rowcard__line { display: flex; align-items: center; height: 24px; min-width: 0; }
 .tb-rowcard__num { font-size: 16px; line-height: 22.4px; font-weight: 600; }
 .tb-rowcard__alias { margin-left: 8px; font-size: 15px; line-height: 22.5px; }
-.tb-rowcard__mid { margin-left: 12px; font-size: 14px; line-height: 19.6px; }
-.tb-rowcard__badges { display: flex; gap: 8px; margin-left: auto; }
+.tb-rowcard__mid { margin-left: 12px; font-size: 14px; line-height: 19.6px; white-space: nowrap; }
+.tb-rowcard__badges { display: flex; flex: none; gap: 8px; margin-left: auto; }
+@media (max-width: 389px) { .tb-rowcard__mid { margin-left: 8px; } .tb-rowcard__badges { gap: 4px; padding-left: 4px; } } /* 좁은 폰: 환산 범위가 두 줄로 꺾이지 않게 */
 .tb-rowcard__sub { font-size: 13px; line-height: 19.5px; color: var(--color-text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tb-more { display: flex; justify-content: center; align-items: center; height: 44px; border: 0; background: var(--color-canvas); color: var(--color-ink); font: inherit; font-size: 15px; line-height: 22.5px; font-weight: 600; cursor: pointer; }
 
