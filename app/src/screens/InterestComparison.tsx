@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
+import { Fragment, useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
@@ -191,7 +191,7 @@ export function InterestComparison() {
         {hasErrors && <div role="alert"><p>일부 자료를 읽지 못했어요. 오류가 난 항목은 수치 대신 안내를 표시해요.</p><button className="button-outline" onClick={() => setAttempt(value => value + 1)}>자료 다시 불러오기</button></div>}
         <div className="comparison-table-scroll" tabIndex={0} role="region" aria-label="전형 비교표, 가로 스크롤 가능"><table className="data-table comparison-table" style={{ '--comparison-count': selected.length } as CSSProperties}><caption className="sr-only">선택한 관심 학과의 동일 연도·지표·통계 비교</caption>
           <thead><tr><th scope="col">항목</th>{selected.map(item => <th scope="col" key={item.id}><div className="comparison-column-heading">
-            <span className="comparison-column-heading__name"><UniversityLogo university={item.university} /><strong>{item.university}</strong></span><span className="comparison-column-heading__program">{item.program}</span>
+            <span className="comparison-column-heading__name"><UniversityLogo university={item.university} /><strong>{item.university}</strong></span><span className="comparison-column-heading__program">{item.program.split(/(?=\()/).map((part, i) => <Fragment key={i}>{i > 0 && <wbr />}{part}</Fragment>)}</span>
             <button type="button" className="comparison-remove" aria-label={`${item.university} ${item.program} ${item.department} 비교에서 빼기`} onClick={() => setSelected(selected.filter(other => other.id !== item.id).map(other => other.id))}><Icon name="x" size={16} />빼기</button></div></th>)}</tr></thead>
           <tbody>{visibleRows.map(row => <tr key={row.key} className={row.className}><th scope="row">{row.label}</th>{row.values.map((value, i) => <td key={selected[i].id}>{value.content ?? <span className={value.known ? '' : 'text-muted'}>{value.text}</span>}</td>)}</tr>)}</tbody></table></div>
         <p className="comparison-scroll-note">표를 옆으로 밀어 다른 전형을 확인해요.</p>

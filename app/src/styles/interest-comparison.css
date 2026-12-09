@@ -99,7 +99,7 @@
   .interest-comparison .comparison-table thead th { border-bottom: 0; }
   .comparison-column-heading { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
   .comparison-column-heading .university-logo { flex-basis: 24px; }
-  .comparison-column-heading__program { white-space: nowrap; }
+  .comparison-column-heading__program { line-height: 20px; } /* 시안은 한 줄 20으로 그려 두 줄 전형명에서 어긋남(2026-12-10) */
   .comparison-remove { grid-column: 1; grid-row: auto; height: 44px; justify-self: start; }
   .interest-comparison .comparison-table tbody th { grid-column: 1 / -1; display: block; height: 32px; padding: 7px 16px; background: var(--color-canvas-soft); border: 0; color: var(--color-ink-soft); font-size: 12px; line-height: 16.8px; }
   .interest-comparison .comparison-table td { display: block; border-bottom: 0; border-left: 0 !important; border-right: 1px solid var(--color-hairline-soft); }
