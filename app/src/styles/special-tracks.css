@@ -135,3 +135,8 @@
   .st-controls .st-row > .t-label { width: 108px; margin-right: 4px; }
   .st-controls .st-row + .st-row { padding-top: 12px; border-top: 1px solid var(--color-hairline-soft); }
 }
+/* 태블릿 768(시안 1532:146330): 390과 같은 카드 배치를 콘텐츠 x 96 · 폭 648로. 제목 x 96, 계열 칩은 가로 스크롤 대신 두 줄(간격 8) */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .shell:has(.special-tracks) .appbar-title { padding-left: var(--spacing-lg); }
+  .special-tracks .st-chips { flex-wrap: wrap; overflow: visible; margin-right: 0; }
+}

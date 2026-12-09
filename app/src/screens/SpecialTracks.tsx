@@ -39,7 +39,7 @@ export function SpecialTracks() {
 }
 
 function ReviewedSpecialTracks() {
-  const released = useReleasedResults(), data = useSpecialTracks(), compact = useCompactResults(), sample = useSampleMode();
+  const released = useReleasedResults(), data = useSpecialTracks(), compact = useCompactResults('(max-width: 1023px)'), sample = useSampleMode(); // 태블릿 768 시안(1532:146330)도 390과 같은 카드 배치
   // 샘플 모드: 이 화면 샘플 입결을 더해요(다른 화면이 보는 공개 로더는 그대로)
   const units = useMemo(() => released && sample ? [...released, ...sampleTrackUnits] : released, [released, sample]);
   const [track, setTrack] = useState<TrackId>('메디컬'), [sub, setSub] = useState<string | null>(null);
