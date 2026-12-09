@@ -28,8 +28,8 @@
 .ud-error .button-outline { grid-column: 1 / -1; justify-self: start; }
 .ud .empty-state { display: grid; gap: 8px; justify-items: start; padding: 24px 0; border: 0; background: transparent; }
 
-/* ── 모바일(시안 390) ── */
-@media (max-width: 767px) {
+/* ── 모바일(시안 390) · 태블릿(시안 768 1514:139824도 같은 한 줄 배치). 전형 상세(.pd)는 768부터 PC 배치라 아래에서 되돌려요 ── */
+@media (max-width: 1023px) {
   .shell:has(.ud) .appbar__back { margin-left: 0; } /* 시안: 뒤로 44 상자가 x 20(아이콘 x 30) */
   .shell__content:has(.ud) { padding-top: 20px; padding-inline: 20px; }
   .ud-name { display: flex; align-items: center; gap: 12px; }
@@ -56,6 +56,18 @@
   .ud-rows a > span:first-child > span { color: var(--color-text-muted); font-size: 13px; line-height: 20px; }
   .ud-rows .icon { color: var(--color-text-muted); }
   .ud .disclaimer-note { justify-self: stretch; }
+}
+
+@media (min-width: 600px) and (max-width: 1023px) {
+  .shell:has(.ud:not(.pd)) .appbar__back { margin-left: var(--spacing-xxs); } /* 시안: 뒤로 상자 x 96(아이콘 106), 제목 x 144 */
+  .shell__content:has(.ud:not(.pd)) { padding-inline: var(--spacing-lg); } /* 레일 72 + 24 = x 96 */
+  .ud:not(.pd) .ud-card { padding: 20px; } /* 아래 PC 블록(768~)의 24를 이겨요. 시안 카드 안 x 116 */
+}
+@media (min-width: 768px) and (max-width: 1023px) { /* 전형 상세 PC 배치: 위 모바일 규칙 되돌림(셸 기본) */
+  .shell:has(.pd) .appbar__back { margin-left: calc(var(--spacing-md) * -1 + var(--spacing-xxs)); }
+  .shell__content:has(.pd) { padding-top: var(--spacing-md); padding-inline: var(--spacing-lg); }
+  .pd .ud-tile__value { font-size: 44px; line-height: 57px; }
+  .pd .disclaimer-note { justify-self: start; }
 }
 
 /* ── PC(시안 1440) ── */

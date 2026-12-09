@@ -60,7 +60,7 @@ function ColResize({ label, i, cols, setCols }: { label: string; i: number; cols
 
 export function UnivDetail() {
   const [query] = useSearchParams(), name = query.get('u') ?? '';
-  const sample = useSampleMode(), compact = useCompactResults();
+  const sample = useSampleMode(), compact = useCompactResults('(max-width: 1023px)'); // 태블릿 768 시안(1514:139824)도 390과 같은 한 줄 배치
   const demo = sample && (!name || name === sampleUnivDetail.university);
   const [loaded, setLoaded] = useState<Loaded>(null), [attempt, setAttempt] = useState(0);
   const [cols, setCols] = useState(COL_DEFAULT); // 전형 표 열 너비(유형~면접). 전형명은 남는 폭

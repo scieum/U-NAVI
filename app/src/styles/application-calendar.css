@@ -140,3 +140,11 @@
   .ac-export-card .ac-undated > summary { padding: 0 0 14px; }
   .ac-export-card .ac-export { gap: 12px; }
 }
+
+/* 태블릿 768(시안 1514:140469): 태그 옆에 메타(간격 6), 행 높이는 시안 event-row 91/92(who 66/67) */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .shell:has(.application-calendar) .appbar-title { padding-left: var(--spacing-lg); } /* 시안 제목 x 96 */
+  .ac-line { flex-wrap: nowrap; gap: 6px; }
+  .ac-line > span:last-child { flex-basis: auto; }
+  .ac-who { min-height: 66px; }
+}

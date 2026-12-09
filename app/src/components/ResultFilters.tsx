@@ -8,15 +8,15 @@ export function filterCollectedRows(rows: ResultRow[], filters: ResultFilters) {
     && (filters.round === '전체' || r.round === filters.round) && (filters.type === '전체' || r.admission_type === filters.type)
     && (!filters.query.trim() || `${r.program} ${r.recruit_unit}`.includes(filters.query.trim())));
 }
-export function useCompactResults() {
-  const [compact, setCompact] = useState(() => window.matchMedia?.('(max-width: 767px)').matches ?? false);
+export function useCompactResults(query = '(max-width: 767px)') {
+  const [compact, setCompact] = useState(() => window.matchMedia?.(query).matches ?? false);
   useEffect(() => {
-    const media = window.matchMedia?.('(max-width: 767px)');
+    const media = window.matchMedia?.(query);
     if (!media) return;
     const update = () => setCompact(media.matches);
     update(); media.addEventListener('change', update);
     return () => media.removeEventListener('change', update);
-  }, []);
+  }, [query]);
   return compact;
 }
 export function ResultFilterFields({ rows, value, onChange, search = false }: {

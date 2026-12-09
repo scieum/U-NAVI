@@ -206,6 +206,11 @@ body:has(.admissions-list) .topbar__actions > :not(#topbar-screen-actions) { dis
 .al-table-card td:nth-last-child(-n+3) { white-space: nowrap; } /* 수능최저 · 면접 · 관심 칸: '원문 확인'이 두 줄로 꺾이지 않게(2026-11-25) */
 /* PC는 사이드바 아래 길콩 카드가 있어 본문 배너를 숨겨요(2026-11-26 사용자 결정). 모바일은 사이드바가 없어 본문에 남겨요 */
 @media (min-width: 1024px) { .admissions-list > .promo-banner-wrap { display: none; } }
+/* 태블릿 768(시안 1514:140079): 제목 x 96(레일 72 + 24), sub-nav 아래 16에서 배너(셸 기본 16이라 모바일 -4를 되돌려요) */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .shell:has(.admissions-list) .appbar-title { padding-left: var(--spacing-lg); }
+  .student-screen.admissions-list { margin-top: 0; }
+}
 
 /* 학과로 찾았을 때 모집단위 칸의 학과 링크(수시 입결로) */
 .al-unit-link { color: var(--color-accent); text-decoration: none; font-weight: 600; }
