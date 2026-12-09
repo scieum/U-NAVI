@@ -98,6 +98,26 @@
   .rx-toast { left: 50%; right: auto; bottom: 96px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); box-sizing: border-box; padding: 12px 16px; font-size: 15px; line-height: 23px; }
 }
 
+/* 학생 태블릿(counsel-rx/768 1551:139868): 앱바에 인쇄 · PDF로 저장, 1440 종이를 648 폭(--k 648/794)으로 줄여 그려요 */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .shell:has(.rx--student) .appbar { padding-right: var(--spacing-lg); } /* 출력 줄 오른쪽 끝 x 744 */
+  .shell:has(.rx--student) .appbar__back { margin-left: var(--spacing-xxs); } /* 뒤로 상자 x 96(아이콘 106), 제목 x 144 */
+  .shell:has(.rx--student) .appbar__actions { gap: var(--spacing-xs); }
+  .appbar__actions .rx-out { width: auto; height: 44px; padding: 0 var(--spacing-md); white-space: nowrap; }
+  .appbar__actions .rx-out.button-outline { min-width: 61px; border: 1px solid var(--color-hairline); }
+  .appbar__actions .rx-out.button-outline:not(:disabled) { background: var(--color-canvas); }
+  .appbar__actions .rx-out.button-primary { min-width: 105px; }
+  .appbar__actions .rx-out.button-primary:not(:disabled) { background: var(--color-primary); }
+  .shell__content:has([data-slug='counsel-rx-student']) { padding-top: 20px; padding-inline: var(--spacing-lg); }
+  .rx--student { gap: 24px; }
+  .rx--student .rx-guide { gap: 4.5px; }
+  .rx--student .rx-sheet { width: 648px; height: calc(1123px * 648 / 794); }
+  .rx--student .rx-paper { --k: calc(648 / 794); padding: calc(41px * var(--k)) calc(49px * var(--k)) calc(47px * var(--k) + 2.9px); }
+  /* 시안 768은 줄인 글 상자 높이를 반올림해 쌓아요(meta 줄 18 · 고지 28 · 꼬리 14): 머리가 1.5 낮고 꼬리 묶음이 2.9 위(꼬리 아래 y 1016) — 390과 같은 까닭 */
+  .rx--student .rx-meta { grid-auto-rows: 18px; }
+  .rx--student .rx-paper .rx-row:not(.rx-row--head) { border-bottom-width: calc(1px * var(--k)); background: none; }
+}
+
 @media print {
   @page { size: A4; margin: 0; }
   body:has(.rx) :is(.sidebar, .topbar, .appbar, .appbar-title, .sub-nav, .tab-bar-pill, .sample-band, .toast, .rx-guide, .rx-actions, .rx-back, .rx-error, .teacher-lock) { display: none !important; }

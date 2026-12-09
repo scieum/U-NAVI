@@ -4,6 +4,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ButtonOutline, ButtonPrimary } from '../components/Buttons';
 import { ClassGate } from '../components/ClassGate';
 import { Icon } from '../components/Icon';
+import { useCompactResults } from '../components/ResultFilters';
 import { useDesktop } from '../components/TeacherBoard';
 import { soonestCounsel, upcomingCounsel, type CardSlot } from '../domain/classroom';
 import { counselDate, criterionText, fold, minimumRows, prescription, shortProgram, topic, type RxList, type RxSheet } from '../domain/counselRx';
@@ -40,20 +41,22 @@ function Rx({ lead, who, busy = false, student = false, asOf = dataAsOf, onSend,
   onSend?: () => void; onPrint?: () => void; onSave?: () => void; error?: ReactNode; children: ReactNode }) {
   const desktop = useDesktop();
   const [slots, setSlots] = useState<{ head: Element | null; actions: Element | null }>({ head: null, actions: null });
-  useEffect(() => { setSlots(desktop ? { head: document.querySelector('.topbar__heading'), actions: document.getElementById('topbar-screen-actions') } : { head: null, actions: null }); }, [desktop]);
+  // 학생 태블릿(768): 종이가 길어 인쇄 · PDF로 저장을 앱바 오른쪽에 둬요(1440처럼 머리에)
+  const tablet = useCompactResults('(min-width: 600px) and (max-width: 1023px)') && student;
+  useEffect(() => { setSlots(desktop ? { head: document.querySelector('.topbar__heading'), actions: document.getElementById('topbar-screen-actions') } : { head: null, actions: tablet ? document.getElementById('appbar-actions') : null }); }, [desktop, tablet]);
   const send = !student && <ButtonOutline className="rx-send" disabled={busy} onClick={onSend}>학생에게 보낼 파일</ButtonOutline>;
   const out = <><ButtonOutline className="rx-out" disabled={busy} onClick={onPrint}>인쇄</ButtonOutline><ButtonPrimary className="rx-out" disabled={busy} onClick={onSave}>PDF로 저장</ButtonPrimary></>;
   const guide = student ? '이 처방전은 이 기기에 남지 않아요. 다시 보려면 파일을 다시 열거나, PDF로 저장해 두세요.' : '내용은 학생 상담의 상담 메모 · 관심 전형 · 상담카드 질문에서 가져와요. 고치려면 학생 상담에서 고쳐 주세요.';
   return <div className={`rx ${student ? 'rx--student' : 'rx--teacher'}`}>
     {slots.head && lead && createPortal(<p className="t-body-lg rx-lead">{lead}</p>, slots.head)}
-    {slots.actions && createPortal(<><span className="data-status-badge rx-asof">데이터 기준일 {asOf}</span>{send}{out}</>, slots.actions)}
+    {slots.actions && createPortal(desktop ? <><span className="data-status-badge rx-asof">데이터 기준일 {asOf}</span>{send}{out}</> : out, slots.actions)}
     {desktop && (student ? <Link className="rx-back" to="/grade-input">‹ 성적 입력으로</Link> : <Link className="rx-back" to="/teacher/counsel">‹ 학생 상담으로</Link>)}
     {desktop ? (error ?? <p className="t-caption text-muted rx-guide">{guide}</p>)
       : <div className="rx-guide">{who && <p className="t-body-sm">{who}</p>}{student
         ? <p className="t-caption text-muted">이 기기에는 남지 않아요 · 남기려면 PDF로 저장해 주세요</p>
         : <p className="t-caption text-muted">A4 1장으로 인쇄돼요 · 두 손가락으로 크게 볼 수 있어요<br />내용은 학생 상담에서 고쳐요</p>}</div>}
     {children}
-    {!desktop && <div className="rx-actions">{send}{out}</div>}
+    {!desktop && !tablet && <div className="rx-actions">{send}{out}</div>}
   </div>;
 }
 

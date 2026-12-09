@@ -1,11 +1,36 @@
 {
-  "390-empty": { "route": "/teacher/counsel-rx?n=04" },
-  "1440-empty": { "route": "/teacher/counsel-rx?n=04" },
-  "390-saved": { "actions": [".rx-actions .button-primary"] },
-  "1440-bottom": { "scroll": 506 },
-  "1440-entry": { "route": "/teacher/counsel" },
-  "1440-send-saved": { "actions": [".rx-send"] },
-  "390-student": { "route": "/counsel-rx?sample=rx" },
-  "1440-student": { "route": "/counsel-rx?sample=rx" },
-  "390-student-error": { "route": "/grade-input?sample=rx-other" }
+  "768": {
+    "route": "/counsel-rx?sample=rx"
+  },
+  "390-empty": {
+    "route": "/teacher/counsel-rx?n=04"
+  },
+  "1440-empty": {
+    "route": "/teacher/counsel-rx?n=04"
+  },
+  "390-saved": {
+    "actions": [
+      ".rx-actions .button-primary"
+    ]
+  },
+  "1440-bottom": {
+    "scroll": 506
+  },
+  "1440-entry": {
+    "route": "/teacher/counsel"
+  },
+  "1440-send-saved": {
+    "actions": [
+      ".rx-send"
+    ]
+  },
+  "390-student": {
+    "route": "/counsel-rx?sample=rx"
+  },
+  "1440-student": {
+    "route": "/counsel-rx?sample=rx"
+  },
+  "390-student-error": {
+    "route": "/grade-input?sample=rx-other"
+  }
 }
