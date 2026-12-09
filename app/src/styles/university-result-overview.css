@@ -223,3 +223,22 @@
 .ic .ar-card > .ar-source { margin-top: 0; } /* 시안 1440-compare: 이동 막대 → 출처 12(카드 간격) */
 .ic .ar-note { align-items: center; } /* 시안 1440·390-compare: info 아이콘 세로 가운데 */
 .ic .ar-plot__bubble { top: 1px; } /* 시안 1440·390-compare 말풍선 y(띠 위 1px) */
+/* 태블릿 768(시안 1519:139588): 1440 가운데 열 구조 · 오른쪽 패널 없음. 콘텐츠 x 96 · 폭 648, 블록 사이 16. 대학명 아래 학과 수 캡션 없음 */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .shell:has(.ar:not(.ic)) .appbar-title { padding-left: var(--spacing-lg); }
+  .shell__content:has(.ar:not(.ic)) { padding-inline: var(--spacing-lg); }
+  .ar:not(.ic), .ar:not(.ic) .ar-center { gap: 16px; }
+  .ar:not(.ic) .ar-top { display: flex; justify-content: space-between; gap: 8px; }
+  .ar:not(.ic) .ar-top > .segmented-control { width: 240px; }
+  .ar:not(.ic) .ar-univ { display: flex; gap: 8px; }
+  .ar:not(.ic) .ar-univ h3 { font-size: 21px; line-height: 28.35px; }
+  .ar:not(.ic) .ar-univ__meta { display: none; }
+  .ar:not(.ic) .ar-controls { grid-template-columns: 400px minmax(0, 1fr) 160px; grid-template-areas: 'type . view' 'chips chips chips'; gap: 16px 0; }
+  .ar:not(.ic) .ar-chips { justify-content: flex-start; }
+  .ar:not(.ic) .ar-card { padding: 24px; }
+  .ar:not(.ic) .ar-lead { font-size: 14px; line-height: 21px; min-height: 34px; } /* 시안 lead 높이 34 → 범례 y 466 */
+  .ar:not(.ic) .ar-plot { --head: 220px; --row: 44px; }
+  .ar:not(.ic) .ar-plot__bubble { top: 0; }
+  .ar:not(.ic) .ar-card > nav.toolbar, .ar:not(.ic) .ar-card > .ar-source { margin-top: 0; } /* 시안: 그래프 → 페이지 → 출처 모두 카드 간격 12 */
+  .ar:not(.ic) .ar-card > nav.toolbar .button-outline { height: 44px; }
+}

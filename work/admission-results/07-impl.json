@@ -1,0 +1,90 @@
+{
+  "slug": "admission-results",
+  "gate": "G5",
+  "pass": true,
+  "errors": [],
+  "back_to": null,
+  "same_fail_streak": 0,
+  "route": "/admission-results",
+  "allowed": [
+    {
+      "error": "V 768: 차이 영역 x 688 y 112 72×16",
+      "reason": "sub-nav 컴포넌트 한계: Figma sub-nav는 탭이 최대 7개라 768 시안은 '될각'까지만 그려요. 앱은 nav.ts(내비게이션 단일 출처)의 대학 찾기 소분류 11개를 모두 넣고 넘치는 탭은 가로로 밀어요(390과 같은 방식). 탭을 7개로 줄이면 메뉴가 빠져요."
+    },
+    {
+      "error": "V 768: 차이 영역 x 536 y 112 32×16",
+      "reason": "sub-nav 컴포넌트 한계: Figma sub-nav는 탭이 최대 7개라 768 시안은 '될각'까지만 그려요. 앱은 nav.ts(내비게이션 단일 출처)의 대학 찾기 소분류 11개를 모두 넣고 넘치는 탭은 가로로 밀어요(390과 같은 방식). 탭을 7개로 줄이면 메뉴가 빠져요."
+    },
+    {
+      "error": "F 1440-collected #1244:112450: '학년도' font-size 13 (시안 12±0.5) · line-height 18.2 (시안 16.8±1) · 색 #262626 (시안 #707070)",
+      "reason": "게이트 문구 짝짓기 한계: 화면에 '학년도'가 두 번(필터 라벨 · 표 머리글 '학년도 ↕') 나와 게이트가 시안 필터 라벨을 앱 표 머리글(13 · 600 · ink-soft)과 짝지어요. 앱 필터 라벨은 12 · 600 · #707070(label)으로 시안 라벨과 같고, 표 머리글도 시안 머리글 셀과 같아요."
+    },
+    {
+      "error": "C 1440-collected #1244:112578: data-table[1] 배경 #ffffff (시안 #f3f3f3)",
+      "reason": "게이트 짝짓기 한계: 수집 자료 표 시안은 data-table/cell 인스턴스를 모아 만든 표라, 게이트가 시안의 첫 셀(머리글 '학년도' 셀)을 표 블록으로 잡고 앱의 표 전체(.data-table)와 비교해요. 표 프레임 자체(1440 w 1126 · y 612 / 390 w 348 · y 698)와 셀별 글자·간격은 따로 비교돼 맞아요. 머리 행 배경 canvas-soft는 셀 변형 그대로예요."
+    },
+    {
+      "error": "Z 1440-collected #1244:112578: data-table[1] w 1126 (시안 74±2) · h 183 (시안 45±2)",
+      "reason": "게이트 짝짓기 한계: 수집 자료 표 시안은 data-table/cell 인스턴스를 모아 만든 표라, 게이트가 시안의 첫 셀(머리글 '학년도' 셀)을 표 블록으로 잡고 앱의 표 전체(.data-table)와 비교해요. 표 프레임 자체(1440 w 1126 · y 612 / 390 w 348 · y 698)와 셀별 글자·간격은 따로 비교돼 맞아요. 머리 행 배경 canvas-soft는 셀 변형 그대로예요."
+    },
+    {
+      "error": "V 1440-collected: 차이 영역 x 320 y 400 48×32",
+      "reason": "글꼴 래스터 차이: 대학 제목 '한양대학교'는 앱·시안 모두 26px · 700 · x 301 · y 398(app-boxes.json)로 같고, 잉크 가로 범위도 x 302~415로 같아요. 브라우저가 26px Bold 글리프를 Figma보다 위아래 약 4px 크게 그려(잉크 y 400~431 vs 404~427) 생기는 차이예요."
+    },
+    {
+      "error": "V 1440-collected: 차이 영역 x 368 y 400 48×32",
+      "reason": "글꼴 래스터 차이: 대학 제목 '한양대학교'는 앱·시안 모두 26px · 700 · x 301 · y 398(app-boxes.json)로 같고, 잉크 가로 범위도 x 302~415로 같아요. 브라우저가 26px Bold 글리프를 Figma보다 위아래 약 4px 크게 그려(잉크 y 400~431 vs 404~427) 생기는 차이예요."
+    },
+    {
+      "error": "V 1440-collected: 차이 영역 x 1168 y 56 40×16",
+      "reason": "글꼴 래스터 차이: page-header 학생/교사 전환의 '학생' 글자. 잉크 가로 범위 x 1160~1214로 같고 세로는 2px(55 vs 57) 차이예요. 같은 컴포넌트를 쓰는 기본 1440 프레임은 통과해요."
+    },
+    {
+      "error": "C 390-collected #1245:111071: data-table[1] 배경 #ffffff (시안 #f3f3f3)",
+      "reason": "게이트 짝짓기 한계: 수집 자료 표 시안은 data-table/cell 인스턴스를 모아 만든 표라, 게이트가 시안의 첫 셀(머리글 '학년도' 셀)을 표 블록으로 잡고 앱의 표 전체(.data-table)와 비교해요. 표 프레임 자체(1440 w 1126 · y 612 / 390 w 348 · y 698)와 셀별 글자·간격은 따로 비교돼 맞아요. 머리 행 배경 canvas-soft는 셀 변형 그대로예요."
+    },
+    {
+      "error": "Z 390-collected #1245:111071: data-table[1] w 348 (시안 160±2) · h 300 (시안 45±2)",
+      "reason": "게이트 짝짓기 한계: 수집 자료 표 시안은 data-table/cell 인스턴스를 모아 만든 표라, 게이트가 시안의 첫 셀(머리글 '학년도' 셀)을 표 블록으로 잡고 앱의 표 전체(.data-table)와 비교해요. 표 프레임 자체(1440 w 1126 · y 612 / 390 w 348 · y 698)와 셀별 글자·간격은 따로 비교돼 맞아요. 머리 행 배경 canvas-soft는 셀 변형 그대로예요."
+    },
+    {
+      "error": "V 1440-compare: 차이 영역 x 552 y 776 112×16",
+      "reason": "헤드리스 캡처 한계: 그래프 아래 이동 막대(.ar-plot__pan, 시안 pan-row 456×8 · 손잡이 114)는 앱에 있고 위치·크기도 같아요(가로 스크롤 막대). G5가 쓰는 Playwright 헤드리스 Chromium이 스크롤바를 숨기고(--hide-scrollbars) 그려서 캡처에만 안 보여요. 대학별 그래프와 같은 코드예요."
+    },
+    {
+      "error": "V 1440-compare: 차이 영역 x 1168 y 872 40×16",
+      "reason": "시안 쪽 정렬 차이: 고른 학과 표 충원율 2026 칸 '181.8%'는 시안에서 칸 넘침을 피하려고 글자를 자동 폭(WIDTH_AND_HEIGHT)으로 바꿔 다른 칸보다 약 4px 왼쪽에 놓였어요. 앱은 다른 칸과 같은 오른쪽 맞춤(패딩 16)이고 글꼴·굵기·크기는 같아요."
+    },
+    {
+      "error": "P 390-compare: 본문 왼쪽 여백(시안) 29 (기준 20±2)",
+      "reason": "게이트 측정 범위 차이: 시안의 맨 왼쪽 글자는 화면 제목 '대학 찾기'(x 20)인데, 앱 모바일 제목은 .shell__content 밖(앱 머리)에 있어 앱 쪽 측정에서 빠져요. .shell__content 안 맨 왼쪽 글자는 '지역 전체' 칩 글자 x 29로 시안 칩 글자(29)와 같아요. 제목 위치 자체는 시안과 같아요(x 20)."
+    }
+  ],
+  "notes": [
+    "390: F 글자 짝 57/61 (짝 없는 글자는 T만 본다)",
+    "768: F 글자 짝 55/59 (짝 없는 글자는 T만 본다)",
+    "1440: F 글자 짝 103/108 (짝 없는 글자는 T만 본다)",
+    "1440-collected: F 글자 짝 71/89 (짝 없는 글자는 T만 본다)",
+    "390-collected: F 글자 짝 46/51 (짝 없는 글자는 T만 본다)",
+    "1440-compare: F 글자 짝 91/100 (짝 없는 글자는 T만 본다)",
+    "390-compare: F 글자 짝 39/47 (짝 없는 글자는 T만 본다)"
+  ],
+  "images": {
+    "390": "work/_cache/impl/admission-results-390.png",
+    "768": "work/_cache/impl/admission-results-768.png",
+    "1440": "work/_cache/impl/admission-results-1440.png",
+    "1440-collected": "work/_cache/impl/admission-results-1440-collected.png",
+    "390-collected": "work/_cache/impl/admission-results-390-collected.png",
+    "1440-compare": "work/_cache/impl/admission-results-1440-compare.png",
+    "390-compare": "work/_cache/impl/admission-results-390-compare.png"
+  },
+  "ssim": {
+    "390": 0.9642,
+    "768": 0.9801,
+    "1440": 0.9853,
+    "1440-collected": 0.9768,
+    "390-collected": 0.899,
+    "1440-compare": 0.9806,
+    "390-compare": 0.9614
+  }
+}

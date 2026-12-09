@@ -79,7 +79,11 @@ export function UniversityResultOverview({ tabs }: { tabs: ReactNode }) {
   // shortcut: 원문이 전 과목으로 따로 적은 학과(울산대 간호학과 등)가 있어도 전형 단위로 띠를 빼요. 학과별로 띠를 켜려면 selected 계산 뒤로 옮겨야 해요
   const partial = programWide;
   const mine = partial ? null : estimate;
-  const auto = axisRange([...plotted.flatMap(d => d.points.map(r => gradeCut(r, model.cut)!)), ...(mine ? [mine.lo, mine.hi] : [])]);
+  const base = axisRange([...plotted.flatMap(d => d.points.map(r => gradeCut(r, model.cut)!)), ...(mine ? [mine.lo, mine.hi] : [])]);
+  // 태블릿 시안(768 1519:139588): 1440과 같은 배율(그래프 칸 456px에 기본 범위)로 그리고 칸 폭만큼만 보여요(768이면 1.0~4.2). 나머지는 이동 막대로 봐요
+  const [trackWidth, setTrackWidth] = useState(0);
+  const tablet = trackWidth > 0 && !!window.matchMedia?.('(min-width: 600px) and (max-width: 1023px)').matches;
+  const auto = tablet ? { min: base.min, max: Math.min(9, base.min + (base.max - base.min) * trackWidth / 456) } : base;
   const [zoom, setZoom] = useState<{ key: string; min: number; max: number } | null>(null), zoomKey = `${university}|${model.selected}|${year}|${model.cut}`;
   const range = zoom?.key === zoomKey ? zoom : auto, zoomed = range !== auto;
   const ticks = axisTicks(range), minorTicks = axisMinorTicks(range);
@@ -88,6 +92,13 @@ export function UniversityResultOverview({ tabs }: { tabs: ReactNode }) {
   // 2026-11-25 사용자 요청: 그래프 위에서 좌우로 끌면 범위를 확대·축소해요(누른 자리 고정). 더블클릭 · "범위 원래대로"로 되돌려요.
   const plotBody = useRef<HTMLDivElement>(null), rangeRef = useRef(range);
   rangeRef.current = range;
+  useEffect(() => {
+    const layer = plotBody.current?.querySelector('.ar-plot__layer');
+    if (!layer || typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(([e]) => setTrackWidth(e.contentRect.width));
+    observer.observe(layer);
+    return () => observer.disconnect();
+  }, [view, plotted.length]);
   // 2026-11-27 사용자 요청: 그래프 아래 가로 스크롤 막대. 막대 전체 = 1~9등급, 손잡이 = 지금 보이는 범위. 움직이면 같은 폭으로 옮겨요.
   const pan = useRef<HTMLDivElement>(null), panning = useRef(false), PAN_MIN = 1, PAN_SPAN = 8;
   useEffect(() => {

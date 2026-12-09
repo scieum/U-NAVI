@@ -193,3 +193,11 @@
   .preparation--checklist .prep-check-item .prep-deadline { min-height: 20px; }
   .preparation--checklist .prep-check-item .prep-note, .preparation--checklist .prep-check-item > .prep-source { min-height: 23px; }
 }
+
+/* 태블릿 768(시안 1518:290624): 390 구성 그대로. 제목 x 96, 전형 고르기 글자는 왼쪽(x 112), '등록한 자료 열기'는 줄 오른쪽 끝 */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .shell:has(.preparation--checklist) .appbar-title { padding-left: var(--spacing-lg); }
+  .preparation--checklist .prep-select-value { left: 16px; transform: translateY(-50%); }
+  .preparation--checklist .prep-info-row { justify-content: normal; } /* space-between이면 grid 열이 글자 폭으로 줄어요 */
+  .preparation--checklist .prep-program-row .prep-source { min-width: 118px; } /* Figma가 글 상자 폭 117.x→118로 올려 그려 글자 시작 x 606 */
+}
