@@ -144,3 +144,12 @@
 .dept-tier__sido select:focus-visible { outline: 2px solid var(--color-ink); outline-offset: -2px; }
 .dept-tier__sido .icon { position: absolute; right: 16px; top: 12px; pointer-events: none; color: var(--color-ink); }
 /* 우리 도 칸: 시안 높이 44 · 폭은 200(시안 120이면 가장 긴 "강원특별자치도"가 ▾와 겹쳐요, 2026-11-27 사용자 요청) */
+/* 태블릿 768(시안 1522:292078): 390과 같은 조건 배치를 콘텐츠 x 96 · 폭 648로. 제목 x 96, 제외 안내 배지 위아래 8,
+   층 안 칸 3열(196, 열 간격 10 · 줄 간격 8). 둘째 층부터 구분선 1이 머리 위에만 더해지고 칸 줄은 층 위 45에서 시작해요(층 높이 = 1 + 16 + 17 + 11 + 칸 + 16) */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .shell:has(.dept-tier) .appbar-title { padding-left: var(--spacing-lg); }
+  .dept-tier .dept-tier__pending-count { padding-block: var(--spacing-xs); }
+  .dept-tier .tier-layer + .tier-layer { row-gap: 11px; }
+  .tier-layer__cells { gap: var(--spacing-xs) 10px; }
+  .tier-cell-group { width: 196px; }
+}

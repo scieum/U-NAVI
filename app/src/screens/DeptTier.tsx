@@ -39,7 +39,7 @@ const Logo = ({ university }: { university: string }) => universityLogoFile(univ
 const detailPath = (c: TierCell, type: TierType) => `/admission-results?${new URLSearchParams({ view: 'university', gu: c.university, gt: type, gp: c.program, gd: c.unit })}`;
 
 export function DeptTier() {
-  const { sources, retry } = useTierSources(), compact = useCompactResults();
+  const { sources, retry } = useTierSources(), compact = useCompactResults('(max-width: 1023px)'); // 태블릿 768 시안(1522:292078)도 390과 같은 조건 배치
   const wiki = sources?.wiki, draft = sources?.draft, plans = sources?.plans ?? null;
   const units = useMemo(() => sources ? [...sources.released, ...sources.draft.units] : null, [sources]);
   const planIndex = useMemo(() => indexTierPlans(plans), [plans]);
