@@ -141,3 +141,13 @@
 .rs-sheet__actions .button-primary { flex: 1; }
 .rs-sheet__actions > * { height: 52px; }
 .shell:has(.rs) .topbar__actions { gap: 12px; }
+
+/* 태블릿 768(1565:147568): 390 보기 전용을 폭 648로 펼치고 stat-tile은 한 줄 4칸 */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .shell:has(.rs--mobile) .appbar-title { min-height: 40px; padding-left: var(--spacing-lg); } /* 시안 제목 줄 40 → sub-nav y 96 · 제목 x 96 */
+  .teacher-screen:has(> .rs--mobile) > .screen-heading { display: none; } /* 시안: 제목은 셸 머리 '수합·집계'만 */
+  .rs--mobile .rs-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .rs--mobile .rs-note { justify-self: stretch; }
+  .shell:has(.rs--mobile) .sub-nav__tab { padding-top: 5px; } /* 시안 탭 글자 y 112(sub-nav 위 + 16), 가운데 정렬이면 109 */
+  .shell:has(.rs--mobile) .sub-nav__tab[aria-current='page'] { padding-top: 2px; } /* 시안 선택 탭 글자만 y 110 */
+}

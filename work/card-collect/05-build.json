@@ -1,1 +1,9 @@
-{"file_key": "AqkVdYZ4hvPYuAlewoBs4W", "frames": {"390": "346:78011", "1440": "346:78062"}, "states": {}}
+{
+  "file_key": "AqkVdYZ4hvPYuAlewoBs4W",
+  "frames": {
+    "390": "346:78011",
+    "1440": "346:78062",
+    "768": "1565:147319"
+  },
+  "states": {}
+}
