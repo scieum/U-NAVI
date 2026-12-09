@@ -121,3 +121,7 @@
   .shell:has(.tb--collect) .sub-nav__tab[href='/teacher/class-calendar'] { display: none; }
 }
 @media (max-width: 1023px) { .shell__content:has(.tb) { padding-top: 24px; } } /* 시안 390: sub-nav 아래 24에서 본문 */
+@media (min-width: 600px) and (max-width: 1023px) { /* 우리 반 홈 768(1562:139789): 390 배치를 648로 넓힌 모양 · 제목 줄 40 → sub-nav y 96 · 화면 이름 머리 없음 */
+  .shell:has(.tb--dashboard) .appbar-title { min-height: 40px; padding-left: var(--spacing-lg); }
+  .teacher-screen:has(.tb--dashboard) > .screen-heading { display: none; }
+}

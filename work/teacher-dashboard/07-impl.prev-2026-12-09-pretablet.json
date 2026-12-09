@@ -1,0 +1,23 @@
+{
+  "slug": "teacher-dashboard",
+  "gate": "G5",
+  "pass": true,
+  "errors": [],
+  "back_to": null,
+  "same_fail_streak": 0,
+  "route": "/teacher/teacher-dashboard",
+  "allowed": [],
+  "notes": [
+    "390: 앱 표식 없는 블록(구조 미검사) student-row-card",
+    "390: F 글자 짝 45/49 (짝 없는 글자는 T만 본다)",
+    "1440: F 글자 짝 230/260 (짝 없는 글자는 T만 본다)"
+  ],
+  "images": {
+    "390": "work/_cache/impl/teacher-dashboard-390.png",
+    "1440": "work/_cache/impl/teacher-dashboard-1440.png"
+  },
+  "ssim": {
+    "390": 0.9696,
+    "1440": 0.973
+  }
+}
