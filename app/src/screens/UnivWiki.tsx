@@ -67,7 +67,7 @@ const Facts = ({ s }: { s: WikiSection }) => <ul className="uw-facts">{s.items.m
 
 export function UnivWiki() {
   const [query] = useSearchParams(), name = query.get('u') ?? '';
-  const sample = useSampleMode(), compact = useCompactResults();
+  const sample = useSampleMode(), compact = useCompactResults('(max-width: 1023px)'); // 태블릿 768 시안(1522:290542)도 390과 같은 한 줄 배치
   const demo = sample && (!name || name === sampleUnivDetail.university);
   const [loaded, setLoaded] = useState<{ view: UdView | null; error: string } | null>(null), [attempt, setAttempt] = useState(0);
   const wiki = useUnivWiki(), units = useReleasedResults();

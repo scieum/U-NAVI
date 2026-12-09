@@ -49,7 +49,7 @@
 .dialog:has(.comparison-picker-list) { grid-auto-rows: max-content; align-content: start; }
 
 /* PC: page-header(제목 · 리드 · 기준일 · 전형 추가) → toolbar(segmented 220 + 조건 4칸 + 관심 목록) → 상태 → 표 */
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .comparison-toolbar { display: flex; align-items: flex-end; gap: 24px; }
   .comparison-toolbar > .segmented-control { flex: none; width: 220px; height: 48px; }
   .comparison-toolbar > .comparison-interests-link { margin-left: auto; }
@@ -77,7 +77,7 @@
 }
 
 /* 모바일: 리드 → segmented + 전형 추가 → 조건 칩 → 상태 + 관심 목록 → 검수 안내 → 표(항목 띠 + 전형 150씩, 옆으로 밀기) */
-@media (max-width: 767px) {
+@media (max-width: 1023px) { /* 태블릿 768(1522:291265)도 같은 띠 구조 */
   .shell__content:has(.interest-comparison) { padding-top: 16px; }
   .student-screen.interest-comparison { gap: 16px; }
   .comparison-intro { margin: 0; color: var(--color-text-muted); font-size: 13px; line-height: 19.5px; }
@@ -106,6 +106,14 @@
   .interest-comparison .comparison-row--prepare td { padding: 8px 8px 8px 7px; }
   .interest-comparison .comparison-row--prepare .button-outline { width: 135px; height: 44px; padding: 0; }
   .comparison-scroll-note { display: block; }
+}
+/* 태블릿 768(1522:291265): 본문 x 96 · 폭 648, 열 216 × 3 = 648이라 옆으로 밀지 않아요(캡션 없음) */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .shell:has(.interest-comparison) .appbar-title { padding-left: var(--spacing-lg); } /* 시안 제목 x 96 */
+  .comparison-chips { margin-right: -24px; }
+  .interest-comparison .comparison-table { width: calc(var(--comparison-count) * 216px); }
+  .interest-comparison .comparison-table tr { grid-template-columns: repeat(var(--comparison-count), 216px); }
+  .comparison-scroll-note { display: none; }
 }
 
 /* 2026-11-29 사용자 요청: 빈 상태 안내 글과 버튼 사이 여유 */

@@ -40,7 +40,7 @@ const LEAD = '관심 전형 2~4개를 나란히 살펴봐요';
 
 export function InterestComparison() {
   const [query, setQuery] = useSearchParams();
-  const sample = useSampleMode(), compact = useCompactResults(); // 샘플 모드 = 시안 데모(가천·강원·경북 간호학과), 지우면 내 관심 전형 + 실제 수집 자료
+  const sample = useSampleMode(), compact = useCompactResults('(max-width: 1023px)'); // 태블릿 768 시안(1522:291265)도 390 띠 구조. 샘플 모드 = 시안 데모(가천·강원·경북 간호학과), 지우면 내 관심 전형 + 실제 수집 자료
   const saved = useLiveQuery(async () => {
     try { return { items: await studentDb.interests.toArray(), error: '' }; }
     catch { return { items: [], error: '관심 전형을 읽지 못했어요. 브라우저 저장 권한을 확인해 주세요.' }; }
