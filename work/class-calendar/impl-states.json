@@ -10,13 +10,13 @@
   },
   "768-no-schedule": {
     "route": "/teacher/class-calendar?sample=no-schedule",
-    "scroll": 336
+    "scroll": 392
   },
   "768-day-empty": {
     "actions": [
       ".cc-month [data-date='2026-11-25']"
     ],
-    "scroll": 360
+    "scroll": 416
   },
   "768-filter-empty": {
     "actions": [
@@ -24,7 +24,7 @@
       ".cc-options li:nth-child(2) button",
       ".cc-chips button:has-text('면접·실기')"
     ],
-    "scroll": 316
+    "scroll": 372
   },
   "768-list": {
     "actions": [
@@ -37,21 +37,21 @@
       "button[aria-label='다음 달']",
       ".cc-month [data-date='2026-12-21']"
     ],
-    "scroll": 401,
+    "scroll": 457,
     "route": "/teacher/class-calendar?sample=period"
   },
   "768-result-sheet": {
     "actions": [
       "button.cc-result"
     ],
-    "scroll": 1072
+    "scroll": 1010
   },
   "768-result-done": {
     "actions": [
       "button.cc-result",
       ".cc-options li:first-child button"
     ],
-    "scroll": 1072
+    "scroll": 1010
   },
   "768-student-sheet": {
     "actions": [

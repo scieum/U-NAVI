@@ -156,7 +156,7 @@ function Screen(c: Ready) {
       <h4 className="t-label text-muted num">{shortDate(date)}{date === today ? ' · 오늘' : ''}</h4>
       {groupRows(monthRows.filter(r => r.date === date)).map(g => <GroupCard key={g.key} group={g} fold={date < today} {...groupProps} />)}</section>)
       : <p className="text-muted cc-empty">{filtered ? '조건에 맞는 일정이 없어요' : '이번 달은 반 일정이 없어요.'}</p>);
-  const calendar = <div className="ac-card ac-calendar cc-calendar">
+  const calendar = <div className={`ac-card ac-calendar cc-calendar${view === 'list' && !wide ? ' cc-calendar--list' : ''}`}>
     {view === 'week' ? <div className="ac-month-head">
       <ButtonOutline aria-label="이전 주" onClick={() => moveWeek(-1)}><Icon name="chevron-left" size={20} /></ButtonOutline>
       <h3 className="ac-month-title num">{shortDate(week[0])}~{shortDate(week[6])}</h3>
@@ -289,7 +289,7 @@ function MonthGrid({ month, day, today, rows, onPick }: { month: string; day: st
           {total > 0 && <span className="ac-marks" aria-hidden="true">{EVENT_KINDS.map(k => byKind.some(b => b.kind === k) ? <EventMark key={k} kind={k} /> : <span key={k} className="event-mark-slot" />)}</span>}
         </button></td>;
       })}</tr>)}</tbody></table>
-    {inMonth.length > 0 && <ul className="ac-legend cc-legend" aria-label="일정 종류">{EVENT_KINDS.map(k => <li key={k}><EventMark kind={k} />{k}</li>)}</ul>}
+    <ul className="ac-legend cc-legend" aria-label="일정 종류">{EVENT_KINDS.map(k => <li key={k}><EventMark kind={k} />{k}</li>)}</ul>
   </>;
 }
 
@@ -391,7 +391,7 @@ function ScheduleForm({ wide, initial, cards, outcomes, onClose, onDone }: { wid
         {/* 시안: 충원 기간은 시작 · 마감만(시각 · 메모 · 안내 없음) */}
         <label className="cc-field-row"><span className="cc-label">시각 (선택)</span><input className="cc-input num" type="text" inputMode="numeric" maxLength={5} value={v.time ?? ''} onChange={field('time')} placeholder="HH:MM" /></label>
         <label className="cc-field-row"><span className="cc-label">메모 (선택)</span><textarea className="cc-input" rows={3} maxLength={300} value={v.memo ?? ''} onChange={field('memo')} placeholder="예: 발표 확인 경로 입학처 누리집" /></label>
-        {app && <div className="cc-callout"><Icon name="info" size={16} /><p><strong>{editing ? `바꾸면 지원한 ${app.applied}명 모두의 일정이 함께 바뀌어요.` : `${app.university} ${app.program}에 지원한 ${app.applied}명 모두에게 들어가요.`}</strong>
+        {app && <div className="cc-callout"><Icon name="info" size={16} /><p><strong>{editing ? `바꾸면 지원한 ${app.applied}명 모두의 일정이 함께 바뀌어요.` : `${[app.university, app.program].filter(Boolean).join(' ')}에 지원한 ${app.applied}명 모두에게 들어가요.`}</strong>
           <span>{editing ? '이미 넣은 결과는 그대로예요.' : '결과는 발표 뒤 그날 목록에서 넣어요.'}{v.kind === '면접·실기' && app.withExamDate > 0 && ` 학생 카드에 날짜가 있는 ${app.withExamDate}명은 카드 날짜를 그대로 둬요.`}</span></p></div>}</>}
       {(error || (problem && dirty && !endEarly)) && <p role={error ? 'alert' : undefined} className={error ? 'error-note' : 't-caption text-muted'}>{error || problem}</p>}
       {editing && <button type="button" className="button-danger-text" onClick={() => setConfirm('delete')}>이 일정 지우기</button>}

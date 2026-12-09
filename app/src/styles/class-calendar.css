@@ -26,7 +26,7 @@
 /* stat-tile 2개: hairline-soft 바탕 위 흰 칸(사이 1) */
 .cc-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; padding: 1px 0 1px 1px; background: var(--color-hairline-soft); }
 .cc-stats .stat-tile { display: grid; align-content: start; gap: 4px; min-width: 0; min-height: 131px; padding: 20px; border: 1px solid var(--color-hairline-soft); background: var(--color-canvas); }
-.cc-stats--empty .stat-tile { min-height: 0; } /* 시안 일정 없음: 타일은 내용 높이(111) */
+.cc-stats--empty .stat-tile { min-height: 111px; } /* 시안 일정 없음: 타일 높이 111(내용 110.3) */
 .cc-stat-label { font-size: 12px; line-height: 16.8px; color: var(--color-text-muted); }
 .cc-stats strong { font-size: 20px; font-weight: 700; line-height: 24px; color: var(--color-ink); }
 .cc-stats strong.key-number { color: var(--color-accent); }
@@ -71,6 +71,7 @@
 .cc-result.is-empty .cc-field > span { color: var(--color-text-faint); }
 .class-calendar .cc-result > select { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; padding: 0; border: 0; opacity: 0; cursor: pointer; }
 .cc-result:focus-within { outline: 2px solid var(--color-ink); outline-offset: -2px; }
+.class-calendar button.cc-result:focus:not(:focus-visible) { outline: none; } /* 결과 시트를 닫고 돌아온 포커스는 마우스면 테두리 없이(시안 768-result-done) */
 /* 칩: teacher.css .teacher-screen .filter-chip(44)보다 특이도를 높여 ac-chips(36 · 12/600) 모양으로 */
 .class-calendar .ac-chips .filter-chip { position: relative; display: inline-flex; flex: none; align-items: center; gap: 4px; height: 36px; min-height: 36px; padding: 0 12.2px; border: 1px solid var(--color-hairline);
   background: var(--color-canvas); color: var(--color-ink); font: inherit; font-size: 12px; font-weight: 600; line-height: 16.8px; white-space: nowrap; cursor: pointer; }
@@ -155,7 +156,7 @@
 .class-calendar .cc-input.is-active { outline: 2px solid var(--color-ink); outline-offset: -2px; }
 .cc-input.is-active .cc-placeholder { color: var(--color-ink); }
 .class-calendar .cc-input.is-error { outline: 2px solid var(--color-judge-risk); outline-offset: -2px; } /* 오류 테두리는 포커스여도 빨강(시안 768-schedule-date-error) */
-.cc-field-error { display: flex; align-items: center; gap: 4px; margin: 0; font-size: 12px; line-height: 16.8px; color: var(--color-judge-risk); }
+.cc-field-error { display: flex; align-items: center; gap: 4px; margin: -2px 0 0; /* 시안: 칸↔오류 줄 4 */ font-size: 12px; line-height: 16.8px; color: var(--color-judge-risk); }
 .cc-callout { display: flex; gap: 8px; margin: 0; padding: 8px 16px; background: var(--color-canvas-soft); color: var(--color-ink); }
 .cc-callout p { display: grid; gap: 4px; margin: 0; }
 .cc-callout strong { font-size: 12px; font-weight: 600; line-height: 16.8px; }
@@ -166,13 +167,14 @@
 .cc-state > p:only-child { font-size: 13px; line-height: 19.5px; color: var(--color-text-muted); }
 .class-calendar .cc-state, .class-calendar .cc-notice { gap: 12px; padding: 20px; }
 .cc-state__msg { display: flex; gap: 8px; font-size: 15px; line-height: 22.5px; color: var(--color-ink); }
+.cc-notice .cc-state__msg { line-height: 23px; } /* 시안 안내 글 상자 높이 23(22.5 반올림) → 버튼 y 맞춤 */
 .cc-state__msg .icon { margin-top: 1px; }
 .cc-notice > .button-primary { width: 100%; gap: 8px; }
 .button-danger-text { justify-self: start; min-height: 44px; border: 0; background: none; padding: 0; color: var(--color-judge-risk); font: inherit; text-decoration: underline; cursor: pointer; }
 .cc-save-list { list-style: none; padding: 0; margin: 0; }
 .cc-save-list button { display: grid; width: 100%; min-height: 56px; padding: var(--spacing-xs) 0; border: 0; border-bottom: 1px solid var(--color-hairline-soft); background: none; font: inherit; color: var(--color-ink); text-align: left; cursor: pointer; }
 .cc-save-list button:disabled { color: var(--color-text-faint); cursor: default; }
-.class-calendar .toast { display: grid; font-size: 15px; font-weight: 400; line-height: 22.5px; white-space: pre-line; }
+.class-calendar .toast { display: grid; font-size: 15px; font-weight: 400; line-height: 23px; white-space: pre-line; } /* 시안 토스트 글 상자는 줄당 23(22.5 반올림) → 높이 93 */
 /* 카드 없음(시안 768-no-cards): 흰 바탕 · 아이콘 48 · 제목 17/700 · 설명 13 · 카드 수합 버튼 52 */
 .class-calendar .class-calendar-empty { display: grid; justify-items: center; padding: 32px 0; text-align: center; }
 .class-calendar-empty h3 { margin: 16px 0 0; font-size: 17px; font-weight: 700; line-height: 23px; }
@@ -248,3 +250,7 @@
   .class-calendar .ac-grid button[aria-pressed='true'] { padding: 5px; } /* 시안: 고른 칸은 테두리 1만큼 안쪽(날짜 286,898) */
   .class-calendar .ac-marks { align-self: stretch; justify-content: center; padding-left: 0; } /* 시안: 표식 줄 = 칸 안쪽 폭, 가운데 */
 }
+/* 시안 768-list: 목록 보기의 달 머리 카드는 위아래 16(높이 76) */
+.class-calendar .cc-calendar--list { padding-bottom: 0; }
+.class-calendar .cc-calendar--list .ac-month-head { padding-bottom: 16px; }
+@media (max-width: 1023px) { .cc-day > .ac-list-head { min-height: 26px; } } /* 시안 768 day-head 26(글 25.6 반올림) */
