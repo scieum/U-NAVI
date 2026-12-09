@@ -122,7 +122,7 @@
   .prep-shortcuts { display: grid; gap: 8px; padding-top: 8px; }
   .prep-shortcuts .toolbar { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
   .prep-shortcuts .toolbar > a { flex-shrink: 0; }
-  .prep-summary { grid-template-columns: minmax(0, 214fr) minmax(0, 124fr); gap: 12px; }
+  .prep-summary { grid-template-columns: minmax(0, 1fr) 124px; gap: 12px; } /* 시안: 확인 필요 칸 124 고정(390 214+124, 768 512+124) */
   .prep-summary .disclaimer-note { grid-column: 1 / -1; }
   .prep-summary-tile { padding: 20px; }
   .prep-summary-tile strong { font-size: 20px; line-height: 24px; }
@@ -200,4 +200,14 @@
   .preparation--checklist .prep-select-value { left: 16px; transform: translateY(-50%); }
   .preparation--checklist .prep-info-row { justify-content: normal; } /* space-between이면 grid 열이 글자 폭으로 줄어요 */
   .preparation--checklist .prep-program-row .prep-source { min-width: 118px; } /* Figma가 글 상자 폭 117.x→118로 올려 그려 글자 시작 x 606 */
+}
+
+/* 태블릿 768(시안 1532:144548): 390 구성 그대로 x 96 · 폭 648. 제목 x 96, 리드는 한 줄, 이어서 버튼은 줄바꿈(4개 + 1개) */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .shell:has(.preparation--eligibility) .appbar-title { padding-left: var(--spacing-lg); }
+  .preparation--eligibility .prep-heading p { min-height: 26px; }
+  .preparation--eligibility .prep-shortcuts .toolbar { flex-wrap: wrap; overflow-x: visible; }
+  /* 시안은 글 상자 높이를 정수로 올려 쌓아요(22.5→23 · 19.5→20) */
+  .preparation--eligibility .prep-program-card .prep-source { min-height: 23px; }
+  .preparation--eligibility .prep-summary-tile small { min-height: 20px; }
 }
