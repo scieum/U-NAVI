@@ -119,3 +119,14 @@
   .as-style-card .icon { display: none; }
   .as-style-card__text { gap: var(--spacing-sm); }
 }
+/* 태블릿 768(시안 1532:146112): 소개 카드는 PC처럼 글(408) 왼쪽 · 마스코트 160 오른쪽 위(안쪽 24, 사이 32), 줄바꿈은 PC와 같음.
+   준비 방식 카드는 390처럼 세로, 안내 글은 콘텐츠 폭 648 */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .as-intro { flex-direction: row-reverse; align-items: flex-start; gap: var(--spacing-xl); padding: var(--spacing-lg); }
+  .as-intro__mascot { height: auto; }
+  .as-intro__text { flex: 1; min-width: 0; min-height: 250px; } /* Figma 글 상자 정수 올림 합(17+30+52+22+52+17+12×5) */
+  .as-br-m { display: none; }
+  .as-br-pc { display: inline; }
+  .as-styles__head p { min-height: 20px; } /* 한 줄 19.5 → Figma 20 */
+  .admission-style > .disclaimer-note { width: auto; }
+}
