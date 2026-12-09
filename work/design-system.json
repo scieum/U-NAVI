@@ -484,7 +484,9 @@
       "page-header": {
         "show logo#351:47": "BOOLEAN false",
         "logo#351:50": "INSTANCE_SWAP",
-        "show heart#351:53": "BOOLEAN false"
+        "show heart#351:53": "BOOLEAN false",
+        "show back#1559:0": "BOOLEAN false (2026-12-09, pc 변형만)",
+        "show switch#1559:3": "BOOLEAN false (2026-12-09, pc 변형만)"
       },
       "grade-trend-chart axis": "y-tick-k = min + (k−1)(max−min)/(n−1); Y(g) = round(12 + (g−min)/(max−min) × 168)"
     }
