@@ -30,7 +30,7 @@ test('?role=teacher: 선생님 탭, PC 프로그램 안내와 메뉴 이름', ()
   const { container } = render(<MemoryRouter initialEntries={['/guide?role=teacher']}><App /></MemoryRouter>);
   expect(screen.getByRole('button', { name: '선생님' }).getAttribute('aria-pressed')).toBe('true');
   expect(screen.getByText('교사 기능은 Windows PC 프로그램에서만 써요')).toBeTruthy();
-  expect(screen.getByRole('link', { name: 'Windows용 내려받기' }).getAttribute('href')).toBe('https://github.com/scieum/jinhak_gwe/releases/latest/download/unavi-teacher-setup.exe');
+  expect(screen.getByRole('link', { name: 'Windows용 내려받기' }).getAttribute('href')).toBe('https://github.com/scieum/U-NAVI/releases/latest/download/unavi-teacher-setup.exe');
   expect(tasks(container)).toEqual(GUIDE.teacher.tasks.map(t => t.title));
   // 교사 항목은 웹 링크 대신 프로그램 메뉴
   expect(container.querySelector('.guide__tasks a:not(.guide__shot-link)')).toBeNull();

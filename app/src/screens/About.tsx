@@ -27,7 +27,7 @@ const AUDIENCE = [
   ['FOR TEACHERS', '학생의 다음 선택을\n함께하는 선생님', 'gilkong-practice-v1', '학생의 성적과 관심 대학을 살펴보고,\n상담에서 나눈 이야기를\n다음 지원 계획으로 이어가요.'],
 ];
 /** 교사용 Windows 프로그램(Electron) 최신 설치 파일. 이름이 고정이라 새 버전을 올려도 링크는 그대로예요(2026-12-08 사용자 요청). */
-export const TEACHER_DOWNLOAD = 'https://github.com/scieum/jinhak_gwe/releases/latest/download/unavi-teacher-setup.exe';
+export const TEACHER_DOWNLOAD = 'https://github.com/scieum/U-NAVI/releases/latest/download/unavi-teacher-setup.exe';
 const DL_REASONS = [
   ['01  PRIVACY', '학생 자료가 PC 밖으로 나가지 않아요', '학급 명단, 성적, 상담 메모가 설치한 PC 안에만 저장돼요. 서버에는 선생님이 ‘서버에 저장’을 누를 때만 백업으로 올라가요.'],
   ['02  STABLE', '브라우저를 정리해도 그대로예요', '인터넷 사용 기록이나 캐시를 지워도 학급 자료는 지워지지 않아요. 대학·전형 자료도 프로그램 안에 들어 있어 바로 열려요.'],

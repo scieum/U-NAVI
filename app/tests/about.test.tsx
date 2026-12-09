@@ -24,7 +24,7 @@ test('/about: 셸 밖 서비스 소개 상세페이지를 시안 문구·순서�
   expect(within(nav).getByRole('link', { name: '시작하기' }).getAttribute('href')).toBe('/home');
   // 교사용 PC 프로그램(2026-12-08 사용자 요청): 상단 목차 · 다운로드 칸 · 선생님 카드 모두 고정 이름 최신 설치 파일
   expect(within(nav).getByRole('link', { name: '교사용 다운로드' }).getAttribute('href')).toBe('#about-download');
-  for (const name of ['Windows용 내려받기', 'Windows용 교사 프로그램 내려받기 ›']) expect(screen.getByRole('link', { name }).getAttribute('href')).toBe('https://github.com/scieum/jinhak_gwe/releases/latest/download/unavi-teacher-setup.exe');
+  for (const name of ['Windows용 내려받기', 'Windows용 교사 프로그램 내려받기 ›']) expect(screen.getByRole('link', { name }).getAttribute('href')).toBe('https://github.com/scieum/U-NAVI/releases/latest/download/unavi-teacher-setup.exe');
   screen.getAllByRole('link', { name: 'U:NAVI 시작하기' }).forEach(a => expect(a.getAttribute('href')).toBe('/home'));
   expect(container.textContent).not.toMatch(/합격\s*(확률|가능|보장)/);
 });

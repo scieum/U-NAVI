@@ -10,8 +10,8 @@
 </p>
 
 <p align="center">
-  <a href="https://jinhak-gwe.vercel.app"><b>웹에서 바로 쓰기</b></a> ·
-  <a href="https://github.com/scieum/jinhak_gwe/releases/latest"><b>교사용 Windows 프로그램 내려받기</b></a>
+  <a href="https://u-navi.vercel.app"><b>웹에서 바로 쓰기</b></a> ·
+  <a href="https://github.com/scieum/U-NAVI/releases/latest"><b>교사용 Windows 프로그램 내려받기</b></a>
 </p>
 
 ---
@@ -34,11 +34,11 @@
 
 ## 사용 방법
 
-**학생** — [jinhak-gwe.vercel.app](https://jinhak-gwe.vercel.app)에 접속하면 설치 없이 쓸 수 있어요. 홈 화면에 추가하면 앱처럼 열려요(PWA). 휴대폰·태블릿·PC를 모두 지원해요.
+**학생** — [u-navi.vercel.app](https://u-navi.vercel.app)에 접속하면 설치 없이 쓸 수 있어요. 홈 화면에 추가하면 앱처럼 열려요(PWA). 휴대폰·태블릿·PC를 모두 지원해요.
 
 **선생님** — 교사 기능은 Windows 교사용 프로그램에서만 써요. 프로그램에는 학생 기능도 모두 들어 있어요(웹은 학생 기능만).
 
-1. [Releases](https://github.com/scieum/jinhak_gwe/releases/latest)에서 `unavi-teacher-setup.exe`를 내려받아요.
+1. [Releases](https://github.com/scieum/U-NAVI/releases/latest)에서 `unavi-teacher-setup.exe`를 내려받아요.
 2. ‘Windows PC 보호’ 창이 뜨면 **추가 정보 → 실행**을 눌러요(전자 서명 전 시범판이라 나오는 안내예요).
 3. 관리자 권한 없이 설치돼요. 새 버전은 프로그램을 켤 때 받아 두었다가 닫을 때 설치돼요.
 
