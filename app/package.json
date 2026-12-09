@@ -76,14 +76,15 @@
       "oneClick": false,
       "perMachine": false,
       "allowToChangeInstallationDirectory": true,
-      "shortcutName": "U-NAVI 교사용"
+      "shortcutName": "U-NAVI 교사용",
+      "include": "electron/installer.nsh"
     },
     "executableName": "unavi-teacher",
     "artifactName": "unavi-teacher-setup.${ext}",
     "publish": {
       "provider": "github",
       "owner": "scieum",
-      "repo": "jinhak_gwe",
+      "repo": "U-NAVI",
       "releaseType": "release"
     }
   }
