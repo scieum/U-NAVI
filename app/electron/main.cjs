@@ -1,6 +1,7 @@
 // 교사용 데스크톱 앱(Electron). 웹 빌드(dist)를 app:// 주소로 띄워요.
 // 학급 데이터는 이 PC의 앱 데이터 폴더(IndexedDB)에만 있고, 서버는 '서버에 저장'을 누를 때만 백업으로 써요.
-const { app, BrowserWindow, protocol, net, shell } = require('electron');
+const { app, BrowserWindow, protocol, net, shell, dialog } = require('electron');
+const fs = require('node:fs');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { resolve } = require('./resolve.cjs');
@@ -21,6 +22,37 @@ function createWindow() {
   return win;
 }
 
+// 새 버전(GitHub Releases)을 받아 두고 알려요. 선생님이 고르면 바로, 기한(update-policy.cjs)이 지나면 실행할 때 업데이트해요.
+// 기한이 지난 강제 업데이트도 앱을 켠 직후에만 일어나서, 작업 중에 창이 닫히지 않아요. 오프라인이면 조용히 넘어가요.
+function setupUpdates(win) {
+  const { autoUpdater } = require('electron-updater');
+  const { track, daysLeft } = require('./update-policy.cjs');
+  const file = path.join(app.getPath('userData'), 'update-pending.json');
+  const read = () => { try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return null; } };
+  const clear = () => fs.rmSync(file, { force: true });
+  const install = () => setImmediate(() => autoUpdater.quitAndInstall(true, true));
+
+  autoUpdater.autoInstallOnAppQuit = false; // '나중에'를 고르면 닫을 때도 설치하지 않아요.
+  if (read()?.version === app.getVersion()) clear();
+  autoUpdater.on('update-not-available', clear);
+  autoUpdater.on('update-downloaded', async ({ version }) => {
+    const pending = track(read(), version, Date.now());
+    fs.writeFileSync(file, JSON.stringify(pending));
+    const left = daysLeft(pending, Date.now());
+    if (left === 0) {
+      await dialog.showMessageBox(win, { type: 'info', title: 'U:NAVI 업데이트', buttons: ['확인'],
+        message: `업데이트 기한이 지나 새 버전 ${version}(으)로 업데이트할게요.`,
+        detail: '학급 기록은 이 PC에 그대로 남아 있어요. 업데이트가 끝나면 앱이 다시 열려요.' });
+      return install();
+    }
+    const { response } = await dialog.showMessageBox(win, { type: 'info', title: 'U:NAVI 업데이트', buttons: ['지금 업데이트', '나중에'], defaultId: 0, cancelId: 1,
+      message: `새 버전 ${version}이 준비됐어요.`,
+      detail: `${left}일 안에 업데이트하지 않으면 그 뒤 앱을 켤 때 자동으로 업데이트돼요. 지금 업데이트하면 앱이 잠깐 닫혔다 다시 열려요.` });
+    if (response === 0) install();
+  });
+  autoUpdater.checkForUpdates().catch(() => {});
+}
+
 if (!app.requestSingleInstanceLock()) app.quit(); // 창 두 개가 같은 IndexedDB를 동시에 쓰지 않게
 else {
   app.on('second-instance', () => { const w = BrowserWindow.getAllWindows()[0]; if (w) { if (w.isMinimized()) w.restore(); w.focus(); } });
@@ -29,9 +61,8 @@ else {
       const file = resolve(ROOT, new URL(req.url).pathname);
       return file ? net.fetch(pathToFileURL(file).toString()) : new Response('', { status: 404 });
     });
-    createWindow();
-    // 새 버전(GitHub Releases)을 받아 두고, 앱을 닫으면 설치돼요. 오프라인이면 조용히 넘어가요.
-    if (app.isPackaged) require('electron-updater').autoUpdater.checkForUpdatesAndNotify().catch(() => {});
+    const win = createWindow();
+    if (app.isPackaged) setupUpdates(win);
   });
   app.on('window-all-closed', () => app.quit());
 }
