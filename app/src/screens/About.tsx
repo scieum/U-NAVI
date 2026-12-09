@@ -105,7 +105,7 @@ export function About() {
     <header className="about__nav">
       <Link to="/about" aria-label="U:NAVI 서비스 소개"><BrandLogo /></Link>
       <nav className="about__links" aria-label="서비스 소개 목차">
-        <a href="#about-download">교사용 다운로드</a><a href="#about-intro">서비스 소개</a><a href="#about-audience">학생과 선생님</a><a href="#about-faq">자주 묻는 질문</a>
+        <a href="#about-download">교사용 다운로드</a><a href="#about-intro">서비스 소개</a><a href="#about-audience">학생과 선생님</a><a href="#about-faq">자주 묻는 질문</a><Link to="/guide">사용 가이드</Link>
       </nav>
       <Link className="about__cta about__cta--nav" to={START}>시작하기</Link>
     </header>
