@@ -59,3 +59,12 @@
   .counsel-tasks .ct-actions { margin-top: auto; justify-content: flex-end; }
   .counsel-tasks .ct-actions .button-outline { flex: none; }
 }
+
+/* 태블릿 768(시안 1537:143721): 390 구성 그대로 x 96 · 폭 648. 제목 x 96, 숫자 줄 · 카드 제목은 한 줄, 카드 버튼은 PC처럼 오른쪽 아래 160 */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .shell:has(.counsel-tasks) .appbar-title { padding-left: var(--spacing-lg); }
+  .shell:has(.counsel-tasks) .sub-nav__tab { padding-inline: 12.5px; } /* 시안 탭 폭은 글자 폭 올림 + 24(65·154·82·117·85)라 탭마다 약 1px 넓어요 */
+  .counsel-tasks .ct-count-row .ct-count { min-height: 23px; }
+  .counsel-tasks .ct-actions { justify-content: flex-end; }
+  .counsel-tasks .ct-actions .button-outline { flex: none; width: 160px; }
+}

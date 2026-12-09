@@ -1,0 +1,127 @@
+{
+  "slug": "achievement-points",
+  "gate": "G5",
+  "pass": false,
+  "errors": [
+    "V 768: 차이 영역 x 560 y 112 200×16",
+    "V 768: 차이 영역 x 552 y 136 80×8",
+    "V 768: 차이 영역 x 696 y 136 72×8"
+  ],
+  "back_to": "S5",
+  "same_fail_streak": 1,
+  "route": "/achievement-points",
+  "allowed": [
+    {
+      "error": "Z 390 #1360:142720: sub-nav[1] x 0 (시안 -326±2) · w 390 (시안 716±2)",
+      "reason": "표현 방식 차이(실측): 앱 sub-nav는 390폭 상자 안 가로 스크롤(공통 규칙, 측정 x 0 · w 390)이고, 시안은 활성 '석차·성취도 반영점'을 오른쪽 끝에 보이려고 인스턴스를 716폭 · x −326으로 넓혀 잘라요. 앱은 상자를 스크롤 끝까지 밀어(scrollLeft 657) 활성 탭이 x 250.4 · 폭 139.8로 시안(250 · 140)과 같아요(compare · special-tracks와 같은 방식)."
+    },
+    {
+      "error": "V 768: 차이 영역 x 88 y 112 56×16",
+      "reason": "sub-nav 컴포넌트 한계: Figma sub-nav는 탭이 최대 7개라 768 시안(1537:144121)은 '계열 모아보기'부터 6개만 그리고, 순서도 '석차·성취도 반영점 · 전형 비교'로 nav.ts(내비게이션 단일 출처: … 전형 비교 → 석차·성취도 반영점)와 뒤바뀌어 있어요. 앱은 대학 찾기 소분류 11개를 nav.ts 순서대로 모두 넣고 활성 탭이 보이게 끝까지 밀어요(390과 같은 방식). 그래서 탭 글자·밑줄 위치(y 112~136)만 달라요. 탭을 줄이거나 순서를 바꾸면 메뉴가 빠지거나 다른 화면과 어긋나요."
+    },
+    {
+      "error": "V 768: 차이 영역 x 152 y 112 56×16",
+      "reason": "sub-nav 컴포넌트 한계: Figma sub-nav는 탭이 최대 7개라 768 시안(1537:144121)은 '계열 모아보기'부터 6개만 그리고, 순서도 '석차·성취도 반영점 · 전형 비교'로 nav.ts(내비게이션 단일 출처: … 전형 비교 → 석차·성취도 반영점)와 뒤바뀌어 있어요. 앱은 대학 찾기 소분류 11개를 nav.ts 순서대로 모두 넣고 활성 탭이 보이게 끝까지 밀어요(390과 같은 방식). 그래서 탭 글자·밑줄 위치(y 112~136)만 달라요. 탭을 줄이거나 순서를 바꾸면 메뉴가 빠지거나 다른 화면과 어긋나요."
+    },
+    {
+      "error": "V 768: 차이 영역 x 240 y 112 56×16",
+      "reason": "sub-nav 컴포넌트 한계: Figma sub-nav는 탭이 최대 7개라 768 시안(1537:144121)은 '계열 모아보기'부터 6개만 그리고, 순서도 '석차·성취도 반영점 · 전형 비교'로 nav.ts(내비게이션 단일 출처: … 전형 비교 → 석차·성취도 반영점)와 뒤바뀌어 있어요. 앱은 대학 찾기 소분류 11개를 nav.ts 순서대로 모두 넣고 활성 탭이 보이게 끝까지 밀어요(390과 같은 방식). 그래서 탭 글자·밑줄 위치(y 112~136)만 달라요. 탭을 줄이거나 순서를 바꾸면 메뉴가 빠지거나 다른 화면과 어긋나요."
+    },
+    {
+      "error": "V 768: 차이 영역 x 312 y 112 48×16",
+      "reason": "sub-nav 컴포넌트 한계: Figma sub-nav는 탭이 최대 7개라 768 시안(1537:144121)은 '계열 모아보기'부터 6개만 그리고, 순서도 '석차·성취도 반영점 · 전형 비교'로 nav.ts(내비게이션 단일 출처: … 전형 비교 → 석차·성취도 반영점)와 뒤바뀌어 있어요. 앱은 대학 찾기 소분류 11개를 nav.ts 순서대로 모두 넣고 활성 탭이 보이게 끝까지 밀어요(390과 같은 방식). 그래서 탭 글자·밑줄 위치(y 112~136)만 달라요. 탭을 줄이거나 순서를 바꾸면 메뉴가 빠지거나 다른 화면과 어긋나요."
+    },
+    {
+      "error": "V 768: 차이 영역 x 448 y 112 48×16",
+      "reason": "sub-nav 컴포넌트 한계: Figma sub-nav는 탭이 최대 7개라 768 시안(1537:144121)은 '계열 모아보기'부터 6개만 그리고, 순서도 '석차·성취도 반영점 · 전형 비교'로 nav.ts(내비게이션 단일 출처: … 전형 비교 → 석차·성취도 반영점)와 뒤바뀌어 있어요. 앱은 대학 찾기 소분류 11개를 nav.ts 순서대로 모두 넣고 활성 탭이 보이게 끝까지 밀어요(390과 같은 방식). 그래서 탭 글자·밑줄 위치(y 112~136)만 달라요. 탭을 줄이거나 순서를 바꾸면 메뉴가 빠지거나 다른 화면과 어긋나요."
+    },
+    {
+      "error": "V 768: 차이 영역 x 408 y 112 32×16",
+      "reason": "sub-nav 컴포넌트 한계: Figma sub-nav는 탭이 최대 7개라 768 시안(1537:144121)은 '계열 모아보기'부터 6개만 그리고, 순서도 '석차·성취도 반영점 · 전형 비교'로 nav.ts(내비게이션 단일 출처: … 전형 비교 → 석차·성취도 반영점)와 뒤바뀌어 있어요. 앱은 대학 찾기 소분류 11개를 nav.ts 순서대로 모두 넣고 활성 탭이 보이게 끝까지 밀어요(390과 같은 방식). 그래서 탭 글자·밑줄 위치(y 112~136)만 달라요. 탭을 줄이거나 순서를 바꾸면 메뉴가 빠지거나 다른 화면과 어긋나요."
+    },
+    {
+      "error": "Z 390-filter-sheet #1363:149758: sub-nav[1] x 0 (시안 -326±2) · w 390 (시안 716±2)",
+      "reason": "표현 방식 차이(실측): 앱 sub-nav는 390폭 상자 안 가로 스크롤(공통 규칙, 측정 x 0 · w 390)이고, 시안은 활성 '석차·성취도 반영점'을 오른쪽 끝에 보이려고 인스턴스를 716폭 · x −326으로 넓혀 잘라요. 앱은 상자를 스크롤 끝까지 밀어(scrollLeft 657) 활성 탭이 x 250.4 · 폭 139.8로 시안(250 · 140)과 같아요(compare · special-tracks와 같은 방식)."
+    },
+    {
+      "error": "Z 390-filter-matrix #1363:149975: sub-nav[1] x 0 (시안 -326±2) · w 390 (시안 716±2)",
+      "reason": "표현 방식 차이(실측): 앱 sub-nav는 390폭 상자 안 가로 스크롤(공통 규칙, 측정 x 0 · w 390)이고, 시안은 활성 '석차·성취도 반영점'을 오른쪽 끝에 보이려고 인스턴스를 716폭 · x −326으로 넓혀 잘라요. 앱은 상자를 스크롤 끝까지 밀어(scrollLeft 657) 활성 탭이 x 250.4 · 폭 139.8로 시안(250 · 140)과 같아요(compare · special-tracks와 같은 방식)."
+    },
+    {
+      "error": "Z 390-filter-empty #1363:151936: sub-nav[1] x 0 (시안 -326±2) · w 390 (시안 716±2)",
+      "reason": "표현 방식 차이(실측): 앱 sub-nav는 390폭 상자 안 가로 스크롤(공통 규칙, 측정 x 0 · w 390)이고, 시안은 활성 '석차·성취도 반영점'을 오른쪽 끝에 보이려고 인스턴스를 716폭 · x −326으로 넓혀 잘라요. 앱은 상자를 스크롤 끝까지 밀어(scrollLeft 657) 활성 탭이 x 250.4 · 폭 139.8로 시안(250 · 140)과 같아요(compare · special-tracks와 같은 방식)."
+    },
+    {
+      "error": "Z 390-search #1363:153914: sub-nav[1] x 0 (시안 -326±2) · w 390 (시안 716±2)",
+      "reason": "표현 방식 차이(실측): 앱 sub-nav는 390폭 상자 안 가로 스크롤(공통 규칙, 측정 x 0 · w 390)이고, 시안은 활성 '석차·성취도 반영점'을 오른쪽 끝에 보이려고 인스턴스를 716폭 · x −326으로 넓혀 잘라요. 앱은 상자를 스크롤 끝까지 밀어(scrollLeft 657) 활성 탭이 x 250.4 · 폭 139.8로 시안(250 · 140)과 같아요(compare · special-tracks와 같은 방식)."
+    },
+    {
+      "error": "Z 390-search-empty #1363:155877: sub-nav[1] x 0 (시안 -326±2) · w 390 (시안 716±2)",
+      "reason": "표현 방식 차이(실측): 앱 sub-nav는 390폭 상자 안 가로 스크롤(공통 규칙, 측정 x 0 · w 390)이고, 시안은 활성 '석차·성취도 반영점'을 오른쪽 끝에 보이려고 인스턴스를 716폭 · x −326으로 넓혀 잘라요. 앱은 상자를 스크롤 끝까지 밀어(scrollLeft 657) 활성 탭이 x 250.4 · 폭 139.8로 시안(250 · 140)과 같아요(compare · special-tracks와 같은 방식)."
+    },
+    {
+      "error": "S 390-scroll: 블록 순서 다름 시안 [text-input > filter-chip > data-table > disclaimer-note > sub-nav] / 앱 [sub-nav > text-input > filter-chip > data-table > disclaimer-note]",
+      "reason": "표현 방식 차이(실측): 스크롤 상태에서 sub-nav는 위에 붙어 있어요. 앱은 sticky라 DOM 맨 앞(sub-nav 먼저)이고, 시안은 내용 위에 덮으려고 sub-nav 레이어를 맨 뒤에 둬요. 화면에서는 둘 다 y 56~100에 sub-nav가 있고, 그 아래 카드·고지 순서와 위치가 같아요(합성 이미지 확인, SSIM 390-scroll 0.956 · 390-bottom 0.949)."
+    },
+    {
+      "error": "Z 390-scroll #1363:157854: sub-nav[1] x 0 (시안 -326±2) · w 390 (시안 716±2)",
+      "reason": "표현 방식 차이(실측): 앱 sub-nav는 390폭 상자 안 가로 스크롤(공통 규칙, 측정 x 0 · w 390)이고, 시안은 활성 '석차·성취도 반영점'을 오른쪽 끝에 보이려고 인스턴스를 716폭 · x −326으로 넓혀 잘라요. 앱은 상자를 스크롤 끝까지 밀어(scrollLeft 657) 활성 탭이 x 250.4 · 폭 139.8로 시안(250 · 140)과 같아요(compare · special-tracks와 같은 방식)."
+    },
+    {
+      "error": "S 390-bottom: 블록 순서 다름 시안 [text-input > filter-chip > data-table > disclaimer-note > sub-nav] / 앱 [sub-nav > text-input > filter-chip > data-table > disclaimer-note]",
+      "reason": "표현 방식 차이(실측): 스크롤 상태에서 sub-nav는 위에 붙어 있어요. 앱은 sticky라 DOM 맨 앞(sub-nav 먼저)이고, 시안은 내용 위에 덮으려고 sub-nav 레이어를 맨 뒤에 둬요. 화면에서는 둘 다 y 56~100에 sub-nav가 있고, 그 아래 카드·고지 순서와 위치가 같아요(합성 이미지 확인, SSIM 390-scroll 0.956 · 390-bottom 0.949)."
+    },
+    {
+      "error": "Z 390-bottom #1363:159799: sub-nav[1] x 0 (시안 -326±2) · w 390 (시안 716±2)",
+      "reason": "표현 방식 차이(실측): 앱 sub-nav는 390폭 상자 안 가로 스크롤(공통 규칙, 측정 x 0 · w 390)이고, 시안은 활성 '석차·성취도 반영점'을 오른쪽 끝에 보이려고 인스턴스를 716폭 · x −326으로 넓혀 잘라요. 앱은 상자를 스크롤 끝까지 밀어(scrollLeft 657) 활성 탭이 x 250.4 · 폭 139.8로 시안(250 · 140)과 같아요(compare · special-tracks와 같은 방식)."
+    }
+  ],
+  "notes": [
+    "390: F 글자 짝 132/133 (짝 없는 글자는 T만 본다)",
+    "768: F 글자 짝 128/132 (짝 없는 글자는 T만 본다)",
+    "1440: F 글자 짝 148/153 (짝 없는 글자는 T만 본다)",
+    "390-filter-sheet: F 글자 짝 141/142 (짝 없는 글자는 T만 본다)",
+    "390-filter-matrix: F 글자 짝 60/61 (짝 없는 글자는 T만 본다)",
+    "1440-filter-matrix: F 글자 짝 79/81 (짝 없는 글자는 T만 본다)",
+    "390-filter-empty: F 글자 짝 18/19 (짝 없는 글자는 T만 본다)",
+    "390-search: F 글자 짝 45/46 (짝 없는 글자는 T만 본다)",
+    "1440-search: F 글자 짝 64/66 (짝 없는 글자는 T만 본다)",
+    "390-search-empty: F 글자 짝 18/19 (짝 없는 글자는 T만 본다)",
+    "1440-search-empty: F 글자 짝 37/39 (짝 없는 글자는 T만 본다)",
+    "1440-bottom: F 글자 짝 148/153 (짝 없는 글자는 T만 본다)",
+    "390-scroll: F 글자 짝 131/132 (짝 없는 글자는 T만 본다)",
+    "390-bottom: F 글자 짝 131/132 (짝 없는 글자는 T만 본다)"
+  ],
+  "images": {
+    "390": "work/_cache/impl/achievement-points-390.png",
+    "768": "work/_cache/impl/achievement-points-768.png",
+    "1440": "work/_cache/impl/achievement-points-1440.png",
+    "390-filter-sheet": "work/_cache/impl/achievement-points-390-filter-sheet.png",
+    "390-filter-matrix": "work/_cache/impl/achievement-points-390-filter-matrix.png",
+    "1440-filter-matrix": "work/_cache/impl/achievement-points-1440-filter-matrix.png",
+    "390-filter-empty": "work/_cache/impl/achievement-points-390-filter-empty.png",
+    "390-search": "work/_cache/impl/achievement-points-390-search.png",
+    "1440-search": "work/_cache/impl/achievement-points-1440-search.png",
+    "390-search-empty": "work/_cache/impl/achievement-points-390-search-empty.png",
+    "1440-search-empty": "work/_cache/impl/achievement-points-1440-search-empty.png",
+    "1440-bottom": "work/_cache/impl/achievement-points-1440-bottom.png",
+    "390-scroll": "work/_cache/impl/achievement-points-390-scroll.png",
+    "390-bottom": "work/_cache/impl/achievement-points-390-bottom.png"
+  },
+  "ssim": {
+    "390": 0.9649,
+    "768": 0.9748,
+    "1440": 0.9877,
+    "390-filter-sheet": 0.9871,
+    "390-filter-matrix": 0.9648,
+    "1440-filter-matrix": 0.9894,
+    "390-filter-empty": 0.9828,
+    "390-search": 0.9723,
+    "1440-search": 0.9897,
+    "390-search-empty": 0.9828,
+    "1440-search-empty": 0.992,
+    "1440-bottom": 0.9922,
+    "390-scroll": 0.9561,
+    "390-bottom": 0.9507
+  }
+}

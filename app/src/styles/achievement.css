@@ -104,3 +104,11 @@
   .ach-points .ach-cards { grid-auto-rows: minmax(607px, auto); } /* 시안 PC: 카드마다 높이 607(조합표 카드 높이)로 같아요 — 한 장만 남아도 같은 높이 */
 }
 .shell:has(.ach-points) .topbar__actions > .teacher-lock__button { display: none; } /* 시안 page-header: 기준일 배지 + mode-switch만 */
+
+/* 태블릿 768(시안 1537:144121): 390과 같은 배치(방식 칩 1개 → 시트, 카드 한 줄 하나)를 콘텐츠 x 96 · 폭 648로.
+   검색은 sub-nav 아래 20, 조합표는 학교 칸까지 6칸을 같은 폭(101)으로 나눠요 */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .shell:has(.ach-points) .appbar-title { padding-left: var(--spacing-lg); }
+  .shell__content:has(.ach-points) { padding-top: 20px; }
+  .ach-points .ach-table--matrix .ach-row { grid-template-columns: minmax(0, 1fr) repeat(var(--ach-n), minmax(0, 1fr)); }
+}
