@@ -214,11 +214,20 @@
 .guide__steps { display: flex; flex-direction: column; gap: 8px; }
 .guide__steps li { display: flex; gap: 12px; }
 .guide__steps li > span { flex: none; width: 16px; font-weight: 600; line-height: 23px; font-variant-numeric: tabular-nums; }
+/* 할 일 캡처(app/public/guide, guide_shots.py): 모바일은 단계 위, PC 학생은 단계 오른쪽. 그림자·모서리 없이 hairline 테두리만(design.md) */
+.guide__how { display: flex; flex-direction: column; gap: 16px; }
+.guide__shot { display: block; max-width: 100%; height: auto; border: 1px solid var(--color-hairline); box-sizing: border-box; }
+.guide__shot-link { display: block; max-width: 100%; }
+.guide__how--student .guide__shot-link { align-self: center; }
+.guide__how--student .guide__shot { width: 240px; }
+.guide__how--teacher .guide__shot { width: 100%; }
 
 @media (min-width: 1024px) {
   .guide__layout { display: grid; grid-template-columns: 240px minmax(0, 720px); justify-content: center; gap: 48px; align-items: start; }
   .guide__toc { position: sticky; top: 24px; flex-direction: column; gap: 0; overflow: visible; padding: 0; border-left: 1px solid var(--color-hairline); }
   .guide__toc a { padding: 8px 16px; background: none; white-space: normal; }
   .guide__toc a:hover, .guide__toc a:focus-visible { color: var(--color-accent); }
+  .guide__how--student { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 32px; align-items: start; }
+  .guide__how--student .guide__shot-link { grid-column: 2; grid-row: 1; }
   .guide__narrow { align-self: center; width: 100%; max-width: 800px; }
 }

@@ -12,6 +12,8 @@ export interface GuideTask {
   link?: { to: string; label: string };
   /** 선생님: PC 프로그램 사이드바 메뉴 */
   menu?: string;
+  /** 캡처 app/public/guide/<id>.webp 의 대체 텍스트(화면에 보이는 것). 없으면 캡처 없음. 캡처는 python app/tools/guide_shots.py 로 다시 찍어요 */
+  alt?: string;
 }
 
 export interface GuideRoleContent {
@@ -31,6 +33,7 @@ export const GUIDE: Record<GuideRole, GuideRoleContent> = {
     tasks: [
       {
         id: 'grade-input', title: '성적 입력하기',
+        alt: '성적 입력 화면(휴대폰). 학기 탭에서 2-1을 고른 상태로 과목별 학점·성취도·석차등급이 보이고, 오른쪽 위에 ‘성적 파일’ 버튼이 있어요.',
         steps: [
           '메뉴 ‘성적 › 성적 입력’을 열어요.',
           '‘+ 과목 추가’(처음에는 ‘과목 추가하기’)를 눌러 성적표를 보며 과목을 넣고 ‘저장’을 눌러요.',
@@ -41,6 +44,7 @@ export const GUIDE: Record<GuideRole, GuideRoleContent> = {
       },
       {
         id: 'five-to-nine', title: '5등급을 9등급 기준으로 읽기',
+        alt: '5 to 9 화면(휴대폰). ‘내 성적 분석’ 탭에 내 환산 9등급(참고 추정)이 범위로 나오고, 아래에 1~9 위치 막대가 보여요.',
         steps: [
           '먼저 성적 입력에서 과목 성적을 넣어요.',
           '메뉴 ‘성적 › 5 to 9’를 열고 ‘내 성적 분석’을 골라요.',
@@ -51,6 +55,7 @@ export const GUIDE: Record<GuideRole, GuideRoleContent> = {
       },
       {
         id: 'univ-score', title: '대학별 환산 점수 보기',
+        alt: '대학별 환산 화면(휴대폰). ‘내 환산’ 탭에 관심 대학마다 교과·출결·합계 점수 카드가 환산 기준 순서로 보여요.',
         steps: [
           '메뉴 ‘성적 › 대학별 환산’을 열어요. 담은 대학이 없으면 ‘관심 대학 담기’를 눌러요.',
           '전형계획에서 궁금한 전형의 ‘관심에 담기’를 눌러요.',
@@ -61,6 +66,7 @@ export const GUIDE: Record<GuideRole, GuideRoleContent> = {
       },
       {
         id: 'admissions', title: '전형계획·입결 찾기',
+        alt: '전형계획 화면(휴대폰). 대학·학과 검색칸과 ‘필터’, 전형 유형 칩 아래에 전형 목록이 보여요.',
         steps: [
           '메뉴 ‘대학 찾기 › 전형계획’에서 지역·전형 유형 같은 조건으로 좁혀요.',
           '전형을 누르면 주요 전형 요약과 시행계획 원문을 함께 볼 수 있어요.',
@@ -70,6 +76,7 @@ export const GUIDE: Record<GuideRole, GuideRoleContent> = {
       },
       {
         id: 'susiro', title: '수시 6장 짜기',
+        alt: '수시로 화면(휴대폰). A안에 6장을 담은 상태로, 위에 조합 점검 경고(면접 일정 겹침)와 아래에 ‘상담카드 보내기’ 버튼이 보여요.',
         steps: [
           '전형계획이나 수시 입결에서 ‘관심에 담기’를 누르거나, ‘원서·서류 체크리스트’에 지원할 전형을 등록해요.',
           '메뉴 ‘수시 전략 › 수시로’에서 빈 칸의 ‘+ 대학 담기’를 누르고 ‘담을 전형 고르기’에서 골라요.',
@@ -80,6 +87,7 @@ export const GUIDE: Record<GuideRole, GuideRoleContent> = {
       },
       {
         id: 'mock-score', title: '모의고사와 수능 최저 확인하기',
+        alt: '모의고사 화면(휴대폰). 고른 시험과 ‘시험 바꾸기’, 수능 최저 충족 현황, 영역별 원점수와 예상 등급(추정) 범위가 보여요.',
         steps: [
           '메뉴 ‘성적 › 모의고사’에서 시험을 고르고 ‘원점수 넣기’를 눌러요.',
           '영역별 원점수를 넣으면 예상 등급(추정)이 범위로 보여요.',
@@ -90,6 +98,7 @@ export const GUIDE: Record<GuideRole, GuideRoleContent> = {
       },
       {
         id: 'send', title: '선생님께 상담카드 보내기',
+        alt: '상담카드 보내기 창(휴대폰). ‘QR로 보여주기’·‘파일로 저장’ 탭과 학급 코드·번호·별칭 칸, 아래에 ‘파일로 저장’ 버튼이 보여요.',
         steps: [
           '수시로에 1장 이상 담고 ‘상담카드 보내기’를 눌러요. 모의고사 화면의 ‘선생님께 보내기’도 같은 방법이에요.',
           '‘QR로 보여주기’ 또는 ‘파일로 저장’ 중 하나를 골라 선생님께 전해요.',
@@ -99,10 +108,11 @@ export const GUIDE: Record<GuideRole, GuideRoleContent> = {
       },
       {
         id: 'backup', title: '기록 백업·다른 기기로 옮기기',
+        alt: '암호화 백업·복원 창(휴대폰). ‘백업 암호’ 칸 아래에 ‘백업 내려받기’·‘백업 파일 열기’·‘닫기’ 버튼이 있어요.',
         steps: [
           'PC는 사이드바 아래 ‘백업’, 휴대폰은 ‘더보기 › 학생 기록 백업·복원’을 눌러요.',
-          '‘백업 파일 만들기’를 고르고 암호(8자 이상)를 넣은 뒤 ‘백업 내려받기’를 눌러요.',
-          '새 기기에서는 ‘백업에서 되살리기’를 고르고, 같은 암호를 넣은 뒤 ‘백업 파일 열기’ → ‘현재 데이터 대신 복원’을 눌러요.',
+          '‘백업 암호’에 8자 이상 암호를 넣고 ‘백업 내려받기’를 눌러요.',
+          '새 기기에서도 같은 창을 열어 같은 암호를 넣은 뒤 ‘백업 파일 열기’ → ‘현재 데이터 대신 복원’을 눌러요.',
           '암호를 잃어버리면 복원할 수 없어요. 공용 기기에서는 쓰고 나서 이 기기의 데이터를 지워 주세요.',
         ],
         link: { to: '/grade-input?backup=1', label: '백업' },
@@ -119,6 +129,7 @@ export const GUIDE: Record<GuideRole, GuideRoleContent> = {
     tasks: [
       {
         id: 't-install', title: '설치·업데이트',
+        alt: '교사 프로그램을 처음 열었을 때의 우리 반 홈(PC). 학급이 없어서 ‘우리 반 시작하기’ 안내와 ‘학급 만들기’ 버튼이 보여요.',
         steps: [
           '‘Windows용 내려받기’를 눌러 설치 파일(unavi-teacher-setup.exe)을 받아요.',
           '‘Windows PC 보호’ 창이 뜨면 ‘추가 정보’를 누른 뒤 ‘실행’을 눌러요. 전자 서명 전 시범판이라 나오는 안내예요.',
@@ -128,6 +139,7 @@ export const GUIDE: Record<GuideRole, GuideRoleContent> = {
       },
       {
         id: 't-class', title: '학급 만들기',
+        alt: '학급 만들기 창(PC). 반 이름 칸과 명단(한 줄에 한 명 · 번호 별칭) 칸, ‘닫기’·‘학급 만들기’ 버튼이 보여요.',
         steps: [
           '‘우리 반 홈’에서 ‘학급 만들기’를 눌러요.',
           '반 이름과 명단(한 줄에 한 명 · 번호 별칭)을 넣어요. 실명 대신 별칭을 써요.',
@@ -137,6 +149,7 @@ export const GUIDE: Record<GuideRole, GuideRoleContent> = {
       },
       {
         id: 't-import', title: '성적 불러오기',
+        alt: '성적 불러오기 화면(PC). 파일·열 맞추기·검증·반영 단계 중 검증 단계로, 반영할 학생 수와 확인할 오류 행, 오른쪽 아래 ‘○명 반영하기’ 버튼이 보여요.',
         steps: [
           '‘파일 고르기’로 성적 파일(xlsx·csv, 첫 줄은 머리글)을 골라요.',
           '파일의 열을 항목에 맞춘 뒤 ‘검증하기’를 눌러요.',
@@ -146,6 +159,7 @@ export const GUIDE: Record<GuideRole, GuideRoleContent> = {
       },
       {
         id: 't-cards', title: '상담카드 수합',
+        alt: '카드 받기 창(PC). ‘QR로 받기’·‘파일로 받기’ 탭, 카드 파일을 끌어 놓는 칸과 ‘파일 고르기’, ‘표에 반영하기’ 버튼이 보여요.',
         steps: [
           '‘카드 받기’를 눌러요.',
           '‘QR로 받기’ 또는 ‘파일로 받기’를 골라 학생이 보낸 카드를 받아요.',
@@ -155,6 +169,7 @@ export const GUIDE: Record<GuideRole, GuideRoleContent> = {
       },
       {
         id: 't-counsel', title: '학생 상담·상담 처방전',
+        alt: '학생 상담 화면(PC). 왼쪽 학생 명단, 가운데 고른 학생의 ‘처방전 만들기’ 버튼과 상담 메모 칸·‘메모 저장’ 버튼, 오른쪽 학생 요약이 보여요.',
         steps: [
           '학생을 고르고 상담 내용을 적은 뒤 ‘메모 저장’을 눌러요(Ctrl + Enter).',
           '‘처방전 만들기’를 눌러 상담 처방전을 열어요.',
@@ -165,6 +180,7 @@ export const GUIDE: Record<GuideRole, GuideRoleContent> = {
       },
       {
         id: 't-minimum', title: '수능 최저 판정',
+        alt: '수능 최저 판정 화면(PC). 먼저 볼 학생 요약 아래 ‘학생별 판정’ 표에 학생마다 충족·근접·미충족이 아이콘과 이름으로 나오고, ‘xlsx 내보내기’ 버튼이 있어요.',
         steps: [
           '먼저 ‘성적 불러오기’로 모의고사 등급을 반영해요.',
           '‘학생별 판정’에서 학생마다 충족·근접·미충족을 확인해요.',
@@ -174,15 +190,17 @@ export const GUIDE: Record<GuideRole, GuideRoleContent> = {
       },
       {
         id: 't-results', title: '결과 집계',
+        alt: '결과 집계 화면(PC). ‘수시 결과’·‘가채점 수합’ 탭, 지원·합격 요약, ‘대학별’·‘학생별’ 전환과 ‘저장’ 버튼, 대학별 집계 표가 보여요.',
         steps: [
           '‘수시 결과’와 ‘가채점 수합’ 중 볼 탭을 골라요.',
           '‘대학별’ 또는 ‘학생별’로 바꿔 봐요.',
-          '‘결과 저장’에서 저장 형식을 골라 내려받아요.',
+          '‘저장’을 누르고 저장 형식을 골라 내려받아요.',
         ],
         menu: '수합·집계 › 결과 집계',
       },
       {
         id: 't-sync', title: '서버에 저장·다른 PC로 옮기기',
+        alt: '우리 반 홈 아래 ‘학급 관리’를 펼친 모습(PC). 학급 코드와 로그인 안내가 보이고, 로그인하면 이 자리에 ‘서버에 저장’·‘서버에서 불러오기’ 버튼이 나와요.',
         steps: [
           '프로그램에서 로그인한 뒤 ‘우리 반 홈’의 ‘서버에 저장’을 눌러 백업해요.',
           '새 PC에 프로그램을 설치하고 로그인해 ‘서버에서 불러오기’를 눌러요.',

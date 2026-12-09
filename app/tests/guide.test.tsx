@@ -1,4 +1,5 @@
 import 'fake-indexeddb/auto';
+import { existsSync } from 'node:fs';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, expect, test } from 'vitest';
@@ -32,7 +33,7 @@ test('?role=teacher: 선생님 탭, PC 프로그램 안내와 메뉴 이름', ()
   expect(screen.getByRole('link', { name: 'Windows용 내려받기' }).getAttribute('href')).toBe('https://github.com/scieum/jinhak_gwe/releases/latest/download/unavi-teacher-setup.exe');
   expect(tasks(container)).toEqual(GUIDE.teacher.tasks.map(t => t.title));
   // 교사 항목은 웹 링크 대신 프로그램 메뉴
-  expect(container.querySelector('.guide__tasks a')).toBeNull();
+  expect(container.querySelector('.guide__tasks a:not(.guide__shot-link)')).toBeNull();
   expect(within(container.querySelector('#guide-t-import') as HTMLElement).getByText('프로그램에서 ‘성적 관리 › 성적 불러오기’ 메뉴')).toBeTruthy();
 });
 
@@ -42,4 +43,21 @@ test('탭을 누르면 역할이 바뀐다', () => {
   expect(tasks(container)).toEqual(GUIDE.teacher.tasks.map(t => t.title));
   fireEvent.click(screen.getByRole('button', { name: '학생' }));
   expect(tasks(container)).toEqual(GUIDE.student.tasks.map(t => t.title));
+});
+
+test('할 일마다 캡처가 대체 텍스트와 함께 나온다(학생 = 휴대폰, 선생님 = PC 크기)', () => {
+  for (const [role, w, h] of [['student', '390', '844'], ['teacher', '1440', '900']] as const) {
+    const { container } = render(<MemoryRouter initialEntries={[`/guide${role === 'teacher' ? '?role=teacher' : ''}`]}><App /></MemoryRouter>);
+    for (const t of GUIDE[role].tasks.filter(t => t.alt)) {
+      const img = within(container.querySelector(`#guide-${t.id}`) as HTMLElement).getByRole('img', { name: t.alt });
+      expect(img.getAttribute('src')).toBe(`/guide/${t.id}.webp`);
+      expect(existsSync(`public/guide/${t.id}.webp`), `${t.id} 캡처 없음 — python app/tools/guide_shots.py`).toBe(true);
+      expect(img.getAttribute('loading')).toBe('lazy');
+      expect([img.getAttribute('width'), img.getAttribute('height')]).toEqual([w, h]);
+    }
+    cleanup();
+  }
+  // 학생 할 일은 전부 캡처가 있다(선생님 ‘학생 기능’은 PC 프로그램 사이드바라 웹 빌드로 찍을 수 없어 빠짐)
+  expect(GUIDE.student.tasks.every(t => t.alt)).toBe(true);
+  expect(GUIDE.teacher.tasks.filter(t => !t.alt).map(t => t.id)).toEqual(['t-student']);
 });

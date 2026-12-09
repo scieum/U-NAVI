@@ -7,6 +7,8 @@ import { Eyebrow, FAQ, SiteFooter, TEACHER_DOWNLOAD } from './About';
 import '../styles/about.css';
 
 const num = (i: number) => String(i + 1).padStart(2, '0');
+// 캡처 원본 크기(app/tools/guide_shots.py 뷰포트): 학생 = 휴대폰, 선생님 = PC
+const SHOT: Record<GuideRole, { width: number; height: number }> = { student: { width: 390, height: 844 }, teacher: { width: 1440, height: 900 } };
 
 /** 사용 가이드(/guide): 서비스 소개와 같은 셸 밖 공개 페이지. 문구는 data/guide.ts, 역할은 ?role=teacher로 유지해요. */
 export function Guide() {
@@ -74,7 +76,10 @@ export function Guide() {
             {content.tasks.map((t, i) => <li key={t.id} id={`guide-${t.id}`} className="about__feature">
               <Eyebrow>{num(i)}</Eyebrow>
               <h3 className="about__title">{t.title}</h3>
-              <ol className="guide__steps">{t.steps.map((s, j) => <li key={j}><span className="about__small about__accent">{j + 1}</span><p className="about__body">{s}</p></li>)}</ol>
+              <div className={`guide__how guide__how--${role}`}>
+                {t.alt && <a className="guide__shot-link" href={`${import.meta.env.BASE_URL}guide/${t.id}.webp`} target="_blank" rel="noreferrer" aria-label={`${t.title} 화면 크게 보기`}><img className="guide__shot" src={`${import.meta.env.BASE_URL}guide/${t.id}.webp`} alt={t.alt} loading="lazy" decoding="async" {...SHOT[role]} /></a>}
+                <ol className="guide__steps">{t.steps.map((s, j) => <li key={j}><span className="about__small about__accent">{j + 1}</span><p className="about__body">{s}</p></li>)}</ol>
+              </div>
               {t.link ? <Link className="t-link" to={t.link.to}>{t.link.label} 화면 열기 ›</Link> : t.menu ? <p className="about__small">프로그램에서 ‘{t.menu}’ 메뉴</p> : null}
             </li>)}
           </ul>
