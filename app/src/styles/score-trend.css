@@ -179,3 +179,22 @@ button.trd-target__name { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .trd-trace summary .icon { transition: none; } }
 /* 시안 390 app-bar 오른쪽 여백 16(앱 셸 20) — '목표 대학' 글자 오른쪽 끝 358 */
 @media (max-width: 1023px) { .shell:has(.score-trend) .appbar__actions { margin-right: -4px; } }
+
+/* 태블릿 768(시안 1514:141575): 모바일 구성 그대로, 본문 좌우 24 · 위 16, 줄바꿈 맞춤 해제, 차트는 350 고정(값 비율 유지, 오른쪽 빈칸) */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .shell:has(.score-trend) .appbar-title { min-height: 40px; padding-left: var(--spacing-lg); } /* 시안 제목 x 96 · 제목 줄 40 → sub-nav y 96 */
+  .shell:has(.score-trend) .sub-nav__tab { padding-inline: 12.5px; } /* 시안 탭 폭 82·82·64·95·78 */
+  .shell__content:has(.score-trend) { padding-inline: var(--spacing-lg); padding-top: var(--spacing-md); }
+  .score-trend > .screen-heading { display: none; }
+  .trd-summary, .trd-target__criteria { max-width: none; }
+  .trd-target:has(.trd-result) .trd-target__need { min-height: 0; }
+  .trd-note.disclaimer-note { min-height: 0; }
+  .score-trend .trd-chart { width: 350px; }
+  .score-trend .trd-table--mock thead th:first-child { width: auto; } /* 시안 data-table: 숫자 열 58 · 회차 열이 나머지 */
+  .score-trend .trd-table--mock thead th.num { width: 58px; }
+}
+/* 태블릿 768 시안(1514:141584): '목표 대학'은 회색 알약 버튼(90×44), 오른쪽 끝 732 */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .shell:has(.score-trend) .appbar__actions { margin-right: 16px; }
+  .appbar__actions .trd-target-action { position: relative; top: 1px; background: var(--color-canvas-soft); color: var(--color-ink); } /* 시안 글자 y 22 */
+}
