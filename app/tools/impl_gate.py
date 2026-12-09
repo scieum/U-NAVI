@@ -72,10 +72,14 @@ def frame_ids(slug):
     build = json.loads((WORK / slug / "05-build.json").read_text(encoding="utf-8"))
     # 교사·관리자 화면은 PC 프로그램 전용이라(2026-12-09 사용자 결정) 태블릿 768 시안이 없어요. 학생 화면은 768이 꼭 있어야 해요.
     pc_only = route_of(slug).startswith(("/teacher", "/admin"))
-    out = [(k, build["frames"][k], None) for k in FRAMES if not (k == "768" and pc_only and k not in build["frames"])]
     sp = WORK / slug / "impl-states.json"
-    if sp.exists():
-        for key, how in json.loads(sp.read_text(encoding="utf-8")).items():
+    states = json.loads(sp.read_text(encoding="utf-8")) if sp.exists() else {}
+    # impl-states.json에 기본 프레임 이름("768" 등)을 적으면 그 프레임의 재현 방법이 돼요(counsel-rx/768 = 학생 화면)
+    out = [(k, build["frames"][k], states.get(k)) for k in FRAMES if not (k == "768" and pc_only and k not in build["frames"])]
+    if states:
+        for key, how in states.items():
+            if key in FRAMES:
+                continue
             nid = (build.get("states") or {}).get(key)
             if not nid:
                 raise ValueError(f"impl-states.json '{key}': 05-build.json states에 없는 키예요")
