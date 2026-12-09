@@ -26,7 +26,9 @@
 .si .segmented-control__option { flex: 1 1 0; min-width: 0; min-height: 40px; padding: 0; border: 0; font: inherit; font-size: 15px; line-height: 22.5px; font-weight: 600; color: var(--color-text-muted); background: none; white-space: nowrap; }
 .si .segmented-control__option[aria-pressed='true'] { background: var(--color-accent-soft); color: var(--color-ink); }
 .si .segmented-control__option:disabled { color: var(--color-text-muted); cursor: default; }
-.si-exam .si-field > .segmented-control { width: 232px; }
+.si-exam .si-field > .segmented-control,
+.si-card.filter-panel .si-field > .segmented-control { width: 232px; } /* 2026-12-09 사용자 피드백: 파일 단계 시험 종류도 검증 단계 시안(232)처럼 넉넉하게 */
+.si-card.filter-panel .si-field { flex-wrap: wrap; }
 .si-exam .si-field > .si-include { width: 288px; }
 .si-exam__row { display: flex; align-items: center; gap: 32px; }
 

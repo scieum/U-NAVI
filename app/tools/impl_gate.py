@@ -70,7 +70,9 @@ def _token():
 def frame_ids(slug):
     """(뷰포트 이름, 노드 id, 재현 방법) 목록: 기본 프레임 두 장 + impl-states.json에 적힌 상태 프레임."""
     build = json.loads((WORK / slug / "05-build.json").read_text(encoding="utf-8"))
-    out = [(k, build["frames"][k], None) for k in FRAMES]
+    # 교사·관리자 화면은 PC 프로그램 전용이라(2026-12-09 사용자 결정) 태블릿 768 시안이 없어요. 학생 화면은 768이 꼭 있어야 해요.
+    pc_only = route_of(slug).startswith(("/teacher", "/admin"))
+    out = [(k, build["frames"][k], None) for k in FRAMES if not (k == "768" and pc_only and k not in build["frames"])]
     sp = WORK / slug / "impl-states.json"
     if sp.exists():
         for key, how in json.loads(sp.read_text(encoding="utf-8")).items():
