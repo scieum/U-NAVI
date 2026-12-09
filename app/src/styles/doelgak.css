@@ -154,3 +154,14 @@
 .dg-others .dg-card__numbers .t-caption { white-space: normal; overflow-wrap: anywhere; }
 .dg-card__range { flex-wrap: wrap; }
 .dg-card__range strong { overflow-wrap: normal; word-break: keep-all; }
+/* 태블릿 768(시안 1519:138939): 콘텐츠 x 96 · 폭 648. 묶음 안 univ-card 2열(사이 1, 같은 줄 높이 맞춤), 묶음 머리는 왼쪽 끝 */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .shell:has(.doelgak) .appbar-title { padding-left: var(--spacing-lg); }
+  .shell__content:has(.doelgak) { padding-inline: var(--spacing-lg); }
+  .dg-toolbar { margin-top: 0; }
+  .dg-lane { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1px; margin-inline: 0; }
+  .dg-lane > :not(.dg-card) { grid-column: 1 / -1; }
+  .dg-lane > header { padding: 0; }
+  .dg-card + .dg-card { margin-top: 0; }
+  .dg-lane > .dg-card:nth-of-type(n+3) { margin-top: 1px; } /* 셋째 카드부터 다음 줄: 줄 사이 1(모바일 list와 같음) */
+}
