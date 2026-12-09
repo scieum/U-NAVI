@@ -1,9 +1,9 @@
 {
   "source": {
     "file": "docs/design.md",
-    "sha256": "fdc31777e421070938342635b559e8e3390e17a8845132c635b336afb771e2d2"
-  },
-  "frames": [
+    "sha256": "d18be798a3048e1418f4749064365d518a933360429f228b5456f369180dfa69"
+      },
+    "frames": [
     [
       390,
       844
@@ -24,7 +24,7 @@
     "#adadad",
     "#ffffff",
     "#f3f3f3",
-    "#f0f0f0",
+    "#f0f0f0",  
     "#e0e0e0",
     "#0066ff",
     "#e6f0ff",

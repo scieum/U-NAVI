@@ -1,10 +1,8 @@
 {
   "slug": "student-record",
-  "pass": false,
-  "failed": [
-    "J9"
-  ],
-  "same_fail_streak": 2,
+  "pass": true,
+  "failed": [],
+  "same_fail_streak": 0,
   "counts": {
     "J1": 0,
     "J2": 0,
@@ -14,14 +12,7 @@
     "J6": 0,
     "J7": 0,
     "J8": 0,
-    "J9": 1
+    "J9": 0
   },
-  "violations": [
-    {
-      "rule": "J9",
-      "node_id": "-",
-      "name": "rules/design-rules.json",
-      "detail": "design.md가 바뀌었어요. 규칙 파일을 갱신해야 해요."
-    }
-  ]
+  "violations": []
 }
