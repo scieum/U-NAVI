@@ -98,7 +98,7 @@ function ImportBody({ info, students, mocks }: ClassState & { info: NonNullable<
       <p className="si-caption">{kind === 'mock' ? '영역 등급(국어·수학·영어·한국사·탐구1·탐구2)은 꼭 있어야 하고, 원점수·백분위는 파일에 있을 때만 함께 반영할 수 있어요' : '학기별 5등급 평균(1-1~3-2)을 불러와요. 빈 학기는 그대로 둬요.'}</p>
       <div className="si-file"><Icon name="file-text" size={24} /><span>{fileName} · {rows.length - 1}행 · 열 {mapped}개 맞춤</span>
         <label className="button-pill-soft si-pill"><Icon name="upload" size={20} />다른 파일 올리기
-          <input type="file" accept=".xlsx,.csv" className="sr-only" aria-label="성적 파일 고르기" onChange={e => { read(e.target.files?.[0]); e.target.value = ''; }} /></label></div>
+          <input type="file" accept=".xlsx,.csv,.pdf" className="sr-only" aria-label="성적 파일 고르기" onChange={e => { read(e.target.files?.[0]); e.target.value = ''; }} /></label></div>
     </section>;
   const note = <span className="si-caption">학급 데이터는 이 기기에만 암호화해서 저장돼요</span>;
 
@@ -112,8 +112,8 @@ function ImportBody({ info, students, mocks }: ClassState & { info: NonNullable<
         <SegmentedControl label="불러올 성적" value={kind} onChange={setKind} options={[{ value: 'mock', label: '모의고사 등급' }, { value: 'school', label: '내신 학기 평균' }]} />
         {kind === 'mock' ? <ExamRow {...{ year, setYear, month, setMonth, examKind, setExamKind }} /> : <p className="t-body-sm text-muted">학기별 5등급 평균(1-1~3-2)을 불러와요. 빈 학기는 그대로 둬요.</p>}
         <p className="si-caption">{kind === 'mock' ? '영역 등급(국어·수학·영어·한국사·탐구1·탐구2)을 불러와요. 원점수·백분위는 아직 받지 않아요.' : '반영하면 같은 학기 값은 새 값으로 바뀌어요.'}</p>
-        <label className="drop-zone"><span>성적 파일(xlsx·csv)을 골라 주세요 · 첫 줄은 머리글</span><span className="button-outline">파일 고르기</span>
-          <input type="file" accept=".xlsx,.csv" className="sr-only" aria-label="성적 파일 고르기" onChange={e => { read(e.target.files?.[0]); e.target.value = ''; }} /></label>
+        <label className="drop-zone"><span>성적 파일(xlsx·csv·pdf)을 골라 주세요 · 첫 줄은 머리글</span><span className="button-outline">파일 고르기</span>
+          <input type="file" accept=".xlsx,.csv,.pdf" className="sr-only" aria-label="성적 파일 고르기" onChange={e => { read(e.target.files?.[0]); e.target.value = ''; }} /></label>
         <ButtonOutline onClick={template}>번호·별칭을 채운 양식 내려받기</ButtonOutline>
       </section>
     </>}

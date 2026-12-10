@@ -101,6 +101,7 @@
 /* 빈 상태: 흰 카드 가운데 empty-state */
 .rs-card--empty { display: grid; place-items: center; min-height: max(320px, calc(100vh - 278px)); }
 .rs .rs-empty { display: grid; justify-items: center; gap: 4px; max-width: 480px; padding: 32px 0; background: none; text-align: center; }
+@media (min-width: 1024px) { .rs .rs-card > .rs-empty { margin: 0 auto; } } /* PC 모의고사 탭 카드 안에서도 가운데(2026-12-10 사용자 요청). 태블릿은 본문 폭 648 그대로 */
 .rs-empty .icon svg { stroke-width: 1; } /* 48px에서도 선 굵기 2px(시안) */
 .rs-empty h2 { margin: 12px 0 0; font-size: 17px; font-weight: 700; line-height: 23px; }
 .rs .rs-empty p { margin: 0; color: var(--color-text-muted); font-size: 13px; line-height: 20px; }

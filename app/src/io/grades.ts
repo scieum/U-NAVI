@@ -71,7 +71,8 @@ export function rowsToGrades(rows: unknown[][]): ImportPreview {
 export async function readSheetRows(file: File): Promise<unknown[][]> {
   if (file.size > 10_000_000) throw new Error('10MB 이하 파일을 선택해 주세요.');
   if (/.csv$/i.test(file.name)) return parseCsv(await file.text());
-  if (!/.xlsx$/i.test(file.name)) throw new Error('CSV 또는 XLSX 파일을 선택해 주세요.');
+  if (/.pdf$/i.test(file.name)) return readPdfTable(file);
+  if (!/.xlsx$/i.test(file.name)) throw new Error('CSV · XLSX · PDF 파일을 선택해 주세요.');
   const { Workbook } = await import('exceljs');
   const workbook = new Workbook(); await workbook.xlsx.load(await file.arrayBuffer());
   const sheet = workbook.worksheets[0];
@@ -92,6 +93,65 @@ export async function xlsxOf(sheetName: string, headers: readonly string[], rows
   return await workbook.xlsx.writeBuffer() as ArrayBuffer;
 }
 export const templateXlsx = () => xlsxOf('성적', gradeHeaders, []);
+
+export interface PdfCellToken extends PdfToken { w: number }
+/** 한 쪽의 글자 조각을 표로: '번호'(또는 '번') 칸이 있는 줄이 머리글, 그 아래 번호가 숫자인 줄만 학생 행.
+ *  값은 머리글 칸 가운데에 가장 가까운 열로 넣어서 빈 칸(결시)이 있어도 열이 밀리지 않아요. 머리글이 없는 쪽은 앞 쪽 머리글을 이어 써요.
+ *  shortcut: 머리글이 두 줄로 나뉜 표(위 '탐구', 아래 '1 · 2')는 아래 줄만 머리글로 읽어요. 그런 성적표가 실제로 오면 여러 줄 머리글 합치기 추가 */
+export function pdfTableRows(pages: PdfCellToken[][]): string[][] {
+  let header: { text: string; center: number }[] | null = null, numberCol = -1;
+  const rows: string[][] = [];
+  for (const tokens of pages) {
+    const lines: { y: number; tokens: PdfCellToken[] }[] = [];
+    for (const t of tokens.filter(t => t.text.trim()).sort((a, b) => b.y - a.y || a.x - b.x)) {
+      let line = lines.find(l => Math.abs(l.y - t.y) < 3);
+      if (!line) { line = { y: t.y, tokens: [] }; lines.push(line); }
+      line.tokens.push(t);
+    }
+    for (const line of lines) {
+      const cells: { text: string; x: number; end: number }[] = [];
+      for (const t of line.tokens.sort((a, b) => a.x - b.x)) {
+        const last = cells[cells.length - 1], gap = last ? t.x - last.end : Infinity;
+        if (gap < 4) { last.text += (gap < 1.5 ? '' : ' ') + t.text.trim(); last.end = t.x + t.w; }
+        else cells.push({ text: t.text.trim(), x: t.x, end: t.x + t.w });
+      }
+      const n = cells.findIndex(c => /^번호?$/.test(c.text.replace(/\s/g, '')));
+      if (n >= 0) {
+        const next = cells.map(c => ({ text: c.text, center: (c.x + c.end) / 2 }));
+        if (!header) rows.push(next.map(c => c.text));
+        else if (next.length !== header.length) throw new Error('쪽마다 표 머리글이 달라요. 엑셀로 내보낸 파일을 이용해 주세요.');
+        header = next; numberCol = n; continue;
+      }
+      if (!header) continue;
+      const row = header.map(() => '');
+      for (const c of cells) {
+        const center = (c.x + c.end) / 2;
+        const col = header.reduce((best, h, i) => Math.abs(h.center - center) < Math.abs(header![best].center - center) ? i : best, 0);
+        row[col] = row[col] ? `${row[col]} ${c.text}` : c.text;
+      }
+      if (/^\d+$/.test(row[numberCol])) rows.push(row);
+    }
+  }
+  if (!header) throw new Error("PDF에서 '번호' 머리글이 있는 표를 찾지 못했어요. 엑셀·CSV로 내보낸 파일을 이용해 주세요.");
+  return rows;
+}
+async function readPdfTable(file: File): Promise<string[][]> {
+  const pdf = await import('pdfjs-dist');
+  pdf.GlobalWorkerOptions.workerSrc = new URL('pdfjs-dist/build/pdf.worker.min.mjs', import.meta.url).href;
+  const task = pdf.getDocument({ data: new Uint8Array(await file.arrayBuffer()) });
+  try {
+    const doc = await task.promise;
+    if (doc.numPages > 60) throw new Error('60쪽 이하 PDF를 선택해 주세요.');
+    const pages: PdfCellToken[][] = [];
+    for (let n = 1; n <= doc.numPages; n++) {
+      const page = await doc.getPage(n), content = await page.getTextContent();
+      pages.push(content.items.flatMap(i => 'str' in i ? [{ text: i.str, x: i.transform[4], y: i.transform[5], w: i.width }] : []));
+      page.cleanup();
+    }
+    if (!pages.flat().some(t => t.text.trim())) throw new Error('글자 층이 없는 스캔 PDF예요. 엑셀·CSV로 내보낸 파일을 이용해 주세요.');
+    return pdfTableRows(pages);
+  } finally { await task.destroy(); }
+}
 
 export interface PdfToken { text: string; x: number; y: number }
 export function pdfLines(tokens: PdfToken[]): string[] {
