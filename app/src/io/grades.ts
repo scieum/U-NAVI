@@ -1,3 +1,4 @@
+import { MOCK_AREAS } from '../domain/scoreImport';
 import { newGrade, semesters, subjectTypes, validateGrade, type GradeRecord, type Semester } from '../domain/student';
 import { subjectCatalog } from '../data/subject-catalog';
 
@@ -135,6 +136,22 @@ export function pdfTableRows(pages: PdfCellToken[][]): string[][] {
   if (!header) throw new Error("PDF에서 '번호' 머리글이 있는 표를 찾지 못했어요. 엑셀·CSV로 내보낸 파일을 이용해 주세요.");
   return rows;
 }
+/** 전국연합학력평가 '성적일람표(학급별)' PDF: 학생 줄 = 번호 · 성명 · 값 24칸
+ *  (국어 표준·석차·백분위·등급 | 수학 4칸 | 영어 등급 | 한국사 등급 | 사탐 4칸 | 과탐 4칸 | 직탐 4칸 | 제2외국어 선택과목·등급).
+ *  등급만 골라 번호 · 국어 · 수학 · 영어 · 한국사 · 탐구1 · 탐구2 표로 바꿔요. 실명은 앱에 들이지 않아요(명단은 별칭, 번호로만 맞춰요).
+ *  탐구1·2 = 사탐 · 과탐 · 직탐 중 값이 있는 앞의 두 영역. 미응시 칸 '-'는 빈 칸(결시). */
+export function mockSheetRows(lines: string[]): string[][] {
+  const rows: string[][] = [['번호', ...MOCK_AREAS]];
+  for (const line of lines) {
+    const t = line.trim().split(/\s+/), values = t.slice(-24);
+    if (!/^\d{1,2}$/.test(t[0]) || t.length < 26 || !values.every(v => /^(-|\d+(\.\d+)?)$/.test(v))) continue;
+    const grade = (i: number) => values[i] === '-' ? '' : values[i];
+    const inquiry = [13, 17, 21].map(grade).filter(Boolean);
+    rows.push([t[0], grade(3), grade(7), grade(8), grade(9), inquiry[0] ?? '', inquiry[1] ?? '']);
+  }
+  if (rows.length < 2) throw new Error('성적일람표에서 학생 줄을 찾지 못했어요. 엑셀·CSV로 내보낸 파일을 이용해 주세요.');
+  return rows;
+}
 async function readPdfTable(file: File): Promise<string[][]> {
   const pdf = await import('pdfjs-dist');
   pdf.GlobalWorkerOptions.workerSrc = new URL('pdfjs-dist/build/pdf.worker.min.mjs', import.meta.url).href;
@@ -149,6 +166,8 @@ async function readPdfTable(file: File): Promise<string[][]> {
       page.cleanup();
     }
     if (!pages.flat().some(t => t.text.trim())) throw new Error('글자 층이 없는 스캔 PDF예요. 엑셀·CSV로 내보낸 파일을 이용해 주세요.');
+    const lines = pages.flatMap(p => pdfLines(p));
+    if (lines.some(l => l.replace(/\s/g, '').includes('성적일람표'))) return mockSheetRows(lines);
     return pdfTableRows(pages);
   } finally { await task.destroy(); }
 }

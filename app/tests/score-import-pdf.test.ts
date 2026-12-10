@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { pdfTableRows, type PdfCellToken } from '../src/io/grades';
+import { mockSheetRows, pdfTableRows, type PdfCellToken } from '../src/io/grades';
 
 // 반별 모의고사 성적표 PDF를 흉내 낸 가짜 글자 조각(실제 학생 정보 없음). 열 가운데 x: 번호 50 · 이름 120 · 국어 200 · 수학 260
 const t = (text: string, x: number, y: number, w = 20): PdfCellToken => ({ text, x: x - w / 2, y, w });
@@ -21,5 +21,20 @@ describe('pdfTableRows', () => {
   });
   it('번호 머리글이 없으면 알려 줘요', () => {
     expect(() => pdfTableRows([[t('이름', 120, 760)]])).toThrow(/번호/);
+  });
+});
+
+// 학력평가 성적일람표(학급별) 줄 배치를 흉내 낸 가짜 자료(실제 학생 정보 없음)
+describe('mockSheetRows', () => {
+  it('영역별 등급만 골라 번호로 맞추고, 실명은 버려요', () => {
+    const rows = mockSheetRows([
+      '2026학년도 10월 전국연합학력평가 성적일람표1(학급별)',
+      '2 8 가상고등학교 24 24 / 306483 24 / 303972 24 / 300542 24 / 299592 24 / 299170 0 / 3359 2026. 10. 20.',
+      '번호 성 명',
+      '1 가람 91 79 35.53 6 93 73 48.31 5 6 2 51 56 50.77 5 51 69 55.87 4 - - - - - -',
+      '3 나래 - - - - 91 85 44.60 5 4 2 - - - - 56 47 70.25 4 48 10 60.00 3 - -',
+      '학급평균 91.8 93.0 47.5 52.2 0.0',
+    ]);
+    expect(rows).toEqual([['번호', '국어', '수학', '영어', '한국사', '탐구1', '탐구2'], ['1', '6', '5', '6', '2', '5', '4'], ['3', '', '5', '4', '2', '4', '3']]);
   });
 });
