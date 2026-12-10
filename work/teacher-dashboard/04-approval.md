@@ -1,6 +1,6 @@
 상태: 승인
-승인자: 사용자(채팅 승인 — "teacher-dashboard, student-record, counsel, minimum-board, score-import 승인했어")
-날짜: 2026-12-09
+승인자: 사용자(채팅 승인 — "teacher-dashboard 승인했어", 오늘 할 일 아이콘·인원수 Route Blue 변경 후)
+날짜: 2026-12-10
 반려 사유:
 체크리스트:
 - [x] 명도 대비 4.5:1
