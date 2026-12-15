@@ -1,0 +1,30 @@
+{
+  "slug": "saenggibu-ai",
+  "gate": "G5",
+  "pass": true,
+  "errors": [],
+  "back_to": null,
+  "same_fail_streak": 0,
+  "route": "/saenggibu-ai",
+  "allowed": [
+    {
+      "error": "Z 390 #351:38511: sub-nav[1] x 0 (시안 -170±2) · w 390 (시안 560±2)",
+      "reason": "표현 방식 차이(실측 2026-12-09): 앱 sub-nav는 390폭 상자 안에서 가로 스크롤해요(공통 셸 규칙, x 0 · w 390). 시안은 스크롤 상태를 그리려고 인스턴스를 560폭으로 넓혀 x −170에 두고 'sub-nav scroll' 프레임(1550:5802)으로 잘라요. 앱은 같은 560폭(왼쪽 여백 20 + 탭 65·154·82·117·85 + 끝 여백 37)을 170만큼 밀어서, 보이는 탭 x가 시안과 0px 차이예요(수시로 −150, 원서·서류 체크리스트 −85, 입시 일정 69, 상담 질문·할 일 151, 생기부 AI 268). V 차이 영역도 없어요(special-tracks · achievement-points · compare와 같은 방식)."
+    }
+  ],
+  "notes": [
+    "390: F 글자 짝 82/175 (짝 없는 글자는 T만 본다)",
+    "768: F 글자 짝 82/175 (짝 없는 글자는 T만 본다)",
+    "1440: F 글자 짝 69/162 (짝 없는 글자는 T만 본다)"
+  ],
+  "images": {
+    "390": "work/_cache/impl/saenggibu-ai-390.png",
+    "768": "work/_cache/impl/saenggibu-ai-768.png",
+    "1440": "work/_cache/impl/saenggibu-ai-1440.png"
+  },
+  "ssim": {
+    "390": 0.971,
+    "768": 0.9849,
+    "1440": 0.9882
+  }
+}

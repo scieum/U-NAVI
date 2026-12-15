@@ -20,9 +20,17 @@ const SAMPLE: [string, AchievementScheme][] = [
     rank_points: { 1: 100, 2: 97, 3: 93, 4: 85, 5: 70 }, achievement_points: { A: 100, B: 90, C: 80 }, no_rank_subjects: 'bonus', no_rank_detail: '진로선택 상위 3과목 성취도를 따로 더해요' })],
 ];
 
+/** 솔빛대학교 원문 발췌(가상) — 대학별 환산 검산 모드 근거 영역(work/univ-score/02-spec.md 1-1)이 같은 규칙으로 계산한 단계 6~10과 맞물려요.
+ *  관리자 탭 초안(sampleAchievementDrafts) 시안은 발췌 없이 그려져 있어서 학생 화면 항목에만 붙여요. */
+export const SOLBIT_EV = [
+  '학생부 교과 성적은 석차등급 점수와 성취도 점수를 80:20으로 합산하여 반영함',
+  '교과 성적 반영 점수 = 교과 평균 점수 × 9.5',
+  '미인정 지각·조퇴·결과 3회는 미인정 결석 1일로 환산함',
+];
+
 /** 학생 화면 샘플: 4곳 모두 검수 완료 */
 export const sampleAchievementEntries: AchievementEntry[] = SAMPLE.map(([university, s]) =>
-  ({ ...s, university, campus: '본교', source_url: URL, reviewers: [...REVIEWERS], reviewed_at: '2026-11-24' }));
+  ({ ...s, ...(university === '솔빛대학교' ? { ev: [...SOLBIT_EV] } : {}), university, campus: '본교', source_url: URL, reviewers: [...REVIEWERS], reviewed_at: '2026-11-24' }));
 
 /** 전형 상세 시안(성균관대학교 학생부교과(학교장추천) · data/sample/programDetail.ts)용: 값은 가람대학교 조합표와 같아요 */
 export const sampleProgramAchievement: AchievementEntry = { ...sampleAchievementEntries[0], university: '성균관대학교', programs: ['학생부교과(학교장추천)'] };

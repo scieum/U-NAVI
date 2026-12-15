@@ -1,45 +1,49 @@
-# 01-research — 생기부 AI (saenggibu-ai)
+# 01-research — 생기부 AI (saenggibu-ai) · v3 변경
 
 대상 화면: 생기부 AI 분석 (PRD 6-8, 9장 R-AI, 7-5 / design.md 생기부 AI 절, Responsive Strategy "생기부 AI" 행)
 유저스토리: 학종 준비생이 생기부를 붙여넣어 역량 진단·근거 문장·면접 예상 질문을 받는다 (story-service 3).
+v3 변경 근거: docs/04_prd.md 안 만들 것 2(우리 서버·API 키 없음), docs/03_domain-story.md. 이전 리서치는 01-research.prev-2026-12-14-v3.md.
 
-화면 요건 요약
-- 흐름: 영역별 붙여넣기 + 희망 계열·학과 → 개인정보 가림 확인(확인 체크해야 전송 버튼 켜짐, R-AI-001) → 결과
-- 결과: 학업·진로·공동체 역량 5단계 + 한 줄 근거 / 역량별 근거 인용(원문 위치) / 학과 연계성 / 보완점 3~5 / 면접 예상 질문 10(근거 연결 + 질문 의도)
-- 고지: "AI 진단은 참고용이며 실제 평가와 다를 수 있습니다", "생기부 내용을 바꾸라는 지시가 아닙니다"
-- 모바일: 붙여넣기 → 가림 확인 → 결과(역량 카드 → 근거 인용 → 면접 질문) 단계형
-- PC: 왼쪽 원문(가림 표시), 오른쪽 결과. 근거 인용을 누르면 원문 위치로 이동
-- 쓸 컴포넌트: mask-preview, competency-card, evidence-quote, ai-label (+ text-input, button-primary, disclaimer-note)
-- 금지: AI 결과에 판정 색, NEVER-2 표현(합격 가능성·보장으로 읽히는 말)
+화면 요건 요약 (v3)
+- 흐름: 1) 영역별 붙여넣기(기존) 2) 기기 안 이름·학교 가리기 + 가림 확인(기존, R-AI-001) 3) 앱이 "분석 프롬프트 + 가린 생기부"를 한 덩어리로 만들어 [Claude에서 열기] / [ChatGPT에서 열기] → 클립보드 복사 + 새 창. 길이 한도 때문에 영역별로 나눠 보낼 수 있어야 함 4) AI 답을 복사해 앱에 다시 붙여넣기 5) 앱이 형식(JSON) 검사 → 기존 결과 구성으로 표시 6) 형식이 깨졌으면 "AI에게 다시 보낼 문장" 복사 제공
+- 결과 구성: 이전과 같음(역량 5단계 + 근거 인용 + 학과 연계성 + 보완점 + 면접 예상 질문). 결과 화면 레퍼런스는 이전 리서치(prev P4~P7)를 그대로 쓴다
+- 지킬 것: 합격 가능성·확률 표현 금지(NEVER-2), 결과는 저장하지 않음, 서버 전송 없음 고지, AI 결과에 판정 색 금지
 
-검색어: "AI 분석 결과"(0건) / "리포트"(교육&도서) / "AI 분석"(PC) / OCR "개인정보 동의"+체크박스 / "통계·리포트"+아코디언(PC) / 스텝퍼×AI / OCR "AI 참고용"(0건) → "참고용"×AI
+검색어: AI × 스텝퍼(pattern+component) / OCR "복사되었습니다" / OCR "붙여넣기" / OCR "ChatGPT" / OCR "형식이 올바르지" / OCR "마스킹"
 
 ## 레퍼런스
 
-- [L1] 뤼튼 (MOBILE) — AI 레포트 작성 1단계: 상단에 "1. 과제 설명 / 2. 내용 선정 / 3. 구조 잡기" 단계 탭, 회색 채움 긴 텍스트 입력칸 + 글자 수 카운터(0/500), 필수 입력 전 하단 "다음" 버튼 비활성 — https://uibowl.io/name/%EB%A4%BC%ED%8A%BC?patterns=AI&imgId=cmam3vemk0003lh0e7rif5c56
-- [L2] 라이프캐치 (MOBILE) — 바텀시트 동의: 굵은 제목 + "전체 동의" + 필수 항목 체크박스 목록, 모두 체크 전 하단 주요 버튼이 옅은 비활성 상태 — https://uibowl.io/name/%EB%9D%BC%EC%9D%B4%ED%94%84%EC%BA%90%EC%B9%98?patterns=%EA%B2%80%EC%83%89&imgId=cmqzaqkdh0005il0467y4vjx5
-- [L3] 수퍼빈 (MOBILE) — 회원가입 1/4단계: 상단 숫자 점 스텝퍼(1·2·3·4) + 제목·설명 + 동의 체크 + 주요 버튼, 버튼 아래 회색 박스 "주의사항" — https://uibowl.io/name/%EC%88%98%ED%8D%BC%EB%B9%88?patterns=%EB%A1%9C%EA%B7%B8%EC%9D%B8%C2%B7%ED%9A%8C%EC%9B%90%EA%B0%80%EC%9E%85&imgId=cmvop3rp6000wjq07e9qtmpbr
-- [L4] 플랭 (MOBILE) — AI 레벨테스트 결과 리포트: 머리에 "AI REPORT" 배지 + 분석일자, 결과를 "라벨(작게) → 값(굵게)" 카드로 세로 나열, 하단 고정 확인 버튼 — https://uibowl.io/name/%ED%94%8C%EB%9E%AD?patterns=%ED%86%B5%EA%B3%84%C2%B7%EB%A6%AC%ED%8F%AC%ED%8A%B8&patternName=%EB%A0%88%EB%B2%A8%ED%85%8C%EC%8A%A4%ED%8A%B8%20%EA%B2%B0%EA%B3%BC%EB%A6%AC%ED%8F%AC%ED%8A%B8
-- [L5] 해피문데이 (MOBILE) — AI 에이전트 답변: 답변 바로 아래 작은 회색 캡션 "모든 정보는 의학적 진단이 아닌 참고용입니다", 이어서 질문형 문장 알약 목록 — https://uibowl.io/name/%ED%95%B4%ED%94%BC%EB%AC%B8%EB%8D%B0%EC%9D%B4?patterns=AI&imgId=cmtwlect10011l904xa0wu3am
-- [L6] 네이버페이 (MOBILE) — AI 브리핑: 본문 아래 회색 글머리 고지 묶음(생성형 AI 요약 참고 자료, 원문 확인 권장, 최종 판단 책임) — https://uibowl.io/name/%EB%84%A4%EC%9D%B4%EB%B2%84%ED%8E%98%EC%9D%B4?patterns=AI&imgId=cmsx00zsi000hkz04elipsuer
-- [L7] 토스증권 (MOBILE) — AI 실시간 이슈: 항목 카드마다 "n개 출처" 캡션, 목록 끝에 서비스명 + 참고용 고지 캡션 — https://uibowl.io/name/%ED%86%A0%EC%8A%A4%EC%A6%9D%EA%B6%8C?patterns=AI&imgId=cmruggywg00pmjv04qabb0pti
-- [L8] 리스닝마인드.AI (PC) — AI 브랜드 인식 분석하기: 왼쪽 아이콘 레일 셸, 본문 위 "STEP 1/3" 캡션 + 굵은 질문형 제목 + 가는 리드문, 넓은 입력칸 하나 + 예시 칩 — https://uibowl.io/website/%EB%A6%AC%EC%8A%A4%EB%8B%9D%EB%A7%88%EC%9D%B8%EB%93%9C.AI?patterns=AI&patternName=%EB%B8%8C%EB%9E%9C%EB%93%9C%20%EC%9D%B8%EC%8B%9D%20%EB%B6%84%EC%84%9D%ED%95%98%EA%B8%B0
-- [L9] Semrush (PC) — AI 분석: 왼쪽 사이드바 + 가운데 큰 제목·리드문·입력칸 하나로 시작, 이후 결과 화면은 탭·아코디언·표로 구성 — https://uibowl.io/website/Semrush?patterns=AI&patternName=AI%20%EB%B6%84%EC%84%9D
-- [L10] 피처링 (PC) — 리포트(브랜드 점유율): 사이드바 + 리포트 본문, 지표 설명을 모달·툴팁으로 덧붙이고 세부를 아코디언·탭으로 접어 둠 — https://uibowl.io/website/%ED%94%BC%EC%B2%98%EB%A7%81?patterns=%ED%86%B5%EA%B3%84%C2%B7%EB%A6%AC%ED%8F%AC%ED%8A%B8&patternName=%EB%B8%8C%EB%9E%9C%EB%93%9C%20%EC%A0%90%EC%9C%A0%EC%9C%A8
-- [L11] 레뷰 (REVU) (PC) — 캠페인 보고서: 머리에 제목 + 가로 진행 단계 막대, 그 아래 요약 숫자 카드 4개 가로 배치 → 차트 순서 — https://uibowl.io/website/%EB%A0%88%EB%B7%B0%20(REVU)?patterns=%ED%86%B5%EA%B3%84%C2%B7%EB%A6%AC%ED%8F%AC%ED%8A%B8&patternName=%EC%95%A0%EB%93%9C%EC%84%BC%ED%84%B0%EC%BA%A0%ED%8E%98%EC%9D%B8%EB%B3%B4%EA%B3%A0%EC%84%9C
+- [L1] 뤼튼 (MOBILE) — AI 레포트 작성: 상단 "1. 과제 설명 / 2. 내용 선정 / 3. 구조 잡기" 단계 탭(현재 단계만 굵게 + 밑줄), 회색 채움 긴 입력칸 + 글자 수 카운터(0/500), 필수 입력 전 하단 "다음" 비활성 — https://uibowl.io/name/%EB%A4%BC%ED%8A%BC?patterns=AI&patternName=%EB%A0%88%ED%8F%AC%ED%8A%B8
+- [L2] 닥터다이어리 (MOBILE) — AI 식단 기록(스텝퍼 포함 흐름): 입력 방법 두 가지 "검색" / "촬영"을 같은 크기 타일로 나란히, 아래 하단 고정 "저장" 주요 버튼 — https://uibowl.io/name/%EB%8B%A5%ED%84%B0%EB%8B%A4%EC%9D%B4%EC%96%B4%EB%A6%AC?patterns=AI&patternName=%EC%8B%9D%EB%8B%A8%20%EC%A0%95%EB%B3%B4%20%EC%A0%80%EC%9E%A5
+- [L3] 해피문데이 (MOBILE) — AI 에이전트 질문: 화면 하단에 두 선택지 "별로 안 그래" / "응, 힘들어"를 같은 폭·같은 무게의 버튼으로 나란히 — https://uibowl.io/name/%ED%95%B4%ED%94%BC%EB%AC%B8%EB%8D%B0%EC%9D%B4?patterns=AI&patternName=%EC%9B%94%EA%B2%BD%20%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8
+- [L4] 포스티 (MOBILE) — 공유하기: 복사 직후 화면 하단 짙은 스낵바 "링크가 복사되었습니다." 한 줄 — https://uibowl.io/name/%ED%8F%AC%EC%8A%A4%ED%8B%B0?patterns=%EA%B8%B0%ED%83%80&imgId=cmukh02e4000njm04hw124j5s
+- [L5] 알파스퀘어 (MOBILE) — 친구초대 코드 복사: 복사 후 바텀시트 제목 "추천코드 복사" + 본문 "'SWDRKT'가 복사되었습니다. 친구에게 내 추천코드를 공유해 보세요." + 확인 버튼. 복사된 값과 다음 할 일을 함께 알려 줌 — https://uibowl.io/name/%EC%95%8C%ED%8C%8C%EC%8A%A4%ED%80%98%EC%96%B4?patterns=%EC%B4%88%EB%8C%80%ED%95%98%EA%B8%B0%C2%B7%EB%B0%9B%EA%B8%B0&imgId=cmv8wu4na004ojv06642x1l4c
+- [L6] 포스텔러 (MOBILE) — 사주 일간 결과: 본문 끝 오른쪽에 아이콘+글자 "복사" / "공유" 텍스트 버튼, 누르면 하단 스낵바 "운세 내용이 클립보드로 복사되었습니다." — https://uibowl.io/name/%ED%8F%AC%EC%8A%A4%ED%85%94%EB%9F%AC?patterns=%EC%A1%B0%ED%9A%8C%ED%95%98%EA%B8%B0&imgId=cmr9xjxph0010l2048mczlbru
+- [L7] 코빗 (MOBILE) — 출금 주소 입력: 입력칸 오른쪽 안쪽에 작은 "붙여넣기" 텍스트 버튼, 값이 없으면 하단 "다음" 비활성 — https://uibowl.io/name/%EC%BD%94%EB%B9%97?patterns=%EA%B3%84%EC%A2%8C&imgId=cmr8gyc4o0011l5049fmf0f0s
+- [L8] 마이비 (MOBILE) — 쿠폰 등록 바텀시트: 입력칸 + 오른쪽 "붙여넣기" 알약 버튼, 아래 "꼭 확인하세요!" 글머리 안내 3줄, 하단 "취소" / "쿠폰 등록하기"(입력 전 비활성) — https://uibowl.io/name/%EB%A7%88%EC%9D%B4%EB%B9%84?patterns=%EC%BF%A0%ED%8F%B0&imgId=cmw8it9yf0037jz08s4jpg5cb
+- [L9] 스꾸 (MOBILE) — 말풍선 만들기: 오른쪽 위 "복사" 버튼, 누르면 버튼 근처에 말풍선 "복사 완료! 붙여넣기 해보세요" — 복사 확인과 다음 행동(다른 앱에 붙여넣기)을 한 문장에 — https://uibowl.io/name/%EC%8A%A4%EA%BE%B8?patterns=%EC%83%9D%EC%84%B1%ED%95%98%EA%B8%B0&imgId=cmv3b4iuz000vjn06r22jeyxh
+- [L10] 제타 (MOBILE) — 글쓰기: ChatGPT에서 복사한 글을 앱 입력칸에 붙여넣은 상태, 상단에 시스템 알림 "ChatGPT에서 zeta에 붙여넣기함". 외부 AI → 앱으로 되돌아오는 붙여넣기 흐름의 실제 모습 — https://uibowl.io/name/%EC%A0%9C%ED%83%80?patterns=%EC%BB%A4%EB%AE%A4%EB%8B%88%ED%8B%B0&imgId=cmvhfws7h000yk10751ukyjk2
+- [L11] 스톡나우 (MOBILE) — 서비스 소개: "쓰던 AI에 StockNow를 연결하세요. Claude·ChatGPT 같은 AI 어시스턴트가…" 굵은 제목 + 가는 리드문, 하단 고정 줄에 "주소 복사"(외곽선) / "링크 보내기"(채움) 두 버튼 나란히 + 위 캡션 "PC 브라우저에서 app.stocknow.ai 로 접속하세요" — https://uibowl.io/name/%EC%8A%A4%ED%86%A1%EB%82%98%EC%9A%B0?patterns=%EC%83%81%EC%84%B8%EC%A0%95%EB%B3%B4%20%28PDP%29&imgId=cmwzxw3wm003fjs087s8wsqm8
+- [L12] 런드리고 (MOBILE) — 회원가입: 상단 가는 진행 막대, 입력칸 테두리 강조 + 바로 아래 작은 오류 문구 "이메일 형식이 올바르지 않습니다.", 하단 "다음" 비활성 — https://uibowl.io/name/%EB%9F%B0%EB%93%9C%EB%A6%AC%EA%B3%A0?patterns=%EB%A1%9C%EA%B7%B8%EC%9D%B8%C2%B7%ED%9A%8C%EC%9B%90%EA%B0%80%EC%9E%85&imgId=cmq4v7wtp005vl804ruf1eu6r
+- [L13] 세모 (MOBILE) — 오답 등록 오류: 짙은 토스트 + 느낌표 아이콘 "이미지 파일 형식이 올바르지 않습니다." / "업로드에 실패했어요. 다시 시도해 주세요." — 원인과 다음 행동을 나눠 말함 — https://uibowl.io/name/%EC%84%B8%EB%AA%A8?patterns=%EA%B8%B0%ED%83%80&imgId=cmrix16wi0005l104me58sitc
+- [L14] 아정당 (MOBILE) — 본인확인: 주민번호 뒷자리 첫 글자만 두고 "2●●●●●●"로 가림, 휴대폰 칸 테두리 강조 + 아래 "휴대폰번호 형식이 올바르지 않습니다", 확인 비활성 — https://uibowl.io/name/%EC%95%84%EC%A0%95%EB%8B%B9?patterns=%EC%9D%B8%EC%A6%9D%ED%95%98%EA%B8%B0&imgId=cmlfbihkr000nl8041fk6cxxm
+- [L15] 카카오골프예약 (MOBILE) — 자료 제출: 미리 채워진 개인정보를 "010********", "a0*********@nate.com"처럼 가린 채 보여 줌, 첨부 칸 아래 "민감정보는 마스킹 후 업로드" 주의 문구 — https://uibowl.io/name/%EC%B9%B4%EC%B9%B4%EC%98%A4%EA%B3%A8%ED%94%84%EC%98%88%EC%95%BD?patterns=%EB%AC%B8%EC%9D%98%ED%95%98%EA%B8%B0&imgId=cmtwlup2p01r9lf04rqi8n1dh
+- [L16] 다나와 자동차 (MOBILE) — 이벤트 유의사항: 회색 박스 "유의사항" + 글머리 목록, 그중 "주민등록번호 뒷자리는 반드시 마스킹 처리하여 업로드" — https://uibowl.io/name/%EB%8B%A4%EB%82%98%EC%99%80%20%EC%9E%90%EB%8F%99%EC%B0%A8?patterns=%EA%B8%B0%ED%9A%8D%EC%A0%84%C2%B7%EC%9D%B4%EB%B2%A4%ED%8A%B8&imgId=cmwzx60sw000hl207y11fe6lp
 
 ## 반영 포인트
 
-- P1: 3단계 흐름(붙여넣기 → 가림 확인 → 결과)을 화면 위에 "단계 n/3" 표시로 고정해 지금 어디인지 보여준다. 모바일은 상단 단계 표시 + 한 화면 한 단계, PC는 본문 위 캡션 "STEP n/3" + 굵은 제목 + 가는 리드문(700/300 대비). design.md에 스테퍼 컴포넌트가 없으므로 S2에서 caption 텍스트 또는 segmented-control 모양으로만 표현한다 (모바일/PC) [근거: L1, L3, L8, L11]
-- P2: 붙여넣기 단계는 영역별(교과 세특, 창체 자율·동아리·진로, 행동특성) text-input을 세로로 두고 각 칸에 글자 수 카운터를 붙인다. 필수 칸이 비어 있으면 button-primary를 비활성으로 둔다. PC는 입력칸을 넓게 하나씩, 본문 폭 720px 안에서 (모바일/PC) [근거: L1, L8, L9]
-- P3: 가림 확인은 "확인해야 켜지는 버튼" 패턴을 그대로 쓴다. mask-preview 하단에 체크박스 "가린 내용을 확인했어요" 하나를 두고, 체크 전 주요 버튼은 text-faint 비활성. 버튼 아래에 회색 안내 박스로 "가린 뒤의 텍스트만 전송되고 서버에 저장되지 않아요"를 둔다. 모바일은 한 화면 단계, PC는 왼쪽 원문(가림 블록) + 오른쪽 확인 패널 (모바일/PC) [근거: L2, L3]
-- P4: 결과 머리는 ai-label("AI 분석 · 참고용") + 분석일자 캡션, 그 아래 competency-card 3장을 "역량 이름 → 5단계 점 → 한 줄 근거" 순으로 세로 나열한다. L4의 초록 배지·색 아이콘은 가져오지 않고 흑백 알약으로 바꾼다(AI 결과 판정 색 금지). PC는 오른쪽 결과 열에서 같은 순서 (모바일/PC) [근거: L4, L11]
-- P5: 근거 인용(evidence-quote)마다 출처 캡션("2학년 화학Ⅰ 세특")을 붙여 어디서 왔는지 바로 보이게 한다. 모바일은 역량 카드 아래 인용 목록, PC는 인용을 누르면 왼쪽 원문 해당 문장으로 스크롤 + accent-soft 잠깐 칠함(design.md 규칙, 레퍼런스에 분할 화면 사례는 없음) (모바일/PC) [근거: L7]
-- P6: 참고용 고지는 두 곳에 둔다. AI 블록 바로 아래 작은 회색 캡션 한 줄 + 결과 맨 끝 disclaimer-note 묶음("AI 진단은 참고용이며 실제 평가와 다를 수 있어요", "생기부 내용을 바꾸라는 지시가 아니에요"). caption + text-muted, 색 없음 (모바일/PC) [근거: L5, L6, L7]
-- P7: 면접 예상 질문 10개와 보완점은 길어지므로 접어 둔다. 질문 문장을 행 제목으로, 펼치면 "질문 의도" + 연결된 근거 인용. 모바일은 아코디언 행(rounded.sm, canvas-soft), PC는 오른쪽 결과 열 안 아코디언/탭 (모바일/PC) [근거: L5, L9, L10]
+- P1: 단계 표시를 4단계로 다시 짠다: "붙여넣기 → 가림 확인 → AI에 보내고 답 받기 → 결과". 현재 단계만 굵게, 나머지는 text-muted(L1 탭 방식) 또는 가는 진행 막대(L12). design.md에 스테퍼가 없으므로 이전과 같이 caption "단계 n/4" 텍스트로만 표현한다. 모바일은 한 화면 한 단계, PC는 본문 위 캡션 + 굵은 제목 (모바일/PC) [근거: L1, L12]
+- P2: [Claude에서 열기] / [ChatGPT에서 열기]는 같은 폭·같은 무게의 버튼 두 개를 한 줄에 나란히 둔다. 어느 한쪽을 채움으로 강조하지 않는다(특정 서비스 추천으로 읽히지 않게, L11의 외곽선/채움 차등과 브랜드 그라데이션은 가져오지 않음). 버튼 위에 가는 리드문 한 줄 "쓰고 있는 AI를 골라요. 내용이 복사되고 새 창이 열려요". 모바일은 하단 고정 줄 50:50, PC는 본문 폭 안 가로 두 칸 (모바일/PC) [근거: L2, L3, L11]
+- P3: 복사 완료 피드백은 토스트만 쓰지 않는다. 사용자가 곧 다른 창으로 떠나므로 (a) 누른 버튼 근처에 남는 확인 문장 "복사했어요. 새 창에서 붙여넣기(Ctrl+V / 길게 눌러 붙여넣기) 하세요"와 (b) 짧은 스낵바를 함께 둔다. 돌아왔을 때도 "복사함" 상태가 남아 있어야 한다. 문장은 "복사 사실 + 다음 할 일" 순서 (모바일/PC) [근거: L4, L5, L6, L9]
+- P4: 길이 한도 대비 "영역별로 나눠 보내기"는 영역 행 목록(교과 세특 / 창체 / 행동특성 …)으로 보여 주고, 행마다 오른쪽에 작은 "복사" 텍스트 버튼 + 보낸 뒤 "복사함" 표시를 둔다. 목록 위에 "n개 중 m개 복사함" 캡션. 한 번에 보내기가 기본, 나눠 보내기는 그 아래 보조 링크로 펼친다 (모바일/PC) [근거: L6, L11]
+- P5: AI 답 받기 칸은 넓은 text-input 하나 + 칸 안 오른쪽 위 "붙여넣기" 텍스트 버튼(클립보드 읽기). 비어 있으면 아래 "결과 보기" 주요 버튼 비활성. 입력칸 위 라벨 "Claude·ChatGPT 답을 통째로 복사해 붙여넣어요". 외부 AI → 앱 복귀 흐름은 시스템 붙여넣기 알림이 뜨는 것이 정상이므로 따로 막지 않는다 (모바일/PC) [근거: L7, L8, L10]
+- P6: 형식(JSON) 오류는 입력칸 바로 아래 인라인 문구로 알린다: 원인 한 줄("답의 형식이 맞지 않아 결과를 만들 수 없어요") + 다음 행동 한 줄 + [AI에게 다시 보낼 문장 복사] 보조 버튼. 토스트만으로 알리지 않는다(사라지면 무엇을 해야 할지 모름). 색은 design.md에 있는 오류/주의 토큰만 쓰고, 없으면 아이콘 + 문구로만 표시한다(S2에서 확인) (모바일/PC) [근거: L12, L13, L14]
+- P7: 가림 미리보기(mask-preview)는 원문 자리에 가림 기호를 그대로 끼워 보여 준다: 이름 "김○○ → ●●●", 학교 "○○고 → [학교]"처럼 앞 한 글자 정도만 남기거나 표식으로 바꾼다. 미리보기 아래에 회색 주의 박스 글머리 "이름·학교는 가린 뒤 복사돼요 / 우리 서버로 보내지 않아요 / 결과는 저장하지 않아요" (모바일/PC) [근거: L14, L15, L16]
+- P8: 고지 묶음 위치는 두 곳: 보내기 단계(P2 버튼 바로 아래)에 "서버 전송 없음·저장 안 함" 캡션, 결과 끝에 disclaimer-note(AI 참고용, 생기부 수정 지시 아님 — 이전 리서치 P6 그대로). "꼭 확인하세요" 식 회색 글머리 박스, 색 없음 (모바일/PC) [근거: L8, L16]
 
 ## 가져오지 않을 것
 
-- L4 초록 배지, L7 상승·하락 빨강/파랑 화살표, L1·L2 브랜드 블루·민트 버튼 → 흑백 + 잉크 알약 버튼만 (design.md Colors, AI 결과 판정 색 금지)
-- 점수·등급 그래프, 레벨 수치를 크게 강조하는 리포트 연출(L4, L11 숫자 카드) → 역량은 5단계 점과 한 줄 근거만. 결과를 평가 결과처럼 읽히게 하지 않는다 (NEVER-2)
-- 캐릭터 일러스트, 그림자 카드
+- L11 그라데이션 채움 버튼, L12·L14 주황·빨강 테두리, L13 짙은 토스트 단독 오류 → design.md 토큰 안에서 문구 + 아이콘으로 처리
+- 두 AI 버튼의 강조 차등(한쪽만 채움), 각 서비스 브랜드 색·로고 색 → 같은 무게 흑백 버튼
+- L5 바텀시트로 복사 확인을 막아 세우는 방식 → 복사 즉시 새 창이 열리므로 막는 시트는 쓰지 않음
+- 결과를 점수·확률처럼 보이게 하는 연출(NEVER-2), 결과 저장·히스토리 UI

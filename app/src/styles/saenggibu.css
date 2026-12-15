@@ -14,14 +14,21 @@
    PC: 왼쪽 열(머리 · 탭 · 탭 내용) 744 + 오른쪽 평가 항목 패널 360, 사이 24. */
 .ai-label { display: inline-flex; align-items: center; height: 24px; padding: 0 var(--spacing-xs); background: var(--color-canvas-soft); color: var(--color-ink); font-size: 12px; font-weight: 600; line-height: 17px; white-space: nowrap; }
 /* Figma 글상자 높이는 줄 높이를 반올림한 값(12/1.4 → 17, 16/1.4 → 22, 13/1.5 → 20, 15/1.5 → 23)이라 앱도 반올림해요(안 하면 글줄마다 0.2px씩 밀려요) */
-.sg-result .t-caption { line-height: 17px; }
+.sg-result .t-caption, .sg-send .t-caption { line-height: 17px; }
 .sg-result { display: grid; gap: var(--spacing-lg); grid-template-columns: minmax(0, 1fr); word-break: keep-all; overflow-wrap: break-word; }
 .sg-main { display: contents; }
 .sg-head { display: grid; min-width: 0; }
-.sg-head p, .sg-head h3, .sg-result h3, .sg-result h4, .sg-result p { margin: 0; }
+.sg-head p, .sg-head h3, .sg-result h3, .sg-result h4, .sg-result p, .sg-send h3, .sg-send p { margin: 0; }
 .sg-title { margin-top: var(--spacing-xs) !important; font-size: 22px; font-weight: 700; line-height: 30px; color: var(--color-ink); }
 .sg-lead { margin-top: var(--spacing-xs) !important; font-size: 17px; font-weight: 300; line-height: 26px; color: var(--color-ink); }
 .sg-ai-row { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-sm); margin-top: var(--spacing-sm) !important; }
+.sg-br { display: none; }
+/* 시안 390: 날짜 줄은 ai-label 오른쪽 8에서 남은 폭을 채우고 '·' 뒤에서 줄을 바꿔요(347:310924). 768은 오른쪽 끝, 1440은 라벨 뒤 12 */
+@media (max-width: 599px) {
+  .sg-ai-row { align-items: flex-start; justify-content: flex-start; gap: var(--spacing-xs); }
+  .sg-when { flex: 1; }
+  .sg-br { display: inline; }
+}
 .sg-ai-note { margin-top: var(--spacing-xxs) !important; }
 .sg-box { display: grid; gap: var(--spacing-md); align-content: start; min-width: 0; padding: var(--spacing-card); background: var(--color-canvas); }
 .sg-box__head { display: grid; gap: var(--spacing-xxs); }
@@ -82,9 +89,9 @@
 
 /* 모바일·태블릿: '새로 분석'은 page-title 줄 오른쪽(시안 y 56, 높이 44) */
 @media (max-width: 1023px) {
-  .saenggibu:has(.sg-result) { position: relative; }
-  .saenggibu:has(.sg-result) > .screen-heading { display: contents; }
-  .saenggibu:has(.sg-result) > .screen-heading > h2 { display: none; }
+  .saenggibu:has(.sg-result, .sg-send) { position: relative; }
+  .saenggibu:has(.sg-result, .sg-send) > .screen-heading { display: contents; }
+  .saenggibu:has(.sg-result, .sg-send) > .screen-heading > h2 { display: none; }
   .saenggibu .sg-new { position: absolute; top: -96px; right: 0; min-height: 44px; padding: 0 var(--spacing-md); }
 }
 /* 시안 sub-nav 탭 폭 = 글자 폭을 올림한 값 + 24(65 · 154 · 82 · 117 · 85). 소수 폭이 쌓이면 5번째 '생기부 AI'가 3px 왼쪽으로 가요.
@@ -97,20 +104,20 @@
   .shell[data-screen='saenggibu-ai'] .sub-nav__tab:nth-child(5) { min-width: 85px; }
 }
 @media (max-width: 599px) {
-  .shell__content:has(.sg-result) { padding-top: var(--spacing-xs); }
+  .shell__content:has(.sg-result, .sg-send) { padding-top: var(--spacing-xs); }
   /* 시안 390(351:38511, 폭 560 · x −170): 마지막 탭 뒤 37을 남기고 170 민 상태 → 셸이 선택 탭을 밀 때 '생기부 AI'가 시안 x 268에 오게 끝 여백 37(mock-score와 같은 방식) */
   .shell[data-screen='saenggibu-ai'] .sub-nav { padding-right: 37px; }
 }
 /* 태블릿 768(시안 1537:139693): 390 구성 그대로 한 열, x 96 · 폭 648, 블록 사이 32 */
 @media (min-width: 600px) and (max-width: 1023px) {
-  .shell:has(.sg-result) .appbar-title { padding-left: var(--spacing-lg); }
-  .shell__content:has(.sg-result) { padding-top: var(--spacing-md); }
+  .shell:has(.sg-result, .sg-send) .appbar-title { padding-left: var(--spacing-lg); }
+  .shell__content:has(.sg-result, .sg-send) { padding-top: var(--spacing-md); }
   .saenggibu .sg-new { top: -104px; }
   .sg-result { gap: var(--spacing-xl); }
 }
 @media (min-width: 1024px) {
-  .shell:has(.sg-result) .topbar__actions { gap: var(--spacing-sm); } /* 시안 actions: mode-switch · 잠금 사이 12 */
-  .saenggibu:has(.sg-result) > .screen-heading { display: none; } /* 시안 1440: 결과에는 '새로 분석'이 없어요(다시 분석은 보완점 탭 아래) */
+  .shell:has(.sg-result, .sg-send) .topbar__actions { gap: var(--spacing-sm); } /* 시안 actions: mode-switch · 잠금 사이 12 */
+  .saenggibu:has(.sg-result, .sg-send) > .screen-heading { display: none; } /* 시안 1440: 결과에는 '새로 분석'이 없어요(다시 분석은 보완점 탭 아래) */
   .topbar__heading:has(.sg-top-title) > h1:not(.sg-top-title) { display: none; }
   .sg-top-title { margin: 4px 0 0; font-size: 32px; font-weight: 700; line-height: 42px; color: var(--color-ink); }
   .sg-top-lead { margin: 4px 0 0; font-size: 18px; font-weight: 300; line-height: 27px; color: var(--color-ink); }
@@ -132,4 +139,69 @@
   .sg-item { min-height: 32px; padding: 0 var(--spacing-md); font-size: 14px; line-height: 21px; }
   .sg-panel > .sg-disclaimer { margin-top: var(--spacing-xs); }
   .sg-again { width: auto; min-height: 44px; justify-self: start; }
+}
+
+/* 2단계 안내(warning-callout tone=neutral, 시안 390-mask 1002:392624): 흰 바탕 · info 16 · 글머리 3줄, 색 없음, 누르지 않음 */
+.saenggibu .sg-callout { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: var(--spacing-xs); align-items: start; padding: var(--spacing-xs) var(--spacing-md); background: var(--color-canvas); color: var(--color-ink); cursor: default; }
+.sg-callout ul { margin: 0; padding: 0; list-style: none; font-size: 13px; line-height: 20px; }
+.sg-callout li::before { content: '· '; }
+
+/* 3단계 "AI에 보내고 답 받기"(390-send 1618:139425 · 768-send 1619:142628 · 1440-send 1619:140485).
+   모바일·태블릿: 머리 → 보내기 카드 → 답 붙여넣기 카드 → 결과 보기 → 고지 → 낱말로 나눠 보기, 사이 24.
+   PC: 왼쪽 동작 열 744 + 오른쪽 '보낼 글' 패널 360. 3단계 본문에는 Route Blue · 판정 색을 쓰지 않아요(형식 오류 칸만 위험 색). */
+.sg-send { display: grid; gap: var(--spacing-lg); grid-template-columns: minmax(0, 1fr); word-break: keep-all; overflow-wrap: break-word; }
+.sg-send__main { display: grid; gap: var(--spacing-lg); align-content: start; min-width: 0; }
+.sg-send__h { font-size: 17px; font-weight: 700; line-height: 23px; color: var(--color-ink); }
+.sg-send__lead { font-size: 13px; line-height: 20px; color: var(--color-ink); }
+.sg-send__label { display: block !important; font-size: 16px !important; font-weight: 600; line-height: 22px; color: var(--color-ink); }
+.sg-open { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-xs); }
+.sg-open .button-outline { min-width: 0; height: 44px; padding: 0; white-space: nowrap; }
+.sg-copy { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: var(--spacing-xs); align-items: start; color: var(--color-ink); }
+.sg-copy > p { display: grid; gap: 2px; }
+.sg-copy__text { font-size: 13px; line-height: 20px; }
+.sg-split-row { display: flex; align-items: center; gap: var(--spacing-sm); }
+.sg-send .button-pill-soft { justify-content: center; gap: var(--spacing-xs); white-space: nowrap; font-size: 15px; line-height: 23px; }
+.sg-split { display: grid; gap: var(--spacing-xs); }
+.sg-split ul { display: grid; gap: 1px; margin: 0; padding: 0; list-style: none; background: var(--color-hairline-soft); }
+.sg-split__row { display: flex; align-items: center; gap: var(--spacing-xs); min-height: 56px; padding: var(--spacing-xxs) 0; background: var(--color-canvas); }
+.sg-split__name { display: grid; flex: 1; min-width: 0; }
+.sg-split__label { font-size: 16px; font-weight: 600; line-height: 22px; color: var(--color-ink); }
+.sg-split__done { display: inline-flex; align-items: center; gap: var(--spacing-xxs); color: var(--color-ink); }
+.sg-reply { position: relative; }
+.sg-field { display: block; width: 100%; height: 120px; min-height: 120px; max-height: 208px; padding: var(--spacing-sm) 100px var(--spacing-sm) var(--spacing-md); border: 0; background: var(--color-field); color: var(--color-ink); font: inherit; font-size: 15px; line-height: 23px; resize: vertical; }
+.sg-field::placeholder { color: var(--color-text-faint); }
+.sg-field:focus-visible { outline: 2px solid var(--color-ink); outline-offset: -2px; }
+.sg-field.is-error { box-shadow: inset 0 0 0 2px var(--color-judge-risk); }
+.sg-reply > .button-pill-soft { position: absolute; top: var(--spacing-xs); right: var(--spacing-xs); }
+.sg-input-error { display: flex; align-items: center; gap: var(--spacing-xxs); margin-top: calc(-1 * var(--spacing-md) + 4px) !important; color: var(--color-judge-risk); }
+.sg-screen-error { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--spacing-xs); align-items: start; font-size: 15px; line-height: 23px; color: var(--color-ink); }
+.sg-resend { justify-self: start; height: 44px; }
+.sg-go { display: grid; gap: var(--spacing-xs); }
+.sg-go .button-primary { width: 100%; }
+.sg-local { display: grid; gap: var(--spacing-xs); justify-items: start; }
+.sg-outbox { gap: var(--spacing-md); }
+.sg-outbox__text { display: grid; gap: var(--spacing-sm); }
+.sg-outbox__para { font-size: 15px; line-height: 27px; color: var(--color-ink); }
+.sg-outbox__back { justify-self: start; }
+
+@media (min-width: 600px) and (max-width: 1023px) {
+  .sg-send { gap: var(--spacing-xl); }
+  .sg-send__main { gap: var(--spacing-xl); }
+  .sg-open { gap: var(--spacing-md); }
+  .sg-open .button-outline { height: 52px; }
+  .sg-go { display: flex; align-items: center; justify-content: flex-end; gap: var(--spacing-md); }
+  .sg-go .button-primary { width: 240px; }
+}
+@media (min-width: 1024px) {
+  .sg-send { grid-template-columns: minmax(0, 1fr) 360px; align-items: start; }
+  .sg-send__main { gap: var(--spacing-md); }
+  .sg-send .sg-box { padding: var(--spacing-lg); }
+  .sg-send__h { font-size: 18px; line-height: 24px; }
+  .sg-send__lead { font-size: 14px; line-height: 21px; }
+  .sg-open { gap: var(--spacing-md); }
+  .sg-split__row { min-height: 48px; }
+  .sg-go { display: flex; align-items: center; justify-content: flex-end; gap: var(--spacing-md); }
+  .sg-go .button-primary { width: 160px; }
+  .sg-local { display: flex; align-items: center; gap: var(--spacing-sm); }
+  .sg-outbox { position: sticky; top: var(--spacing-md); }
 }

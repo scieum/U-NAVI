@@ -17,7 +17,7 @@ const lines: [string, string, string][] = [
 
 export const sampleSaenggibu: { major: string; analyzedAt: string; result: Analysis } = {
   major: '정책·행정',
-  analyzedAt: rel('2026-11-18T14:20:00+09:00'),
+  analyzedAt: rel('2026-11-24T14:20:00+09:00'),
   result: {
     mode: 'ai',
     sentences: lines.map(([label, text, item], index) => ({ index, area: '교과 세특', label, text, item })),

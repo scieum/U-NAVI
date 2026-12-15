@@ -145,7 +145,7 @@ const LEVEL: Record<string, number> = { A: 1, B: 2, C: 3, D: 4, E: 5 };
 /** department: 학생이 고른 학과(계열별 규칙이 있을 때 계열을 고르는 데만 써요). */
 /** opts.keepCurrent: 학생 화면용 — 아직 없는 끝쪽 학기·학년을 '지금 성적 유지'로 가정해요(손계산 검증·규칙 편집기는 끔) */
 export function scoreUniversity(grades: readonly GradeRecord[], attendance: readonly AttendanceRecord[], rule: ScoringRule, department?: string, opts: { keepCurrent?: boolean } = {}): Calculation<ScoreResult> {
-  if (!reviewed(rule)) return pending('환산 규칙 준비 중');
+  if (!reviewed(rule)) return pending('검수 전');
   const errors = validateScoringRule(rule);
   if (errors.length) return invalid(errors.join(' '));
   const trace: Trace[] = [{ rule: rule.id, detail: `${rule.university} ${rule.admission_year} ${rule.program} v${rule.version} · ${rule.source}` }];

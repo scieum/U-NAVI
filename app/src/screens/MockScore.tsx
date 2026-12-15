@@ -278,7 +278,7 @@ function MockScoreForm({ requestedExam }: { requestedExam: string | null }) {
           {on && ready && expand(key)}
         </li>; })}</ul>
       {fieldError}
-      {!noCut && pending.length > 0 && <div className="ms-foot"><span className="t-caption text-muted">검수 전이라 뺀 업체 {pending.length}곳 · 검수가 끝나면 범위에 들어가요</span><Badge>환산 규칙 준비 중</Badge></div>}
+      {!noCut && pending.length > 0 && <div className="ms-foot"><span className="t-caption text-muted">검수 전이라 뺀 업체 {pending.length}곳 · 검수가 끝나면 범위에 들어가요</span><Badge>검수 전</Badge></div>}
       {disclaimer}
     </section>;
 

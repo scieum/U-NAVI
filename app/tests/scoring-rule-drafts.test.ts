@@ -16,7 +16,7 @@ test.runIf(existsSync(file))('AI 초안은 앱 형식 검사를 통과하고, �
     expect(d).toMatchObject({ status: '작성 중', ai_draft: true, tests: [], reviewer: null });
     expect(d.rule.review_status).toBe('draft');
     expect(d.rule.source).toMatch(/^https:\/\//);
-    expect(scoreUniversity([], [], d.rule)).toMatchObject({ status: 'not_ready', reason: '환산 규칙 준비 중' });
+    expect(scoreUniversity([], [], d.rule)).toMatchObject({ status: 'not_ready', reason: '검수 전' });
   }
   expect(parseRuleRelease({ format: 'jinhak-navi-scoring-rules', version: 1, rules: v.drafts.map(d => d.rule) })).toEqual([]);
 });

@@ -8,6 +8,7 @@ export function Modal({ label, children, onClose, wide = false }: { label: strin
     const focusable = () => [...dialog.querySelectorAll<HTMLElement>('button:not(:disabled), input:not(:disabled):not([type="hidden"]), select:not(:disabled), textarea, a[href]')].filter(e => !e.hidden);
     (focusable()[0] ?? dialog).focus();
     const keydown = (e: KeyboardEvent) => {
+      if ([...document.querySelectorAll('[role="dialog"]')].at(-1) !== dialog) return; // 겹친 창은 맨 위 창만 키를 받아요
       if (e.key === 'Escape') { e.preventDefault(); close.current(); }
       if (e.key === 'Tab') {
         const list = focusable(), first = list[0], last = list[list.length - 1];

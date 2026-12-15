@@ -42,6 +42,7 @@
 .us-table th:nth-child(4) { width: 80px; } .us-table th:nth-child(5) { width: 120px; } .us-table th:nth-child(6) { width: 92px; }
 .us-table .num { text-align: right; }
 .us-table tbody tr:not(.us-table__group) { height: 64px; }
+.us-table tbody tr.us-table__pending { height: 49px; } /* 시안 1440 미르 행(검수 전) 높이 49 */
 .us-table tr.is-selected { background: var(--color-accent-soft); }
 .us-table tr.is-selected td:first-child { box-shadow: inset 3px 0 0 var(--color-accent); }
 .us-table tbody tr:not(.us-table__group):has(.us-table__pick) { cursor: pointer; }
@@ -99,7 +100,8 @@
 .us-cards { display: grid; gap: var(--spacing-xs); margin: 0; padding: 0; list-style: none; }
 .us-card { background: var(--color-canvas); }
 .us-card__open { display: grid; gap: 6px; width: 100%; padding: var(--spacing-sm) var(--spacing-md); border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-.us-card--pending { display: grid; gap: var(--spacing-xs); padding: var(--spacing-md); }
+.us-card--pending { display: grid; gap: 6px; padding: 12px 16px; } /* 시안 univ-card / 미르대학교: 계산된 카드와 같은 12 · 16, 사이 6 → 높이 96 */
+.us-card--pending > p { line-height: 20px; }
 .us-card__head { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: var(--spacing-sm); min-height: 46px; }
 .us-card__open > .t-body-sm { min-height: 20px; color: var(--color-ink); }
 .us-card__head .university-logo { width: 40px; height: 40px; }
@@ -157,15 +159,87 @@
 /* 시안 sub-nav 탭 폭은 글자 폭을 올림한 값이라 탭마다 1px 넓어요(대학별 환산 탭이 3px 밀려 보여서 맞춰요) */
 .shell:has(.univ-score) .sub-nav__tab { padding-inline: 12.5px; }
 
-/* v2 trace-accordion 단계(시안 878:356022): 이름 80(13 muted) · 값(14 ink) 간격 8, 단계 사이 8, 최종 합계 16/600 위 hairline */
-.us-trace.us-steps ol { gap: var(--spacing-xs); margin: 0; padding: 0; font-size: 14px; }
-.us-steps li { grid-template-columns: 80px minmax(0, 1fr); gap: var(--spacing-xs); margin: 0; padding: 0; }
-.us-steps li > span::before { content: none; }
-.us-steps__label { color: var(--color-text-muted); font-size: 13px; line-height: 20px; white-space: pre-line; } /* 시안 글자 상자는 줄마다 20 */
-.us-steps__value { line-height: 20px; white-space: pre-line; }
-.us-steps li > .button-pill-soft { margin: 0; background: transparent; }
-.us-steps li.us-steps__final { grid-template-columns: 148px minmax(0, 1fr); padding-top: var(--spacing-xs); border-top: 1px solid var(--color-hairline); font-size: 16px; font-weight: 600; line-height: 22.4px; white-space: pre-line; }
-.us-steps > .disclaimer-note { margin: var(--spacing-xs) 0 var(--spacing-md); }
+/* v3 검산 모드 trace-accordion(시안 1440-trace-evidence 1626:70658 · 390-detail-evidence 1625:5719):
+   펼침 영역 = 위 4 · 아래 16, 줄 사이 12 — 단계 줄(머리 줄 이름 13 muted | 결과값 14 ink 오른쪽, 사이 4, 수식 줄 14 폭 전체)
+   → 최종 합계(위 hairline + 12, 16/600) → 근거 영역(위 12, 사이 8) → "내 계산과 달라요" → disclaimer-note. 안쪽 버튼은 흰 면 */
+.us-trace__body { display: grid; gap: 12px; padding: 4px 0 16px; }
+.us-trace__body > p { margin: 0; }
+.us-trace .us-trace__body > ol { margin: 0; }
+.us-trace .button-pill-soft { justify-self: start; background: var(--color-canvas); }
+.us-trace .us-steps { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.us-trace .us-steps .trace-step { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; min-width: 0; font-size: 14px; }
+.trace-step-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.trace-step-head > span:first-child { flex: 1; min-width: 0; color: var(--color-text-muted); font-size: 13px; line-height: 20px; }
+.trace-step-head > span:last-child { flex: none; color: var(--color-ink); font-size: 14px; line-height: 20px; text-align: right; }
+.trace-step-formula { margin: 0; color: var(--color-ink); font-size: 14px; line-height: 20px; white-space: pre-line; overflow-wrap: anywhere; }
+.trace-step--total { padding-top: 12px; border-top: 1px solid var(--color-hairline); }
+.trace-step--total .trace-step-head > span { color: var(--color-ink); font-size: 16px; font-weight: 600; line-height: 22.4px; }
+.trace-evidence { display: grid; gap: 8px; min-width: 0; padding-top: 12px; }
+.trace-evidence h4 { margin: 0; font-size: 16px; font-weight: 600; line-height: 22.4px; }
+.trace-evidence p { margin: 0; }
+.trace-evidence__pages { display: flex; align-items: center; flex-wrap: wrap; min-height: 44px; font-size: 13px; line-height: 20px; }
+.us-link-plain { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; color: var(--color-accent); text-decoration: none; }
+.trace-evidence__quotes { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; color: var(--color-text-muted); font-size: 13px; line-height: 20px; }
+.trace-evidence__quotes li { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.trace-evidence__quotes.is-open li { white-space: normal; overflow-wrap: anywhere; }
+.trace-evidence__by { color: var(--color-text-muted); font-size: 12px; line-height: 16.8px; }
+.us-mono { flex: none; }
+.us-table__univ .us-mono { width: 24px; height: 24px; }
+
+/* "내 계산과 달라요" 신고(시안 390-report-sheet 1625:5983 · 390-report-filled 1625:6137 · 1440-report-modal 1626:74842): 복사만, 보내지 않아요 */
+.dialog:has(.us-report) { display: flex; flex-direction: column; width: 560px; max-height: 90dvh; padding: 24px; overflow: hidden; }
+.us-report { display: flex; flex-direction: column; gap: 16px; min-height: 0; }
+.us-report__head { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+.us-report__head h3 { margin: 0; font-size: 18px; font-weight: 700; line-height: 24.3px; }
+.us-report__body { display: grid; gap: 16px; min-height: 0; max-height: 80dvh; overflow-y: auto; }
+.us-report__body p { margin: 0; }
+.us-report__desc { color: var(--color-text-muted); font-size: 13px; line-height: 19.5px; }
+.report-target { display: grid; gap: 2px; padding: 12px 16px; background: var(--color-canvas-soft); }
+.report-target strong { font-size: 16px; font-weight: 600; line-height: 22.4px; }
+.report-target span { color: var(--color-text-muted); font-size: 13px; line-height: 19.5px; }
+.us-report__field { display: grid; gap: 8px; min-width: 0; }
+.us-report__label { display: block; color: var(--color-ink); font-size: 12px; font-weight: 600; line-height: 16.8px; }
+.us-report__select { position: relative; display: block; }
+.us-report__select .text-input { appearance: none; width: 100%; height: 44px; padding: 0 44px 0 16px; border: 0; background: var(--color-field); color: var(--color-ink); font: inherit; font-size: 15px; line-height: 22.5px; }
+.us-report__select .icon { position: absolute; top: 12px; right: 16px; pointer-events: none; }
+.us-report__options { display: grid; margin: 0; padding: 0; list-style: none; }
+.us-report__options button { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 56px; padding: 4px 20px; border: 0; background: var(--color-canvas); color: var(--color-ink); font: inherit; text-align: left; cursor: pointer; }
+.us-report__options button > span { display: grid; gap: 2px; }
+.us-report__option-name { font-size: 15px; line-height: 22.5px; }
+.us-report__options small { color: var(--color-text-muted); font-size: 12px; line-height: 16.8px; }
+.us-report__options button[aria-pressed='true'] { background: var(--color-accent-soft); box-shadow: inset 3px 0 0 var(--color-accent); }
+.us-report__options button[aria-pressed='true'] .us-report__option-name { font-weight: 600; }
+.us-report__options button .icon { flex: none; color: var(--color-accent); }
+.report-values { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.report-values > * { display: grid; gap: 8px; min-width: 0; }
+.report-values__app { display: flex; align-items: center; height: 44px; padding: 0 12px; background: var(--color-canvas-soft); font-size: 14px; line-height: 19.6px; }
+.report-values .text-input { box-sizing: border-box; width: 100%; height: 44px; padding: 0 16px; border: 0; background: var(--color-field); color: var(--color-ink); font: inherit; font-size: 15px; line-height: 22.5px; }
+.report-values .text-input::placeholder { color: var(--color-text-faint); }
+.report-values .text-input:focus-visible { outline: 2px solid var(--color-ink); outline-offset: -2px; }
+.report-preview { padding: 12px 16px; background: var(--color-canvas-soft); font-size: 13px; line-height: 19.5px; white-space: pre-line; overflow-wrap: anywhere; user-select: text; }
+.report-preview.is-selected { background: var(--color-accent-soft); }
+.report-preview--empty { color: var(--color-text-muted); }
+.copy-error-line { display: flex; align-items: flex-start; gap: 8px; font-size: 15px; line-height: 22.5px; }
+.copy-error-line .icon { flex: none; margin-top: 1px; }
+.us-report__hint { margin: 0; color: var(--color-text-muted); font-size: 12px; line-height: 16.8px; text-align: right; }
+.us-report__actions { display: flex; justify-content: flex-end; gap: 8px; }
+.us-report__actions > * { height: 44px; }
+@media (max-width: 1023px) {
+  .dialog-backdrop:has(.us-report) { align-items: flex-end; padding: 0; }
+  .dialog:has(.us-report) { width: 100%; height: 90dvh; padding: 0; gap: 0; }
+  .us-report { flex: 1; gap: 0; }
+  .us-report__handle { align-self: center; flex: none; width: 36px; height: 4px; margin: 8px 0; background: var(--color-hairline); }
+  .us-report__head { padding: 0 8px 0 20px; }
+  .us-report__head h3 { font-size: 17px; line-height: 23px; }
+  .us-report__body { flex: 1; max-height: none; padding: 8px 20px 24px; }
+  .us-report__options { margin-inline: -20px; } /* 목록 행은 시트 폭 끝까지, 글자는 20 안쪽 */
+  .us-report__options button { padding-inline: 40px 40px; }
+  .us-report__hint { padding: 8px 20px; text-align: center; }
+  .us-report__actions { gap: 0; padding-bottom: env(safe-area-inset-bottom); border-top: 1px solid var(--color-hairline); }
+  .us-report__actions > * { flex: 1 1 0; height: 52px; border: 0; }
+}
+@media (prefers-reduced-motion: no-preference) { .dialog:has(.us-report) { animation: us-sheet-in 240ms ease-out; } }
+@keyframes us-sheet-in { from { transform: translateY(16px); opacity: 0; } }
 
 /* 보기 전환 '내 환산 | 대학별 반영점'(시안 1353:96344 · 1353:100445): 흰 트랙 48 · 패딩 4 · 선택지 사이 4. 모바일 폭 FILL, PC 360 */
 .univ-score .segmented-control { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; box-sizing: border-box; width: 100%; height: 48px; padding: 4px; background: var(--color-canvas); overflow: visible; }
@@ -176,3 +250,8 @@
   .shell__content:has(.univ-score) { padding-inline: var(--spacing-lg); }
   .shell:has(.univ-score) .appbar-title { padding-left: var(--spacing-lg); } /* 시안 제목 x 96 */
 }
+/* 시안 1440 미르 행: 교과·출결 칸 가운데 '검수가 끝나면 계산해요', 합계 칸 오른쪽 끝 '검수 전' */
+.univ-score .us-table td.us-table__wait { padding: 0; }
+.us-table__wait > span { display: grid; grid-template-columns: 176px 120px; align-items: center; }
+.us-table__wait .text-muted { text-align: center; }
+.univ-score .us-table__wait .data-status-badge { justify-self: end; margin: 0 14px 0 0; }

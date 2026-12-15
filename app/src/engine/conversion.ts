@@ -21,7 +21,7 @@ const percentileGrade = (p: number, rule: ConversionRule) => interpolate(p, rule
 
 /** R-CONV-001..003. No rounding until presentation. */
 export function convertAverage(g5: number, rule: ConversionRule): Calculation<number> {
-  if (!reviewed(rule)) return pending('환산 규칙 준비 중');
+  if (!reviewed(rule)) return pending('검수 전');
   if (!validRule(rule) || !between(g5, 1, 5)) return invalid('평균 등급 또는 보간 기준점이 올바르지 않아요.');
   const p = interpolate(g5, [1, 2, 3, 4, 5], rule.five_midpoints);
   return ready(percentileGrade(p, rule), [
@@ -149,7 +149,7 @@ function confidenceFor(subjects: readonly SubjectGrade[], included: number, spre
 }
 
 export function convertSubjects(subjects: readonly SubjectGrade[], options: ConversionOptions): Calculation<ConversionResult> {
-  if (!reviewed(options.base)) return pending('환산 규칙 준비 중');
+  if (!reviewed(options.base)) return pending('검수 전');
   if (!sameScope(options.placement.subject_scope, options.placement.subject_scope)) return invalid('교과 범위를 확인해 주세요.');
   if (new Set(subjects.map(s => s.id)).size !== subjects.length || subjects.some(s => !s.id.trim()
     || !s.subject_group.trim() || !Number.isFinite(s.credits) || s.credits <= 0
