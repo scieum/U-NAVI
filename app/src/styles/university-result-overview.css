@@ -18,8 +18,11 @@
 .ar-univ__change .ar-desktop { font-size: 10px; } /* ▾ 대체 글꼴이 넓어서 시안 폭 50에 맞춤 */
 
 /* 전형 유형 · 좌표/표 · 칩 */
-.ar-controls { display: grid; grid-template-columns: 400px minmax(0, 1fr) 160px; grid-template-areas: 'type . view' 'chips chips chips'; gap: 24px 0; }
-.ar-type { grid-area: type; } .ar-view { grid-area: view; } .ar-chips { grid-area: chips; }
+.ar-controls { display: grid; grid-template-columns: 400px minmax(0, 1fr) 160px; grid-template-areas: 'type . view' 'chips chips find'; gap: 24px 0; }
+.ar-type { grid-area: type; } .ar-find { grid-area: find; } .ar-view { grid-area: view; } .ar-chips { grid-area: chips; }
+/* 2026-12-28 사용자 요청: 학과 이름으로 찾기(누르면 대학·학과 찾기 창) */
+.ar-find { align-self: center; display: inline-flex; align-items: center; gap: 4px; width: 100%; height: 36px; min-height: 0; padding: 0 12px; border: 1px solid var(--color-hairline); background: var(--color-canvas); color: var(--color-ink-soft); font: inherit; font-size: 12px; font-weight: 600; line-height: 16.8px; text-align: left; cursor: pointer; }
+.ar-find span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ar-chips { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .ar .filter-chip { position: relative; display: inline-flex; align-items: center; gap: 4px; height: 36px; padding: 0 12px; border: 1px solid var(--color-hairline); background: var(--color-canvas); color: var(--color-ink); font-size: 12px; font-weight: 600; line-height: 16.8px; white-space: nowrap; }
 /* 보이는 글자는 span, 고르기는 칩 전체를 덮는 투명 select(칩 폭이 가장 긴 선택지에 끌려가지 않게) */
@@ -125,7 +128,8 @@
   .ar-univ { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 2px 8px; }
   .ar-univ h3 { font-size: 19px; line-height: 25.65px; }
   .ar-univ__meta { display: block; grid-column: 1 / -1; margin: 0; color: var(--color-text-muted); font-size: 12px; line-height: 16.8px; }
-  .ar-controls { grid-template-columns: 120px minmax(0, 1fr); grid-template-areas: 'type type' 'view chips'; gap: 12px 0; }
+  .ar-controls { grid-template-columns: 120px minmax(0, 1fr); grid-template-areas: 'type type' 'view chips' 'find find'; gap: 12px 0; }
+  .ar-find { height: 40px; font-size: 14px; line-height: 19.6px; }
   .ar-chips { justify-content: flex-end; }
   /* 내 비교 모바일(시안 390-compare 767:296407): 칩 줄(왼쪽, 가로 스크롤) → 전형 유형. 좌표·표 전환은 시안에 없어 좌표만 */
   .ic .ar-controls { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'chips' 'type'; }
@@ -233,7 +237,8 @@
   .ar:not(.ic) .ar-univ { display: flex; gap: 8px; }
   .ar:not(.ic) .ar-univ h3 { font-size: 21px; line-height: 28.35px; }
   .ar:not(.ic) .ar-univ__meta { display: none; }
-  .ar:not(.ic) .ar-controls { grid-template-columns: 400px minmax(0, 1fr) 160px; grid-template-areas: 'type . view' 'chips chips chips'; gap: 16px 0; }
+  .ar:not(.ic) .ar-controls { grid-template-columns: 400px minmax(0, 1fr) 160px; grid-template-areas: 'type . view' 'chips chips find'; gap: 16px 0; }
+  .ar:not(.ic) .ar-find { height: 36px; font-size: 12px; line-height: 16.8px; }
   .ar:not(.ic) .ar-chips { justify-content: flex-start; }
   .ar:not(.ic) .ar-card { padding: 24px; }
   .ar:not(.ic) .ar-lead { font-size: 14px; line-height: 21px; min-height: 34px; } /* 시안 lead 높이 34 → 범례 y 466 */

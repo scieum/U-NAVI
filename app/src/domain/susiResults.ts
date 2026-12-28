@@ -30,3 +30,14 @@ export function parseSusiRows(value: unknown, entry: CollectedEntry): ResultRow[
     return { ...row, collectionIssues: ids.map(n => codes[n]) };
   });
 }
+
+/** 학과 이름 검색(2026-12-28 사용자 요청). 띄어쓰기로 나눈 낱말이 모두 대학 이름이나 학과 이름에 들어 있고, 하나 이상은 학과 이름에 든 (대학, 학과)예요. '간호' · '강원대 간호' 모두 돼요. */
+export function findDepartments(units: Readonly<Record<string, readonly string[]>>, universities: readonly string[], query: string, matchesUniversity: (name: string, word: string) => boolean) {
+  const fold = (s: string) => s.replace(/[\s·ㆍ・.,()]/g, '').toLowerCase();
+  const words = query.split(/\s+/).map(fold).filter(Boolean);
+  if (!words.length) return [];
+  return universities.flatMap(university => (units[university] ?? []).filter(unit => {
+    const inUnit = words.map(w => fold(unit).includes(w));
+    return inUnit.some(Boolean) && words.every((w, i) => inUnit[i] || matchesUniversity(university, w));
+  }).map(unit => ({ university, unit })));
+}

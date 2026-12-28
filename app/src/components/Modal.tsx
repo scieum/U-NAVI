@@ -6,7 +6,7 @@ export function Modal({ label, children, onClose, wide = false }: { label: strin
     const previous = document.activeElement as HTMLElement | null;
     const dialog = ref.current!;
     const focusable = () => [...dialog.querySelectorAll<HTMLElement>('button:not(:disabled), input:not(:disabled):not([type="hidden"]), select:not(:disabled), textarea, a[href]')].filter(e => !e.hidden);
-    (focusable()[0] ?? dialog).focus();
+    (dialog.querySelector<HTMLElement>('[data-autofocus]') ?? focusable()[0] ?? dialog).focus(); // 검색 창처럼 바로 적을 칸이 있으면 거기부터
     const keydown = (e: KeyboardEvent) => {
       if ([...document.querySelectorAll('[role="dialog"]')].at(-1) !== dialog) return; // 겹친 창은 맨 위 창만 키를 받아요
       if (e.key === 'Escape') { e.preventDefault(); close.current(); }

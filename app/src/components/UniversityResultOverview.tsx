@@ -5,8 +5,8 @@ import { PartialSubjectBadge } from './PartialSubjectBadge';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { loadSusiIndex as loadCollectedIndex, loadSusiRows as loadCollectedRows } from '../data/susiResults';
-import { susiIssues } from '../domain/susiResults';
+import { loadSusiIndex as loadCollectedIndex, loadSusiRows as loadCollectedRows, loadSusiUnits } from '../data/susiResults';
+import { findDepartments, susiIssues } from '../domain/susiResults';
 import type { CollectedIndex } from '../domain/collectedResults';
 import type { ResultRow } from '../domain/resultReview';
 import { axisMinorTicks, axisRange, axisTicks, zoomRange, TYPE_TABS, typeTab, type TypeTab } from '../domain/resultBrowse';
@@ -45,6 +45,7 @@ export function UniversityResultOverview({ tabs }: { tabs: ReactNode }) {
   const [loaded, setLoaded] = useState<{ university: string; rows: ResultRow[] } | null>(null), [error, setError] = useState('');
   const [attempt, setAttempt] = useState(0), [indexAttempt, setIndexAttempt] = useState(0);
   const [choosing, setChoosing] = useState(false), [search, setSearch] = useState('');
+  const [unitMap, setUnitMap] = useState<Readonly<Record<string, readonly string[]>> | null>(null), [unitsError, setUnitsError] = useState('');
   const [view, setView] = useState<'plot' | 'table'>('plot'), [year, setYear] = useState('');
   const [picked, setPicked] = useState<{ department: string; year: number; row?: ResultRow } | null>(null), [hover, setHover] = useState<ResultRow | null>(null);
   const [choosingYear, setChoosingYear] = useState<{ department: string; rows: ResultRow[] } | null>(null); // 겹친 점의 학년도 고르기
@@ -60,11 +61,12 @@ export function UniversityResultOverview({ tabs }: { tabs: ReactNode }) {
   const university = candidates[alt] ?? candidates[0] ?? (names.includes(DEFAULT_UNIVERSITY) ? DEFAULT_UNIVERSITY : names[0]) ?? '';
   const rows = loaded?.university === university ? loaded.rows : null;
   // 2026-11-27 사용자 요청(한국교원대): 탭을 안 골랐으면 그래프로 그릴 컷이 있는 첫 탭(교과 → 종합 → 논술 → 기타)을 열어요. 교과에 지원자 평균만 있는 대학이 빈 그래프로 보이지 않게
-  const tab = TYPE_TABS.includes(query.get('gt') as TypeTab) ? query.get('gt') as TypeTab
-    : TYPE_TABS.find(t => t !== '전체' && (rows ?? []).some(r => r.round === '수시' && typeTab(r) === t && (gradeCut(r) !== null || gradeCut(r, 'cut_50') !== null))) ?? '교과';
+  // ?gd=학과로 왔으면(학과 검색 등) 그 학과 컷이 있는 첫 탭을 먼저 봐요(2026-12-28 사용자 요청: 종합에만 있는 학과도 바로 보이게)
+  const gd = query.get('gd'), firstTab = (unit?: string | null) => TYPE_TABS.find(t => t !== '전체' && (rows ?? []).some(r => r.round === '수시' && typeTab(r) === t && (!unit || r.recruit_unit === unit) && (gradeCut(r) !== null || gradeCut(r, 'cut_50') !== null)));
+  const tab = TYPE_TABS.includes(query.get('gt') as TypeTab) ? query.get('gt') as TypeTab : (gd ? firstTab(gd) : undefined) ?? firstTab() ?? '교과';
 
   // ?gd=학과로 왔고 전형(gp)을 안 정했으면 그 학과가 든 전형을 먼저 열어요
-  const gd = query.get('gd'), gdRow = gd ? rows?.find(r => r.recruit_unit === gd && r.round === '수시' && (tab === '전체' || typeTab(r) === tab) && (gradeCut(r) !== null || gradeCut(r, 'cut_50') !== null)) : undefined; // 그래프에 찍을 컷이 있는 행만
+  const gdRow = gd ? rows?.find(r => r.recruit_unit === gd && r.round === '수시' && (tab === '전체' || typeTab(r) === tab) && (gradeCut(r) !== null || gradeCut(r, 'cut_50') !== null)) : undefined; // 그래프에 찍을 컷이 있는 행만
   const model = useMemo(() => universityPlot(rows ?? [], tab, query.get('gp') ?? gdRow?.program ?? (university === DEFAULT_UNIVERSITY && tab === '교과' ? DEFAULT_PROGRAM : '')), [rows, tab, query, gdRow]);
   const shownYears = year ? [Number(year)] : model.years;
   const departments = model.departments.map(d => ({ ...d, points: d.points.filter(r => shownYears.includes(Number(r.result_year))) }));
@@ -175,11 +177,25 @@ export function UniversityResultOverview({ tabs }: { tabs: ReactNode }) {
     return () => { live = false; };
   }, [index, university, attempt, sample]);
 
+  // 2026-12-28 사용자 요청: 대학만 고르던 창에서 학과 이름으로도 찾아요. 학과 목록은 검색어를 적을 때 한 번만 읽어요.
+  const wantUnits = choosing && !!search.trim();
+  useEffect(() => {
+    if (!wantUnits || unitMap) return;
+    if (sample) { setUnitMap(Object.fromEntries(names.map(n => [n, [...new Set(sampleOverviewRows.filter(r => r.university === n).map(r => r.recruit_unit))]]))); return; }
+    if (!index) return;
+    let live = true; setUnitsError('');
+    loadSusiUnits(index.source_sha256).then(v => { if (live) setUnitMap(v); }).catch(e => { if (live) setUnitsError(e instanceof Error ? e.message : '학과 목록을 불러오지 못했어요.'); });
+    return () => { live = false; };
+  }, [wantUnits, unitMap, index, sample]);
+
   if (indexError) return <div role="alert" className="result-panel"><p>{indexError}</p><button className="button-outline" onClick={() => setIndexAttempt(n => n + 1)}>목록 다시 불러오기</button></div>;
   if (!sample && !index) return <p role="status">대학별 입결 목록을 읽고 있어요.</p>;
   const pick = (d: Department, row?: ResultRow) => { setPicked({ department: d.name, year: Number((row ?? latestOf(d) ?? d.rows[0])?.result_year), row }); if (narrow()) setDetail(true); };
   const basisNote = [...new Set(others.map(d => d.rows[0]?.basis || '다른 기준'))].join(' · ');
   const detailPanel = selected && <SelectedDetail university={university} program={model.selected} department={selected} years={model.years} cut={model.cut} preferred={selectedPoint} onSource={setOpened} />;
+  const matchedNames = names.filter(n => matchesUniversityIdentity(n, search));
+  const unitHits = unitMap && search.trim() ? findDepartments(unitMap, names, search, matchesUniversityIdentity) : null, UNIT_LIMIT = 100;
+  const openFinder = () => { setSearch(''); setChoosing(true); };
   const lead = `${currentUniversityName(university)} ${model.selected || tab} 최근 3년 ${model.cutLabel}이에요.`;
 
   return <section className="ar" aria-label="대학별 최근 3년 입결">
@@ -190,12 +206,13 @@ export function UniversityResultOverview({ tabs }: { tabs: ReactNode }) {
           {tabs}
           <div className="ar-univ">
             <UniversityLogo university={university} /><h3>{currentUniversityName(university)}</h3>
-            <button type="button" className="ar-univ__change" aria-label="대학 바꾸기" onClick={() => { setSearch(''); setChoosing(true); }}>바꾸기<span className="ar-desktop"> ▾</span><span className="ar-mobile"> ›</span></button>
+            <button type="button" className="ar-univ__change" aria-label="대학 바꾸기" onClick={openFinder}>바꾸기<span className="ar-desktop"> ▾</span><span className="ar-mobile"> ›</span></button>
             {rows && <p className="ar-univ__meta">학과 {new Set(rows.map(r => r.recruit_unit)).size}개</p>}
           </div>
         </div>
         <div className="ar-controls">
           <div className="ar-type"><SegmentedControl label="전형 유형" value={tab} onChange={value => update({ gt: value, gp: null })} options={TYPE_TABS.map(value => ({ value, label: value }))} /></div>
+          <button type="button" className="ar-find" onClick={openFinder}><Icon name="search" size={16} /><span>학과 이름으로 찾기</span></button>
           <div className="ar-view"><SegmentedControl label="좌표와 표" value={view} onChange={setView} options={[{ value: 'plot', label: '좌표' }, { value: 'table', label: '표' }]} /></div>
           <div className="ar-chips">
             {/* shortcut: 학과별 계열 자료가 아직 없어 '계열 전체'만 있어요. 계열표가 입결에 붙으면 인문·자연·의약·예체능을 더해요. */}
@@ -268,7 +285,14 @@ export function UniversityResultOverview({ tabs }: { tabs: ReactNode }) {
     </div>
     <Link className="ar-doelgak ar-mobile" to="/doelgak">내 성적으로 판정을 보려면 될각에서 확인해 주세요 ›</Link>
     <p className="disclaimer-note ar-note"><Icon name="info" size={16} /><span>각 대학이 공식 발표한 수시 입결을 모은 참고 자료예요 · 대학마다 컷 산출 기준이 달라 대학끼리 같은 축에서 바로 비교하기 어려워요 · 내 환산 범위는 5 to 9 추정값이에요 · 대학 공식 자료가 최종 기준이에요{sample ? ' · 샘플의 대학·숫자는 예시예요' : ' · 검수 전 자료는 성적 판정에 쓰지 않아요'} · {dateLabel}</span></p>
-    {choosing && <Modal label="그래프 대학 바꾸기" onClose={() => setChoosing(false)}><div className="section-row"><h3 className="t-heading-3">대학 바꾸기</h3><button className="button-outline" onClick={() => setChoosing(false)}>닫기</button></div><label>대학 검색<input type="search" value={search} onChange={e => setSearch(e.target.value)} /></label><p role="status">{names.filter(n => matchesUniversityIdentity(n, search)).length}개 대학·캠퍼스</p><div className="university-options">{names.filter(n => matchesUniversityIdentity(n, search)).map(n => <button className="button-outline" key={n} aria-pressed={university === n} onClick={() => { update({ gu: n, gp: null, gt: null }); setChoosing(false); }}>{currentUniversityName(n)}</button>)}</div></Modal>}
+    {choosing && <Modal label="대학·학과 찾기" onClose={() => setChoosing(false)}><div className="section-row"><h3 className="t-heading-3">대학·학과 찾기</h3><button className="button-outline" onClick={() => setChoosing(false)}>닫기</button></div>
+      <label>대학·학과 검색<input type="search" data-autofocus placeholder="예: 강원대, 간호, 강원대 간호" value={search} onChange={e => setSearch(e.target.value)} /></label>
+      <p role="status">{matchedNames.length}개 대학·캠퍼스{!search.trim() ? '' : unitHits ? ` · 학과 ${unitHits.length}개` : unitsError ? ` · ${unitsError}` : ' · 학과를 찾고 있어요'}</p>
+      <div className="university-options">
+        {matchedNames.map(n => <button className="button-outline" key={n} aria-pressed={university === n} onClick={() => { update({ gu: n, gp: null, gt: null, gd: null }); setChoosing(false); }}>{currentUniversityName(n)}</button>)}
+        {unitHits?.slice(0, UNIT_LIMIT).map(h => <button className="button-outline" key={`${h.university}|${h.unit}`} onClick={() => { update({ gu: h.university, gd: h.unit, gp: null, gt: null }); setChoosing(false); }}>{currentUniversityName(h.university)} · {h.unit}</button>)}
+        {unitHits && unitHits.length > UNIT_LIMIT && <p className="t-caption text-muted">학과는 앞 {UNIT_LIMIT}개만 보여요. 대학 이름을 함께 적으면 좁혀져요(예: 강원대 간호).</p>}
+      </div></Modal>}
     {choosingYear && <Modal label="학년도 고르기" onClose={() => setChoosingYear(null)}><div className="section-row"><h3 className="t-heading-3">{choosingYear.department || '모집단위 미기재'} · 학년도 고르기</h3><button className="button-outline" onClick={() => setChoosingYear(null)}>닫기</button></div>
       <p className="t-caption text-muted">점이 겹쳐 있어요. 원문을 볼 학년도를 골라 주세요.</p>
       <div className="ar-year-choices">{choosingYear.rows.map((r, i) => <button key={i} type="button" className="button-outline" onClick={() => { setPicked({ department: choosingYear.department, year: Number(r.result_year), row: r }); setChoosingYear(null); setOpened(r); }}>{r.result_year}학년도 · {model.cutLabel} {r[model.cut]}</button>)}</div></Modal>}

@@ -6,6 +6,7 @@ from collections import defaultdict
 from pathlib import Path
 from import_admission_results import COLUMNS, encode, write_atomic
 from organize_susi_results import OUTPUT, SOURCE, digest
+from build_susi_units import build as build_units
 
 APP = Path(__file__).resolve().parents[1]
 
@@ -44,6 +45,7 @@ def export(source=OUTPUT, output=APP/'public/data/susi-results'):
                  master_sha256=report['source_sha256'], university_count=report['mapped_universities'],
                  review_rows=report['queues']['review_required'])
     write_atomic(output/'index.json', encode(index))
+    build_units(output)
     print(json.dumps({'susi_rows':index['rows'], 'packages':len(entries), 'review_rows':index['review_rows']}))
     return index
 

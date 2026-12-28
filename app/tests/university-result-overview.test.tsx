@@ -76,8 +76,9 @@ test('전형 유형·전형 변경, 빈 상태, 대학 변경 중 늦은 응답�
   vi.spyOn(loader, 'loadSusiRows').mockImplementationOnce(() => new Promise(resolve => { resolveOld = resolve; }))
     .mockResolvedValueOnce([row({ university: '누리대학교', admission_type: '종합', program: '학생부종합', recruit_unit: '간호학과' })]);
   render(<MemoryRouter><AdmissionResults /></MemoryRouter>);
+  vi.spyOn(loader, 'loadSusiUnits').mockResolvedValue({});
   fireEvent.click(await screen.findByRole('button', { name: '대학 바꾸기' }));
-  fireEvent.change(screen.getByLabelText('대학 검색'), { target: { value: '누리' } });
+  fireEvent.change(screen.getByLabelText('대학·학과 검색'), { target: { value: '누리' } });
   fireEvent.click(screen.getByRole('button', { name: '누리대학교' }));
   // 교과에 컷이 없는 대학은 컷이 있는 첫 탭(종합)을 바로 열어요(2026-11-27 한국교원대)
   await screen.findByRole('button', { name: '간호학과' });
@@ -89,6 +90,21 @@ test('전형 유형·전형 변경, 빈 상태, 대학 변경 중 늦은 응답�
   resolveOld([row()]);
   await waitFor(() => expect(screen.getByRole('heading', { name: '누리대학교' })).toBeTruthy());
   expect(screen.queryByRole('button', { name: '의예과' })).toBeNull();
+});
+test('학과 이름으로 찾으면 그 대학 · 그 학과 컷이 있는 탭 · 그 학과를 바로 열어요(2026-12-28 사용자 요청)', async () => {
+  vi.spyOn(loader, 'loadSusiIndex').mockResolvedValue(index);
+  const units = vi.spyOn(loader, 'loadSusiUnits').mockResolvedValue({ 가온대학교: ['의예과'], 누리대학교: ['의예과', '간호학과'] });
+  const nuri = [row({ university: '누리대학교' }), row({ university: '누리대학교', admission_type: '종합', program: '학생부종합', recruit_unit: '간호학과', cut_70: '2.4' })];
+  vi.spyOn(loader, 'loadSusiRows').mockImplementation(async entry => entry.university === '누리대학교' ? nuri : [row()]);
+  render(<MemoryRouter><AdmissionResults /></MemoryRouter>);
+  fireEvent.click(await screen.findByRole('button', { name: '학과 이름으로 찾기' }));
+  const input = screen.getByLabelText('대학·학과 검색');
+  expect(document.activeElement).toBe(input);
+  fireEvent.change(input, { target: { value: '누리 간호' } });
+  fireEvent.click(await screen.findByRole('button', { name: '누리대학교 · 간호학과' }));
+  expect(units).toHaveBeenCalledWith(index.source_sha256);
+  expect(within(await screen.findByRole('region', { name: '고른 학과' })).getByRole('heading', { name: '누리대학교 간호학과' })).toBeTruthy();
+  expect(screen.getByRole('button', { name: '종합' }).getAttribute('aria-pressed')).toBe('true');
 });
 test('실패한 데이터는 재시도하며 빈 자료로 오인하지 않는다', async () => {
   const load = setup([]); load.mockRejectedValueOnce(new Error('대학 자료 오류')).mockResolvedValueOnce([row()]);
