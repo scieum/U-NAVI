@@ -1,7 +1,7 @@
 {
   "name": "jinhak-navi",
   "private": true,
-  "version": "0.0.12",
+  "version": "0.0.13",
   "type": "module",
   "main": "electron/main.cjs",
   "scripts": {
@@ -52,6 +52,7 @@
   },
   "build": {
     "appId": "kr.unavi.teacher",
+    "beforePack": "tools/setup/build.cjs",
     "productName": "UNAVI 교사용",
     "directories": {
       "output": "release"
@@ -73,6 +74,9 @@
       "icon": "public/icons/icon-512.png"
     },
     "nsis": {
+      "installerSidebar": "build/hello.bmp",
+      "installerHeader": "build/header.bmp",
+      "installerLanguages": ["ko_KR"],
       "oneClick": false,
       "perMachine": false,
       "allowToChangeInstallationDirectory": true,

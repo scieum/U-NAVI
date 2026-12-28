@@ -49,7 +49,7 @@ export class TeacherDatabase extends Dexie {
 export const teacherDb = new TeacherDatabase();
 
 export interface ClassState { info: ClassInfo | null; students: Student[]; cards: CardRecord[]; memos: Memo[]; mocks: MockGrades[]; school: SchoolGrades[]; logs: HomeroomLog[]; targets: Target[]; outcomes: Outcome[]; rawMocks: RawMock[]; schedules: ClassSchedule[]; scheduleDone: ScheduleDone[]; counselLists: CounselList[] }
-export function useClass(): { data: ClassState | null; error: string } | undefined {
+export function useClass(attempt = 0): { data: ClassState | null; error: string } | undefined {
   return useLiveQuery(async () => {
     try {
       return { error: '', data: await teacherDb.transaction('r', teacherDb.tables, async () => ({ info: (await teacherDb.meta.get('class')) ?? null,
@@ -58,5 +58,5 @@ export function useClass(): { data: ClassState | null; error: string } | undefin
         outcomes: await teacherDb.outcomes.toArray(), rawMocks: await teacherDb.rawMocks.toArray(),
         schedules: await teacherDb.schedules.toArray(), scheduleDone: await teacherDb.scheduleDone.toArray(), counselLists: await teacherDb.counselLists.toArray() })) };
     } catch { return { data: null, error: '이 브라우저에서 학급 저장소를 열 수 없어요. 저장 권한과 비공개 모드를 확인해 주세요.' }; }
-  }, []);
+  }, [attempt]);
 }

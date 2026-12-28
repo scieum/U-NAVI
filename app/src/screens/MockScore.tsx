@@ -1,3 +1,4 @@
+import { LoadingStatus } from '../components/LoadingStatus';
 import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -160,7 +161,7 @@ function MockScoreForm({ requestedExam }: { requestedExam: string | null }) {
 
   if (!state?.data) return <section className="student-screen mock-score" data-slug="mock-score" aria-label="모의고사">{lead}
     {state ? <div className="ms-error" role="alert"><Icon name="triangle-alert" size={20} /><p>이 기기에 저장된 기록을 읽지 못했어요. 브라우저 저장 공간을 확인한 뒤 다시 읽어 주세요.</p><button type="button" className="button-outline" onClick={() => window.location.reload()}>다시 읽기</button></div>
-      : <p className="ms-loading t-body-sm text-muted" role="status">기기에 저장된 기록을 읽고 있어요.</p>}</section>;
+      : <LoadingStatus scene="exam">기기에 저장된 기록을 읽고 있어요.</LoadingStatus>}</section>;
 
   const saved = mocks.find(m => m.exam === exam), table = cutTableFor(exam);
   const reviewed = reviewedTables(table), pending = pendingTables(table), checked = reviewedAt(table), official = reviewed.find(t => t.kind === 'official');

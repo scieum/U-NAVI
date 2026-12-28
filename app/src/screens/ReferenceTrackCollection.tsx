@@ -1,3 +1,4 @@
+import { LoadingStatus } from '../components/LoadingStatus';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -70,7 +71,7 @@ export function ReferenceTrackCollection() {
         <button type="button" className="button-outline" onClick={() => update({ sub: '', type: '', region: '', q: '' })}>조건 초기화</button>
       </div>
     </section>
-    {!data ? <p role="status">계열별 전형계획과 입결을 불러오고 있어요.</p> : <>
+    {!data ? <LoadingStatus scene="explore">계열별 전형계획과 입결을 불러오고 있어요.</LoadingStatus> : <>
       {!!data.errors.length && <div role="alert" className="st-pending"><p>{data.errors.join(' · ')} 자료를 불러오지 못했어요. 불러온 자료만 표시해요.</p><button type="button" className="button-outline" onClick={retry}>다시 불러오기</button></div>}
       <div className="st-head"><div className="st-head__text"><div className="st-head__name"><h3>{filters.track}</h3><p className="text-muted">{info.desc}</p></div>
         <p className="st-head__total" role="status">대학·캠퍼스 {new Set(rows.map(r => r.university)).size}곳 · 모집단위 목록 {rows.length}개</p>

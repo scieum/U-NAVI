@@ -1,0 +1,58 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ Title="U:NAVI 교사용 설치" Width="680" Height="388" ResizeMode="NoResize"
+ WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+ WindowStartupLocation="CenterScreen" FontFamily="IBM Plex Sans KR, Malgun Gothic"
+ Foreground="#142844" UseLayoutRounding="True">
+ <Window.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="FontSize" Value="15"/>
+   <Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="Button">
+      <Border Name="Surface" Background="{TemplateBinding Background}" BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}" CornerRadius="9">
+       <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Opacity" Value=".84"/></Trigger>
+       <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Surface" Property="BorderBrush" Value="#142844"/><Setter TargetName="Surface" Property="BorderThickness" Value="2"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+ </Window.Resources>
+ <Canvas>
+  <Rectangle Width="680" Height="388" RadiusX="16" RadiusY="16" Fill="White"/>
+  <Canvas Width="222" Height="388">
+   <Canvas.Clip><PathGeometry Figures="M16,0 H222 V388 H16 Q0,388 0,372 V16 Q0,0 16,0Z"/></Canvas.Clip>
+   <Canvas.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#F4F9FF" Offset="0"/><GradientStop Color="#D5E9FF" Offset="1"/></LinearGradientBrush></Canvas.Background>
+   <Viewbox Canvas.Left="24" Canvas.Top="28" Width="98" Height="23"><Canvas Name="Logo" Width="1273" Height="297"/></Viewbox>
+   <Ellipse Canvas.Left="-64" Canvas.Top="121" Width="365" Height="135" Stroke="#91BEFA" StrokeDashArray="4 6" RenderTransformOrigin=".5,.5"><Ellipse.RenderTransform><RotateTransform Angle="-23"/></Ellipse.RenderTransform></Ellipse>
+   <Ellipse Canvas.Left="177" Canvas.Top="103" Width="10" Height="10" Fill="#FFB333"/>
+   <Ellipse Canvas.Left="31" Canvas.Top="282" Width="10" Height="10" Fill="#0066FF"/>
+   <Image Name="Mascot" Canvas.Left="15" Canvas.Top="94" Width="192" Height="192"/>
+   <TextBlock Canvas.Left="24" Canvas.Top="340" FontSize="13" Foreground="#46678E">Windows　·　64비트</TextBlock>
+  </Canvas>
+  <Button Name="CloseButton" AutomationProperties.Name="창 닫기" Canvas.Left="626" Canvas.Top="7" Width="42" Height="42" Background="Transparent" BorderThickness="0">
+   <Path Data="M3,3 L15,15 M3,15 L15,3" Stroke="#506581" StrokeThickness="1.5"/>
+  </Button>
+  <TextBlock Name="Heading" Canvas.Left="252" Canvas.Top="73" Width="405" FontWeight="Bold" FontSize="25" LineHeight="38" LineStackingStrategy="BlockLineHeight"/>
+  <TextBlock Name="Body" Canvas.Left="252" Canvas.Top="128" Width="405" Foreground="#506581" FontSize="16" LineHeight="26" LineStackingStrategy="BlockLineHeight"/>
+  <Border Name="Hint" Canvas.Left="252" Canvas.Top="210" Width="396" Height="48" Background="#F3F7FD" CornerRadius="9">
+   <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="15,0">
+    <Viewbox Width="18" Height="18"><Canvas Width="24" Height="24"><Path Name="Glyph" Stroke="#0066FF" StrokeThickness="2"/></Canvas></Viewbox>
+    <TextBlock Name="HintText" Margin="10,0,0,0" Foreground="#31527A" FontSize="15"/>
+   </StackPanel>
+  </Border>
+  <Canvas Name="Progress" Canvas.Left="252" Canvas.Top="219" Visibility="Collapsed">
+   <TextBlock Text="설치 진행 중" Foreground="#506581" FontSize="14"/>
+   <TextBlock Name="Percent" Width="396" TextAlignment="Right" Foreground="#0066FF" FontSize="16" FontWeight="Bold"/>
+   <Border Canvas.Top="34" Width="396" Height="8" Background="#EAF0FA" CornerRadius="4"/>
+   <Border Name="Bar" Canvas.Top="34" Width="0" Height="8" Background="#0066FF" CornerRadius="4"/>
+  </Canvas>
+  <Button Name="Cancel" Canvas.Left="428" Canvas.Top="316" Width="84" Height="44" Background="White" BorderBrush="#D2DDEA" BorderThickness="1">취소</Button>
+  <Button Name="Next" Canvas.Left="524" Canvas.Top="316" Width="124" Height="44" Background="#0066FF" Foreground="White" BorderThickness="0" IsDefault="True">다음</Button>
+ </Canvas>
+</Window>

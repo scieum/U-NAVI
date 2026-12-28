@@ -3,7 +3,7 @@ import { BrandLogo } from '../components/BrandLogo';
 import { SegmentedControl } from '../components/SegmentedControl';
 import { GUIDE, GUIDE_FAQ, GUIDE_UPDATED, type GuideRole } from '../data/guide';
 import { MODE_HOME } from '../shell/nav';
-import { Eyebrow, FAQ, SiteFooter, TEACHER_DOWNLOAD } from './About';
+import { Eyebrow, FAQ, SiteFooter, TeacherDownload } from './About';
 import '../styles/about.css';
 
 const num = (i: number) => String(i + 1).padStart(2, '0');
@@ -41,7 +41,7 @@ export function Guide() {
         <div className="about__stack about__center">
           <h2 className="about__h3s">교사 기능은 Windows PC 프로그램에서만 써요</h2>
           <p className="about__body">웹에서는 공통 기능(학생 화면)만 열려요. 프로그램에는 공통 기능도 모두 들어 있어요.</p>
-          <a className="about__cta" href={TEACHER_DOWNLOAD}>Windows용 내려받기</a>
+          <TeacherDownload />
           <p className="about__caption">Windows 10·11 64비트 · 약 300MB · 무료</p>
         </div>
       </section>}

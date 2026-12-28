@@ -1,3 +1,4 @@
+import { LoadingStatus } from '../components/LoadingStatus';
 // 특수 계열 모아보기(work/special-tracks/02-spec.md · 05-build.json). "특수 계열" 필터를 미리 걸어 둔 허브: 공개 숫자를 옮기고 거르기만 한다.
 // 판정 · 판정 색 · 순번 · 컷 순 정렬 · 내 위치 · 실기 점수 계산 없음(D10 · D21, NEVER-1).
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
@@ -34,7 +35,7 @@ const eun = (w: string) => { const c = w.charCodeAt(w.length - 1) - 0xac00; retu
 export function SpecialTracks() {
   const sample = useSampleMode(), data = useSpecialTracks();
   // 불러오는 동안에도 화면 자리(data-slug)를 먼저 그려요
-  if (!data) return <section data-slug="special-tracks" aria-label="특수 계열 모아보기" className="student-screen special-tracks"><p role="status">계열 자료를 불러오고 있어요.</p></section>;
+  if (!data) return <section data-slug="special-tracks" aria-label="특수 계열 모아보기" className="student-screen special-tracks"><LoadingStatus scene="mixed">계열 자료를 불러오고 있어요.</LoadingStatus></section>;
   return sample || data.rows.length ? <ReviewedSpecialTracks /> : <ReferenceTrackCollection />;
 }
 

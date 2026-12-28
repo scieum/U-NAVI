@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>U:NAVI 교사용 · 설치 시안</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eff4fb;color:#15294a;font:15px/1.65 "Malgun Gothic",sans-serif;word-break:keep-all}
+main{max-width:816px;padding:54px 24px;margin:auto}
+header,nav,footer,.bar,.strip{display:flex;align-items:center;gap:10px}
+header{justify-content:space-between;color:#536987;font-size:13px}
+h1{font-size:30px;letter-spacing:-1.3px;margin:28px 0 16px}
+nav{flex-wrap:wrap;margin-bottom:22px}
+button{font:inherit;font-size:14px;font-weight:600;cursor:pointer;border:1px solid #d4deec;background:white;color:#365071;border-radius:8px;padding:9px 15px}
+button[aria-pressed=true],#next{background:#06f;color:white;border-color:#06f}
+article{overflow:hidden;background:white;border-radius:16px;box-shadow:0 22px 55px #193d731a,0 0 0 1px #dce5f2}
+.bar{padding:12px 18px;font-size:13px;border-bottom:1px solid #e6ebf3}
+.stage{display:flex;min-height:382px}
+aside{width:208px;display:grid;align-items:center;justify-items:center;background:linear-gradient(#fff,#d4eaff)}
+aside img{width:100%;display:block}
+section{flex:1;padding:38px;display:flex;flex-direction:column;min-width:0}
+h2{font-size:23px;line-height:1.45;letter-spacing:-.8px;margin:16px 0 12px}
+p{margin:0 0 18px;color:#506683;overflow-wrap:anywhere}
+small{color:#0060d9;font-weight:bold;letter-spacing:1px}
+footer{justify-content:end;margin-top:auto;padding-top:24px}
+progress{width:100%;accent-color:#06f;height:16px}
+.strip{margin:20px 0 12px;justify-content:space-between;flex-wrap:wrap}
+.strip button{padding:6px;background:transparent;border:1px solid transparent;font-size:12px}
+.strip button[aria-pressed=true]{background:#fff;color:#06f;border-color:#aacfff}
+.strip img{width:64px;display:block;margin:auto}
+.note{font-size:13px}
+@media(prefers-reduced-motion:no-preference){.float{animation:bob 1.7s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px) rotate(-3deg)}}}
+@media(max-width:620px){main{padding:24px 14px}.stage{display:block}aside{width:100%;height:150px}aside img{height:146px;width:auto}section{padding:24px;min-height:290px}h1{font-size:25px}nav{gap:5px}nav button{padding:7px 10px}aside img.wizard{width:100%;object-fit:cover;object-position:center 48%}}
+</style>
+<main>
+<header><img width="105" src="../app/public/assets/brand/unavi-logo-v1.svg" alt="U:NAVI">교사용 · Windows 64비트</header>
+<h1>길콩과 함께하는 설치 과정</h1>
+<nav aria-label="설치 단계"></nav>
+<article>
+<div class="bar"><img width="20" src="../app/public/icons/favicon-48.png" alt="">U:NAVI 교사용 설치</div>
+<div class="stage"><aside><img id="art" alt=""></aside>
+<section aria-live="polite"><small></small><h2></h2><p id="copy"></p><div id="detail"></div>
+<footer><button id="back">이전</button><button id="next"></button></footer></section></div>
+</article>
+<div class="strip" aria-label="작업별 길콩 미리보기"></div>
+<p class="note">화면 시안입니다. 파일을 내려받거나 설치하지 않습니다. 실제 계정·폴더 선택과 진행률은 Windows 설치 마법사에서 표시됩니다.</p>
+</main>
+<script>
+const steps=[
+ ['내려받기','practice','설치 파일을 확인해 주세요','브라우저의 다운로드 목록에서 진행 상황을 확인해 주세요. 내려받기가 끝나면 unavi-teacher-setup.exe를 열어 주세요.','파일 열기'],
+ ['시작','hello','U:NAVI 교사용 설치를 시작해요','학급 명단과 성적, 상담 기록을 이 PC에서 관리할 수 있어요. 설치할 Windows 계정과 폴더를 확인한 뒤 설치를 진행해 주세요.','다음'],
+ ['설치 위치','record','설치할 폴더를 확인해 주세요','현재 Windows 계정에 설치할 때는 기본 폴더를 그대로 사용해도 돼요.','설치'],
+ ['설치 중','explore','U:NAVI 교사용을 설치하고 있어요','설치가 끝날 때까지 잠시 기다려 주세요.','완료 화면 보기'],
+ ['완료','open','설치를 마쳤어요','바탕 화면이나 시작 메뉴에서 U-NAVI 교사용을 열 수 있어요.','실행'],
+ ['앱 시작','hello','시작하고 있어요','학급 데이터를 읽고 있어요.','처음으로']]
+const scenes=[['hello','앱 시작'],['practice','다운로드'],['record','학급'],['reason','일정'],['explore','전형 탐색'],['mixed','계열'],['exam','성적'],['insufficient','오류'],['open','설치 완료']]
+const el=s=>document.querySelector(s), icon=k=>'../app/public/assets/loading/'+k+'.png'
+function draw(i,scene){
+ const [label,key,title,copy,action]=steps[i], wizard=!scene&&(i===1||i===4)
+ el('#art').src=wizard?'../app/build/'+key+'.bmp':icon(scene||key)
+ el('#art').className=wizard?'wizard':i===3||i===5?'float':''
+ el('small').textContent=scene?'길콩 · '+scenes.find(x=>x[0]===scene)[1]:'0'+(i+1)+' / 06　'+label
+ el('h2').textContent=scene?({record:'학급 데이터를 읽고 있어요.',reason:'일정을 불러오고 있어요.',exam:'기기에 저장된 기록을 읽고 있어요.',mixed:'계열 자료를 불러오고 있어요.',explore:'계열별 전형계획과 입결을 불러오고 있어요.',insufficient:'자료를 불러오지 못했어요.'}[scene]||title):title
+ el('#copy').textContent=scene&&i===5?'':copy
+ el('#detail').innerHTML=i===3?'<img src="../app/build/header.bmp" width="150" alt=""><progress value="64" max="100" aria-label="설치 진행률 예시"></progress>':i===4?'<label><input type="checkbox" checked> U:NAVI 교사용 실행하기</label>':''
+ el('#next').textContent=action
+ el('#next').onclick=()=>draw((i+1)%steps.length)
+ el('#back').hidden=i===0
+ el('#back').onclick=()=>draw(i-1)
+ document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
+ document.querySelectorAll('.strip button').forEach((b,j)=>b.setAttribute('aria-pressed',scenes[j][0]===(scene||key)))
+}
+steps.forEach(([label],i)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>draw(i);el('nav').append(b)})
+scenes.forEach(([k,label])=>{const b=document.createElement('button');b.innerHTML='<img alt="" src="'+icon(k)+'">'+label;b.onclick=()=>draw(k==='open'?4:k==='practice'?0:5,k);el('.strip').append(b)})
+draw(1)
+</script></html>

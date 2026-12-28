@@ -1,0 +1,31 @@
+.navi-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 20px 12px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--color-ink-soft);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.navi-status__art { position: relative; flex: none; }
+.navi-status__art img { display: block; }
+.navi-status__art .icon {
+  position: absolute;
+  right: -6px;
+  bottom: 0;
+  padding: 5px;
+  box-sizing: content-box;
+  border-radius: 50%;
+  color: white;
+  background: var(--color-accent);
+  box-shadow: 0 0 0 2px white;
+}
+.navi-download { display: inline-flex; align-items: center; gap: 8px; }
+.navi-download + .navi-status { max-width: 440px; margin-inline: auto; text-align: left; }
+@media (prefers-reduced-motion: no-preference) {
+  .navi-status[role=status] img { animation: navi-float 1.8s ease-in-out infinite; }
+  @keyframes navi-float { 50% { transform: translateY(-4px) rotate(-3deg); } }
+}

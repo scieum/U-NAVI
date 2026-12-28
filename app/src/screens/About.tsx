@@ -1,4 +1,5 @@
-import { useEffect } from 'react';
+import { SetupPanel } from '../components/SetupPanel';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BrandLogo } from '../components/BrandLogo';
 import { Icon } from '../components/Icon';
@@ -28,6 +29,23 @@ const AUDIENCE = [
 ];
 /** 교사용 Windows 프로그램(Electron) 최신 설치 파일. 이름이 고정이라 새 버전을 올려도 링크는 그대로예요(2026-12-08 사용자 요청). */
 export const TEACHER_DOWNLOAD = 'https://github.com/scieum/U-NAVI/releases/latest/download/unavi-teacher-setup.exe';
+
+export function TeacherDownload({ compact = false }: { compact?: boolean }) {
+  const [requested, setRequested] = useState(false);
+  return <>
+    <a className={compact ? 't-link about__download navi-download' : 'about__cta navi-download'}
+      href={TEACHER_DOWNLOAD} onClick={event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        setRequested(true);
+      }}>
+      <Icon name="download" size={18} />
+      {compact ? 'Windows용 교사 프로그램 내려받기 ›' : 'Windows용 내려받기'}
+    </a>
+    {requested && <SetupPanel mode="download" url={TEACHER_DOWNLOAD} close={() => setRequested(false)} />}
+  </>;
+}
+
 const DL_REASONS = [
   ['01  PRIVACY', '학생 자료가 PC 밖으로 나가지 않아요', '학급 명단, 성적, 상담 메모가 설치한 PC 안에만 저장돼요. 서버에는 선생님이 ‘서버에 저장’을 누를 때만 백업으로 올라가요.'],
   ['02  STABLE', '브라우저를 정리해도 그대로예요', '인터넷 사용 기록이나 캐시를 지워도 학급 자료는 지워지지 않아요. 대학·전형 자료도 프로그램 안에 들어 있어 바로 열려요.'],
@@ -36,7 +54,7 @@ const DL_REASONS = [
 const DL_STEPS = [
   ['내려받기', '위의 ‘Windows용 내려받기’를 눌러 설치 파일(unavi-teacher-setup.exe, 약 300MB)을 받아요.'],
   ['설치 파일 실행하기', '받은 파일을 열어요. ‘Windows PC 보호’ 창이 뜨면 ‘추가 정보’를 누른 뒤 ‘실행’을 눌러요. 전자 서명 전 시범판이라 나오는 안내예요.'],
-  ['설치 폴더 고르기', '기본 폴더 그대로 ‘설치’를 눌러도 돼요. 관리자 권한은 필요 없어요.'],
+  ['설치 폴더 고르기', '‘다음’을 누르고 설치할 계정을 확인해요. 기본 폴더 그대로 ‘설치’를 눌러도 돼요.'],
   ['실행하고 학급 만들기', '바탕 화면의 ‘U-NAVI 교사용’을 열고 교사 모드에서 학급을 만들면 바로 쓸 수 있어요.'],
   ['다른 PC로 옮길 때', '로그인한 뒤 ‘서버에 저장’으로 백업하고, 새 PC에 설치해 ‘서버에서 불러오기’를 눌러요.'],
 ];
@@ -129,7 +147,7 @@ export function About() {
           <Eyebrow center>DOWNLOAD FOR TEACHERS</Eyebrow>
           <h2 className="about__h2">선생님은 PC 프로그램으로도{'\n'}쓸 수 있어요.</h2>
           <p className="about__body">학급 자료는 설치한 PC 안에만 저장되고,{'\n'}서버에는 ‘서버에 저장’을 누를 때만 백업돼요.{'\n'}새 버전은 프로그램을 켜면 저절로 받아요.</p>
-          <a className="about__cta" href={TEACHER_DOWNLOAD}>Windows용 내려받기</a>
+          <TeacherDownload />
           <p className="about__caption">Windows 10·11 64비트 · 약 300MB · 무료</p>
         </div>
         <h3 className="about__h3s about__center">왜 PC 프로그램으로 쓰면 좋을까요?</h3>
@@ -193,7 +211,7 @@ export function About() {
         <div className="about__pair">
           {AUDIENCE.map(([k, t, m, d]) => <article key={k} className="about__audience">
             <Eyebrow>{k}</Eyebrow><h3 className="about__h3">{t}</h3><Mascot name={m} size={180} /><p className="about__body">{d}</p>
-            {k === 'FOR TEACHERS' && <a className="t-link about__download" href={TEACHER_DOWNLOAD}>Windows용 교사 프로그램 내려받기 ›</a>}
+            {k === 'FOR TEACHERS' && <TeacherDownload compact />}
           </article>)}
         </div>
       </section>
@@ -346,7 +364,7 @@ export function TeacherOnDesktop() {
     <main><section className="about__sec about__notice"><h1 className="about__h2">교사 기능은 PC 프로그램에서 써요</h1>
       <p className="about__body">학급 명단·성적·상담 메모를 선생님 PC 안에만 두려고, 교사 기능은 Windows용 교사 프로그램으로 옮겼어요. 프로그램에는 공통 기능(학생 화면)도 모두 들어 있어요.</p>
       <p className="about__body">웹에서 ‘서버에 저장’해 둔 학급 자료는 프로그램에서 로그인한 뒤 ‘서버에서 불러오기’를 눌러 옮겨요.</p>
-      <a className="about__cta" href={TEACHER_DOWNLOAD}>Windows용 내려받기</a>
+      <TeacherDownload />
       <Link className="t-link" to="/about">서비스 소개로 돌아가기 ›</Link></section></main>
     <SiteFooter />
   </div>;

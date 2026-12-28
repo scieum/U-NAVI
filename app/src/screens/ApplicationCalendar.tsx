@@ -1,3 +1,4 @@
+import { LoadingStatus } from '../components/LoadingStatus';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -109,7 +110,7 @@ export function ApplicationCalendar() {
   return <section className="student-screen application-calendar" data-slug="calendar">
     {desktop ? slots && <>{createPortal(<p className="ac-header-lead">{lead}</p>, slots.heading)}{createPortal(editLink, slots.actions)}</>
       : <div className="ac-head">{views}<p className="ac-lead">{lead}</p><Link className="ac-link" to="/application-checklist">일정 입력·수정 ›</Link></div>}
-    {!state ? <p role="status">일정을 불러오고 있어요.</p> : !state.data ? <p role="alert">{state.error}</p> : desktop ? <>
+    {!state ? <LoadingStatus scene="reason">일정을 불러오고 있어요.</LoadingStatus> : !state.data ? <LoadingStatus scene="insufficient">{state.error}</LoadingStatus> : desktop ? <>
       <div className="ac-toolbar">{chips}{views}</div>
       {missingAlert}
       <div className="ac-body">

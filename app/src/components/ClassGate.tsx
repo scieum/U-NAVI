@@ -1,3 +1,5 @@
+import { SetupPanel } from './SetupPanel';
+import { LoadingStatus } from '../components/LoadingStatus';
 import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ButtonOutline, ButtonPrimary } from './Buttons';
@@ -11,10 +13,14 @@ import { ClassWelcome } from './ClassWelcome';
 type Ready = ClassState & { info: NonNullable<ClassState['info']> };
 /** 교사 화면 공통: 학급 저장소를 읽고, 학급이 없으면 빈 상태(만들기는 우리 반 홈에서만). */
 export function ClassGate({ slug, title, children, setup = false, loading }: { slug: string; title: string; children: (c: Ready) => ReactNode; setup?: boolean; loading?: ReactNode }) {
-  const state = useClass(), [making, setMaking] = useState(false);
+  const [attempt, setAttempt] = useState(0), [dismissed, setDismissed] = useState(false);
+  const state = useClass(attempt), [making, setMaking] = useState(false);
   const wrap = (body: ReactNode) => <section className="student-screen teacher-screen" data-slug={slug} aria-label={title}><div className="screen-heading"><h2 className="t-heading-1">{title}</h2></div>{body}</section>;
-  if (!state) return wrap(loading ?? <p role="status">학급 데이터를 읽고 있어요.</p>);
-  if (!state.data) return wrap(<p role="alert">{state.error}</p>);
+  if (!state) return wrap(loading ?? (dismissed ? <LoadingStatus scene="record">학급 데이터를 읽고 있어요.</LoadingStatus> : <SetupPanel mode="reading" close={() => setDismissed(true)} />));
+  if (!state.data) return wrap(dismissed ? <>
+    <LoadingStatus scene="insufficient">{state.error}</LoadingStatus>
+    <button className="button-primary" onClick={() => setDismissed(false)}>오류 안내 보기</button>
+  </> : <SetupPanel mode="error" error={state.error} close={() => setDismissed(true)} retry={() => setAttempt(n => n + 1)} />);
   if ((!state.data.info || !state.data.students.length) && setup) return wrap(<>
     <div className="class-welcome-restore"><ServerRestore /></div>
     <ClassWelcome onCreate={() => setMaking(true)} />

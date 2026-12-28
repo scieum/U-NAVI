@@ -1,5 +1,5 @@
 import 'fake-indexeddb/auto';
-import { cleanup, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, expect, test } from 'vitest';
 import { App } from '../src/App';
@@ -37,4 +37,15 @@ test('처음 온 기기는 루트(/)에서 소개로, 소개를 본 뒤에는 �
   first.unmount();
   const again = render(<MemoryRouter initialEntries={['/']}><App /></MemoryRouter>);
   expect(again.container.querySelector('[data-slug="about"]')).toBeNull();
+});
+
+test('설치 파일 링크를 누르면 브라우저에서 확인할 다음 단계를 안내한다', () => {
+  render(<MemoryRouter initialEntries={['/about']}><App /></MemoryRouter>);
+  const link = screen.getByRole('link', { name: 'Windows용 내려받기' });
+  fireEvent.click(link);
+  expect(screen.getByRole('status').textContent).toContain('unavi-teacher-setup.exe');
+  expect(screen.getByRole('dialog').querySelector('.setup-gilkong')?.getAttribute('src')).toBe('/assets/loading/practice.png');
+  expect(screen.getByRole('link', { name: '내려받기' }).getAttribute('href')).toBe(link.getAttribute('href'));
+  fireEvent.keyDown(document, { key: 'Escape' });
+  expect(screen.queryByRole('dialog')).toBeNull();
 });
