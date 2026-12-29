@@ -159,3 +159,9 @@
 /* 소수 수강 안내(02-spec 11-3): 수강자수 줄 바로 아래 4, 다음 묶음은 12 뒤. dense = 안내 앞 빈칸을 다음 칸이 채워요 */
 .grade-edit-grid { grid-auto-flow: row dense; }
 .grade-edit__note { grid-column: 1 / -1; margin: calc(4px - var(--spacing-md)) 0 calc(12px - var(--spacing-md)); }
+
+@media (min-width: 1024px) {
+  .grade-input__pick { flex-wrap: wrap; row-gap: 12px; }
+  .grade-input__pick > .segmented-control { max-width: 100%; flex-shrink: 0; }
+  .grade-input__view { flex: none; white-space: nowrap; }
+}

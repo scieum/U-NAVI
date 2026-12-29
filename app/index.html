@@ -27,8 +27,10 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&display=swap"
     />
     <style>
-      .navi-boot { min-height: 100vh; display: grid; justify-items: center; align-content: center; gap: 12px; color: #475569; font: 14px system-ui; }
+      .navi-boot { min-height: 100vh; display: grid; justify-items: center; align-content: center; gap: 12px; background: radial-gradient(ellipse at center, #eaf5ff, white 65%); color: #475569; font: 14px system-ui; }
       @media (prefers-reduced-motion: no-preference) {
+        .navi-boot::after { content: ""; width: 112px; height: 4px; background: linear-gradient(90deg,#d9eaff 25%,#06f 50%,#d9eaff 75%); background-size: 220% 100%; animation: route 1.4s linear infinite; }
+        @keyframes route { from {background-position: 100%} to {background-position: -100%} }
         .navi-boot img:first-child { animation: greet 1.6s ease-in-out infinite; }
         @keyframes greet { 50% { transform: translateY(-5px) rotate(-4deg); } }
       }
@@ -37,7 +39,7 @@
   <body>
     <div id="root">
       <div role="status" class="navi-boot">
-        <img src="/assets/loading/hello.png" width="96" height="96" alt="" />
+        <img src="/assets/gilkong/laptop.png" width="132" height="132" alt="" />
         <img src="/assets/brand/unavi-logo-v1.svg" width="100" height="24" alt="U:NAVI" />
         <span>시작하고 있어요</span>
       </div>

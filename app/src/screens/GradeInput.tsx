@@ -1,3 +1,5 @@
+import { Artwork } from '../components/Artwork';
+import { LoadingStatus } from '../components/LoadingStatus';
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
@@ -61,7 +63,7 @@ export function GradeInput() {
     catch (e) { setError(e instanceof Error ? e.message : '처리하지 못했어요. 다시 시도해 주세요.'); }
     finally { setBusy(false); }
   };
-  if (!state) return <section data-slug="grade-input"><p role="status">기기에 저장된 성적을 읽고 있어요.</p></section>;
+  if (!state) return <section data-slug="grade-input"><LoadingStatus scene="report">기기에 저장된 성적을 읽고 있어요.</LoadingStatus></section>;
   if (!state.data) return <section data-slug="grade-input"><p role="alert">{state.error}</p></section>;
   const grades = state.data.grades;
   // 처음 여는 학기: 확인 필요 과목이 있는 학기, 없으면 성적이 있는 마지막 학기(시안 기본 프레임 = 확인 필요가 있는 2학년 1학기)
@@ -109,7 +111,7 @@ export function GradeInput() {
   const publicNote = <p className="t-body-sm text-muted">공용 기기에서는 쓰고 나서 백업 파일을 만들고, 이 기기의 데이터를 지워 주세요.</p>;
   const saveNote = <p className="grade-input__save"><span className="t-caption text-muted">입력한 성적은 이 기기에만 저장돼요.</span><button type="button" className="text-button" onClick={() => setMenu('export')}>백업하기</button></p>;
   const unitPick = view !== '전체' ? <SegmentedControl label={view === '학년별' ? '학년' : '학기'} value={unitValue} onChange={v => setSemester(v as Semester)} options={units} /> : <span />;
-  const status = <>{busy && <p role="status">처리하고 있어요.</p>}{message && <p role="status">{message}</p>}{error && <p className="error-note" role="alert">{error}</p>}</>;
+  const status = <>{busy && <p role="status">처리하고 있어요.</p>}{message && <p role="status" className="navi-saved"><Artwork name="laptop" size={36} />{message}</p>}{error && <p className="error-note" role="alert">{error}</p>}</>;
   const empty = <div className="empty-state empty-state--plain"><Icon name="file-text" size={32} /><h3 className="t-heading-4">아직 입력한 성적이 없어요</h3>
     <p>성적표를 보면서 과목을 하나씩 더하거나, 위의 불러오기로 성적 파일을 가져올 수 있어요.</p><ButtonPrimary onClick={() => setEdit(newGrade(semester))}>과목 추가하기</ButtonPrimary></div>;
   const filters = <div className="toolbar grade-input__chips" role="group" aria-label="입력 상태 거르기">{chip('입력 완료', done)}{chip('확인 필요', needCheck)}</div>;

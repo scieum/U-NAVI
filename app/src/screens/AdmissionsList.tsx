@@ -1,3 +1,4 @@
+import { Artwork } from '../components/Artwork';
 import { useDeferredValue, useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
@@ -276,7 +277,7 @@ export function AdmissionsList() {
         {selectedId && !selected && errorLine('고른 전형을 목록에서 찾지 못했어요. 시행계획이 바뀌었을 수 있어요. 아래 목록에서 다시 골라 주세요.')}
         {(saveError || interests === null) && errorLine('관심 전형을 저장하지 못했어요. 브라우저 설정에서 사이트 저장을 허용한 뒤 다시 눌러 주세요.')}
         {selected && <PlanDetail key={selected.id} plan={selected} onClose={() => update('plan', '')} />}
-        {empty ? <div className="al-panel empty-state al-empty"><Icon name={empty.icon} size={48} /><h3 className="t-heading-4">{empty.title}</h3><p className="t-body-sm">{empty.body}</p>{empty.action}</div> : <>
+        {empty ? <div className="al-panel empty-state al-empty"><Artwork name={empty.icon === 'search' ? 'empty' : 'telescope'} size={96} /><h3 className="t-heading-4">{empty.title}</h3><p className="t-body-sm">{empty.body}</p>{empty.action}</div> : <>
           <div className={`al-list${view === 'table' ? ' al-list--table-view' : ''}`}>{shown.map(row => <div className="al-item" key={row.key} role="link" tabIndex={0} aria-label={`${row.plan.university} ${programText(row)} 전형계획 보기`} onClick={() => open(row)} onKeyDown={rowKeys(row)}>
             <article className="univ-card al-card">
               <div className="al-card__head">{univLink(row)}{heart(row)}</div>

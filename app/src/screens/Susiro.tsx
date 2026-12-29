@@ -1,3 +1,4 @@
+import { Artwork } from '../components/Artwork';
 import { Fragment, useEffect, useMemo, useRef, useState, type DragEvent, type ReactNode } from 'react';
 import { createPortal, flushSync } from 'react-dom';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -319,7 +320,7 @@ export function Susiro() {
       <div className="susi-main">
         {!desktop && <div className="susi-cards-head"><h3>6장 순위</h3>
           <button type="button" className="button-pill-soft" disabled={busy || board.slots.length < 2} onClick={() => setSheet('reorder')}><Icon name="arrow-up-down" size={20} />순서 변경</button></div>}
-        {!filled && <div className="empty-state susi-empty"><Icon name="layout-grid" size={48} /><h3 className="t-heading-4">아직 담은 대학이 없어요</h3>
+        {!filled && <div className="empty-state susi-empty"><Artwork name="cards" size={108} /><h3 className="t-heading-4">아직 담은 대학이 없어요</h3>
           <p>원서·서류 체크리스트에 등록한 전형을 빈 칸에 담으면 여기에 6칸으로 모여요.</p><ButtonPrimary disabled={busy} onClick={openPick}>전형 담기</ButtonPrimary></div>}
         {picked && <p className="t-caption text-muted">Space로 놓고 방향키로 옮겨요.</p>}
         <ol className="susi-board">{board.slots.map((s, i) => slotView(s, i + 1, i))}
@@ -348,7 +349,7 @@ export function Susiro() {
       {warnings.length > 0 && <p className="t-caption text-muted">경고를 누르면 관련 칸을 표시해요.</p>}</Modal>}
     {sheet === 'pick' && <Modal label="대학 담기" onClose={() => { if (!busy) setSheet(null); }}><SheetHead title="담을 전형 고르기" onClose={() => { if (!busy) setSheet(null); }} />
       {error && <p role="alert" className="error-note">{error}</p>}
-      {pickedBoard.slots.length >= LIMIT && pickable.length > 0 && <p className="warning-callout warning-callout--neutral">6장을 모두 채웠어요. 6회 제외 전형만 추가할 수 있어요.</p>}
+      {pickedBoard.slots.length >= LIMIT && pickable.length > 0 && <p className="warning-callout warning-callout--neutral"><Artwork name="graduate" size={54} />6장을 모두 채웠어요. 6회 제외 전형만 추가할 수 있어요.</p>}
       {pickable.length > 0 && <ul className="susi-pick-list">{pickable.map(a => { const exempt = isExempt(a.university); return <li key={a.id}><button type="button" disabled={busy || (pickedBoard.slots.length >= LIMIT && !exempt)} className="susi-pick" aria-label={[a.university, `${a.year}학년도`, a.program, a.department].filter(Boolean).join(' · ')} onClick={() => void add(a)}>
         <span><strong>{a.university}</strong><span className="t-body-sm text-muted">{[`${a.year}학년도`, a.program, a.department].filter(Boolean).join(' · ')}</span></span>{exempt && <span className="data-status-badge">6회 제외</span>}</button></li>; })}</ul>}
       {interestPickable.length > 0 && <><h4 className="t-body-sm susi-pick-head">관심 전형</h4><ul className="susi-pick-list">{interestPickable.map(i => { const exempt = isExempt(i.university); return <li key={i.id}><button type="button" disabled={busy || (pickedBoard.slots.length >= LIMIT && !exempt)} className="susi-pick" aria-label={[i.university, i.program, i.department, '관심 전형'].filter(Boolean).join(' · ')} onClick={() => void addInterest(i)}>

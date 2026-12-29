@@ -1,3 +1,4 @@
+import { Artwork } from '../components/Artwork';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ButtonOutline, ButtonPrimary } from './Buttons';
@@ -35,7 +36,7 @@ export function ServerSync() {
       <ButtonOutline onClick={() => void signOut()}>로그아웃</ButtonOutline></div>
     {list && (!list.length ? <p className="t-body-sm text-muted">서버에 저장한 학급이 없어요.</p>
       : <ul className="menu-rows">{list.map(c => <li key={c.class_code}><button type="button" className="menu-row" onClick={() => setConfirm(c)}><span><strong>{c.class_name}</strong><span className="t-caption text-muted">학급 코드 {c.class_code} · {when(c.updated_at)} 저장</span></span></button></li>)}</ul>)}
-    {error && <p role="alert" className="error-note">{error}</p>}{message && <p role="status">{message}</p>}
+    {error && <p role="alert" className="error-note"><Artwork name="umbrella" size={48} />{error}</p>}{message && <p role="status">{message}</p>}
     {confirm && <Modal label="서버에서 불러오기" onClose={() => setConfirm(null)}><h3 className="t-heading-3">{confirm.class_name}을 불러올까요?</h3>
       <p>이 기기의 학급 데이터(명단·카드·메모·성적)를 {when(confirm.updated_at)}에 서버에 저장한 내용으로 바꿔요. 이 기기에서 그 뒤에 고친 내용은 사라져요.</p>
       <div className="toolbar sheet-actions"><ButtonOutline onClick={() => setConfirm(null)}>취소</ButtonOutline>
@@ -52,5 +53,5 @@ export function ServerRestore() {
   return <div className="menu-rows"><p className="t-body-sm">서버에 저장한 학급이 있어요.</p>
     {list.map(c => <button key={c.class_code} type="button" className="menu-row" onClick={() => loadClassFromServer(c.class_code).catch(e => setError(e instanceof Error ? e.message : '불러오지 못했어요.'))}>
       <span><strong>{c.class_name} 불러오기</strong><span className="t-caption text-muted">학급 코드 {c.class_code} · {when(c.updated_at)} 저장</span></span></button>)}
-    {error && <p role="alert" className="error-note">{error}</p>}</div>;
+    {error && <p role="alert" className="error-note"><Artwork name="umbrella" size={48} />{error}</p>}</div>;
 }

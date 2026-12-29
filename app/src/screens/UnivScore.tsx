@@ -1,3 +1,4 @@
+import { LoadingStatus } from '../components/LoadingStatus';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -398,7 +399,7 @@ export function UniversityScores() {
     {view === 'achievement' ? <div className="ach-view us-toggle-host">{toggle}<AchievementView entries={achievements} /></div> : <div className="us-layout">
       <div className="us-main">
         {toggle}
-        {!state ? <p className="us-loading t-body-sm text-muted" role="status">기기에 저장된 성적을 읽고 있어요.</p>
+        {!state ? <LoadingStatus scene="calculate">기기에 저장된 성적을 읽고 있어요.</LoadingStatus>
           : !data ? <ErrorLine message={state.error} onRetry={() => window.location.reload()} />
           : <>
             {universities > 0 && <div className="us-summary"><p className="num">{summary.join(' · ').split(/(\d+)/).map((t, k) => k % 2 ? <strong key={k}>{t}</strong> : t)}</p>

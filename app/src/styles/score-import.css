@@ -115,3 +115,9 @@
   .si--t .si-bottom > .si-caption { flex: 1 1 0; align-self: center; }
   .si--t .si-bottom .button-primary { width: auto; min-width: 121px; height: 52px; padding: 0 16px; } /* 시안 121×52 */
 }
+
+@media (min-width: 1024px) {
+  .si--pc .si-card { grid-template-columns: minmax(0,1fr); }
+  .si--pc .si-exam__row, .si--pc .si-filter { flex-wrap: wrap; row-gap: 12px; }
+  .si--pc .table-scroll { overflow-x: auto; min-width: 0; }
+}

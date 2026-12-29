@@ -311,3 +311,14 @@
 
 /* 2026-11-29 사용자 요청: 관리자 탭 5개가 390에서 1px 넘쳐 '대학 위치'가 잘려 보였어요 → 좌우 여백 11.5로 390 안에 맞춰요 */
 .shell:has(a.sub-nav__tab[href^="/admin/"]) .sub-nav__tab { padding-inline: 11.5px; }
+
+@media (min-width: 1024px) {
+  .topbar__actions { flex: none; flex-wrap: wrap; justify-content: end; max-width: 100%; }
+  .topbar__heading { min-width: 0; }
+  .topbar__actions > :is(.segmented-control, .teacher-lock__button, .topbar__asof) { flex: none; white-space: nowrap; }
+  .topbar__actions:has(.teacher-lock__button) { row-gap: 8px; }
+}
+@media (min-width: 1024px) and (max-width: 1239px) {
+  .shell:has(.tb--dashboard) .topbar { flex-wrap: wrap; }
+  .shell:has(.tb--dashboard) .topbar__actions { margin-left: auto; }
+}

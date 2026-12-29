@@ -1,3 +1,4 @@
+import { Artwork, type ClayIcon } from './Artwork';
 // 우리 반 홈 · 카드 수합 v2 시안 공통 조각(teacher-dashboard 330:1766·330:16438, card-collect 346:78062·346:78011).
 // 오늘 할 일 카드 · 표 카드(머리줄 + data-table 행) · 학생 줄(student-row-card) · 한 줄 고지. 값은 Figma 노드 실측(styles/teacher-board.css).
 import { useEffect, useState, type ReactNode } from 'react';
@@ -37,13 +38,17 @@ export function Mark({ tone, label, soft }: { tone: Tone; label?: string; soft?:
 
 export interface TodayRow { icon: string; count: string; title: string; sub: string; action: ReactNode }
 /** 오늘 할 일 카드. PC = 아이콘 · 숫자 · 제목/설명 · 링크, 모바일 = 제목/설명 · 링크. */
-export function TodayCard({ desktop, rule, rows }: { desktop: boolean; rule: string; rows: TodayRow[] }) {
+export function TodayCard({ desktop, rule, rows, dashboard }: { dashboard?: boolean; desktop: boolean; rule: string; rows: TodayRow[] }) {
+  const images: Partial<Record<string, ClayIcon>> = { upload: 'applications', 'book-open': 'exam', 'message-square': 'message' };
   return <section className="tb-today" aria-label="오늘 할 일">
-    <div className="tb-today__head"><h3 className="tb-today__title">오늘 할 일</h3>{desktop && <span className="tb-caption">{rule}</span>}</div>
-    {rows.map(r => <div className="tb-today__row" key={r.title}>
-      {desktop && <><Icon name={r.icon} size={24} /><strong className="tb-today__count">{r.count}</strong></>}
+    <div className="tb-today__head"><h3 className="tb-today__title">오늘 할 일</h3>{desktop && <span className="tb-caption">{rule}</span>}{dashboard && <Artwork name="teacher" size={88} />}</div>
+    {rows.map(r => {
+      const image = dashboard && images[r.icon];
+      return <div className="tb-today__row" key={r.title}>
+      {desktop && <>{image ? <Artwork name={image} size={40} /> : <Icon name={r.icon} size={24} />}<strong className="tb-today__count">{r.count}</strong></>}
       <div className="tb-today__text"><p className="tb-today__name">{r.title}</p><p className="tb-today__sub">{r.sub}</p></div>
-      {r.action}</div>)}
+      {r.action}</div>;
+    })}
   </section>;
 }
 export const ActionLink = ({ to, children }: { to: string; children: ReactNode }) => <Link className="tb-action" to={to}>{children}</Link>;

@@ -132,3 +132,29 @@
   .shell:has(.tb--collect) .appbar-title { min-height: 40px; padding-left: var(--spacing-lg); }
   .teacher-screen:has(.tb--collect) > .screen-heading { display: none; }
 }
+
+@media (min-width: 1024px) {
+  .tb-toolbar, .tb-toolbar__actions, .tb-toolbar .tb-chips { flex-wrap: wrap; row-gap: 8px; }
+  .tb-toolbar__actions { flex: none; max-width: 100%; }
+  .tb-toolbar .tb-chips { overflow: visible; }
+  .tb--dashboard .tb-table { overflow-x: auto; }
+  .tb--dashboard .tb-row { min-width: 1010px; }
+}
+@media (min-width: 1024px) and (max-width: 1339px) {
+  .tb--dashboard .tb-toolbar { display: grid; grid-template-columns: 1fr auto; gap: 14px; }
+  .tb--dashboard .tb-chips { grid-area: 2 / 1 / 3 / -1; }
+  .tb--dashboard .tb-row { min-width: 700px; }
+  .tb--dashboard .tb-cell { padding-inline: 6px; gap: 4px; }
+  .tb--dashboard .tb-cell:not(.is-flex) { width: auto !important; }
+  .tb--dashboard .tb-cell:nth-child(3) { flex-basis: 82px; }
+  .tb--dashboard .tb-cell:nth-child(4) { flex-basis: 110px; }
+  .tb--dashboard .tb-cell:nth-child(5) { flex-basis: 119px; }
+  .tb--dashboard .tb-cell:nth-child(6) { flex-basis: 78px; }
+  .tb--dashboard .tb-cell:nth-child(7) { flex-basis: 67px; }
+  .tb--dashboard .tb-cell:nth-child(8) { flex-basis: 80px; }
+}
+
+@media (min-width: 1024px) {
+  .tb--collect .tb-table { overflow-x: auto; }
+  .tb--collect .tb-row { min-width: 1110px; }
+}

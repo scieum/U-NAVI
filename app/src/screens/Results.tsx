@@ -1,3 +1,4 @@
+import { LoadingStatus } from '../components/LoadingStatus';
 import { useEffect, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -18,7 +19,7 @@ import '../styles/five-to-nine.css';
 export function StudentDataScreen({ slug, title, children, actions, className = '' }: { slug: string; title: string; children: (data: StudentBackup) => ReactNode; actions?: ReactNode; className?: string }) {
   const state = useStudent();
   return <section data-slug={slug} aria-label={title} className={`student-screen ${className}`.trim()}><div className="screen-heading"><h2 className="t-heading-1">{title}</h2><ScreenActions>{actions ?? <Link className="button-outline" to="/grade-input">성적 입력·수정</Link>}</ScreenActions></div>
-    {!state ? <p role="status">기기에 저장된 성적을 읽고 있어요.</p> : !state.data ? <p role="alert">{state.error}</p> : children(state.data)}
+    {!state ? <LoadingStatus scene="report">기기에 저장된 성적을 읽고 있어요.</LoadingStatus> : !state.data ? <p role="alert">{state.error}</p> : children(state.data)}
   </section>;
 }
 function useDesktop() {

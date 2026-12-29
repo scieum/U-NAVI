@@ -1,3 +1,5 @@
+import { Artwork } from '../components/Artwork';
+import { LoadingStatus } from '../components/LoadingStatus';
 import { Fragment, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ButtonOutline, ButtonPrimary } from '../components/Buttons';
@@ -45,14 +47,17 @@ function ImportBody({ info, students, mocks }: ClassState & { info: NonNullable<
   const mapped = Object.values(map).filter(i => i >= 0).length;
   const title = kind === 'mock' ? `${exam} · 등급만` : '내신 학기 평균';
 
+  const [reading, setReading] = useState(false);
   const read = async (file?: File) => {
-    if (!file) return;
+    if (!file || reading) return;
+    setReading(true);
     setError('');
     try {
       const r = await readSheetRows(file);
       if (r.length < 2) throw new Error('머리글 아래에 학생 행이 없어요.');
       setRows(r); setFileName(file.name); setMap(autoMap(r[0], kind)); setStep('map'); setAllRows(false);
     } catch (e) { setError(e instanceof Error ? e.message : '파일을 읽지 못했어요.'); }
+    finally { setReading(false); }
   };
   const template = async () => downloadFile(await xlsxOf('성적', ['번호', '별칭', ...FIELDS[kind]], students.map(s => [s.number, s.alias])), `성적양식_${info.name}_${kind === 'mock' ? '모의고사' : '내신'}.xlsx`, XLSX);
   const apply = async () => {
@@ -98,13 +103,14 @@ function ImportBody({ info, students, mocks }: ClassState & { info: NonNullable<
       <p className="si-caption">{kind === 'mock' ? '영역 등급(국어·수학·영어·한국사·탐구1·탐구2)은 꼭 있어야 하고, 원점수·백분위는 파일에 있을 때만 함께 반영할 수 있어요' : '학기별 5등급 평균(1-1~3-2)을 불러와요. 빈 학기는 그대로 둬요.'}</p>
       <div className="si-file"><Icon name="file-text" size={24} /><span>{fileName} · {rows.length - 1}행 · 열 {mapped}개 맞춤</span>
         <label className="button-pill-soft si-pill"><Icon name="upload" size={20} />다른 파일 올리기
-          <input type="file" accept=".xlsx,.csv,.pdf" className="sr-only" aria-label="성적 파일 고르기" onChange={e => { read(e.target.files?.[0]); e.target.value = ''; }} /></label></div>
+          <input disabled={reading} type="file" accept=".xlsx,.csv,.pdf" className="sr-only" aria-label="성적 파일 고르기" onChange={e => { read(e.target.files?.[0]); e.target.value = ''; }} /></label></div>
     </section>;
   const note = <span className="si-caption">학급 데이터는 이 기기에만 암호화해서 저장돼요</span>;
 
   return <div className={`si${desktop ? ' si--pc' : ' si--m'}${tablet ? ' si--t' : ''}`}>
     <BoardHead desktop={desktop} lead={lead} />
     {steps}
+    {reading && <LoadingStatus scene="report">성적표를 읽고 있어요.</LoadingStatus>}
     {error && <p role="alert" className="error-note">{error}</p>}
 
     {step === 'file' && <>
@@ -113,7 +119,7 @@ function ImportBody({ info, students, mocks }: ClassState & { info: NonNullable<
         {kind === 'mock' ? <ExamRow {...{ year, setYear, month, setMonth, examKind, setExamKind }} /> : <p className="t-body-sm text-muted">학기별 5등급 평균(1-1~3-2)을 불러와요. 빈 학기는 그대로 둬요.</p>}
         <p className="si-caption">{kind === 'mock' ? '영역 등급(국어·수학·영어·한국사·탐구1·탐구2)을 불러와요. 원점수·백분위는 아직 받지 않아요.' : '반영하면 같은 학기 값은 새 값으로 바뀌어요.'}</p>
         <label className="drop-zone"><span>성적 파일(xlsx·csv·pdf)을 골라 주세요 · 첫 줄은 머리글</span><span className="button-outline">파일 고르기</span>
-          <input type="file" accept=".xlsx,.csv,.pdf" className="sr-only" aria-label="성적 파일 고르기" onChange={e => { read(e.target.files?.[0]); e.target.value = ''; }} /></label>
+          <input disabled={reading} type="file" accept=".xlsx,.csv,.pdf" className="sr-only" aria-label="성적 파일 고르기" onChange={e => { read(e.target.files?.[0]); e.target.value = ''; }} /></label>
         <ButtonOutline onClick={template}>번호·별칭을 채운 양식 내려받기</ButtonOutline>
       </section>
     </>}
@@ -151,7 +157,7 @@ function ImportBody({ info, students, mocks }: ClassState & { info: NonNullable<
       <div className="si-bottom">{note}{applyButton}</div>
     </>}
 
-    {step === 'done' && <div className="empty-state"><h3 className="t-heading-3">{applied}명을 반영했어요</h3><p>{kind === 'mock' ? exam : '내신 학기 평균'} · 우리 반 홈과 학생 기록에서 볼 수 있어요.</p>
+    {step === 'done' && <div className="empty-state"><Artwork name="graduate" className="navi-success" size={104} /><h3 className="t-heading-3">{applied}명을 반영했어요</h3><p>{kind === 'mock' ? exam : '내신 학기 평균'} · 우리 반 홈과 학생 기록에서 볼 수 있어요.</p>
       <div className="toolbar"><Link className="button-outline" to="/teacher/teacher-dashboard">우리 반 홈 ›</Link><ButtonOutline onClick={() => { setStep('file'); setRows([]); }}>다른 성적 불러오기</ButtonOutline></div></div>}
 
     {confirming && <Modal label="다시 반영" onClose={() => setConfirming(false)}><h3 className="t-heading-3">{exam}은 이미 {already}명 반영돼 있어요</h3>

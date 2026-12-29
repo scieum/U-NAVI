@@ -113,3 +113,10 @@
 .promo-banner-wrap--sidebar .promo-banner-text .t-body-sm { font-size: 12px; line-height: 17px; color: var(--color-ink-soft); }
 .promo-banner-wrap--sidebar .promo-banner-mascot { width: 48px; height: 48px; }
 .promo-banner-wrap--sidebar .promo-banner-close { position: absolute; top: 0; right: 0; width: 44px; height: 44px; display: flex; justify-content: flex-end; align-items: flex-start; padding: 12px 12px 0 0; } /* icon/x 16을 카드 안쪽 여백(12)만큼 띄움(2026-11-26 사용자 요청: 끝에 너무 붙음), 누르는 영역 44 */
+
+/* 동작 이름은 한 줄로 읽고, 필요한 경우 버튼 단위로 줄을 바꿔요. */
+.button-primary, .button-outline, .button-pill-soft, .segmented-control__option, .filter-chip {
+  white-space: nowrap;
+  min-inline-size: max-content;
+}
+.sample-confirm__actions, .setup-actions { flex-wrap: wrap; }

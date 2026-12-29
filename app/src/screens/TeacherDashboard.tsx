@@ -114,7 +114,7 @@ function Dashboard(c: ClassState & { info: NonNullable<ClassState['info']> }) {
   if (!desktop) return <div className="tb tb--dashboard">
     <BoardHead desktop={false} lead="" />
     <div className="tb-head"><div className="screen-heading"><h2>{info.name}</h2></div><ViewOnly>{`${students.length}명 · 보기 전용이에요. 전체 기능은 PC에서 열 수 있어요.`}</ViewOnly></div>
-    <TodayCard desktop={false} rule="" rows={todo} />
+    <TodayCard dashboard desktop={false} rule="" rows={todo} />
     <section className="tb-section" aria-label="학생 한눈에">
       <div className="tb-section__head"><h3 className="tb-section__title">학생 한눈에</h3><span className="tb-caption">주의 순</span></div>
       <Chips value={filter} options={chips} onChange={setFilter} />
@@ -127,7 +127,7 @@ function Dashboard(c: ClassState & { info: NonNullable<ClassState['info']> }) {
 
   return <div className="tb tb--dashboard">
     <BoardHead desktop lead={lead} />
-    <TodayCard desktop rule={`규칙으로 골랐어요 · ${now} 기준`} rows={todo} />
+    <TodayCard dashboard desktop rule={`규칙으로 골랐어요 · ${now} 기준`} rows={todo} />
     <section className="tb-panel" aria-label="학생 한눈에">
       <div className="tb-toolbar">
         <div className="tb-toolbar__title"><h3>학생 한눈에</h3><span className="tb-caption">상담이 필요한 학생 먼저 · 같으면 번호 순</span></div>

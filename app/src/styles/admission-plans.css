@@ -215,3 +215,7 @@ body:has(.admissions-list) .topbar__actions > :not(#topbar-screen-actions) { dis
 /* 학과로 찾았을 때 모집단위 칸의 학과 링크(수시 입결로) */
 .al-unit-link { color: var(--color-accent); text-decoration: none; font-weight: 600; }
 .al-unit-link:hover { text-decoration: underline; }
+
+@media (min-width: 1024px) {
+  .admissions-list .al-table-card { min-width: 0; overflow-x: auto; }
+}
