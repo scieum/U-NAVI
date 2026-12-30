@@ -1,0 +1,52 @@
+.dept-search { word-break: keep-all; overflow-wrap: anywhere; }
+.dept-search :is(h2,h3,p,ul) { margin: 0; }
+.dept-search__intro {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 16px 32px;
+  padding: 28px 32px; background: linear-gradient(110deg, var(--color-canvas) 40%, var(--color-accent-soft));
+}
+.dept-search__intro h2 { font-size: 24px; line-height: 1.35; }
+.dept-search__intro p { margin-top: 6px; font-size: 15px; }
+.dept-search__intro .navi-art { grid-area: 1 / 2 / 4; width: clamp(128px,14vw,184px); height: auto; }
+.dept-search label.dept-search__field { position: relative; display: flex; align-items: center; }
+.dept-search__field .icon { position: absolute; left: 16px; pointer-events: none; }
+.dept-search .dept-search__field input {
+  width: 100%; min-height: 52px; padding-left: 46px; background: var(--color-canvas);
+  font-size: 16px; border-color: var(--color-ink);
+}
+.dept-search__examples { display: flex; flex-wrap: wrap; gap: 8px; }
+.dept-search__examples button {
+  background: var(--color-canvas); border: 1px solid var(--color-hairline); padding: 6px 12px;
+  color: var(--color-ink); font-size: 14px; min-height: 36px; cursor: pointer;
+}
+.dept-search__examples button:is(:hover,:focus-visible) { border-color: var(--color-ink); }
+.dept-search__sources { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.dept-search__sources .segmented-control { flex: none; }
+.dept-search__sources p { flex: 1 1 340px; }
+.dept-search__message { display: grid; justify-items: center; gap: 12px; text-align: center; }
+.dept-search__results h3 { scroll-margin-top: 88px; margin-bottom: 12px; }
+.dept-search__results ul { list-style: none; padding: 0; background: var(--color-canvas); }
+.dept-search__results li + li { border-top: 1px solid var(--color-hairline-soft); }
+.dept-search__results a {
+  display: grid; grid-template-columns: 40px minmax(0,2fr) minmax(0,3fr) auto; align-items: center;
+  gap: 16px; padding: 16px 20px; color: var(--color-ink); text-decoration: none;
+}
+.dept-search__results a:is(:hover,:focus-visible) strong { text-decoration: underline; text-underline-offset: 4px; }
+.dept-search__results .university-logo { width: 40px; height: 40px; }
+.dept-search__name { font-size: 15px; }
+.dept-search__name small { display: block; color: var(--color-text-muted); }
+.dept-search__action { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; }
+.dept-search__results nav { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 20px; }
+@media (max-width: 767px) {
+  .dept-search__intro { padding: 20px 16px; gap: 12px 8px; }
+  .dept-search__intro h2 { font-size: 18px; }
+  .dept-search__intro p { font-size: 13px; }
+  .dept-search__intro .navi-art { grid-row: 1; width: 72px; }
+  .dept-search__field, .dept-search__examples { grid-column: 1 / -1; }
+  .dept-search__examples { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .dept-search__examples button { padding-inline: 4px; font-size: 13px; }
+  .dept-search__intro[data-active="true"] .dept-search__examples { display: none; }
+  .dept-search__results a { grid-template-columns: 36px minmax(0,1fr) auto; gap: 4px 12px; padding: 16px 12px; }
+  .dept-search__results .university-logo { width: 36px; height: 36px; grid-row: 1 / 3; }
+  .dept-search__name { font-size: 13px; }
+  .dept-search__action { grid-area: 1 / 3 / 3; font-size: 12px; }
+}

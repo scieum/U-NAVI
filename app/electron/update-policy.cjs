@@ -2,7 +2,7 @@
 const GRACE_DAYS = 7;
 const DAY = 24 * 60 * 60 * 1000;
 
-// 기한은 '처음 새 버전이 준비된 때'부터 세요. 그사이 더 새 버전이 나와도 기한은 늘어나지 않아요.
+// 기한은 '처음 새 버전을 알린 때'부터 세요. 그사이 더 새 버전이 나와도 기한은 늘어나지 않아요.
 function track(pending, version, now) {
   return { version, since: pending && typeof pending.since === 'number' ? pending.since : now };
 }

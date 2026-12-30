@@ -1,3 +1,4 @@
+import { Artwork } from '../components/Artwork';
 import { Fragment, useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -187,7 +188,13 @@ export function InterestComparison() {
     {catalogError ? <div role="alert"><p>{catalogError}</p><button className="button-outline" onClick={() => setAttempt(value => value + 1)}>자료 다시 불러오기</button></div> : !catalog ? <p role="status">비교할 자료 목록을 읽고 있어요.</p> : <>
       {compact ? <>{filters}<div className="comparison-status-row">{status || <span />}{interestsLink}</div>{review}</>
         : <><div className="comparison-toolbar">{segments}{filters}{interestsLink}</div>{(status || review) && <div className="comparison-status-block">{status}{review}</div>}</>}
-      {saved && selected.length < 2 ? <div className="empty-state"><h3 className="t-heading-3">{selected.length ? '비교할 학과를 하나 더 선택해 주세요' : '비교할 관심 학과를 선택해 주세요'}</h3><p>대학·전형·학과가 지정된 관심 항목을 2~4개 선택하면 비교표가 나와요.</p><button className="button-primary" onClick={() => setChoosing(true)} disabled={!canChoose}>관심 전형 선택</button></div> : selected.length >= 2 && <>
+      {saved && selected.length < 2 ? <div className="empty-state comparison-empty">
+        <Artwork name="cards" size={96} />
+        <h3 className="t-heading-3">{selected.length ? '비교할 학과를 하나 더 선택해 주세요' : '비교할 관심 학과를 선택해 주세요'}</h3>
+        <p>{pool.length ? '대학·전형·학과가 지정된 관심 항목을 2~4개 선택하면 비교표가 나와요.' : '학과를 검색하고 수시 입결에서 하트를 눌러 주세요. 2~4개를 담으면 비교할 수 있어요.'}</p>
+        <button className="button-primary" onClick={() => setChoosing(true)} disabled={!canChoose}>관심 전형 선택</button>
+        {pool.length < 2 && <Link className="button-outline" to="/department-search">학과 검색</Link>}
+      </div> : selected.length >= 2 && <>
         {hasErrors && <div role="alert"><p>일부 자료를 읽지 못했어요. 오류가 난 항목은 수치 대신 안내를 표시해요.</p><button className="button-outline" onClick={() => setAttempt(value => value + 1)}>자료 다시 불러오기</button></div>}
         <div className="comparison-table-scroll" tabIndex={0} role="region" aria-label="전형 비교표, 가로 스크롤 가능"><table className="data-table comparison-table" style={{ '--comparison-count': selected.length } as CSSProperties}><caption className="sr-only">선택한 관심 학과의 동일 연도·지표·통계 비교</caption>
           <thead><tr><th scope="col">항목</th>{selected.map(item => <th scope="col" key={item.id}><div className="comparison-column-heading">

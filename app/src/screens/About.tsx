@@ -49,7 +49,7 @@ export function TeacherDownload({ compact = false }: { compact?: boolean }) {
 const DL_REASONS = [
   ['01  PRIVACY', '학생 자료가 PC 밖으로 나가지 않아요', '학급 명단, 성적, 상담 메모가 설치한 PC 안에만 저장돼요. 서버에는 선생님이 ‘서버에 저장’을 누를 때만 백업으로 올라가요.'],
   ['02  STABLE', '브라우저를 정리해도 그대로예요', '인터넷 사용 기록이나 캐시를 지워도 학급 자료는 지워지지 않아요. 대학·전형 자료도 프로그램 안에 들어 있어 바로 열려요.'],
-  ['03  UP TO DATE', '새 버전은 저절로 받아요', '프로그램을 켜면 새 버전을 확인해 받아 두고, 닫을 때 설치해요. 다시 내려받을 필요가 없어요.'],
+  ['03  UP TO DATE', '새 버전은 앱에서 알려 드려요', '새 기능을 확인하고 ‘지금 받기’를 누르세요. 작업을 저장한 뒤 ‘다시 열어 설치’를 누르면 돼요.'],
 ];
 const DL_STEPS = [
   ['내려받기', '위의 ‘Windows용 내려받기’를 눌러 설치 파일(unavi-teacher-setup.exe, 약 300MB)을 받아요.'],
@@ -76,7 +76,7 @@ export const FAQ: [string, string][] = [
   ['대학별 환산과 등급 해석은 다른가요?', '5→9등급 해석은 다른 등급제에서 내 위치를 살펴보는 과정이에요. 대학별 환산은 대학·전형별 반영 교과, 비율 등 검수된 규칙을 적용해 점수를 계산하는 과정이에요.'],
   ['수시 6장 보드에서는 무엇을 할 수 있나요?', '관심 대학·전형을 배치하고 수능최저, 고사 일정, 고민 메모를 함께 정리해요. 지원 조합을 살펴본 뒤 선생님과 상담할 자료로 활용할 수 있어요.'],
   ['선생님과 상담할 때 어떻게 활용하나요?', '성적과 관심 대학, 지원 카드, 고민을 먼저 정리해 보세요. 상담카드 파일이나 QR로 전달하고, 선생님과 전형 조건 및 계획을 함께 검토할 수 있어요.'],
-  ['선생님은 PC 프로그램으로도 쓸 수 있나요?', 'Windows용 교사 프로그램을 내려받아 설치해 쓸 수 있어요. 학급 자료는 그 PC 안에만 저장되고, 서버에는 ‘서버에 저장’을 누를 때만 백업돼요. 새 버전은 프로그램을 켜면 받아 두었다가 닫을 때 설치돼요. 처음 실행할 때 ‘Windows PC 보호’ 창이 뜨면 ‘추가 정보 → 실행’을 눌러 주세요.'],
+  ['선생님은 PC 프로그램으로도 쓸 수 있나요?', 'Windows용 교사 프로그램을 내려받아 설치해 쓸 수 있어요. 학급 자료는 그 PC 안에만 저장되고, 서버에는 ‘서버에 저장’을 누를 때만 백업돼요. 프로그램을 켜면 새 버전을 알려 드려요. 처음 안내한 날부터 7일이 지나면 다음 실행 때 업데이트해요. 처음 실행할 때 ‘Windows PC 보호’ 창이 뜨면 ‘추가 정보 → 실행’을 눌러 주세요.'],
   ['입력한 학생 성적은 어디에 저장되나요?', '학생 모드의 성적과 지원 계획은 이용하는 기기의 브라우저에 저장돼요. 다른 기기로 옮기거나 브라우저 데이터를 지우기 전에는 백업 파일을 보관해 주세요.'],
   ['모든 대학·전형의 점수를 계산할 수 있나요?', '검수가 완료된 환산 규칙이 있는 전형만 계산해요. 자료가 없거나 검수 전이라면 준비 중으로 안내하며, 지원 전에는 대학의 최신 모집 요강도 함께 확인해 주세요.'],
 ];
@@ -146,7 +146,7 @@ export function About() {
         <div className="about__stack about__center">
           <Eyebrow center>DOWNLOAD FOR TEACHERS</Eyebrow>
           <h2 className="about__h2">선생님은 PC 프로그램으로도{'\n'}쓸 수 있어요.</h2>
-          <p className="about__body">학급 자료는 설치한 PC 안에만 저장되고,{'\n'}서버에는 ‘서버에 저장’을 누를 때만 백업돼요.{'\n'}새 버전은 프로그램을 켜면 저절로 받아요.</p>
+          <p className="about__body">학급 자료는 설치한 PC 안에만 저장되고,{'\n'}서버에는 ‘서버에 저장’을 누를 때만 백업돼요.{'\n'}새 버전은 프로그램을 켜면 알려 드려요.</p>
           <TeacherDownload />
           <p className="about__caption">Windows 10·11 64비트 · 약 300MB · 무료</p>
         </div>
@@ -353,7 +353,7 @@ export function SiteFooter() {
   return <footer className="about__footer">
     <p className="about__footer-brand"><BrandLogo /><span>나의 다음 방향을 찾다</span></p>
     <nav aria-label="정책 및 안내"><Link to="/privacy">개인정보 처리방침</Link><span aria-hidden="true">·</span><Link to="/guide">사용 가이드</Link></nav>
-    <p className="about__footer-copy">© 2026 사이음(sci_eum). 과학의 사이, 사람을 잇다.</p>
+    <p className="about__footer-copy">© 2026 사이음(sci_eum). 과학의 사이, 사람을 잇다. · v{import.meta.env.VITE_APP_VERSION}</p>
   </footer>;
 }
 

@@ -8,6 +8,7 @@ import { AdmissionStyle } from './screens/AdmissionStyle';
 import { Preparation, CounselTasks } from './screens/Preparation';
 import { AdmissionResults } from './screens/AdmissionResults';
 import { AdmissionsList } from './screens/AdmissionsList';
+import { DepartmentSearch } from './screens/DepartmentSearch';
 import { NationalPlacement } from './screens/NationalPlacement';
 import { DeptTier } from './screens/DeptTier';
 import { SpecialTracks } from './screens/SpecialTracks';
@@ -65,6 +66,7 @@ const implemented: Record<string, React.ReactNode> = {
   compare: <InterestComparison />, 'achievement-points': <AchievementPoints />,
   calendar: <ApplicationCalendar />,
   'admissions-list': <AdmissionsList />,
+  'department-search': <DepartmentSearch />,
   'admission-style': <AdmissionStyle />,
   'application-checklist': <Preparation view="checklist" />, 'eligibility-check': <Preparation view="eligibility" />,
   'counsel-tasks': <CounselTasks />, 'admission-results': <AdmissionResults />,

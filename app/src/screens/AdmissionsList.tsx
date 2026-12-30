@@ -10,7 +10,7 @@ import { Icon } from '../components/Icon';
 import { Modal } from '../components/Modal';
 import { SegmentedControl } from '../components/SegmentedControl';
 import { ScreenActions } from '../components/ScreenActions';
-import { PLAN_FIELDS, interviewFact, interviewText, matchedUnits, matchesProgram, planCampusCategory, planFileName, planFileUrl, planPageUrl, type AdmissionPlan, type PlanCatalog, type PlanDocument, type PlanProgram } from '../domain/admissionPlans';
+import { PLAN_FIELDS, interviewFact, interviewText, matchedUnits, matchesProgram, planCampusCategory, planFileName, planFileUrl, planPageUrl, programUnits, type AdmissionPlan, type PlanCatalog, type PlanDocument, type PlanProgram } from '../domain/admissionPlans';
 import { interestId } from '../domain/interests';
 import { studentDb } from '../store/studentDb';
 import '../styles/interests.css';
@@ -50,12 +50,30 @@ function Document({ doc, university }: { doc: PlanDocument; university: string }
   </article>;
 }
 // 전형 상세(program-detail)는 공개 입결 화면이라 시행계획 원문이 없어요. 원문·근거 쪽수는 이 펼침에서 계속 보여 줘요.
-function PlanDetail({ plan, onClose }: { plan: AdmissionPlan; onClose: () => void }) {
+function PlanDetail({ plan, unit, onClose }: { plan: AdmissionPlan; unit: string | null; onClose: () => void }) {
+  const matching = unit ? plan.programs.filter(p => programUnits(p).includes(unit)) : [];
   const detail = useRef<HTMLElement>(null);
   useEffect(() => { detail.current?.focus({ preventScroll: true }); detail.current?.scrollIntoView?.({ block: 'start' }); }, [plan.id]);
   return <section ref={detail} tabIndex={-1} className="plan-detail" aria-label={`${plan.university} ${plan.campus} 전형계획 상세`}>
     <div className="section-row"><div className="plan-university"><UniversityLogo planId={plan.id} /><h3 className="t-heading-2">{plan.university} · {plan.campus}</h3></div><button className="button-outline" onClick={onClose}>상세 닫기</button></div>
     <p>{plan.region} · {plan.year}학년도 · 검수 전 참고자료</p>
+    {unit && <div className="plan-document">
+      <h4 className="t-heading-3">{unit} 모집 전형</h4>
+      {!matching.length && <p>이 학과의 모집 정보를 찾지 못했어요. 시행계획 원문을 확인해 주세요.</p>}
+      {matching.map(p => {
+        const doc = plan.documents.find(d => d.id === p.document_id)!;
+        const evidence = (pages: number[]) => pages.map(page => <SourceLink key={page} href={planPageUrl(doc, page)}>원문 {page}쪽</SourceLink>);
+        return <div key={p.name}>
+          <strong>{p.name}</strong>
+          {p.units?.filter(([name]) => name === unit).map(([, quota, pages], i) => <p key={i}>
+            {typeof quota === 'number' ? quota + '명' : quota} · {evidence(pages)}
+          </p>)}
+          {p.pooled?.filter(pool => pool.units.includes(unit)).map((pool, i) => <p key={i}>
+            공동선발 총 {pool.quota}명 · {evidence(pool.pages)}
+          </p>)}
+        </div>;
+      })}
+    </div>}
     {!!plan.notices.length && <div><h4 className="t-heading-3">입학처 공지</h4><ul className="plan-notices">{plan.notices.map((n, i) => <li key={n.url + i}><SourceLink href={n.url}>{n.change_notice ? '[변경 공지] ' : ''}{n.title}</SourceLink></li>)}</ul></div>}
     <h4 className="t-heading-3">시행계획 원문</h4>
     <p className="t-body-sm text-muted">입학처 변경 공지와 최종 모집요강을 함께 확인해 주세요. 수집 이후 수정본이 게시될 수 있어요.</p>
@@ -160,7 +178,7 @@ export function AdmissionsList() {
   // 입력칸은 화면 상태로 두고 주소(q)는 한글 조합이 끝난 뒤에만 바꿔요. 주소 값을 입력칸에 바로 묶으면 맥에서 '한ㅇ대'처럼 자모가 갈라져요.
   const [text, setText] = useState(query);
   useEffect(() => { setText(t => t === query ? t : query); }, [query]);
-  function update(key: string, value: string) { const next = new URLSearchParams(params); if (value) next.set(key, value); else next.delete(key); setParams(next, { replace: key === 'q' }); }
+  function update(key: string, value: string) { const next = new URLSearchParams(params); next.delete('unit'); if (value) next.set(key, value); else next.delete(key); setParams(next, { replace: key === 'q' }); }
   const idOf = (r: Row) => r.program ? interestId(r.plan.university, r.program.name) : '';
   const saved = (r: Row) => !!r.program && !!interests?.has(idOf(r));
   // 검색은 대학(전형계획) 단위로 한 번만 맞춰 보고, 목록 계산은 입력보다 한 박자 늦게 해서 타이핑이 먼저 반응해요
@@ -276,7 +294,7 @@ export function AdmissionsList() {
         <p className="disclaimer-note al-note"><Icon name="info" size={16} /><span>실제 공개 전형계획 · 대학 공식 자료가 최종 기준이에요 · 데이터 기준일 {catalog.checked_at} · 검수 전 요약은 성적 판정에 쓰지 않아요</span></p>
         {selectedId && !selected && errorLine('고른 전형을 목록에서 찾지 못했어요. 시행계획이 바뀌었을 수 있어요. 아래 목록에서 다시 골라 주세요.')}
         {(saveError || interests === null) && errorLine('관심 전형을 저장하지 못했어요. 브라우저 설정에서 사이트 저장을 허용한 뒤 다시 눌러 주세요.')}
-        {selected && <PlanDetail key={selected.id} plan={selected} onClose={() => update('plan', '')} />}
+        {selected && <PlanDetail key={selected.id} plan={selected} unit={params.get('unit')} onClose={() => update('plan', '')} />}
         {empty ? <div className="al-panel empty-state al-empty"><Artwork name={empty.icon === 'search' ? 'empty' : 'telescope'} size={96} /><h3 className="t-heading-4">{empty.title}</h3><p className="t-body-sm">{empty.body}</p>{empty.action}</div> : <>
           <div className={`al-list${view === 'table' ? ' al-list--table-view' : ''}`}>{shown.map(row => <div className="al-item" key={row.key} role="link" tabIndex={0} aria-label={`${row.plan.university} ${programText(row)} 전형계획 보기`} onClick={() => open(row)} onKeyDown={rowKeys(row)}>
             <article className="univ-card al-card">

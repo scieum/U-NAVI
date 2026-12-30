@@ -56,6 +56,7 @@ test('옛 교명으로 저장한 관심 항목은 같은 캠퍼스 원문을 읽
 
 test('관심이 없으면 안내하고 선택 화면에서 입결로 이동한다', async () => {
   show();
+  expect((await screen.findByRole('link', { name: '학과 검색' })).getAttribute('href')).toBe('/department-search');
   fireEvent.click(await screen.findByRole('button', { name: '관심 전형 선택' }));
   expect(await screen.findByRole('link', { name: '입결에서 관심 학과 담기' })).toBeTruthy();
   expect((screen.getByRole('button', { name: '선택한 0개 비교' }) as HTMLButtonElement).disabled).toBe(true);

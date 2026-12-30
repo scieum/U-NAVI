@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { DesktopUpdates } from '../components/DesktopUpdates';
 import { Icon } from '../components/Icon';
 import { PromoBanner } from '../components/PromoBanner';
 import { BrandLogo } from '../components/BrandLogo';
@@ -76,6 +77,7 @@ export function AppShell() {
         <Link to="/about" className="sidebar__wordmark" aria-label="U:NAVI 서비스 소개">
           <BrandLogo />
         </Link>
+        {isDesktop() && <DesktopUpdates />}
         <nav aria-label="주 메뉴">
           {sections.map(([caption, list]) => <div key={caption ?? 'main'} className={caption === '교사 기능' ? 'sidebar__section--teacher' : undefined}>{caption && <p className="sidebar__caption t-caption text-muted">{caption}</p>}{list.map((g) => {
             if (isSingle(g)) {
@@ -142,6 +144,7 @@ export function AppShell() {
             <Link to="/about" className="appbar__logo" aria-label="U:NAVI 서비스 소개"><BrandLogo /></Link>
           )}
           {/* 화면별 앱바 보조 동작 1개(design.md app-bar). 화면이 createPortal로 채워요. */}
+          {isDesktop() && <div id="desktop-update-compact" />}
           <div id="appbar-actions" className="appbar__actions" />
         </header>
         {mobileTitle && <h1 className="appbar-title">{mobileTitle}</h1>}

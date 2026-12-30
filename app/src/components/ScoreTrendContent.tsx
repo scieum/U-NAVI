@@ -1,3 +1,4 @@
+import { Artwork } from './Artwork';
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
@@ -302,7 +303,7 @@ export function ScoreTrendContent({ data, desktop = false, onSaveTargets = saveT
       <tr><th scope="row">전체</th>{school.total.map((v, i) => <td key={i} className="num">{v === null ? '—' : v.toFixed(1)}</td>)}</tr></tbody></table>;
   const mockLink = <Link className="t-link trd-link" to="/mock-score">모의고사 성적 입력·수정 ›</Link>;
   const orderNote = unknown.length > 0 && <p className="t-caption text-muted trd-chart-note">시험 목록 밖의 기록 {unknown.length}개는 차트에 넣지 않았어요. 성적 입력에서 시험을 다시 골라 주세요.</p>;
-  const empty = (title: string, body: string, action: ReactNode) => <div className="empty-state trd-empty"><Icon name="chart-column" size={48} /><h3 className="t-heading-4">{title}</h3><p className="t-body-sm">{body}</p>{action}</div>;
+  const empty = (title: string, body: string, action: ReactNode) => <div className="empty-state trd-empty"><Artwork name="laptop" size={96} /><h3 className="t-heading-4">{title}</h3><p className="t-body-sm">{body}</p>{action}</div>;
   const mockEmpty = empty('아직 입력한 모의고사 성적이 없어요', '원점수를 입력하면 회차별 흐름을 선으로 보여 드려요.', <Link className="button-primary" to="/mock-score">모의고사 성적 입력</Link>);
   const schoolEmpty = empty('평균을 낼 수 있는 내신 성적이 없어요', '과목과 등급을 입력하면 학기별 추이를 볼 수 있어요.', <Link className="button-primary" to="/grade-input">내신 성적 입력</Link>);
 

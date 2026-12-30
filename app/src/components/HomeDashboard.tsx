@@ -2,7 +2,7 @@ import { Artwork } from '../components/Artwork';
 import { formatScenarioRange } from '../engine/scenarioReference';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useStudent } from '../store/studentDb';
 import { gradeSummary } from '../domain/student';
 import { fiveToNineFor, judgeUniversity } from '../domain/results';
@@ -43,6 +43,7 @@ function useDesktop() {
 }
 
 export function HomeDashboard() {
+  const navigate = useNavigate();
   const state = useStudent();
   const desktop = useDesktop();
   const sample = useSampleMode(); // 샘플을 켜고 끄면 샘플 전형·판정 규칙이 바뀌어서 다시 그려요
@@ -88,6 +89,19 @@ export function HomeDashboard() {
             <span className="home-chips__count num">입력 과목 {data.grades.length}개</span></p>
           <Artwork name="report" size={134} /></div>
         </section> : <section className="home-card home-empty" aria-label="내 성적 요약"><div className="empty-state"><Artwork name="report" size={114} /><h2>아직 입력한 성적이 없어요</h2><p>성적표를 한 번 입력하면 {desktop ? '' : <br />}환산 9등급 범위를 {desktop ? '여기에서 ' : ''}볼 수 있어요.</p><Link className="button-primary" to="/grade-input">성적 입력하기</Link></div></section>}
+        <section className="home-card home-discover" aria-label="학과 검색">
+          <Artwork name="telescope" size={96} />
+          <h2>어떤 학과에 관심 있나요?</h2>
+          <p>학과 이름으로 대학별 수시 입결과 전형계획을 찾아보세요.</p>
+          <form role="search" onSubmit={e => {
+            e.preventDefault();
+            const q = String(new FormData(e.currentTarget).get('q') ?? '').trim();
+            navigate(q ? `/department-search?${new URLSearchParams({ q })}` : '/department-search');
+          }}>
+            <input type="search" name="q" aria-label="학과 이름" placeholder="예) 간호, 강원대 간호" />
+            <button className="button-primary" type="submit">학과 검색</button>
+          </form>
+        </section>
         {!desktop && <PromoBanner closable />}{/* PC는 사이드바 아래(AppShell), 모바일은 사이드바가 없어 홈 이 자리 */}
         {has && <section className="home-card home-range" aria-label="5 to 9 내 위치">
           <h2>5 to 9 내 위치</h2>
@@ -99,7 +113,7 @@ export function HomeDashboard() {
       <div className="home-right">
         <div className="home-dday">{DDAYS.map(([label, date]) => <div className="stat-tile home-tile" key={label}><span>{label}</span><strong className="num">{dday(date)}</strong><small className="num">{date} 예정</small></div>)}</div>
         <section className="home-card home-judge" aria-label="관심 대학 될각">
-          <div>{!rows.length && <Artwork name="telescope" size={76} />}<h2>관심 대학 될각</h2><p>{!rows.length ? (reference ? '관심 대학을 담으면 여기에서 최근 입결과 비교해요.' : '관심 대학을 담으면 여기에서 될각 판정을 볼 수 있어요.')
+          <div>{!rows.length && <Artwork name="cards" size={76} />}<h2>관심 대학 될각</h2><p>{!rows.length ? (reference ? '관심 대학을 담으면 여기에서 최근 입결과 비교해요.' : '관심 대학을 담으면 여기에서 될각 판정을 볼 수 있어요.')
             : reference ? `관심 대학 ${rows.length}곳 · 과거 입결 참고자료예요`
             : has ? `관심 대학 ${rows.length}곳 중 ${judgedCount}곳 · 교과전형 입결과 비교했어요` : `관심 대학 ${rows.length}곳 · 성적을 입력하면 될각 판정이 보여요`}</p></div>
           {rows.length > 0 && <ul>{shown.map(({ i, j }) => {

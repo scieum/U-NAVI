@@ -141,3 +141,18 @@ test('같은 전형 입학처 원문이 상위 N과목이면 그 전형을 일�
   await screen.findByRole('button', { name: '의예과 2026학년도 70% 컷 1.230' });
   expect(screen.getByText(/이 전형은 상위 10과목 평균으로 발표했어요\(같은 전형 입학처 원문 기준 · 관리자 확인 전\)/)).toBeTruthy();
 });
+
+test('학과 검색에서 컷이 없는 학과를 열어도 다른 학과로 바뀌지 않는다', async () => {
+  setup([row(), row({ admission_type: '종합', program: '서류형', recruit_unit: '간호학과', cut_70: '', quota: '21' })]);
+  render(<MemoryRouter initialEntries={['/admission-results?gu=가온대학교&gd=간호학과']}><AdmissionResults /></MemoryRouter>);
+  await screen.findByRole('heading', { name: '가온대학교 간호학과' });
+  expect(screen.getByRole('button', { name: '종합' }).getAttribute('aria-pressed')).toBe('true');
+  expect(within(screen.getByRole('region', { name: '고른 학과' })).getByText('21')).toBeTruthy();
+});
+
+test('학과 검색으로 연 학과가 그래프 두 번째 페이지에 있으면 그 페이지로 이동한다', async () => {
+  setup(Array.from({ length: 14 }, (_, i) => row({ recruit_unit: '학과' + i, cut_70: String(1 + i / 10) })));
+  render(<MemoryRouter initialEntries={['/admission-results?gu=가온대학교&gd=학과13']}><AdmissionResults /></MemoryRouter>);
+  expect(await screen.findByRole('button', { name: /학과13 2026학년도/ })).toBeTruthy();
+  expect(screen.getByText('2 / 2')).toBeTruthy();
+});

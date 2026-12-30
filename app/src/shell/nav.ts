@@ -54,6 +54,7 @@ export const NAV: Record<Mode, NavGroup[]> = {
       icon: 'search',
       items: [
         student('전형계획', 'admissions-list', 'file-text'),
+        student('학과 검색', 'department-search', 'search'),
         student('대학 지도', 'univ-map', 'map'),
         student('수시 입결', 'admission-results', 'chart-column'),
         student('전국 배치표', 'national-placement', 'chart-scatter'),

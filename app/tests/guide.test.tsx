@@ -15,7 +15,7 @@ test('/guide: 셸 밖 공개 페이지, 기본은 학생 탭', () => {
   expect(container.querySelector('[data-slug="guide"]')).not.toBeNull();
   expect(container.querySelector('.sidebar, .tabbar')).toBeNull();
   expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('U:NAVI 사용 가이드');
-  expect(screen.getByText('마지막 수정 2026-12-09')).toBeTruthy();
+  expect(screen.getByText('마지막 수정 2026-12-30')).toBeTruthy();
   expect(screen.getByRole('button', { name: '학생' }).getAttribute('aria-pressed')).toBe('true');
   expect(tasks(container)).toEqual(GUIDE.student.tasks.map(t => t.title));
   expect(screen.getByRole('link', { name: '성적 입력 화면 열기 ›' }).getAttribute('href')).toBe('/grade-input');

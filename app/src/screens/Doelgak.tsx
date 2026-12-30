@@ -1,3 +1,4 @@
+import { Artwork } from '../components/Artwork';
 import { useMemo, useState } from 'react';
 import { useReferenceCuts } from '../data/referenceCuts';
 import { meansFor, meansText } from '../domain/mergeResultRows';
@@ -118,7 +119,7 @@ function InterestReference({ data }: { data: StudentBackup }) {
 
   const head = <div className="dg-summary"><p className="t-body-sm num">관심 전형 {interests.length}개 · 대학별 환산</p>
     <p className="t-caption text-muted">대학별 환산점수와 과거 입결 기반 참고 판정을 나눠 보여요. 참고 판정은 합격 여부를 예측하지 않고, 대학의 공식 판정도 아니에요.</p></div>;
-  if (!interests.length) return <>{head}<div className="empty-state dg-empty"><Icon name="heart" size={40} /><h3 className="t-heading-4">관심 전형이 없어요</h3>
+  if (!interests.length) return <>{head}<div className="empty-state dg-empty"><Artwork name="cards" size={96} /><h3 className="t-heading-4">관심 전형이 없어요</h3>
     <p className="t-body-sm">수시 입결이나 전형계획에서 하트를 누르면 여기서 입결과 비교해요.</p><Link className="button-primary" to="/admission-results">수시 입결 보기</Link></div></>;
   return <>{head}
     {!data.grades.length && <p className="t-caption text-muted">성적을 입력하면 대학별 환산 규칙에 따라 계산해요. <Link className="t-link" to="/grade-input">성적 입력하기 ›</Link></p>}
@@ -234,10 +235,10 @@ export function Doelgak() {
     const known = new Set(programs.map(p => interestId(p.university, p.program, p.department || undefined)));
     const others = (data.interests ?? []).filter(i => !known.has(i.id));
     const board = [...(data.boards ?? [])].sort((a, b) => a.name.localeCompare(b.name, 'ko'))[0];
-    const empty = noGrades ? { icon: 'file-text', title: '아직 입력한 성적이 없어요', body: '성적을 입력하면 검수된 기준으로 입결과 비교해요.', action: <Link className="button-primary" to="/grade-input">성적 입력하기</Link> }
-      : conversion.status !== 'ready' ? { icon: 'file-text', title: conversion.reason, body: '석차등급이 있는 과목을 입력하면 검수된 기준으로 입결과 비교해요.', action: <Link className="button-primary" to="/grade-input">성적 입력하기</Link> }
-      : !rows.length ? { icon: 'folder', title: '검수된 입결 자료를 준비하고 있어요', body: '입결과 판정 기준이 모두 준비된 전형만 판정해요.', action: <Link className="button-primary" to="/admission-results">수시 입결 보기</Link> }
-      : !visible.length ? { icon: 'search', title: '조건에 맞는 전형이 없어요', body: `${chips.map(c => c.label).join(' · ')}으로 찾았어요. 조건을 하나씩 풀어 보세요.`, action: <button type="button" className="button-primary" onClick={() => apply(EMPTY)}>필터 초기화</button> }
+    const empty = noGrades ? { scene: 'report' as const, title: '아직 입력한 성적이 없어요', body: '성적을 입력하면 검수된 기준으로 입결과 비교해요.', action: <Link className="button-primary" to="/grade-input">성적 입력하기</Link> }
+      : conversion.status !== 'ready' ? { scene: 'report' as const, title: conversion.reason, body: '석차등급이 있는 과목을 입력하면 검수된 기준으로 입결과 비교해요.', action: <Link className="button-primary" to="/grade-input">성적 입력하기</Link> }
+      : !rows.length ? { scene: 'laptop' as const, title: '검수된 입결 자료를 준비하고 있어요', body: '입결과 판정 기준이 모두 준비된 전형만 판정해요.', action: <Link className="button-primary" to="/admission-results">수시 입결 보기</Link> }
+      : !visible.length ? { scene: 'empty' as const, title: '조건에 맞는 전형이 없어요', body: `${chips.map(c => c.label).join(' · ')}으로 찾았어요. 조건을 하나씩 풀어 보세요.`, action: <button type="button" className="button-primary" onClick={() => apply(EMPTY)}>필터 초기화</button> }
       : null;
     const active = rows.find(({ p }) => p.id === selected);
     const pendingGroups = [...new Set(waiting.map(({ r }) => pendingName(r)))].map(name => ({ name, items: waiting.filter(({ r }) => pendingName(r) === name) }));
@@ -286,7 +287,7 @@ export function Doelgak() {
           </>}
           {/* 판정 목록(검수된 전형)에 없는 관심 전형도 하트로 담았으면 참고 비교로 같이 보여요(샘플 모드에서도) */}
           {others.length > 0 && <section className="dg-lane dg-pending dg-others" aria-label="관심 전형 참고 비교"><InterestReference data={{ ...data, interests: others }} /></section>}
-          {empty && <div className="empty-state dg-empty"><Icon name={empty.icon} size={40} /><h3 className="t-heading-4">{empty.title}</h3><p className="t-body-sm">{empty.body}</p>{empty.action}</div>}
+          {empty && <div className="empty-state dg-empty"><Artwork name={empty.scene} size={96} /><h3 className="t-heading-4">{empty.title}</h3><p className="t-body-sm">{empty.body}</p>{empty.action}</div>}
           <TraceAccordion trace={[...conversion.trace, ...(active?.r?.trace ?? [])]} />
           {active && <ComparisonDetails input={inputBasis} cut={active.p.cut_basis} />}
           <Disclaimer icon lead="대학 공식 자료가 최종 기준이에요" sample={isSampleMode()} />

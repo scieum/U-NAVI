@@ -1,3 +1,4 @@
+import { Artwork, type Illustration } from '../components/Artwork';
 import { LoadingStatus } from '../components/LoadingStatus';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
@@ -283,8 +284,8 @@ function Detail({ row, single, desktop, onRemove, onReport, grades, attendance }
   </div>;
 }
 
-function Empty({ icon, title, body, action }: { icon: string; title: string; body: string; action: ReactNode }) {
-  return <div className="empty-state us-empty"><Icon name={icon} size={40} /><h3 className="t-heading-4">{title}</h3><p className="t-body-sm">{body}</p>{action}</div>;
+function Empty({ scene, title, body, action }: { scene: Illustration; title: string; body: string; action: ReactNode }) {
+  return <div className="empty-state us-empty"><Artwork name={scene} size={96} /><h3 className="t-heading-4">{title}</h3><p className="t-body-sm">{body}</p>{action}</div>;
 }
 function ErrorLine({ message, onRetry }: { message: string; onRetry: () => void }) {
   return <div className="us-error" role="alert"><Icon name="triangle-alert" size={20} /><p>{message}</p><button type="button" className="button-outline" onClick={onRetry}>다시 불러오기</button></div>;
@@ -349,8 +350,8 @@ export function UniversityScores() {
   };
 
   const empty = !data ? null
-    : !universities ? <Empty icon="folder" title="아직 담은 대학이 없어요" body="관심 대학을 담으면 대학마다 환산점수를 계산해 드려요" action={<Link className="button-primary" to={PICK_PATH}>관심 대학 담기</Link>} />
-    : !hasGrades ? <Empty icon="file-text" title="아직 입력한 성적이 없어요" body="성적 입력 화면에서 과목을 추가해 주세요." action={<Link className="button-primary" to="/grade-input">성적 입력하기</Link>} />
+    : !universities ? <Empty scene="telescope" title="아직 담은 대학이 없어요" body="관심 대학을 담으면 대학마다 환산점수를 계산해 드려요" action={<Link className="button-primary" to={PICK_PATH}>관심 대학 담기</Link>} />
+    : !hasGrades ? <Empty scene="calculate" title="아직 입력한 성적이 없어요" body="성적 입력 화면에서 과목을 추가해 주세요." action={<Link className="button-primary" to="/grade-input">성적 입력하기</Link>} />
     : null;
   const groupLine = <div className="us-group"><span className="data-status-badge">{PENDING}</span><span className="t-body-sm">검수 전인 대학 {pendings.length}곳 — 검수가 끝나면 계산해요</span></div>;
   const oneSlot = universities === 1 && <Link className="us-slot" to={PICK_PATH}><Icon name="plus" size={20} />관심 대학 담기</Link>;

@@ -1,11 +1,11 @@
 // 진학 내비 서비스 워커: 오프라인에서도 앱 화면이 열리게 해요.
 // 같은 출처의 GET만 다뤄요. Supabase·AI 프록시 등 다른 출처 요청(계정·학생 글)은 건드리지 않고 저장하지도 않아요.
-const CACHE = 'jinhak-navi-v1';
+const CACHE = 'jinhak-navi-v2';
 const SHELL = ['/', '/manifest.webmanifest', '/icons/icon-192.png'];
 
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('jinhak-navi-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
 const put = (req, res) => { if (res.ok && res.type === 'basic') { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); } return res; };

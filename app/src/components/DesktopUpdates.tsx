@@ -1,0 +1,102 @@
+import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { Modal } from './Modal';
+import '../styles/desktop-updates.css';
+
+export type UpdateState = {
+  stage: 'idle' | 'available' | 'downloading' | 'ready' | 'installing' | 'download-error' | 'install-error';
+  current: string; updated: boolean; version: string; left: number | null;
+  notes: string[]; percent: number; revision: number;
+};
+type UpdateBridge = {
+  subscribe: (listener: (state: UpdateState) => void) => () => void;
+  download: (version: string) => Promise<void>;
+  install: (version: string) => Promise<void>;
+};
+declare global { interface Window { unaviUpdates?: UpdateBridge } }
+
+const changes: Record<string, string[]> = { '0.0.15': ["대학 찾기에서 학과별 수시 입결과 전형계획을 검색해요.","학생 홈에서 길콩과 함께 관심 학과를 바로 찾아보세요.","교사용 앱에서 업데이트 진행률과 변경 내역을 확인해요."] };
+const downloadUrl = 'https://github.com/scieum/U-NAVI/releases/latest/download/unavi-teacher-setup.exe';
+const seenKey = 'unavi-last-desktop-version';
+
+export function DesktopUpdates() {
+  const bridge = window.unaviUpdates;
+  const [state, setState] = useState<UpdateState>();
+  const [open, setOpen] = useState(false);
+  useEffect(() => bridge?.subscribe(next => {
+    setState(prev => prev && prev.revision >= next.revision ? prev : next);
+  }), [bridge]);
+  const stage = state?.stage;
+  useEffect(() => {
+    if (!stage) return;
+    if (stage === 'idle' && state) {
+      try {
+        const last = localStorage.getItem(seenKey);
+        if (last !== state.current && (state.updated || last)) setOpen(true);
+        localStorage.setItem(seenKey, state.current);
+      } catch { if (state.updated) setOpen(true); }
+    } else if (stage !== 'downloading' && stage !== 'installing') setOpen(true);
+  }, [stage, state?.current, state?.updated]);
+
+  if (!bridge || !state || !stage) return null;
+  const { current, version, percent, left } = state;
+  const required = stage === 'ready' && left === 0;
+  const close = () => { if (!required && stage !== 'installing') setOpen(false); };
+  const fail = stage === 'download-error' || stage === 'install-error';
+  const receiving = stage === 'downloading';
+  const history = stage === 'idle';
+  const applying = stage === 'installing';
+  const action = stage === 'available' ? '지금 받기' : receiving ? '계속 작업하기'
+    : stage === 'ready' ? '다시 열어 설치' : stage === 'download-error' ? '다시 시도'
+    : stage === 'install-error' ? '설치 파일 받기' : applying ? '설치 중' : '확인';
+  const label = history ? '버전 ' + current + ' · 변경 내역' : stage === 'available' ? '새 버전 ' + version
+    : receiving ? '받는 중 ' + percent + '%' : action;
+  const badge = history ? (state.updated ? '업데이트 완료' : '변경 내역') : fail ? '업데이트 중단'
+    : stage === 'available' ? '새 버전이 나왔어요' : stage === 'ready' ? '설치 준비 완료' : '업데이트 중';
+  const title = history || stage === 'available' ? 'U:NAVI ' + (history ? current : version)
+    : receiving ? '새 버전을 받고 있어요' : stage === 'ready' ? '새 버전을 적용할까요?'
+    : applying ? '앱을 다시 열고 있어요' : stage === 'download-error' ? '다운로드를 마치지 못했어요' : '설치를 시작하지 못했어요';
+  const sub = history ? 'Windows 교사용' : receiving || applying || stage === 'ready' ? '버전 ' + version : '현재 버전 ' + current;
+  const heading = receiving ? '다운로드 ' + percent + '%' : stage === 'download-error' ? '다시 받기 전에'
+    : stage === 'install-error' ? '다시 설치하기 전에' : applying ? '설치를 시작했어요' : '새로운 기능';
+  const items = history ? changes[current] ?? ['최신 버전으로 업데이트했어요.'] : receiving || applying ? [] : stage === 'download-error' ? ['인터넷 연결과 PC의 남은 저장 공간을 확인해 주세요.']
+    : stage === 'install-error' ? ['앱을 종료한 뒤 다시 열거나 최신 설치 파일을 받아 주세요.']
+    : state.notes.length ? state.notes : ['최신 버전의 기능과 개선 사항이 적용돼요.'];
+  const note = history ? '대학 찾기 메뉴에서 학과 검색을 열어 보세요.' : fail || applying ? '학급 기록은 이 PC에 그대로 있어요.'
+    : receiving ? '이 창을 닫아도 다운로드는 계속돼요.' : required ? '업데이트 기한이 지났어요. 작업을 저장한 뒤 앱을 다시 열어 주세요.'
+    : stage === 'ready' ? left + '일 뒤부터 앱을 켤 때 자동으로 업데이트돼요.'
+    : '다운로드가 끝나면 다시 열어 설치할 수 있어요.';
+
+  function act() {
+    if (!bridge || !state) return;
+    if (stage === 'available' || stage === 'download-error') void bridge.download(state.version);
+    else if (stage === 'ready') void bridge.install(state.version);
+    else close();
+  }
+  const top = document.getElementById('desktop-update-compact');
+  const button = <button type="button" className="button-outline desktop-update-button" onClick={() => setOpen(true)}>{label}</button>;
+  return <>
+    <div className="desktop-update-slot">{button}</div>
+    {top && createPortal(button, top)}
+    {open && createPortal(<Modal label={title} onClose={close}>
+      <div className="desktop-update">
+        <div className="desktop-update__hero">
+          <img src={'/assets/loading/' + (fail ? 'insufficient' : receiving ? 'practice' : 'hello') + '.png'} width="104" height="104" alt="" />
+          <div><strong className={fail ? 'is-error' : ''}>{badge}</strong><h2>{title}</h2><p>{sub}</p></div>
+        </div>
+        <div className="desktop-update__body">
+          <h3 role={fail ? 'alert' : 'status'}>{heading}</h3>
+          {receiving && <progress value={percent} max={100} aria-label="업데이트 다운로드" />}
+          {!!items.length && <ul>{items.map((item, i) => <li key={i}>{item}</li>)}</ul>}
+          <p>{note}</p>
+          <div className="desktop-update__actions">
+            {!required && !receiving && !history && !applying && <button type="button" className="button-outline" onClick={close}>{fail ? '닫기' : '나중에'}</button>}
+            {stage === 'install-error'
+              ? <a className="button-primary" href={downloadUrl} target="_blank" rel="noreferrer">{action}</a>
+              : <button type="button" className="button-primary" onClick={act} disabled={applying}>{action}</button>}
+          </div>
+        </div>
+      </div>
+    </Modal>, document.body)}
+  </>;
+}

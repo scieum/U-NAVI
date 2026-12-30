@@ -78,6 +78,19 @@ div.home-heading > p { margin-top: 4px; font-size: var(--font-body-lg-size); fon
 .home-empty h2 + p { margin-top: -12px; font-size: 13px; line-height: 20px; color: var(--color-text-muted); }
 .home-empty .button-primary { min-height: 52px; padding: 0 var(--spacing-md); }
 
+.home-discover { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 4px 12px; align-items: center; }
+.home-discover .navi-art { grid-area: 1 / 2 / 3; width: 80px; height: auto; }
+.home-discover h2 { align-self: end; font-size: 20px; line-height: 1.35; }
+.home-discover p { align-self: start; font-size: 14px; color: var(--color-text-muted); word-break: keep-all; }
+.home-discover form { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0,1fr) auto; margin-top: 8px; }
+.home-discover .button-primary { white-space: nowrap; }
+@media (max-width: 599px) {
+  .home-discover h2 { font-size: 17px; }
+  .home-discover .navi-art { width: 64px; }
+  .home-discover p { font-size: 13px; }
+  .home-discover .button-primary { padding-inline: 12px; }
+}
+
 @media (min-width: 1024px) {
   .home-pc { display: inline; }
   .home-mobile { display: none; }

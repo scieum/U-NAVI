@@ -1,0 +1,21 @@
+.desktop-update-slot { padding: 0 16px 16px; margin-top: -20px; }
+.desktop-update-button { max-width: 100%; }
+#desktop-update-compact { margin-left: 12px; }
+.dialog-backdrop:has(.desktop-update) { z-index: 1200; }
+.dialog-backdrop .dialog:has(.desktop-update) { width: 540px; padding: 0; border-radius: 16px !important; }
+.desktop-update { color: #142844; }
+.desktop-update :is(h2,h3,p,ul) { margin: 0; }
+.desktop-update__hero { display: flex; align-items: center; gap: 20px; padding: 24px; background: #eaf3ff; }
+.desktop-update__hero > div { display: grid; gap: 4px; }
+.desktop-update__hero strong { color: #1559ae; font-size: 14px; font-weight: 600; line-height: 20px; }
+.desktop-update__hero strong.is-error { color: #953f21; }
+.desktop-update h2 { font-size: 24px; font-weight: 700; line-height: 34px; }
+.desktop-update p { color: #506581; font-size: 14px; line-height: 22px; }
+.desktop-update__body { display: grid; gap: 12px; min-width: 0; padding: 28px; overflow-wrap: anywhere; }
+.desktop-update h3 { font-size: 17px; font-weight: 600; line-height: 24px; }
+.desktop-update ul { display: grid; gap: 6px; padding-left: 17px; font-size: 15px; line-height: 24px; }
+.desktop-update progress { width: 100%; height: 8px; appearance: none; border: 0; }
+.desktop-update progress::-webkit-progress-bar { background: #dfeaf7; border-radius: 4px !important; }
+.desktop-update progress::-webkit-progress-value { background: var(--color-accent); }
+.desktop-update__actions { display: flex; gap: 10px; justify-content: flex-end; padding-top: 12px; }
+.desktop-update__actions > * { height: 44px; text-decoration: none; }

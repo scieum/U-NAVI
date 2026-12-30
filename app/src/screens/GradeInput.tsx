@@ -112,7 +112,7 @@ export function GradeInput() {
   const saveNote = <p className="grade-input__save"><span className="t-caption text-muted">입력한 성적은 이 기기에만 저장돼요.</span><button type="button" className="text-button" onClick={() => setMenu('export')}>백업하기</button></p>;
   const unitPick = view !== '전체' ? <SegmentedControl label={view === '학년별' ? '학년' : '학기'} value={unitValue} onChange={v => setSemester(v as Semester)} options={units} /> : <span />;
   const status = <>{busy && <p role="status">처리하고 있어요.</p>}{message && <p role="status" className="navi-saved"><Artwork name="laptop" size={36} />{message}</p>}{error && <p className="error-note" role="alert">{error}</p>}</>;
-  const empty = <div className="empty-state empty-state--plain"><Icon name="file-text" size={32} /><h3 className="t-heading-4">아직 입력한 성적이 없어요</h3>
+  const empty = <div className="empty-state empty-state--plain"><Artwork name="report" size={104} /><h3 className="t-heading-4">아직 입력한 성적이 없어요</h3>
     <p>성적표를 보면서 과목을 하나씩 더하거나, 위의 불러오기로 성적 파일을 가져올 수 있어요.</p><ButtonPrimary onClick={() => setEdit(newGrade(semester))}>과목 추가하기</ButtonPrimary></div>;
   const filters = <div className="toolbar grade-input__chips" role="group" aria-label="입력 상태 거르기">{chip('입력 완료', done)}{chip('확인 필요', needCheck)}</div>;
   const distBad = (g: GradeRecord) => !!g.achievement_distribution && validateGrade(g).some(e => e.startsWith('분포비율'));

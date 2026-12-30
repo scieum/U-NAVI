@@ -62,11 +62,15 @@ export function UniversityResultOverview({ tabs }: { tabs: ReactNode }) {
   const rows = loaded?.university === university ? loaded.rows : null;
   // 2026-11-27 사용자 요청(한국교원대): 탭을 안 골랐으면 그래프로 그릴 컷이 있는 첫 탭(교과 → 종합 → 논술 → 기타)을 열어요. 교과에 지원자 평균만 있는 대학이 빈 그래프로 보이지 않게
   // ?gd=학과로 왔으면(학과 검색 등) 그 학과 컷이 있는 첫 탭을 먼저 봐요(2026-12-28 사용자 요청: 종합에만 있는 학과도 바로 보이게)
-  const gd = query.get('gd'), firstTab = (unit?: string | null) => TYPE_TABS.find(t => t !== '전체' && (rows ?? []).some(r => r.round === '수시' && typeTab(r) === t && (!unit || r.recruit_unit === unit) && (gradeCut(r) !== null || gradeCut(r, 'cut_50') !== null)));
-  const tab = TYPE_TABS.includes(query.get('gt') as TypeTab) ? query.get('gt') as TypeTab : (gd ? firstTab(gd) : undefined) ?? firstTab() ?? '교과';
-
-  // ?gd=학과로 왔고 전형(gp)을 안 정했으면 그 학과가 든 전형을 먼저 열어요
-  const gdRow = gd ? rows?.find(r => r.recruit_unit === gd && r.round === '수시' && (tab === '전체' || typeTab(r) === tab) && (gradeCut(r) !== null || gradeCut(r, 'cut_50') !== null)) : undefined; // 그래프에 찍을 컷이 있는 행만
+  const gd = query.get('gd');
+  const matchingRows = gd ? rows?.filter(r => r.round === '수시' && r.recruit_unit === gd) ?? [] : [];
+  const hasCut = (r: ResultRow) => gradeCut(r) !== null || gradeCut(r, 'cut_50') !== null;
+  const firstTab = (items: ResultRow[]) => TYPE_TABS.find(t => t !== '전체' && items.some(r => r.round === '수시' && typeTab(r) === t && hasCut(r)));
+  // 컷을 공개하지 않은 학과도 검색한 학과의 경쟁률·모집인원을 볼 수 있게 해당 전형을 열어요.
+  const tab = TYPE_TABS.includes(query.get('gt') as TypeTab) ? query.get('gt') as TypeTab
+    : firstTab(matchingRows) ?? (matchingRows.length ? typeTab(matchingRows[0]) : firstTab(rows ?? [])) ?? '교과';
+  const tabRows = matchingRows.filter(r => tab === '전체' || typeTab(r) === tab);
+  const gdRow = tabRows.find(hasCut) ?? tabRows[0];
   const model = useMemo(() => universityPlot(rows ?? [], tab, query.get('gp') ?? gdRow?.program ?? (university === DEFAULT_UNIVERSITY && tab === '교과' ? DEFAULT_PROGRAM : '')), [rows, tab, query, gdRow]);
   const shownYears = year ? [Number(year)] : model.years;
   const departments = model.departments.map(d => ({ ...d, points: d.points.filter(r => shownYears.includes(Number(r.result_year))) }));
@@ -148,6 +152,15 @@ export function UniversityResultOverview({ tabs }: { tabs: ReactNode }) {
   const saved = plotted.find(d => interests.some(i => i.university === university && i.program === model.selected && i.department === d.name));
   // ?gd=학과: 다른 화면(학과별 구간 칸)에서 넘어오면 그 학과를 먼저 골라 둬요.
   const linked = departments.find(d => d.name === query.get('gd')) ?? departments.find(d => d.rows.some(r => r.recruit_unit === query.get('gd'))); // 해마다 이름이 달라 묶인 학과도 찾아요
+  // 모바일은 상세 패널이 숨겨져 있어 검색으로 들어오면 해당 학과의 상세 창을 열어요.
+  const linkedIndex = linked ? plotted.indexOf(linked) : -1;
+  useEffect(() => {
+    if (linkedIndex >= 0 && !query.has('gp')) setPage(Math.floor(linkedIndex / 12));
+  }, [linkedIndex, query]);
+  const linkedName = linked?.name;
+  useEffect(() => {
+    if (linkedName && !query.has('gp') && !query.has('gt') && narrow()) setDetail(true);
+  }, [university, linkedName, query]);
   // 고른 탭(전형 유형)에 그 학과가 없거나 자료를 못 읽은 캠퍼스는 건너뛰어요
   useEffect(() => {
     if (gd && (rows || error) && !gdRow && alt + 1 < candidates.length) setAlt(alt + 1);

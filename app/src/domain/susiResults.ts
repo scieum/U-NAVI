@@ -36,8 +36,12 @@ export function findDepartments(units: Readonly<Record<string, readonly string[]
   const fold = (s: string) => s.replace(/[\s·ㆍ・.,()]/g, '').toLowerCase();
   const words = query.split(/\s+/).map(fold).filter(Boolean);
   if (!words.length) return [];
-  return universities.flatMap(university => (units[university] ?? []).filter(unit => {
-    const inUnit = words.map(w => fold(unit).includes(w));
-    return inUnit.some(Boolean) && words.every((w, i) => inUnit[i] || matchesUniversity(university, w));
-  }).map(unit => ({ university, unit })));
+  return universities.flatMap(university => {
+    // 대학 별칭 대조는 같은 대학의 학과 수만큼 반복하지 않아요.
+    const inName = words.length > 1 ? words.map(w => matchesUniversity(university, w)) : [];
+    return (units[university] ?? []).filter(unit => {
+      const name = fold(unit);
+      return words.some(w => name.includes(w)) && words.every((w, i) => inName[i] || name.includes(w));
+    }).map(unit => ({ university, unit }));
+  });
 }
