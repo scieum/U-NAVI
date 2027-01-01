@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { askConfirm } from '../components/ConfirmDialog';
 import { createPortal } from 'react-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { ButtonOutline, ButtonPrimary } from '../components/Buttons';
@@ -56,7 +57,7 @@ export function AdminPartial() {
   const importRecord = (file: File) => run(async () => {
     const local = new Map((list ?? []).map(d => [d.key, d]));
     const { merged, conflicts } = mergePartialRecords(local, JSON.parse(await file.text()));
-    const replace = conflicts.length > 0 && window.confirm(`판단이 이 기기와 다른 대학이 ${conflicts.length}곳 있어요(${conflicts.slice(0, 3).map(d => d.university).join(', ')}…). 가져온 파일로 바꿀까요? 이 기기에서 고친 내용은 사라져요.`);
+    const replace = conflicts.length > 0 && await askConfirm(`판단이 이 기기와 다른 대학이 ${conflicts.length}곳 있어요(${conflicts.slice(0, 3).map(d => d.university).join(', ')}…). 가져온 파일로 바꿀까요? 이 기기에서 고친 내용은 사라져요.`);
     await adminDb.partial.bulkPut([...merged, ...(replace ? conflicts : [])]);
     return `검수 기록 ${merged.length + (replace ? conflicts.length : 0)}개를 합쳤어요${conflicts.length && !replace ? ` · 판단이 다른 ${conflicts.length}개는 그대로 뒀어요` : ''}.`;
   });

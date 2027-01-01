@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
+import { askConfirm } from '../components/ConfirmDialog';
 import { createPortal } from 'react-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { ButtonOutline, ButtonPrimary } from '../components/Buttons';
@@ -46,14 +47,14 @@ export function AdminFields() {
 
   const loadCsv = (file: File) => run(async () => {
     const rows = parseFieldCsv(await file.text());
-    if (draft.rows.length && !window.confirm(`지금 계열표 ${draft.rows.length}행을 CSV ${rows.length}행으로 바꿀까요? 승인도 지워져요.`)) return;
+    if (draft.rows.length && !await askConfirm(`지금 계열표 ${draft.rows.length}행을 CSV ${rows.length}행으로 바꿀까요? 승인도 지워져요.`)) return;
     await setRows(rows); setPage(0);
     return `CSV에서 ${rows.length}행을 불러왔어요. 검수자 2명이 다시 승인해야 해요.`;
   });
   const importRecord = (file: File) => run(async () => {
     const incoming = JSON.parse(await file.text()), merged = mergeFieldDraft(draft, incoming);
     if (merged) { await save(merged); return `검수 기록을 합쳤어요 · 승인 ${merged.approvals.length}명`; }
-    if (!window.confirm('가져온 계열표가 이 기기 계열표와 달라요. 가져온 파일로 바꿀까요? 이 기기에서 고친 내용은 사라져요.')) return;
+    if (!await askConfirm('가져온 계열표가 이 기기 계열표와 달라요. 가져온 파일로 바꿀까요? 이 기기에서 고친 내용은 사라져요.')) return;
     const replaced = mergeFieldDraft(emptyFieldDraft(), incoming)!;
     await save(replaced);
     return `가져온 계열표 ${replaced.rows.length}행으로 바꿨어요.`;

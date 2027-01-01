@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { askConfirm } from '../components/ConfirmDialog';
 import { createPortal } from 'react-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { ButtonOutline, ButtonPrimary } from '../components/Buttons';
@@ -50,7 +51,7 @@ export function AdminWiki() {
   const openEditor = (u: string, s: WikiSectionKey) => setOpen(drafts.get(wikiKey(u, s)) ?? newWikiDraft(u, s, wiki?.sections.get(u.trim())?.[s]?.items ?? []));
   const importRecord = (file: File) => run(async () => {
     const { merged, conflicts } = mergeWikiRecords(drafts, JSON.parse(await file.text()));
-    const replace = conflicts.length > 0 && window.confirm(`요약 내용이 이 기기와 다른 섹션이 ${conflicts.length}개 있어요(${conflicts.slice(0, 3).map(d => `${d.university} ${sectionTitle(d.section)}`).join(', ')}…). 가져온 파일로 바꿀까요? 이 기기에서 고친 내용은 사라져요.`);
+    const replace = conflicts.length > 0 && await askConfirm(`요약 내용이 이 기기와 다른 섹션이 ${conflicts.length}개 있어요(${conflicts.slice(0, 3).map(d => `${d.university} ${sectionTitle(d.section)}`).join(', ')}…). 가져온 파일로 바꿀까요? 이 기기에서 고친 내용은 사라져요.`);
     await adminDb.wiki.bulkPut([...merged, ...(replace ? conflicts : [])]);
     return `검수 기록 ${merged.length + (replace ? conflicts.length : 0)}개를 합쳤어요${conflicts.length && !replace ? ` · 내용이 다른 ${conflicts.length}개는 그대로 뒀어요` : ''}.`;
   });

@@ -44,6 +44,9 @@ function setupUpdates(win) {
     return updates.action(action, version);
   });
   updates.check();
+  // 켜 둔 채 지내는 교사도 새 버전을 받게 6시간마다 다시 확인해요.
+  const timer = setInterval(() => void updates.check(), 6 * 60 * 60 * 1000);
+  win.once('closed', () => clearInterval(timer));
 }
 
 if (!app.requestSingleInstanceLock()) app.quit(); // 창 두 개가 같은 IndexedDB를 동시에 쓰지 않게

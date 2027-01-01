@@ -4,12 +4,13 @@ import { Modal } from './Modal';
 import '../styles/desktop-updates.css';
 
 export type UpdateState = {
-  stage: 'idle' | 'available' | 'downloading' | 'ready' | 'installing' | 'download-error' | 'install-error';
+  stage: 'idle' | 'checking' | 'latest' | 'check-error' | 'available' | 'downloading' | 'ready' | 'installing' | 'download-error' | 'install-error';
   current: string; updated: boolean; version: string; left: number | null;
   notes: string[]; percent: number; revision: number;
 };
 type UpdateBridge = {
   subscribe: (listener: (state: UpdateState) => void) => () => void;
+  check: () => Promise<void>;
   download: (version: string) => Promise<void>;
   install: (version: string) => Promise<void>;
 };
@@ -42,34 +43,46 @@ export function DesktopUpdates() {
   const { current, version, percent, left } = state;
   const required = stage === 'ready' && left === 0;
   const close = () => { if (!required && stage !== 'installing') setOpen(false); };
-  const fail = stage === 'download-error' || stage === 'install-error';
+  const checkFail = stage === 'check-error';
+  const fail = checkFail || stage === 'download-error' || stage === 'install-error';
   const receiving = stage === 'downloading';
-  const history = stage === 'idle';
+  const checking = stage === 'checking';
+  const history = stage === 'idle' || checking; // 확인 중에는 변경 내역 창의 [업데이트 확인]만 '확인 중'으로 바뀌어요
+  const latest = stage === 'latest';
   const applying = stage === 'installing';
   const action = stage === 'available' ? '지금 받기' : receiving ? '계속 작업하기'
-    : stage === 'ready' ? '다시 열어 설치' : stage === 'download-error' ? '다시 시도'
+    : stage === 'ready' ? '다시 열어 설치' : stage === 'download-error' ? '다시 시도' : checkFail ? '다시 확인'
     : stage === 'install-error' ? '설치 파일 받기' : applying ? '설치 중' : '확인';
-  const label = history ? '버전 ' + current + ' · 변경 내역' : stage === 'available' ? '새 버전 ' + version
+  const label = history || latest || checkFail ? '버전 ' + current + ' · 변경 내역' : stage === 'available' ? '새 버전 ' + version
     : receiving ? '받는 중 ' + percent + '%' : action;
-  const badge = history ? (state.updated ? '업데이트 완료' : '변경 내역') : fail ? '업데이트 중단'
-    : stage === 'available' ? '새 버전이 나왔어요' : stage === 'ready' ? '설치 준비 완료' : '업데이트 중';
-  const title = history || stage === 'available' ? 'U:NAVI ' + (history ? current : version)
-    : receiving ? '새 버전을 받고 있어요' : stage === 'ready' ? '새 버전을 적용할까요?'
-    : applying ? '앱을 다시 열고 있어요' : stage === 'download-error' ? '다운로드를 마치지 못했어요' : '설치를 시작하지 못했어요';
-  const sub = history ? 'Windows 교사용' : receiving || applying || stage === 'ready' ? '버전 ' + version : '현재 버전 ' + current;
-  const heading = receiving ? '다운로드 ' + percent + '%' : stage === 'download-error' ? '다시 받기 전에'
+  const badge = history ? (state.updated ? '업데이트 완료' : '변경 내역') : latest ? '최신 버전' : checkFail ? '확인 실패'
+    : fail ? '업데이트 중단' : stage === 'available' ? '새 버전이 나왔어요' : required ? '업데이트 필요'
+    : stage === 'ready' ? '설치 준비 완료' : '업데이트 중';
+  const title = history || stage === 'available' ? 'U:NAVI ' + (history ? current : version) : latest ? '최신 버전이에요'
+    : receiving ? '새 버전을 받고 있어요' : required ? '새 버전을 적용해 주세요' : stage === 'ready' ? '새 버전을 적용할까요?'
+    : applying ? '앱을 다시 열고 있어요' : checkFail ? '새 버전을 확인하지 못했어요'
+    : stage === 'download-error' ? '다운로드를 마치지 못했어요' : '설치를 시작하지 못했어요';
+  const sub = history ? 'Windows 교사용' : latest ? 'U:NAVI ' + current + ' · Windows 교사용'
+    : receiving || applying || stage === 'ready' ? '버전 ' + version : '현재 버전 ' + current;
+  const heading = receiving ? '다운로드 ' + percent + '%' : latest ? '자동 업데이트' : checkFail ? '다시 확인하기 전에'
+    : stage === 'download-error' ? '다시 받기 전에'
     : stage === 'install-error' ? '다시 설치하기 전에' : applying ? '설치를 시작했어요' : '새로운 기능';
-  const items = history ? changes[current] ?? ['최신 버전으로 업데이트했어요.'] : receiving || applying ? [] : stage === 'download-error' ? ['인터넷 연결과 PC의 남은 저장 공간을 확인해 주세요.']
+  const items = history ? changes[current] ?? ['최신 버전으로 업데이트했어요.'] : receiving || applying ? []
+    : latest ? ['앱을 켤 때와 켜 둔 동안 6시간마다 새 버전을 확인해요.', '새 버전을 처음 알린 뒤 7일이 지나면 자동으로 받아 설치해요.']
+    : checkFail ? ['인터넷 연결을 확인해 주세요.']
+    : stage === 'download-error' ? ['인터넷 연결과 PC의 남은 저장 공간을 확인해 주세요.']
     : stage === 'install-error' ? ['앱을 종료한 뒤 다시 열거나 최신 설치 파일을 받아 주세요.']
     : state.notes.length ? state.notes : ['최신 버전의 기능과 개선 사항이 적용돼요.'];
-  const note = history ? '대학 찾기 메뉴에서 학과 검색을 열어 보세요.' : fail || applying ? '학급 기록은 이 PC에 그대로 있어요.'
-    : receiving ? '이 창을 닫아도 다운로드는 계속돼요.' : required ? '업데이트 기한이 지났어요. 작업을 저장한 뒤 앱을 다시 열어 주세요.'
+  const note = history ? '대학 찾기 메뉴에서 학과 검색을 열어 보세요.' : latest ? '지금 쓰는 U:NAVI ' + current + '가 가장 새 버전이에요.'
+    : checkFail ? '지금 쓰는 버전을 그대로 쓸 수 있어요.' : fail || applying ? '학급 기록은 이 PC에 그대로 있어요.'
+    : receiving ? '이 창을 닫아도 다운로드는 계속돼요.' : required ? '업데이트 기한이 지났어요. 작업을 저장한 뒤 다시 열어 설치해 주세요.'
     : stage === 'ready' ? left + '일 뒤부터 앱을 켤 때 자동으로 업데이트돼요.'
     : '다운로드가 끝나면 다시 열어 설치할 수 있어요.';
 
   function act() {
     if (!bridge || !state) return;
-    if (stage === 'available' || stage === 'download-error') void bridge.download(state.version);
+    if (checkFail) void bridge.check();
+    else if (stage === 'available' || stage === 'download-error') void bridge.download(state.version);
     else if (stage === 'ready') void bridge.install(state.version);
     else close();
   }
@@ -90,7 +103,8 @@ export function DesktopUpdates() {
           {!!items.length && <ul>{items.map((item, i) => <li key={i}>{item}</li>)}</ul>}
           <p>{note}</p>
           <div className="desktop-update__actions">
-            {!required && !receiving && !history && !applying && <button type="button" className="button-outline" onClick={close}>{fail ? '닫기' : '나중에'}</button>}
+            {history && <button type="button" className="button-outline" onClick={() => void bridge.check()} disabled={checking}>{checking ? '확인 중' : '업데이트 확인'}</button>}
+            {!required && !receiving && !history && !latest && !applying && <button type="button" className="button-outline" onClick={close}>{fail ? '닫기' : '나중에'}</button>}
             {stage === 'install-error'
               ? <a className="button-primary" href={downloadUrl} target="_blank" rel="noreferrer">{action}</a>
               : <button type="button" className="button-primary" onClick={act} disabled={applying}>{action}</button>}

@@ -1,11 +1,12 @@
 import { useMemo, useState } from 'react';
+import { askConfirm } from '../components/ConfirmDialog';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { ButtonOutline, ButtonPrimary } from '../components/Buttons';
 import { Modal } from '../components/Modal';
 import { SegmentedControl } from '../components/SegmentedControl';
 import { adminDb } from '../store/adminDb';
 import { downloadFile } from '../io/backup';
-import { SIDO } from '../domain/auth';
+import { SIDO } from '../domain/sido';
 import { FOUNDINGS, KINDS } from '../domain/univMap';
 import { approveMap, buildMapFile, editMap, mapProblems, mapRecordFile, mapStatus, mergeMapRecords, parseMapDraft, type MapDraft, type MapFields } from '../domain/mapReview';
 import type { FieldStatus } from '../domain/fieldReview';
@@ -32,14 +33,14 @@ export function AdminMap() {
 
   const loadDraft = (file: File) => run(async () => {
     const rows = parseMapDraft(JSON.parse(await file.text()));
-    if (all.length && !window.confirm(`지금 캠퍼스 ${all.length}행을 파일 ${rows.length}행으로 바꿀까요? 승인도 지워져요.`)) return;
+    if (all.length && !await askConfirm(`지금 캠퍼스 ${all.length}행을 파일 ${rows.length}행으로 바꿀까요? 승인도 지워져요.`)) return;
     await adminDb.transaction('rw', adminDb.map, async () => { await adminDb.map.clear(); await adminDb.map.bulkPut(rows); });
     setPage(0);
     return `캠퍼스 ${rows.length}행을 불러왔어요. 행마다 검수자 2명이 승인해야 공개돼요.`;
   });
   const importRecord = (file: File) => run(async () => {
     const { merged, conflicts } = mergeMapRecords(new Map(all.map(d => [d.key, d])), JSON.parse(await file.text()));
-    const replace = conflicts.length > 0 && window.confirm(`칸 내용이 이 기기와 다른 캠퍼스가 ${conflicts.length}개 있어요(${conflicts.slice(0, 3).map(d => `${d.name} ${d.campus}`).join(', ')}…). 가져온 파일로 바꿀까요? 이 기기에서 고친 내용은 사라져요.`);
+    const replace = conflicts.length > 0 && await askConfirm(`칸 내용이 이 기기와 다른 캠퍼스가 ${conflicts.length}개 있어요(${conflicts.slice(0, 3).map(d => `${d.name} ${d.campus}`).join(', ')}…). 가져온 파일로 바꿀까요? 이 기기에서 고친 내용은 사라져요.`);
     await adminDb.map.bulkPut([...merged, ...(replace ? conflicts : [])]);
     return `검수 기록 ${merged.length + (replace ? conflicts.length : 0)}개를 합쳤어요${conflicts.length && !replace ? ` · 내용이 다른 ${conflicts.length}개는 그대로 뒀어요` : ''}.`;
   });

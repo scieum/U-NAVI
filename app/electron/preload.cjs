@@ -12,6 +12,7 @@ if (process.isMainFrame && location.protocol === 'app:' && location.host === 'un
       }).catch(() => {});
       return () => { active = false; ipcRenderer.removeListener('updates:state', handle); };
     },
+    check: () => ipcRenderer.invoke('updates:action', 'check'),
     download: version => ipcRenderer.invoke('updates:action', 'download', version),
     install: version => ipcRenderer.invoke('updates:action', 'install', version),
   });

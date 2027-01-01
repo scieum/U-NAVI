@@ -63,3 +63,18 @@ test('오프라인 시작과 마크업이 섞인 릴리스 노트 처리', async
   expect(snapshot().stage).toBe('idle');
   expect(noteLines([{ note: '<p>학과 검색</p><img src=x>' }])).toEqual(['학과 검색']);
 });
+
+test('직접 확인하면 최신 버전·확인 실패를 알리고, 자동 확인 실패는 조용히 넘긴다', async () => {
+  const { updater, flow, snapshot } = setup();
+  flow.action('check');
+  expect(snapshot().stage).toBe('checking');
+  updater.emit('update-not-available', {});
+  expect(snapshot().stage).toBe('latest');
+  updater.checkForUpdates.mockRejectedValue(new Error('network'));
+  await flow.check();
+  expect(snapshot().stage).toBe('latest');
+  flow.action('check');
+  await vi.waitFor(() => expect(snapshot().stage).toBe('check-error'));
+  updater.emit('update-available', next);
+  expect(snapshot()).toMatchObject({ stage: 'available', version: '0.0.16' });
+});

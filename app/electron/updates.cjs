@@ -26,7 +26,8 @@ function createUpdates(updater, current, store) {
   updater.autoDownload = false;
   updater.autoInstallOnAppQuit = false;
   function fail() {
-    if (state.stage === 'installing') publish('install-error');
+    if (state.stage === 'checking') publish('check-error');
+    else if (state.stage === 'installing') publish('install-error');
     else if (state.stage === 'downloading') publish('download-error');
     // An offline launch is normal and should not interrupt the teacher.
   }
@@ -35,9 +36,14 @@ function createUpdates(updater, current, store) {
     try { await updater.downloadUpdate(); } catch { fail(); }
   }
   updater.on('error', fail);
-  updater.on('update-not-available', () => { if (pending) save(null); });
+  // checking·latest·check-error는 교사가 [업데이트 확인]을 눌렀을 때만 생겨요.
+  const quiet = ['idle', 'checking', 'latest', 'check-error'];
+  updater.on('update-not-available', () => {
+    if (pending) save(null);
+    if (state.stage === 'checking') publish('latest');
+  });
   updater.on('update-available', info => {
-    if (state.stage !== 'idle') return;
+    if (!quiet.includes(state.stage)) return;
     const alreadyDownloaded = pending?.version === info.version && pending.downloaded;
     const next = track(pending, info.version, Date.now());
     const left = daysLeft(next, Date.now());
@@ -57,10 +63,16 @@ function createUpdates(updater, current, store) {
     save({ ...pending, downloaded: true });
     publish('ready', { percent: 100 });
   });
+  async function check(manual = false) {
+    if (!quiet.includes(state.stage) || (!manual && state.stage === 'checking')) return;
+    if (manual) publish('checking');
+    try { await updater.checkForUpdates(); } catch { fail(); }
+  }
   return {
-    async check() { try { await updater.checkForUpdates(); } catch { fail(); } },
+    check,
     action(action, version) {
       if (action === 'snapshot') return state;
+      if (action === 'check') return void check(true);
       if (version !== state.version) return;
       if (action === 'download' && ['available', 'download-error'].includes(state.stage)) void download();
       if (action === 'install' && state.stage === 'ready') {
