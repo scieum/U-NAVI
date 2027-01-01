@@ -111,7 +111,7 @@ const SORTS = ['가나다순', '모집인원 많은 순', '지역순', '최근 �
 type Sort = typeof SORTS[number];
 interface Row {
   key: string; plan: AdmissionPlan; program?: PlanProgram; group: string; type?: string; unit: string; quota: number | null; date: string;
-  minimum?: '있음' | '없음' | '해당 없음'; interview?: '있음' | '없음';
+  minimum?: '일부 적용' | '있음' | '없음' | '해당 없음'; interview?: '있음' | '없음';
 }
 const groupOf = (region: string) => REGIONS.find(([, list]) => list.includes(region))?.[0] ?? '그 밖';
 function toRows(catalog: PlanCatalog): Row[] {
@@ -123,7 +123,7 @@ function toRows(catalog: PlanCatalog): Row[] {
       unit: (program as PlanProgram & { unit?: string }).unit ?? (/전형 전체|전체 모집/.test(program.scope ?? '') ? '전 모집단위' : '원문 확인'), quota: count(program.quota),
       date: plan.documents.find(d => d.id === program.document_id)?.checked_at ?? latest,
       // 사실 글자만(판정 아님): 원문 요약이 "미적용"으로 시작하면 없음, 정시는 해당 없음, 근거 없이 "원문 확인 필요"면 비워 둠, 그 밖에 기준이 적혀 있으면 있음
-      minimum: program.round === '정시' ? '해당 없음' : /^(수능최저\s*)?미적용/.test(program.minimum) ? '없음' : program.minimum === '원문 확인 필요' ? undefined : '있음',
+      minimum: program.round === '정시' ? '해당 없음' : program.minimum.startsWith('일부 적용') ? '일부 적용' : /^(수능최저\s*)?미적용/.test(program.minimum) ? '없음' : program.minimum === '원문 확인 필요' ? undefined : '있음',
       interview: interviewFact(program),
     } satisfies Row));
   });
@@ -135,7 +135,7 @@ const facet = (row: Row, key: FilterKey, value: string) => key === 'region' ? ro
   : key === 'campus' ? planCampusCategory(row.plan.campus) === value
   : key === 'women' ? /여자대학교/.test(row.plan.university)
   : key === 'field' ? !!row.program?.fields?.some(f => f === value)
-  : key === 'cond' ? (value === '수능최저 있음' ? row.minimum === '있음' : value === '수능최저 없음' ? row.minimum === '없음' : value === '면접 없음' ? row.interview === '없음' : false)
+  : key === 'cond' ? (value === '수능최저 있음' ? (row.minimum === '있음' || row.minimum === '일부 적용') : value === '수능최저 없음' ? row.minimum === '없음' : value === '면접 없음' ? row.interview === '없음' : false)
   : false;
 // 세부 시·도('전남광주' 같은 원문 합성 이름은 화면에서 시·도로 풀려서 빼요)
 const SUBS: Record<string, string[]> = Object.fromEntries(REGIONS.map(([g, list]) => [g, list.filter(x => x !== '전남광주')]));

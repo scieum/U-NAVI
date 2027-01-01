@@ -6,7 +6,7 @@ import { programPath } from './interests';
 export type UdType = '교과' | '종합' | '논술' | '기타' | '정시';
 export interface UdProgram {
   name: string; type: UdType; sub: string; round: '수시' | '정시'; quota: number | null;
-  minimum: '있음' | '없음' | '해당 없음' | '원문 확인'; interview: '있음' | '없음' | '원문 확인';
+  minimum: '일부 적용' | '있음' | '없음' | '해당 없음' | '원문 확인'; interview: '있음' | '없음' | '원문 확인';
   facts: [label: string, value: string][]; path: string; source?: string;
 }
 export interface UdChange { program: string; item: string; prev: string; next: string; delta?: number }
@@ -35,7 +35,7 @@ export function planView(plan: AdmissionPlan): UdView {
       const round = p.round === '정시' ? '정시' : '수시', quota = Number.parseInt(p.quota, 10);
       return {
         name: p.name, type: typeOf(round, p.type), sub: p.scope ?? '—', round, quota: Number.isFinite(quota) ? quota : null,
-        minimum: round === '정시' ? '해당 없음' : p.minimum === UNKNOWN ? '원문 확인' : none(p.minimum) ? '없음' : '있음',
+        minimum: round === '정시' ? '해당 없음' : p.minimum.startsWith('일부 적용') ? '일부 적용' : p.minimum === UNKNOWN ? '원문 확인' : none(p.minimum) ? '없음' : '있음',
         interview: interviewFact(p) ?? (p.interview === UNKNOWN || !p.interview ? '원문 확인' : none(p.interview) ? '없음' : '있음'),
         facts: [['모집인원', p.quota], ['전형요소', p.method], ['수능최저', p.minimum], ['면접', interviewText(p)]],
         path: programPath(plan.university, p.name), source: plan.documents.find(d => d.id === p.document_id)?.source_url,
@@ -46,7 +46,7 @@ export function planView(plan: AdmissionPlan): UdView {
 
 /** 모바일 전형 행 아래 줄: "교과 · 모집 98명 · 수능최저 있음" */
 export const programLine = (p: UdProgram) =>
-  [p.type, p.quota !== null && `모집 ${p.quota}명`, p.minimum === '있음' ? '수능최저 있음' : p.interview === '있음' && '면접 있음'].filter(Boolean).join(' · ');
+  [p.type, p.quota !== null && `모집 ${p.quota}명`, p.minimum === '일부 적용' ? '수능최저 일부 적용' : p.minimum === '있음' ? '수능최저 있음' : p.interview === '있음' && '면접 있음'].filter(Boolean).join(' · ');
 
 // 전형 상세(program-detail, v2 시안 346:217877 · 346:235058). 샘플 모드 = data/sample/programDetail.ts(시안 데모),
 // 실제 모드 = 2028 시행계획 목록의 그 대학·전형. 자료에 없는 칸(일정·교과 반영 방법·단계별 비율)은 섹션째 빼고, 근거 없는 값은 '원문 확인'이에요.

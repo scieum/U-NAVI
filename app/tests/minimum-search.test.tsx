@@ -171,7 +171,7 @@ describe('최저로 찾기 화면', () => {
   it('메뉴와 경로로 들어가고 실제 전형계획 자료는 검수 전 개수만 보여 준다', async () => {
     const catalog = readFileSync('public/data/admission-plans.json', 'utf8');
     const pending = JSON.parse(catalog).entries.flatMap((e: { programs: { minimum: string }[] }) => e.programs).filter((p: { minimum: string }) => p.minimum.trim() && !p.minimum.includes('미적용') && p.minimum !== '원문 확인 필요').length;
-    expect(pending).toBe(229); // 최저 문구 22개 요약 중 해당분 + 구조화 자료의 적용·모집단위별 다름. 근거 없는 '원문 확인 필요'는 세지 않아요
+    expect(pending).toBe(236); // 최저 문구 22개 요약 중 해당분 + 구조화 자료의 적용·모집단위별 다름. 근거 없는 '원문 확인 필요'는 세지 않아요
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(catalog)));
     await studentDb.saveMock(mock);
     render(<MemoryRouter initialEntries={['/minimum-search']}><App /></MemoryRouter>);

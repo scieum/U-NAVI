@@ -16,6 +16,7 @@ from functools import lru_cache
 from hashlib import sha256
 from pathlib import Path
 from urllib.parse import quote, unquote, urlsplit
+from adiga119 import update_plan
 
 ROOT = Path(__file__).resolve().parents[2]
 PLANS = ROOT / 'work/_data/admission-plans'
@@ -360,6 +361,7 @@ def main():
         programs, docs, skipped = package_programs(package, {d['id']: d for d in entry['documents']}, package_rows, applicability)
         report.update(skipped)
         entry['programs'], entry['documents'] = programs, entry['documents'] + docs
+        update_plan(entry, sha256(raw).hexdigest())
         report['programs'] += len(programs)
     report['programs_with_fields'] = attach_fields(catalog, read_field_table())
     pdfs = {}

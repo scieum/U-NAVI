@@ -31,7 +31,7 @@ test('all published packages preserve counts, hashes, references and draft-only 
     expect(pkg.review_status).toBe('draft');
     for (const rule of pkg.rules) expect(rule).not.toHaveProperty('criterion');
   }
-  expect({ rules, rows }).toEqual({ rules: 4801, rows: 40823 });
+  expect({ rules, rows }).toEqual({ rules: 4821, rows: 40823 });
 });
 
 test('year, campus, program and department cannot be replaced by a similar name', () => {
@@ -88,4 +88,31 @@ test('reference loading can be retried and a missing match is not reported as no
   fireEvent.click(await screen.findByRole('button', { name: '참고자료 다시 읽기' }));
   expect(await screen.findByText(/일치하는 참고자료가 아직 없어요/)).toBeTruthy();
   expect(screen.queryByText(/최저 미적용/)).toBeNull();
+});
+
+test('119 대조 자료는 수시 전형과 모집단위별로 분리하고 원문 근거를 보존한다', () => {
+  function lookup(id: string, program: string, unit: string) {
+    const entry = index.entries.find(e => e.package_id === 'plan-' + id)!;
+    const pkg = loadPackage(entry);
+    const row = pkg.rows.find(r => r.round === '수시' && r.program === program && r.unit === unit)!;
+    const result = matchMinimumReference(entry, pkg, applicationFromMinimumScope(entry, pkg, row));
+    if (result.status !== 'matched') throw new Error(result.status);
+    return result.rules;
+  }
+  const ks = (unit: string) => lookup('0000062', '지역인재', unit)[0]!;
+  expect(ks('중국학과').applicability).toBe('not_required');
+  expect(ks('AI수리학과').applicability).toBe('not_required');
+  expect(ks('AI미디어학과').sentences[0]).toContain('1개 영역 5등급');
+  expect(ks('간호학과').sentences[0]).toContain('합 8');
+  expect(ks('약학과').sentences[0]).toContain('과탐 중 3개');
+  expect(ks('약학과').evidence.pages).toEqual([7]);
+  expect(lookup('0000101', '학업성적우수자', '의예과')[0]?.sentences[0]).toContain('3개 합 4');
+  expect(lookup('0000101', '참사람', '한의예과')[0]?.sentences[0]).toContain('3개 합 5');
+  expect(lookup('0000101', '학업성적우수자', '국사학과')[0]?.applicability).toBe('not_required');
+  expect(lookup('0000014', '교과우수', '식품영양학과')[0]?.evidence.pages).toEqual([12]);
+  expect(lookup('0000014', '교과우수', '간호학과')[0]?.sentences.join()).not.toContain('식품영양');
+  expect(lookup('0000082', '지역균형선발', '체육교육과')[0]?.sentences[0]).toContain('합 6');
+  expect(lookup('0002726', '지역균형선발', '율곡혁신칼리지')[0]?.sentences[0]).toContain('합 8');
+  expect(lookup('0000033', '아치해양인재Ⅰ(일반)', '해사법학부')[0]?.sentences[0]).toContain('국어·영어');
+  expect(lookup('0000033', '아치해양인재Ⅱ(사배자)', '해양공학과')[0]?.sentences[0]).toContain('상위 1과목');
 });

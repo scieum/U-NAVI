@@ -308,8 +308,8 @@ test('실제 자료 필터 조합: 지역+유형, 계열, 수능최저+면접, �
   expect(statusLines()).toEqual([`계열은 검수 전 학과 계열표 기준이에요 · 계열 정보가 없는 전형 ${programs.filter(p => !p.fields).length}개는 빠졌어요`]);
   fireEvent.click(screen.getByRole('button', { name: '초기화' }));
   fireEvent.click(first('수능최저 있음')); fireEvent.click(first('면접 없음'));
-  expect(screen.getByText('전형 83개')).toBeTruthy();
-  expect(statusLines()).toEqual(['수능최저가 원문 확인인 전형 136개는 빠졌어요', '면접이 원문 확인인 전형 88개는 빠졌어요']);
+  expect(screen.getByText('전형 89개')).toBeTruthy();
+  expect(statusLines()).toEqual(['수능최저가 원문 확인인 전형 136개는 빠졌어요', '면접이 원문 확인인 전형 89개는 빠졌어요']);
   fireEvent.click(screen.getByRole('button', { name: '초기화' }));
   fireEvent.click(first('국립'));
   expect(screen.getByText('전형 398개')).toBeTruthy();
@@ -409,4 +409,18 @@ test('2026-12-01: 설립·캠퍼스 줄의 여대 칩은 이름이 여자대학�
   expect(names.size).toBeGreaterThan(0);
   expect([...names].every(n => /여자대학교/.test(n))).toBe(true);
   expect(screen.getByText(/대학 7곳/)).toBeTruthy();
+});
+
+test('119 정정본 대조 후 전형별 예외와 근거 쪽을 유지한다', async () => {
+  const { planView } = await import('../src/domain/univDetail');
+  const plan = (id: string) => catalog.entries.find(e => e.id === 'plan-' + id)!;
+  const program = (id: string, name: string) => plan(id).programs.find(p => p.name === name)!;
+  expect(program('0000014', '탐구').method).toContain('7~10배수');
+  expect(program('0000014', '교과우수').pages).toContain(12);
+  expect(program('0000014', '교과지역').minimum).not.toContain('식품영양');
+  expect(program('0000082', '지역균형선발').method).toContain('실기 30%');
+  expect(program('0002726', '지역균형선발').method).not.toContain('실기');
+  for (const [id, name] of [['0000101', '학업성적우수자 (수시)'], ['0000062', '지역인재']] as const) {
+    expect(planView(plan(id)).programs.find(p => p.name === name)?.minimum).toBe('일부 적용');
+  }
 });

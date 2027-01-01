@@ -4,6 +4,7 @@ from collections import defaultdict
 from hashlib import sha256
 from pathlib import Path
 from urllib.parse import urlsplit
+from adiga119 import add_references
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / 'work/_data/data-integration'
@@ -38,6 +39,7 @@ def main():
     for row in scopes['rows']:
         grouped[row['package_id']].append(row)
     outputs, entries = [], []
+    extra = 0
     for entry in inventory:
         raw = (ROOT / entry['source_file']).read_bytes()
         assert sha256(raw).hexdigest() == entry['source_sha256'], f"Stale package: {entry['package_id']}"
@@ -79,13 +81,14 @@ def main():
         metadata = {k: entry[k] for k in ('package_id', 'university', 'campus', 'admission_year', 'source_sha256')}
         payload = {'format': 'unavi-minimum-reference-package', 'version': 1, 'review_status': 'draft', 'executable': False,
                    **metadata, 'rules': rules, 'rows': rows}
+        extra += add_references(payload, docs)
         content = encode(payload)
         digest = sha256(content).hexdigest()
         outputs.append((f'{digest}.json', content))
         entries.append({**metadata, 'file': f'{digest}.json', 'sha256': digest, 'bytes': len(content), 'rules': len(rules), 'rows': len(rows)})
     manifest = {'format': 'unavi-minimum-reference-index', 'version': 1, 'review_status': 'draft', 'executable': False,
-                'prepared_at': '2026-11-24', 'source_sha256': normalized['source_sha256'], 'entries': entries}
-    assert sum(e['rules'] for e in entries) == len(originals)
+                'prepared_at': '2027-01-02', 'source_sha256': normalized['source_sha256'], 'entries': entries}
+    assert sum(e['rules'] for e in entries) == len(originals) + extra
     assert sum(e['rows'] for e in entries) == len(scopes['rows'])
     # Check the whole snapshot again before publishing its manifest.
     assert all(sha256((ROOT / e['source_file']).read_bytes()).hexdigest() == e['source_sha256'] for e in inventory)
@@ -93,7 +96,7 @@ def main():
     for name, content in outputs:
         (OUT / name).write_bytes(content)
     (OUT / 'index.json').write_bytes(encode(manifest))
-    print(json.dumps({'packages': len(entries), 'rules': len(originals), 'scopes': len(scopes['rows']),
+    print(json.dumps({'packages': len(entries), 'rules': len(originals) + extra, 'scopes': len(scopes['rows']),
                       'bytes': sum(e['bytes'] for e in entries), 'executable': False}))
 
 
