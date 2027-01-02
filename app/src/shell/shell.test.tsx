@@ -48,8 +48,19 @@ test('관리자 셸: 규칙 관리', () => {
 
 test('상세 화면은 sub-nav 없이 뒤로가기', () => {
   renderAt('/univ-detail');
-  expect(screen.getByRole('button', { name: '뒤로' })).toBeTruthy();
+  expect(screen.getAllByRole('button', { name: '뒤로' }).length).toBeGreaterThan(0);
   expect(screen.queryByRole('navigation', { name: '대학 찾기 소분류' })).toBeNull();
+});
+
+test('PC page-header 뒤로: 소분류 화면에만, 홈·대분류 첫 화면에는 없음', () => {
+  renderAt('/admission-results');
+  expect(document.querySelector('.topbar .topbar__back')).not.toBeNull();
+  cleanup();
+  for (const path of ['/home', '/grade-input', '/teacher/teacher-dashboard']) {
+    renderAt(path);
+    expect([path, document.querySelector('.topbar .topbar__back')]).toEqual([path, null]);
+    cleanup();
+  }
 });
 
 test('설계 화면은 실제 앱 경로 또는 명시된 Figma 전용 화면으로 연결된다', () => {

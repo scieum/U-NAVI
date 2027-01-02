@@ -436,7 +436,7 @@ MEASURE_JS = """(sel) => {
     fw: parseInt(s.fontWeight), lh: s.lineHeight === 'normal' ? null : px(s.lineHeight), color: s.color }; });
   const icons = [...document.querySelectorAll('.icon')].filter(vis).map(R);
   const textBoxes = root => { const out = []; if (!root) return out; const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-    for (let n; (n = w.nextNode());) { const el = n.parentElement; if (!n.textContent.trim() || !vis(el) || skip(el)) continue;
+    for (let n; (n = w.nextNode());) { const el = n.parentElement; if (!n.textContent.trim() || !vis(el) || skip(el) || el.closest('.sr-only')) continue; // 화면에 안 보이는 스크린리더 글자는 여백 측정에서 빼요
       const rg = document.createRange(); rg.selectNodeContents(n); for (const r of rg.getClientRects()) if (r.width > 0) out.push({ x: r.left, y: r.top + sy }); } return out; };
   const content = document.querySelector('.shell__content') || document.body, topbar = document.querySelector('.topbar');
   const showTop = topbar && vis(topbar);
@@ -615,7 +615,10 @@ def spacing_errors(fig, app, width, v=None):
             need("sidebar_w", 248, TOL_SHELL, "사이드바 폭")
         if "page-header" in names:
             need("header_top", 32, TOL_SHELL, "page-header 위 여백")
-            need("header_left", 280, TOL_SHELL, "page-header 왼쪽(사이드바 248+패딩 32)")
+            # design.md page-header show back: 뒤로 44 + 간격 8만큼 제목 블록이 오른쪽으로 가요(시안에 page-header 안 chevron-left가 있을 때)
+            ph = next(b for b in fig["blocks"] if b["name"] == "page-header")
+            back = any(i["name"].endswith("chevron-left") and ph["x"] <= i["x"] < ph["x"] + 60 and ph["y"] <= i["y"] <= ph["y"] + ph["h"] for i in fig.get("icons", []))
+            need("header_left", 280 + (52 if back else 0), TOL_SHELL, "page-header 왼쪽(사이드바 248+패딩 32" + (" + 뒤로 44·8)" if back else ")"))
             need("header_pad", 24, TOL_SHELL, "page-header 아래 여백")
             if "header_gap" in fm:  # design.md는 "아래 24 뒤 첫 카드"만 정해서, 첫 블록까지 거리는 시안 실측을 기준으로 둔다
                 need("header_gap", fm["header_gap"], TOL_SHELL, "page-header 글자→첫 블록 간격(시안)")

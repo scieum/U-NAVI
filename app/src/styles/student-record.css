@@ -80,10 +80,8 @@
 
 @media (min-width: 1024px) {
   .teacher-screen[data-slug='student-record'] { gap: 24px; }
-  /* 시안 page-header-row: 뒤로 44 · 8 · page-header. 뒤로 · 학생 바꾸기(44)는 제목 줄(y 52)에 나란히, 설명은 3 아래 */
-  .topbar__heading:has(.srec-title) { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 8px; align-items: start; }
-  .topbar__heading:has(.srec-title) > * { grid-column: 2; }
-  .topbar__heading > .srec-back { grid-column: 1; grid-row: 2; margin-top: 3px; color: var(--color-ink); }
+  /* 뒤로 버튼 자리는 shell.css .topbar__heading--back(page-header show back) */
+  .topbar__heading:has(.srec-title) > .topbar__back { margin-top: 3px; } /* 시안 page-header-row(학생 바꾸기 44와 나란히) */
   .topbar__heading .srec-title { margin-top: 3px; font-size: 32px; line-height: 42px; font-weight: 700; }
   .srec-title .srec-switch { gap: 8px; }
   .topbar__heading .srec-lead { margin-top: 3px; font-size: 18px; line-height: 27px; font-weight: 300; color: var(--color-ink); }

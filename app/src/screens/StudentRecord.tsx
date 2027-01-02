@@ -1,7 +1,7 @@
 import { formatScenarioRange } from '../engine/scenarioReference';
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { createPortal } from 'react-dom';
-import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ClassGate } from '../components/ClassGate';
 import { Icon } from '../components/Icon';
 import { SegmentedControl } from '../components/SegmentedControl';
@@ -43,9 +43,6 @@ function Record(c: ClassState & { info: NonNullable<ClassState['info']> }) {
   const { info, students, school, mocks, memos, cards } = c;
   const desktop = useDesktop(), sample = useSampleMode();
   const [params, setParams] = useSearchParams();
-  const navigate = useNavigate(), location = useLocation();
-  // 앱 안에서 들어왔으면 이전 화면으로, 주소로 바로 열었으면(이력 없음) 우리 반 홈으로
-  const back = () => location.key === 'default' ? navigate('/teacher/teacher-dashboard') : navigate(-1);
   // 탭도 주소에 남겨요(수능 최저 기준을 고치러 갔다 돌아오면 같은 탭)
   const tab: Tab = (['trend', 'minimum', 'counsel', 'susiro'] as const).find(t => t === params.get('tab')) ?? 'trend';
   const setTab = (t: Tab) => setParams(p => { if (t === 'trend') p.delete('tab'); else p.set('tab', t); return p; }, { replace: true });
@@ -81,8 +78,7 @@ function Record(c: ClassState & { info: NonNullable<ClassState['info']> }) {
   useEffect(() => setSlots({ headSlot: desktop ? document.querySelector('.topbar__heading') : null, actionSlot: document.getElementById(desktop ? 'topbar-screen-actions' : 'appbar-actions') }), [desktop]);
 
   return <>
-    {headSlot && createPortal(<><button type="button" className="icon-button srec-back" aria-label="뒤로" onClick={back}><Icon name="chevron-left" size={24} /></button>
-      <h1 className="srec-title"><StudentSwitch students={students} current={s.number} label={name} /></h1>{(meta || count) && <p className="srec-lead">{[meta, count].filter(Boolean).join(' · ')}</p>}</>, headSlot)}
+    {headSlot && createPortal(<><h1 className="srec-title"><StudentSwitch students={students} current={s.number} label={name} /></h1>{(meta || count) && <p className="srec-lead">{[meta, count].filter(Boolean).join(' · ')}</p>}</>, headSlot)}
     {actionSlot && createPortal(desktop ? <span className="data-status-badge srec-asof">데이터 기준일 {dataAsOf}</span>
       : <Link className="icon-button" to={counselPath(s.number)} aria-label="상담 쓰기"><Icon name="message-square" /></Link>, actionSlot)}
     <div className="srec-head">

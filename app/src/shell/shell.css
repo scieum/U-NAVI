@@ -322,3 +322,10 @@
   .shell:has(.tb--dashboard) .topbar { flex-wrap: wrap; }
   .shell:has(.tb--dashboard) .topbar__actions { margin-left: auto; }
 }
+
+/* page-header show back(design.md): 뒤로 44 · 8 · 제목 블록. 뒤로는 제목 줄과 나란히(경로 줄이 첫 줄) */
+@media (min-width: 1024px) {
+  .topbar__heading--back { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 8px; align-items: start; }
+  .topbar__heading--back > * { grid-column: 2; }
+  .topbar__heading--back > .topbar__back { grid-column: 1; grid-row: 2; margin-top: 2px; color: var(--color-ink); } /* 2 + 44 = 제목 줄(4 + 42)이라 머리 높이가 그대로예요 */
+}

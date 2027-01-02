@@ -69,6 +69,11 @@ class Spacing(unittest.TestCase):
         self.assertEqual(len(errs), 2)
         self.assertTrue(errs[0].startswith("P 1440: page-header 위 여백 35"))
 
+    def test_show_back_shifts_header_left_52(self):
+        fig = {**self.fig(), "icons": [{"name": "icon/chevron-left", "x": 290, "y": 60, "w": 24, "h": 24}]}
+        self.assertEqual(g.spacing_errors(fig, self.app(header_left=332), 1440), [])
+        self.assertEqual(len(g.spacing_errors(fig, self.app(), 1440)), 1)
+
     def test_mobile_appbar(self):
         fig = {"metrics": {"text_left": 20, "appbar_h": 56}, "blocks": [], "texts": []}
         errs = g.spacing_errors(fig, {"metrics": {"text_left": 16, "appbar_h": 64}, "blocks": []}, 390)

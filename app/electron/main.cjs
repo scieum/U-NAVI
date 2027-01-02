@@ -19,6 +19,10 @@ function createWindow() {
   // 바깥 링크(대학 누리집 등)는 기본 브라우저로 열어요.
   win.webContents.setWindowOpenHandler(({ url }) => { if (/^https?:/.test(url)) void shell.openExternal(url); return { action: 'deny' }; });
   win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith(ORIGIN + '/')) { e.preventDefault(); if (/^https?:/.test(url)) void shell.openExternal(url); } });
+  // 2027-01-03 사용자 요청: 창에 브라우저 뒤로 버튼이 없어서 마우스 뒤로 버튼(Windows app-command)과 Alt+←로 앱 안 이전 화면에 가요.
+  const goBack = () => { const h = win.webContents.navigationHistory; if (h.canGoBack()) h.goBack(); };
+  win.on('app-command', (_e, cmd) => { if (cmd === 'browser-backward') goBack(); });
+  win.webContents.on('before-input-event', (e, input) => { if (input.type === 'keyDown' && input.alt && input.key === 'ArrowLeft') { e.preventDefault(); goBack(); } });
   void win.loadURL(`${ORIGIN}/`);
   return win;
 }

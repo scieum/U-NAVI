@@ -101,7 +101,9 @@
 }
 @media (min-width: 1024px) {
   .shell__content:has(.ud) { padding-top: 24px; } /* 시안: 머리 글자 아래 48에서 첫 블록 */
-  .shell:has(.ud) .topbar__heading > :not(.ud-head) { display: none; }
+  .shell:has(.ud) .topbar__heading > :not(.ud-head, .topbar__back) { display: none; }
+  /* page-header show back: 제목 묶음이 한 칸(경로 17 + 4 + 제목)이라 뒤로는 첫 줄에 두고 제목 줄(53)보다 2 위(shell.css와 같은 자리) */
+  .topbar__heading--back:has(.ud-head) > .topbar__back { grid-row: 1; margin-top: 19px; }
   .shell:has(.ud) .topbar__actions > :not(#topbar-screen-actions) { display: none; }
   .shell:has(.ud) #topbar-screen-actions { display: flex; align-items: center; gap: 12px; }
   .shell:has(.ud) #topbar-screen-actions .ud-asof { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; background: var(--color-canvas); color: var(--color-text-muted); font-size: 12px; font-weight: 600; line-height: 17px; }

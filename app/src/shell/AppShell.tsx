@@ -5,7 +5,7 @@ import { Icon } from '../components/Icon';
 import { PromoBanner } from '../components/PromoBanner';
 import { BrandLogo } from '../components/BrandLogo';
 import { ModeSwitch } from './ModeSwitch';
-import { DETAILS, MORE_PATH, NAV, locate, modeOf, type NavGroup } from './nav';
+import { DETAILS, MODE_HOME, MORE_PATH, NAV, locate, modeOf, type NavGroup } from './nav';
 import { workspaceOf } from './workspace';
 import { isDesktop, teacherAllowed } from './desktop';
 import { TeacherLockButton, TeacherLockGate } from '../components/TeacherLock';
@@ -23,7 +23,7 @@ const withRo = (name: string) => { const c = name.charCodeAt(name.length - 1) - 
 const isSingle = (g: NavGroup) => g.items.length === 1 && g.items[0].label === g.label;
 
 export function AppShell() {
-  const { pathname } = useLocation();
+  const { pathname, key } = useLocation();
   const navigate = useNavigate();
   const loc = locate(pathname);
   const { group, item } = loc;
@@ -44,6 +44,10 @@ export function AppShell() {
   const groups = NAV[mode];
   // 모바일 머리(v2 시안 · design.md page-header/brand-logo): 상세 = app-bar 뒤로가기 + 화면 제목,
   // 그 밖 = app-bar brand-logo → 대분류 제목 heading-1 → sub-nav (소분류 없는 홈은 제목 줄 없음)
+  // page-header show back(design.md, 2027-01-03 사용자 요청: PC 프로그램에 브라우저 뒤로 버튼이 없어요). 홈 · 대분류 첫 화면 · 더보기만 빼요.
+  // PC 프로그램은 학생 화면도 교사 셸이라 모든 모드의 메뉴로 봐요
+  const showBack = !isMore && !Object.values(MODE_HOME).includes(pathname) && !Object.values(NAV).flat().some((g) => g.items[0].path === pathname);
+  const back = () => (key === 'default' ? navigate(group?.items[0].path ?? MODE_HOME[mode]) : navigate(-1));
   const mobileTitle = detail ? null : isMore ? '더보기' : group && !isSingle(group) ? group.label : null;
 
   // 지금 대분류는 항상 펼침, 나머지는 눌러서 펼친다
@@ -122,7 +126,8 @@ export function AppShell() {
         {/* 샘플 띠는 맨 위 얇은 줄 — 머리·본문 간격(시안 48)을 차지하지 않게(2026-11-24 "답답함" 피드백) */}
         <SampleBanner />
         <header className="topbar">
-          <div className="topbar__heading">
+          <div className={showBack ? 'topbar__heading topbar__heading--back' : 'topbar__heading'}>
+            {showBack && <button type="button" className="icon-button topbar__back" aria-label="뒤로" onClick={back}><Icon name="chevron-left" size={24} /></button>}
             <p className="t-caption text-muted">{breadcrumb ?? title}</p>
             <h1 className="t-heading-3">{title}</h1>
           </div>
