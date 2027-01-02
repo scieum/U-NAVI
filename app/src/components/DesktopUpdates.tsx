@@ -16,7 +16,9 @@ type UpdateBridge = {
 };
 declare global { interface Window { unaviUpdates?: UpdateBridge } }
 
-const changes: Record<string, string[]> = { '1.0.0': [
+const changes: Record<string, string[]> = { '1.0.1': [
+  'PC 화면 제목 왼쪽에 뒤로 버튼이 생겼어요. 마우스 뒤로 버튼과 Alt+←로도 이전 화면에 가요.',
+], '1.0.0': [
   '가입·로그인 없이 이 PC에만 저장해요. 다른 PC로 옮길 때는 백업 파일을 써요.',
   '학생 상담에서 쓰던 메모가 처방전·학생 기록에 다녀와도 남고, 수능 최저 판정의 상담 명단으로 바로 상담을 시작해요.',
   '상담 처방전은 ‘인쇄·PDF 저장’ 버튼 하나로 출력하고, 학생이 고른 질문·할 일을 모두 펼쳐 봐요.',
