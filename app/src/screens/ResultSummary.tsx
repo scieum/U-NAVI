@@ -68,7 +68,7 @@ export function ResultSummary() {
   const [params] = useSearchParams(), empty = useSampleMode() && params.get('sample') === 'empty';
   const tabs = <SegmentedControl label="결과 집계 탭" value={mock ? 'mock' : 'results'} onChange={v => navigate(v === 'mock' ? '/teacher/result-summary/mock' : '/teacher/result-summary')}
     options={[{ value: 'results', label: '수시 결과' }, { value: 'mock', label: '가채점 수합' }]} />;
-  return <ClassGate slug="result-summary" title={mock ? '가채점 수합' : '결과 집계'}>{c => mock ? <MockTab {...c} desktop={desktop} tabs={tabs} /> : <ResultsTab {...c} outcomes={empty ? [] : c.outcomes} desktop={desktop} tabs={tabs} />}</ClassGate>;
+  return <ClassGate slug="result-summary" title={mock ? '학생 가채점 수합' : '수시 결과 집계'}>{c => mock ? <MockTab {...c} desktop={desktop} tabs={tabs} /> : <ResultsTab {...c} outcomes={empty ? [] : c.outcomes} desktop={desktop} tabs={tabs} />}</ClassGate>;
 }
 
 function StatBand({ tiles, className = '' }: { tiles: [string, string, string, boolean?][]; className?: string }) {

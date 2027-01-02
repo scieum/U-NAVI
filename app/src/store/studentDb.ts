@@ -78,6 +78,12 @@ export class StudentDatabase extends Dexie {
   }
   /** 예전에 지원 준비에만 담긴 전형을 관심 전형에도 넣어요(한 번만, 이미 있으면 그대로). */
   async syncApplicationInterests() {
+    const flag = 'jinhak-navi-app-interest-sync-v1';
+    if (this.name !== 'jinhak-navi-student-v1') return;
+    try {
+      if (localStorage.getItem(flag)) return;
+      localStorage.setItem(flag, '1');
+    } catch { return; } // 한 번만 실행했는지 확인할 수 없으면 해제한 관심을 다시 넣지 않는다.
     for (const a of await this.applications.toArray()) {
       if (isSampleId(a.id) || !a.university.trim() || !a.program.trim()) continue;
       if (!await this.interests.get(interestId(a.university, a.program, a.department || undefined))) await this.setInterest(a.university, a.program, true, a.department || undefined).catch(() => undefined);
@@ -208,7 +214,12 @@ export class StudentDatabase extends Dexie {
 }
 export function usePlanner() {
   return useLiveQuery(async () => {
-    try { return { data: await studentDb.transaction('r', [studentDb.applications, studentDb.tasks], () => studentDb.planningSnapshot()), error: '' }; }
+    try {
+      const data = await studentDb.transaction('r', [studentDb.applications, studentDb.tasks, studentDb.boards], async () => ({
+        ...await studentDb.planningSnapshot(), boards: await studentDb.boards.toArray(),
+      }));
+      return { data, error: '' };
+    }
     catch { return { data: null, error: '기기 저장소를 열지 못했어요. 브라우저 저장 권한을 확인해 주세요.' }; }
   }, []);
 }

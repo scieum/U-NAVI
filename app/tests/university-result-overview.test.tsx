@@ -16,6 +16,22 @@ const index: CollectedIndex = { format: 'jinhak-navi-collected-index', version: 
 beforeEach(async () => { await studentDb.clearStudentData(); });
 afterEach(() => { cleanup(); setSampleFlag('off'); vi.restoreAllMocks(); });
 function setup(rows: ResultRow[]) { vi.spyOn(loader, 'loadSusiIndex').mockResolvedValue(index); return vi.spyOn(loader, 'loadSusiRows').mockResolvedValue(rows); }
+test('내 비교 학과 추가 창에서 같은 학과의 두 전형 중 하나만 뺀다', async () => {
+  setup([row(), row({ program: '일반전형' })]);
+  await studentDb.setInterest('가온대학교', '지역균형', true, '의예과');
+  await studentDb.setInterest('가온대학교', '일반전형', true, '의예과');
+  render(<MemoryRouter initialEntries={['/admission-results?view=interests']}><AdmissionResults /></MemoryRouter>);
+  await screen.findAllByText('내 비교 2개 · 최대 10개');
+  fireEvent.click(screen.getAllByRole('button', { name: '학교·학과 추가' })[0]);
+  const add = within(await screen.findByRole('dialog', { name: '학교·학과 추가' }));
+  fireEvent.click(add.getByRole('button', { name: /가온대/ }));
+  fireEvent.click(await add.findByRole('button', { name: /의예과 관심에서 빼기/ }));
+  const dialog = within(screen.getByRole('dialog', { name: '관심에서 뺄 항목을 골라 주세요' }));
+  fireEvent.click(dialog.getByRole('radio', { name: /지역균형/ }));
+  fireEvent.click(dialog.getByRole('button', { name: '빼기' }));
+  await waitFor(async () => expect((await studentDb.interests.toArray()).map(i => i.program)).toEqual(['일반전형']));
+  expect(add.getByRole('button', { name: /의예과 관심에서 빼기/ }).getAttribute('aria-pressed')).toBe('true');
+});
 test('샘플 성적 모드에서도 실제 수시를 읽고 선택한 출처의 값을 상세에 연결한다', async () => {
   setSampleFlag('on');
   const load = setup([row(), row({ cut_70: '1.7', source_page: '다른 출처 20쪽' })]);
@@ -77,7 +93,7 @@ test('전형 유형·전형 변경, 빈 상태, 대학 변경 중 늦은 응답�
     .mockResolvedValueOnce([row({ university: '누리대학교', admission_type: '종합', program: '학생부종합', recruit_unit: '간호학과' })]);
   render(<MemoryRouter><AdmissionResults /></MemoryRouter>);
   vi.spyOn(loader, 'loadSusiUnits').mockResolvedValue({});
-  fireEvent.click(await screen.findByRole('button', { name: '대학 바꾸기' }));
+  fireEvent.click(await screen.findByRole('button', { name: '대학·학과 찾기' }));
   fireEvent.change(screen.getByLabelText('대학·학과 검색'), { target: { value: '누리' } });
   fireEvent.click(screen.getByRole('button', { name: '누리대학교' }));
   // 교과에 컷이 없는 대학은 컷이 있는 첫 탭(종합)을 바로 열어요(2026-11-27 한국교원대)
@@ -97,7 +113,8 @@ test('학과 이름으로 찾으면 그 대학 · 그 학과 컷이 있는 탭 �
   const nuri = [row({ university: '누리대학교' }), row({ university: '누리대학교', admission_type: '종합', program: '학생부종합', recruit_unit: '간호학과', cut_70: '2.4' })];
   vi.spyOn(loader, 'loadSusiRows').mockImplementation(async entry => entry.university === '누리대학교' ? nuri : [row()]);
   render(<MemoryRouter><AdmissionResults /></MemoryRouter>);
-  fireEvent.click(await screen.findByRole('button', { name: '학과 이름으로 찾기' }));
+  fireEvent.click(await screen.findByRole('button', { name: '대학·학과 찾기' }));
+  expect(screen.queryByRole('button', { name: /바꾸기/ })).toBeNull(); // 입구는 하나
   const input = screen.getByLabelText('대학·학과 검색');
   expect(document.activeElement).toBe(input);
   fireEvent.change(input, { target: { value: '누리 간호' } });

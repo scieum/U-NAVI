@@ -28,7 +28,7 @@ export function AppShell() {
   const loc = locate(pathname);
   const { group, item } = loc;
   // 소분류이면서 모바일은 상세 화면인 곳(학생 기록)도 상세 앱바로 그려요
-  const detail = loc.detail ?? DETAILS.find((d) => d.path === pathname);
+  const detail = loc.detail ?? DETAILS.find((d) => d.path === pathname && !d.tab);
   const mode = workspaceOf(pathname);
   const adminName = useAdminName();
   const isMore = pathname === MORE_PATH[mode];
@@ -63,7 +63,7 @@ export function AppShell() {
     if (n && t && t.offsetLeft + t.offsetWidth > n.clientWidth) n.scrollLeft = t.offsetLeft + t.offsetWidth - n.clientWidth + t.offsetWidth / 2;
   }, [pathname]);
 
-  const current = (path: string) => (path === pathname || path === parent?.path ? 'page' : undefined);
+  const current = (path: string) => (path === pathname || path === item?.path || path === parent?.path ? 'page' : undefined);
   const tabs = [
     ...groups.map((g) => ({ label: g.label, icon: g.icon, path: g.items[0].path, on: g === group && !isMore })),
     { label: '더보기', icon: 'menu', path: MORE_PATH[mode], on: isMore },

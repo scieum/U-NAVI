@@ -38,3 +38,8 @@
 .interest-row__info > a { color: inherit; }
 @media (max-width: 767px) { .interest-row { grid-template-columns: minmax(0, 1fr); } .interest-row .interest-control { justify-items: start; } }
 .interest-pick { display: grid; gap: var(--spacing-xs); margin-bottom: var(--spacing-md); }
+.interest-removal { display: grid; max-height: 44dvh; overflow-y: auto; }
+.interest-removal label { display: flex; align-items: center; gap: var(--spacing-sm); min-height: 48px; padding: var(--spacing-xs); border-bottom: 1px solid var(--color-hairline); cursor: pointer; overflow-wrap: anywhere; }
+.interest-removal label:has(:checked) { background: var(--color-canvas-soft); }
+.dialog .interest-removal input { flex: 0 0 20px; margin: 0; min-height: 20px; }
+.interest-removal-actions { justify-content: flex-end; }

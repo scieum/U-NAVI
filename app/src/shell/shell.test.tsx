@@ -34,7 +34,7 @@ test('학생 셸: 대분류·소분류 이름, 선택 표시, 경로', () => {
 test('교사 셸: 교사 대분류와 하단 탭 4칸', () => {
   renderAt('/teacher/minimum-board');
   const sidebar = screen.getByRole('navigation', { name: '주 메뉴' });
-  for (const label of ['우리 반', '성적 관리', '수합·집계', '성적 불러오기', '수능 최저 판정', '모의고사 수합'])
+  for (const label of ['우리 반', '성적 관리', '수합·집계', '성적표 불러오기', '수능 최저 판정', '학생 가채점 수합'])
     expect(within(sidebar).getByText(label)).toBeTruthy();
   const tabs = screen.getByRole('navigation', { name: '하단 탭' });
   expect(within(tabs).getAllByRole('link').map((a) => a.textContent?.trim())).toEqual(['우리 반', '성적 관리', '수합·집계', '더보기']);

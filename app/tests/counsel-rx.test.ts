@@ -1,9 +1,7 @@
 import { expect, test } from 'vitest';
-import { renderToStaticMarkup } from 'react-dom/server';
 import { counselDate, criterionText, fold, isRxSheet, minimumRows, prescription, shortProgram, topic, type RxSheet } from '../src/domain/counselRx';
 import { openTeacherFile } from '../src/domain/reply';
 import { packExchange } from '../src/io/exchange';
-import { shareNote } from '../src/screens/Susiro';
 import { parseCounselPayload, type CardTask } from '../src/domain/classroom';
 import type { Criterion } from '../src/domain/minimum';
 
@@ -106,15 +104,6 @@ test('처방전 파일: 모양이 어긋나면(행 수 · 판정 이름 · 줄 �
   const text = await packExchange('counsel_rx', hanul, sheet);
   await expect(openTeacherFile(text.replace('하늘에게', '바다에게').replace('"7번 하늘"', '"7번 바다"'), {})).rejects.toThrow('파일이 깨졌거나'); // 체크섬
   await expect(openTeacherFile(await packExchange('counsel_card', hanul, {}), {})).rejects.toThrow('선생님이 보낸 답장 · 처방전 파일이 아니에요. 다른 파일은 해당 화면에서 열어 주세요.');
-});
-
-test('상담카드 보내기 안내문: 안 끝난 할 일 · 질문이 있으면 그 수와 고치는 곳, 없으면 기존 문구', () => {
-  const some = renderToStaticMarkup(shareNote('A안', 6, 6));
-  expect(some).toContain('A안의 6장과 순위·메모, 아직 안 끝난 할 일 · 질문 6개를 상담카드 파일(.jnavi)로 저장해요.');
-  expect(some).toContain('할 일 · 질문은 상담 질문·할 일에서 고치거나 지울 수 있어요.');
-  const none = renderToStaticMarkup(shareNote('A안', 6, 0));
-  expect(none).toContain('A안의 6장과 순위·메모를 상담카드 파일(.jnavi)로 저장해요. 파일을 담임 선생님께 전달해 주세요. 파일에는 내 성적이 들어가지 않아요.');
-  expect(none).not.toContain('할 일 · 질문은');
 });
 
 test('1~2개 학기 주의(2026-12-07): 학기 수는 1 이상 정수거나 없음(예전 파일), g9Range는 학기 수를 함께 내고 한 학기면 "1-1"', async () => {

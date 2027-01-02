@@ -25,6 +25,8 @@ export interface DetailScreen {
   group: string;
   /** 이 상세 화면을 여는 소분류 경로: 사이드바 선택 · 경로 글자가 그 소분류에 머물러요 */
   parent?: string;
+  /** 소분류 안의 다른 탭(기존 주소 유지): 셸은 parent 소분류와 똑같이 그려요(제목 · sub-nav · 선택) */
+  tab?: true;
 }
 
 const student = (label: string, slug: string, icon: string): NavItem => ({ label, slug, path: `/${slug}`, icon });
@@ -62,7 +64,6 @@ export const NAV: Record<Mode, NavGroup[]> = {
         student('계열 모아보기', 'special-tracks', 'folder'),
         student('될각', 'doelgak', 'target'),
         student('최저로 찾기', 'minimum-search', 'book-open'),
-        student('지원 자격 확인표', 'eligibility-check', 'clipboard-check'),
         student('전형 비교', 'compare', 'columns-2'),
         student('석차·성취도 반영점', 'achievement-points', 'grid-3x3'),
       ],
@@ -70,7 +71,7 @@ export const NAV: Record<Mode, NavGroup[]> = {
     {
       label: '수시 전략',
       icon: 'layout-grid',
-      items: [student('수시로', 'susiro', 'grip-vertical'), student('원서·서류 체크리스트', 'application-checklist', 'list-checks'), student('입시 일정', 'calendar', 'calendar'), student('상담 질문·할 일', 'counsel-tasks', 'message-square'), student('생기부 AI', 'saenggibu-ai', 'sparkles')],
+      items: [student('수시로', 'susiro', 'grip-vertical'), student('지원 준비', 'application-checklist', 'list-checks'), student('입시 일정', 'calendar', 'calendar'), student('상담 질문·할 일', 'counsel-tasks', 'message-square'), student('생기부 AI', 'saenggibu-ai', 'sparkles')],
     },
   ],
   teacher: [
@@ -87,16 +88,17 @@ export const NAV: Record<Mode, NavGroup[]> = {
       label: '성적 관리',
       icon: 'chart-column',
       items: [
-        teacher('성적 불러오기', 'score-import', 'download'),
+        // 2027-01 로드맵 6번: 성적표 등급(성적표 불러오기)과 학생이 보낸 가채점 원점수(학생 가채점 수합)를 이름으로 나눠요
+        teacher('성적표 불러오기', 'score-import', 'download'),
         teacher('수능 최저 판정', 'minimum-board', 'book-open'),
         // 모의고사 수합은 별도 slug가 없다 — work/result-summary/02-spec.md에서 결과 집계 화면의 탭으로 정함
-        teacher('모의고사 수합', 'result-summary', 'check', '/teacher/result-summary/mock'),
+        teacher('학생 가채점 수합', 'result-summary', 'check', '/teacher/result-summary/mock'),
       ],
     },
     {
       label: '수합·집계',
       icon: 'layout-grid',
-      items: [teacher('카드 수합', 'card-collect', 'upload'), teacher('우리 반 입시 일정', 'class-calendar', 'calendar-check'), teacher('결과 집계', 'result-summary', 'chart-column')],
+      items: [teacher('카드 수합', 'card-collect', 'upload'), teacher('우리 반 입시 일정', 'class-calendar', 'calendar-check'), teacher('수시 결과 집계', 'result-summary', 'chart-column')],
     },
   ],
   admin: [
@@ -130,6 +132,8 @@ export const DETAILS: DetailScreen[] = [
   { label: '학생 기록', slug: 'student-record', path: '/teacher/student-record', mode: 'teacher', group: '우리 반' },
   // 상담 처방전(2026-12-05 시안): 학생 상담에서 '처방전 만들기'로 들어가요. PC 사이드바는 '학생 상담' 선택 유지
   { label: '상담 처방전', slug: 'counsel-rx', path: '/teacher/counsel-rx', mode: 'teacher', group: '우리 반', parent: '/teacher/counsel' },
+  // 지원 준비 = 자격 · 원서·서류 두 탭(2027-01 로드맵 5번). 자격 탭은 예전 주소 /eligibility-check 그대로
+  { label: '지원 준비', slug: 'eligibility-check', path: '/eligibility-check', mode: 'student', group: '수시 전략', parent: '/application-checklist', tab: true },
   // 학생 쪽 상담 처방전(2026-12-05 시안 counsel-rx/390-student · 1440-student): 성적 입력 '선생님이 보낸 파일 열기'로 열어요. 사이드바는 '성적 입력' 선택 유지
   { label: '상담 처방전', slug: 'counsel-rx-student', path: '/counsel-rx', mode: 'student', group: '성적', parent: '/grade-input' },
 ];
@@ -163,6 +167,7 @@ export function locate(pathname: string): Location {
     if (item) return { mode, group, item };
   }
   const detail = DETAILS.find((d) => d.path === pathname);
+  if (detail?.tab) { const group = NAV[mode].find((g) => g.label === detail.group); return { mode, group, item: group?.items.find((i) => i.path === detail.parent) }; }
   if (detail) return { mode, group: NAV[mode].find((g) => g.label === detail.group), detail };
   return { mode };
 }

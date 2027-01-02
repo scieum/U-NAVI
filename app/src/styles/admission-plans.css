@@ -98,7 +98,6 @@
 .al-sheet__actions .button-primary { flex: 1; }
 .al-sort-list li + li { border-top: 1px solid var(--color-hairline-soft); }
 .al-sort-list button { min-height: 48px; }
-.al-confirm__actions { display: flex; justify-content: flex-end; gap: var(--spacing-xs); }
 .al-toast { display: grid; gap: 2px; }
 
 @media (max-width: 1023px) {

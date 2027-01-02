@@ -26,6 +26,7 @@ import { UniversityLogo } from './UniversityLogo';
 import { Icon } from './Icon';
 import { SegmentedControl } from './SegmentedControl';
 import { InterestButton } from './InterestButton';
+import { RemoveInterestDialog } from './RemoveInterestDialog';
 import { Modal } from './Modal';
 import { CollectedResultFields } from './CollectedResultFields';
 import { SelectedDetail } from './UniversityResultOverview';
@@ -33,9 +34,19 @@ import { PrepareProgram } from './PrepareProgram';
 import { ScreenActions } from './ScreenActions';
 import '../styles/university-result-overview.css';
 
-export const COMPARE_MAX = 10;
+export const COMPARE_MAX = 10; // 그래프에 한 번에 올리는 수. 관심(하트)은 더 담을 수 있어요.
+// 그래프에 올릴 학과(하트와 별개). 없으면 먼저 담은 10개, 고른 뒤에 새로 담은 학과는 자리가 있으면 들어와요.
+const GRAPH_KEY = 'unavi.interest-graph';
+type Graph = { ids: string[]; at: string };
+function readGraph(): Graph | null {
+  try { const v = JSON.parse(localStorage.getItem(GRAPH_KEY) ?? 'null'); return v && Array.isArray(v.ids) && typeof v.at === 'string' ? { ids: v.ids.filter((x: unknown): x is string => typeof x === 'string'), at: v.at } : null; }
+  catch { return null; }
+}
+function onGraph(all: Interest[], graph: Graph | null) {
+  const chosen = graph ? all.filter(i => graph.ids.includes(i.id) || i.created_at > graph.at) : [];
+  return (chosen.length ? chosen : all).slice(0, COMPARE_MAX); // 고른 학과의 하트를 모두 뺐으면 먼저 담은 순서로
+}
 const short = (u: string) => currentUniversityName(u);
-const SYNC_FLAG = 'jinhak-navi-app-interest-sync-v1';
 const narrow = () => typeof window !== 'undefined' && !!window.matchMedia?.('(max-width: 1023px)').matches;
 const PAN_MIN = 1, PAN_SPAN = 8; // 그래프 아래 이동 막대: 전체 1~9등급(대학별과 같음)
 type Loaded = Record<string, ResultRow[] | 'error'>;
@@ -58,10 +69,10 @@ export function InterestCompare({ tabs }: { tabs: ReactNode }) {
   const [campuses, setCampuses] = useState<readonly Campus[]>([]), [fields, setFields] = useState<readonly FieldRow[]>([]);
   useEffect(() => { let live = true; loadUnivMap().then(m => { if (live) setCampuses(m.campuses); }).catch(() => {}); loadTierDraft().then(d => { if (live) setFields(d.fields); }); return () => { live = false; }; }, []);
   const student = useStudent();
-  // 예전에 지원 준비에만 담긴 전형도 한 번은 내 비교로 모아요(2026-11-27 사용자 요청)
-  useEffect(() => { if (localStorage.getItem(SYNC_FLAG)) return; localStorage.setItem(SYNC_FLAG, '1'); void studentDb.syncApplicationInterests(); }, []);
   useEffect(() => { let live = true; loadSusiIndex().then(v => { if (live) setIndex(v); }).catch(e => { if (live) setIndexError(e instanceof Error ? e.message : '입결 목록을 읽지 못했어요.'); }); return () => { live = false; }; }, []);
-  const shown = (interests ?? []).slice(0, COMPARE_MAX);
+  const [graph, setGraph] = useState(readGraph), [choosingGraph, setChoosingGraph] = useState(false);
+  const saveGraph = (ids: string[]) => { const g = { ids, at: new Date().toISOString() }; setGraph(g); setChoosingGraph(false); try { localStorage.setItem(GRAPH_KEY, JSON.stringify(g)); } catch { /* 이 화면에서만 유지 */ } };
+  const shown = onGraph(interests ?? [], graph);
   const names = index?.universities.map(e => e.university) ?? [];
   const wanted = [...new Set(shown.map(i => i.university))].join('|');
   useEffect(() => {
@@ -121,10 +132,11 @@ export function InterestCompare({ tabs }: { tabs: ReactNode }) {
   const cutKinds = new Set(points.flatMap(p => p.cut ? [p.cut.cut] : []));
   const cutLabel = cutKinds.size === 1 && cutKinds.has('cut_50') ? '50% 컷' : cutKinds.size > 1 ? '70% 컷(없으면 50% 컷)' : '70% 컷';
   const label = (i: Interest) => `${short(i.university)} ${i.department || i.program}`;
+  // 그래프에 보이는 학과(학과가 있는 것)를 그대로 전형 비교표로 넘겨요. 4개가 넘으면 비교표에서 고르게 해요.
+  const tablePath = `/compare${visible.some(x => x.interest.department) ? `?${new URLSearchParams(visible.filter(x => x.interest.department).map(x => ['i', x.interest.id]))}` : ''}`;
 
   const list = <section className="ar-panel ic-list" aria-label="내 비교 목록">
-    {shown.length ? <><h4>내 비교 {interests!.length}개 · 최대 {COMPARE_MAX}개</h4>
-      {interests!.length > COMPARE_MAX && <p className="ar-muted">먼저 담은 {COMPARE_MAX}개만 그래프에 놓아요. 하트를 빼면 다음 학과가 들어와요.</p>}
+    {shown.length ? <><h4>내 비교 {interests!.length}개 · {interests!.length > COMPARE_MAX ? `그래프 ${shown.length}개` : `최대 ${COMPARE_MAX}개`}</h4>
       <ul>{shown.map(i => <li key={i.id} aria-current={selected?.interest.id === i.id || undefined}>
         <button type="button" onClick={() => choose(i.id)}><UniversityLogo university={i.university} /><span>{label(i)}</span></button>
         <InterestButton university={i.university} program={i.program} department={i.department || undefined} compact /></li>)}</ul></>
@@ -161,7 +173,9 @@ export function InterestCompare({ tabs }: { tabs: ReactNode }) {
             <section className="ar-card" aria-label="내 비교 그래프">
               <div className="ar-head"><p className="ar-lead">내 비교에 담은 {visible.length}개 학과의 {chosenYear ? `${chosenYear}학년도 ` : ''}{cutLabel}이에요. 점 모양은 전형 유형이에요.</p>
                 <div className="ar-legend" aria-hidden="true">{chosenYear && <span><svg viewBox="0 0 11 11" className="result-plot ar-dot"><circle cx="5.5" cy="5.5" r="5" /></svg>{chosenYear}학년도</span>}{mine && <span><i className="ar-swatch" />내 환산 범위</span>}</div></div>
-              <div className="ar-basis-link">{zoom?.key === zoomKey && <button type="button" className="ar-zoom-reset" onClick={() => setZoom(null)}>범위 원래대로</button>}<Link to="/five-to-nine?view=mine">5 to 9에서 근거 보기 ›</Link></div>
+              {/* 그래프 밖 관심이 있으면(10개 넘게 담았거나 직접 뺀 경우) 하트는 그대로 두고 그래프에 올릴 학과만 바꿔요 */}
+              {interests!.length > shown.length && <p className="ar-muted ic-more">그래프에 {shown.length}개를 올렸어요 · 나머지 {interests!.length - shown.length}개는 하트 그대로예요 <button type="button" className="text-button" onClick={() => setChoosingGraph(true)}>그래프에 올릴 학과 고르기</button></p>}
+              <div className="ar-basis-link">{zoom?.key === zoomKey && <button type="button" className="ar-zoom-reset" onClick={() => setZoom(null)}>범위 원래대로</button>}<Link to={tablePath}>상세 비교표 ›</Link><Link to="/five-to-nine?view=mine">5 to 9에서 근거 보기 ›</Link></div>
               <div className="ic-legend" aria-hidden="true">{['교과', '종합', '논술', '기타'].map(t => <span key={t}><Mark type={t} />{t}</span>)}</div>
               {!visible.length ? <p className="ar-muted">이 유형으로 담은 학과가 없어요.</p> : view === 'table'
                 ? <div className="table-scroll"><table className="data-table ar-table"><thead><tr><th scope="col">학과</th><th scope="col">전형</th><th scope="col">{chosenYear}학년도 컷</th><th scope="col">기준</th></tr></thead>
@@ -197,12 +211,14 @@ export function InterestCompare({ tabs }: { tabs: ReactNode }) {
     <p className="disclaimer-note ar-note"><Icon name="info" size={16} /><span>각 대학이 공식 발표한 수시 입결을 모은 참고 자료예요 · 대학마다 컷 산출 기준이 달라 대학끼리 같은 축에서 바로 비교하기 어려워요 · 내 환산 범위는 5 to 9 추정값이에요 · 대학 공식 자료가 최종 기준이에요{sample ? ' · 샘플의 대학·숫자는 예시예요' : ' · 검수 전 자료는 성적 판정에 쓰지 않아요'} · {dateLabel}</span></p>
     {sheet && detail && <Modal label="고른 학과 상세" onClose={() => setSheet(false)}><div className="section-row"><span /><button className="button-outline" onClick={() => setSheet(false)}>닫기</button></div>{detail}</Modal>}
     {adding && index && <AddModal index={index} interests={interests ?? []} onClose={() => setAdding(false)} />}
+    {choosingGraph && <GraphPicker items={interests ?? []} selected={shown.map(i => i.id)} onApply={saveGraph} onClose={() => setChoosingGraph(false)} />}
     {opened && <Modal wide label="입결 원문 상세" onClose={() => setOpened(null)}><div className="section-row"><h3 className="t-heading-3">{opened.recruit_unit} · {opened.result_year}학년도</h3><button className="button-outline" onClick={() => setOpened(null)}>닫기</button></div><CollectedResultFields row={opened} /></Modal>}
   </section>;
 }
 
 /** 학교·학과 추가: 왼쪽에서 대학을 고르면 오른쪽에 수시 입결이 있는 학과가 나오고, 하트로 담아요(전형은 그 학과의 최근 컷 있는 전형). */
 function AddModal({ index, interests, onClose }: { index: CollectedIndex; interests: Interest[]; onClose: () => void }) {
+  const [removing, setRemoving] = useState<Interest[] | null>(null);
   const [q, setQ] = useState(''), [university, setUniversity] = useState(''), [rows, setRows] = useState<ResultRow[] | null>(null), [error, setError] = useState('');
   const names = index.universities.map(e => e.university).filter(n => matchesUniversityIdentity(n, q));
   useEffect(() => {
@@ -222,18 +238,23 @@ function AddModal({ index, interests, onClose }: { index: CollectedIndex; intere
     }).filter(u => !q.trim() || u.name.includes(q.trim()) || matchesUniversityIdentity(university, q)).sort((a, b) => a.name.localeCompare(b.name, 'ko'));
   }, [rows, q]);
   const saved = (unit: string) => interests.filter(i => i.university === university && i.department === unit);
+  const remove = async (id: string) => {
+    try { await studentDb.interests.delete(id); }
+    catch { setError('관심 전형을 빼지 못했어요. 다시 시도해 주세요.'); }
+  };
   const toggle = async (unit: { name: string; program: string }) => {
     setError('');
     try {
       const have = saved(unit.name);
-      if (have.length) await studentDb.interests.bulkDelete(have.map(i => i.id));
-      else if (interests.length >= COMPARE_MAX) setError(`내 비교는 ${COMPARE_MAX}개까지예요. 다른 학과의 하트를 먼저 빼 주세요.`);
+      if (have.length > 1) setRemoving(have);
+      else if (have.length) await remove(have[0].id);
       else await studentDb.setInterest(university, unit.program, true, unit.name);
     } catch (e) { setError(e instanceof Error ? e.message : '저장하지 못했어요.'); }
   };
   return <Modal wide label="학교·학과 추가" onClose={onClose}>
+    {removing && <RemoveInterestDialog items={removing} onClose={() => setRemoving(null)} onRemove={i => void remove(i.id)} />}
     <div className="section-row"><h3 className="t-heading-3">학교·학과 추가</h3><button type="button" className="icon-button" aria-label="닫기" onClick={onClose}><Icon name="x" size={24} /></button></div>
-    <p className="t-label">{Math.min(interests.length, COMPARE_MAX)} / {COMPARE_MAX}개 담음</p>
+    <p className="t-label">{interests.length > COMPARE_MAX ? `${interests.length}개 담음 · 그래프에는 ${COMPARE_MAX}개까지 올려요` : `${interests.length} / ${COMPARE_MAX}개 담음`}</p>
     <label className="ar-search ic-search"><Icon name="search" size={20} /><input className="text-input" type="search" aria-label="대학·학과 검색" placeholder="대학·학과 검색" value={q} onChange={e => setQ(e.target.value)} /></label>
     {error && <p className="error-note" role="alert">{error}</p>}
     <div className="ic-add">
@@ -243,5 +264,20 @@ function AddModal({ index, interests, onClose }: { index: CollectedIndex; intere
           <button type="button" className="interest-heart ic-heart" aria-pressed={saved(u.name).length > 0} aria-label={`${currentUniversityName(university)} ${u.name} ${saved(u.name).length ? '관심에서 빼기' : '관심에 담기'}`} onClick={() => void toggle(u)}><Icon name="heart" size={20} /></button></li>)}</ul>
     </div>
     <div className="toolbar sheet-actions"><button type="button" className="button-primary" onClick={onClose}>다 담았어요</button></div>
+  </Modal>;
+}
+
+/** 그래프에 올릴 학과 고르기(최대 10개). 하트(관심 기록)는 건드리지 않아요. */
+function GraphPicker({ items, selected, onApply, onClose }: { items: Interest[]; selected: string[]; onApply: (ids: string[]) => void; onClose: () => void }) {
+  const [draft, setDraft] = useState(selected);
+  return <Modal label="그래프에 올릴 학과" onClose={onClose}>
+    <div className="section-row"><h3 className="t-heading-3">그래프에 올릴 학과</h3><button type="button" className="button-outline" onClick={onClose}>닫기</button></div>
+    <p role="status">{draft.length} / {COMPARE_MAX}개 선택 · 고르지 않은 학과도 관심(하트)에 그대로 남아요.</p>
+    <ul className="comparison-picker-list">{items.map(i => <li key={i.id}><label>
+      <input type="checkbox" aria-label={`${short(i.university)} ${i.program} · ${i.department || '학과 미지정'}`} checked={draft.includes(i.id)} disabled={!draft.includes(i.id) && draft.length >= COMPARE_MAX}
+        onChange={e => setDraft(p => e.target.checked ? [...p, i.id] : p.filter(x => x !== i.id))} />
+      <span><strong>{short(i.university)}</strong><span>{i.program} · {i.department || '학과 미지정'}</span></span></label></li>)}</ul>
+    <div className="toolbar sheet-actions"><button type="button" className="button-outline" onClick={onClose}>취소</button>
+      <button type="button" className="button-primary" disabled={!draft.length} onClick={() => onApply(draft)}>{draft.length}개 그래프에 올리기</button></div>
   </Modal>;
 }

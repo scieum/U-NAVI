@@ -6,11 +6,13 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { Disclaimer } from '../components/CalculationDetails';
 import { Icon } from '../components/Icon';
 import { AchievementBody } from '../components/AchievementRule';
+import { AchievementSearch } from './AchievementPoints';
 import { SegmentedControl } from '../components/SegmentedControl';
 import { achievementRulesFor, useAchievementRules } from '../data/achievementRules';
 import { sampleAchievementEntries } from '../data/sample/achievement';
 import type { AchievementEntry } from '../domain/achievementReview';
 import { Modal } from '../components/Modal';
+import { RemoveInterestDialog, type InterestChoice } from '../components/RemoveInterestDialog';
 import { ScreenActions } from '../components/ScreenActions';
 import { UniversityLogo, universityLogoFile } from '../components/UniversityLogo';
 import { admissionYear, dataAsOf, programs, type ProgramData } from '../data/catalog';
@@ -294,9 +296,10 @@ function ErrorLine({ message, onRetry }: { message: string; onRetry: () => void 
 const VIEWS = [{ value: 'mine', label: '내 환산' }, { value: 'achievement', label: '대학별 반영점' }] as const;
 type View = (typeof VIEWS)[number]['value'];
 
-/** '대학별 반영점': 관심 대학 중 관리자 2명이 원문과 대조한(검수 완료) 석차등급·성취도 반영점 */
-function AchievementView({ entries }: { entries: readonly AchievementEntry[] }) {
-  if (!entries.length) return <div className="empty-state ach-empty"><Icon name="file-text" size={48} /><h3 className="t-heading-4">원문 대조를 마친 대학이 아직 없어요</h3><p>관리자가 시행계획 원문과 대조하면 여기에 보여요.</p></div>;
+/** '대학별 반영점': 관심 대학 중 관리자 2명이 원문과 대조한(검수 완료) 석차등급·성취도 반영점. 관심 대학이 없어도 전체로 바꿔 찾을 수 있어요. */
+function AchievementView({ entries, onAll }: { entries: readonly AchievementEntry[]; onAll: () => void }) {
+  if (!entries.length) return <div className="empty-state ach-empty"><Icon name="file-text" size={48} /><h3 className="t-heading-4">원문 대조를 마친 대학이 아직 없어요</h3><p>관리자가 시행계획 원문과 대조하면 여기에 보여요.</p>
+    <button type="button" className="button-outline" onClick={onAll}>전체 대학에서 찾기</button></div>;
   return <>
     <ul className="ach-cards">{entries.map(e => <li key={`${e.university}|${e.campus}|${e.programs.join('·')}`} className="ach-card">
       <div className="ach-card__head"><span className="ach-mono" aria-hidden="true">{e.university.slice(0, 1)}</span>
@@ -318,7 +321,7 @@ export function UniversityScores() {
   const desktop = useDesktop();
   const [sort, setSort] = useState<Sort>('ratio');
   const [selected, setSelected] = useState(''), [detail, setDetail] = useState('');
-  const [sheet, setSheet] = useState(false), [confirm, setConfirm] = useState<Row | null>(null), [toast, setToast] = useState('');
+  const [sheet, setSheet] = useState(false), [confirm, setConfirm] = useState<InterestChoice[] | null>(null), [toast, setToast] = useState('');
   const [report, setReport] = useState<{ row: Row; steps: CheckStep[] } | null>(null);
   const [removedSample, setRemovedSample] = useState<string[]>([]); // 샘플 가상 대학은 저장소에 없어서 관심 빼기를 이 화면에서만 숨겨요
   useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(''), 3000); return () => clearTimeout(t); }, [toast]);
@@ -329,6 +332,10 @@ export function UniversityScores() {
   // shortcut: 샘플 모드는 가상 대학 4곳(시안 고정값)이 샘플 관심 대학 자리를 대신해요 — 샘플 관심 대학(실제 대학)과 이어 붙이려면 샘플 학생 관심 목록을 바꿔야 해요
   const achievements = sampleOn ? sampleAchievementEntries : achievementRulesFor(rules, [...new Set(interests.map(i => i.university))]);
   const toggle = <SegmentedControl label="보기" value={view} onChange={setView} options={[...VIEWS]} />;
+  // 반영점: 관심 대학 · 전체(석차·성취도 반영점과 같은 목록) 전환(2027-01 로드맵 7번)
+  const scope = query.get('scope') === 'all' ? 'all' : 'mine';
+  const setScope = (v: 'mine' | 'all') => setQuery(q => { const n = new URLSearchParams(q); if (v === 'all') n.set('scope', 'all'); else n.delete('scope'); return n; }, { replace: true });
+  const scopeToggle = <SegmentedControl label="반영점 대학" value={scope} onChange={setScope} options={[{ value: 'mine', label: '관심 대학' }, { value: 'all', label: '전체' }]} />;
   const all = withReleasedRules(programs, released.rules).filter(p => p.admission_year === admissionYear);
   const hasGrades = !!data?.grades.length;
   const rows = !data ? [] : sortRows(sampleOn ? sampleRows().filter(r => !removedSample.includes(r.university))
@@ -341,12 +348,17 @@ export function UniversityScores() {
     : [`관심 대학 ${universities}곳`, `계산 ${ready.length}곳`, ...(inputs.length ? [`입력 필요 ${inputs.length}곳`] : []), ...(pendings.length ? [`검수 전 ${pendings.length}곳`] : [])];
   const sortName = SORTS.find(s => s.key === sort)!.label;
 
-  const remove = async (row: Row) => {
+  // 환산 표는 대학당 한 줄이라 여러 전형이 같은 하트에 연결될 수 있어요.
+  const askRemove = (row: Row) => {
+    const items = row.id.startsWith('sample-score-') ? [row] : interests.filter(i => i.university === row.university);
+    if (items.length) setConfirm(items);
+  };
+  const remove = async (item: InterestChoice) => {
     try {
-      if (row.id.startsWith('sample-score-')) setRemovedSample(r => [...r, row.university]);
-      else await studentDb.interests.where('university').equals(row.university).delete();
-      setConfirm(null); setDetail(''); setSelected(''); setToast('관심 대학에서 뺐어요');
-    } catch { setConfirm(null); setToast('관심 대학을 빼지 못했어요. 다시 시도해 주세요.'); }
+      if (item.id.startsWith('sample-score-')) setRemovedSample(r => [...r, item.university]);
+      else await studentDb.interests.delete(item.id);
+      setDetail(''); setSelected(''); setToast('관심 전형에서 뺐어요');
+    } catch { setToast('관심 전형을 빼지 못했어요. 다시 시도해 주세요.'); }
   };
 
   const empty = !data ? null
@@ -397,7 +409,7 @@ export function UniversityScores() {
   return <section data-slug="univ-score" aria-label="대학별 환산" className="student-screen univ-score">
     <div className="screen-heading"><h2 className="t-heading-1">대학별 환산</h2><ScreenActions><span className="data-status-badge us-asof">시행계획 기준 · 데이터 기준일 {dataAsOf}</span><Link className="button-outline" to="/grade-input">성적 입력·수정</Link></ScreenActions></div>
     {headSlot && createPortal(lead, headSlot)}
-    {view === 'achievement' ? <div className="ach-view us-toggle-host">{toggle}<AchievementView entries={achievements} /></div> : <div className="us-layout">
+    {view === 'achievement' ? <div className="ach-view us-toggle-host">{toggle}{scopeToggle}{scope === 'all' ? <AchievementSearch /> : <AchievementView entries={achievements} onAll={() => setScope('all')} />}</div> : <div className="us-layout">
       <div className="us-main">
         {toggle}
         {!state ? <LoadingStatus scene="calculate">기기에 저장된 성적을 읽고 있어요.</LoadingStatus>
@@ -428,23 +440,20 @@ export function UniversityScores() {
       {desktop && <aside className="us-panel" aria-label="대학별 환산 근거">
         {!data ? <p className="t-body-sm text-muted">대학을 고르면 계산 근거가 여기 보여요</p>
           : empty ? <p className="t-body-sm text-muted">대학을 담으면 계산 근거가 여기 보여요</p>
-          : active ? <Detail row={active} single={single} desktop onRemove={setConfirm} onReport={(row, steps) => setReport({ row, steps })} grades={data.grades} attendance={data.attendance} />
+          : active ? <Detail row={active} single={single} desktop onRemove={askRemove} onReport={(row, steps) => setReport({ row, steps })} grades={data.grades} attendance={data.attendance} />
           : <div className="us-detail"><h3 className="t-heading-4">계산할 수 있는 대학이 아직 없어요</h3><p className="t-body-sm text-muted">{PENDING_NOTE}</p><TraceBlock row={{ id: '', university: '', program: '', trace: [], kind: 'pending' }} steps={null} open={false} /></div>}
       </aside>}
     </div>}
 
     {mobileDetail && !confirm && <Modal label={`${mobileDetail.university} 환산 상세`} onClose={() => setDetail('')}>
-      <div className="us-sheet-detail"><header className="us-sheet-detail__bar"><button type="button" className="us-icon-button" aria-label="뒤로" onClick={() => setDetail('')}><Icon name="chevron-left" /></button><h2 className="t-heading-4">{mobileDetail.university}</h2><Heart row={mobileDetail} onRemove={setConfirm} /></header>
-        <Detail row={mobileDetail} single={single} desktop={false} onRemove={setConfirm} onReport={(row, steps) => setReport({ row, steps })} grades={data?.grades ?? []} attendance={data?.attendance ?? []} /></div>
+      <div className="us-sheet-detail"><header className="us-sheet-detail__bar"><button type="button" className="us-icon-button" aria-label="뒤로" onClick={() => setDetail('')}><Icon name="chevron-left" /></button><h2 className="t-heading-4">{mobileDetail.university}</h2><Heart row={mobileDetail} onRemove={askRemove} /></header>
+        <Detail row={mobileDetail} single={single} desktop={false} onRemove={askRemove} onReport={(row, steps) => setReport({ row, steps })} grades={data?.grades ?? []} attendance={data?.attendance ?? []} /></div>
     </Modal>}
     {sheet && <Modal label="정렬" onClose={() => setSheet(false)}>
       <div className="us-sort-sheet"><span className="us-sort-sheet__handle" aria-hidden="true" /><h3 className="t-heading-4">정렬</h3>
         <ul>{SORTS.map(s => <li key={s.key}><button type="button" aria-pressed={sort === s.key} onClick={() => { setSort(s.key); setSheet(false); }}><span><strong>{s.label}</strong><small className="t-caption text-muted">{s.help}</small></span>{sort === s.key && <Icon name="check" size={20} />}</button></li>)}</ul></div>
     </Modal>}
-    {confirm && <Modal label="관심 대학에서 뺄까요?" onClose={() => setConfirm(null)}>
-      <div className="us-confirm"><h3 className="t-heading-4">관심 대학에서 뺄까요?</h3><p>{confirm.university} {confirm.program}가 이 목록에서 사라져요. 될각 · 전형계획의 관심 표시도 함께 꺼져요.</p>
-        <div className="us-confirm__actions sheet-actions"><button type="button" className="button-outline" onClick={() => setConfirm(null)}>취소</button><button type="button" className="button-primary" onClick={() => void remove(confirm)}>빼기</button></div></div>
-    </Modal>}
+    {confirm && <RemoveInterestDialog items={confirm} onClose={() => setConfirm(null)} onRemove={remove} />}
     {report && <ReportSheet row={report.row} steps={report.steps} desktop={desktop} onClose={() => setReport(null)} onCopied={() => { setReport(null); setToast('신고 문구를 복사했어요. 필요한 곳에 붙여 넣어 쓰세요.'); }} />}
     {toast && <p className="toast" role="status">{toast}</p>}
   </section>;

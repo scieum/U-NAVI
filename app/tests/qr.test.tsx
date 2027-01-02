@@ -65,7 +65,7 @@ test('상담 처방전 파일: 성적 입력에서 열면 학생 처방전 화�
     expect(screen.getByRole('button', { name: '파일 다시 고르기' })).toBeTruthy();
     fireEvent.change(input, { target: { files: [new File([await packExchange('counsel_rx', { class_code: '7Q4K', number: '7', alias: '하늘' }, sheet)], 'rx.jnavi')] } });
     expect(await screen.findByText('아직 관심 전형이 없어요. 학생 상담에서 관심 전형을 정하면 판정이 들어가요.')).toBeTruthy();
-    expect(await screen.findByText('PDF로 저장')).toBeTruthy();
+    expect(await screen.findByText('인쇄·PDF 저장')).toBeTruthy();
     expect(screen.queryByText('학생에게 보낼 파일')).toBeNull();
   } finally { localStorage.removeItem('jinhak-navi-sender'); }
 });
@@ -74,5 +74,5 @@ test('상담 처방전 학생 화면은 이 기기에 남지 않아요: 주소�
   render(<MemoryRouter initialEntries={['/counsel-rx']}><App /></MemoryRouter>);
   expect(await screen.findByText('열린 처방전이 없어요')).toBeTruthy();
   expect(screen.getByRole('button', { name: '선생님이 보낸 파일 열기' })).toBeTruthy();
-  expect(screen.getByText('PDF로 저장').closest('button')?.disabled).toBe(true);
+  expect(screen.getByText('인쇄·PDF 저장').closest('button')?.disabled).toBe(true);
 });

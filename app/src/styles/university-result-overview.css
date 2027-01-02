@@ -13,9 +13,7 @@
 .ar-univ { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .ar-univ .university-logo { flex-basis: 32px; width: 32px; height: 32px; }
 .ar-univ h3 { margin: 0; font-size: 21px; font-weight: 700; line-height: 28.35px; overflow-wrap: anywhere; }
-.ar-univ__change { min-height: 0; padding: 0; border: 0; background: none; color: var(--color-accent); font: inherit; font-size: 15px; font-weight: 600; line-height: 22.5px; white-space: nowrap; cursor: pointer; }
 .ar-univ__meta { display: none; }
-.ar-univ__change .ar-desktop { font-size: 10px; } /* ▾ 대체 글꼴이 넓어서 시안 폭 50에 맞춤 */
 
 /* 전형 유형 · 좌표/표 · 칩 */
 .ar-controls { display: grid; grid-template-columns: 400px minmax(0, 1fr) 160px; grid-template-areas: 'type . view' 'chips chips find'; gap: 24px 0; }

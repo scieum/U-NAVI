@@ -28,7 +28,7 @@ const TONE = { 정상: 'safe', '확인 필요': 'reach', 오류: 'risk' } as con
 const SHORT: Record<string, string> = { 국어: '국', 수학: '수', 영어: '영', 한국사: '한' };
 
 export function ScoreImport() {
-  return <ClassGate slug="score-import" title="성적 불러오기">{c => <ImportBody {...c} />}</ClassGate>;
+  return <ClassGate slug="score-import" title="성적표 불러오기">{c => <ImportBody {...c} />}</ClassGate>;
 }
 
 function ImportBody({ info, students, mocks }: ClassState & { info: NonNullable<ClassState['info']> }) {

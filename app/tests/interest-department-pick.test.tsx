@@ -24,8 +24,30 @@ test('전형 단위 하트는 수집 학과가 있으면 학과를 먼저 고르
   await waitFor(async () => expect((await studentDb.interests.toArray()).map(i => i.department)).toEqual(['경영학과']));
   const b = await ready();
   await waitFor(() => expect(b.getAttribute('aria-pressed')).toBe('true'));
-  fireEvent.click(b); // 빼면 그 전형의 관심 항목을 모두 빼요
+  fireEvent.click(b); // 저장한 학과가 하나면 바로 해제해요.
   await waitFor(async () => expect(await studentDb.interests.count()).toBe(0));
+});
+
+test('전형 하트는 학과를 고르기 전에 지우지 않고 취소·해제 시 다른 관심을 보존한다', async () => {
+  const p = '학생부교과(지역균형)';
+  await studentDb.setInterest('가온대', p, true, '경영학과');
+  await studentDb.setInterest('가온대', p, true, '간호학과');
+  await studentDb.setInterest('가온대', '다른전형', true, '간호학과');
+  heart();
+  const b = await ready();
+  fireEvent.click(b);
+  const dialog = within(screen.getByRole('dialog'));
+  expect(dialog.getAllByRole('radio')).toHaveLength(2);
+  fireEvent.click(dialog.getByRole('radio', { name: /경영학과/ }));
+  fireEvent.click(dialog.getByRole('button', { name: '취소' }));
+  expect(await studentDb.interests.count()).toBe(3);
+  fireEvent.click(b);
+  expect((screen.getByRole('button', { name: '빼기' }) as HTMLButtonElement).disabled).toBe(true);
+  fireEvent.click(screen.getByRole('radio', { name: /간호학과/ }));
+  fireEvent.click(screen.getByRole('button', { name: '빼기' }));
+  await waitFor(async () => expect(await studentDb.interests.count()).toBe(2));
+  expect((await studentDb.interests.toArray()).map(i => [i.program, i.department])).toEqual(expect.arrayContaining([[p, '경영학과'], ['다른전형', '간호학과']]));
+  expect(b.getAttribute('aria-pressed')).toBe('true');
 });
 
 test('학과 없이 담기도 되고, 학과 후보를 못 읽으면 바로 학과 없이 담아요', async () => {

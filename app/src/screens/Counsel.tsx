@@ -4,6 +4,7 @@ import { createPortal } from 'react-dom';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ButtonOutline, ButtonPrimary } from '../components/Buttons';
 import { ClassGate } from '../components/ClassGate';
+import { cardTaskInfo } from '../domain/counselCard';
 import { Icon } from '../components/Icon';
 import { Modal } from '../components/Modal';
 import { SegmentedControl } from '../components/SegmentedControl';
@@ -17,6 +18,7 @@ import { dataAsOf } from '../data/catalog';
 import { useSampleMode } from '../data/sample';
 import { SAMPLE_CLASS } from '../data/sample/teacher';
 import { teacherDb, type ClassState } from '../store/teacherDb';
+import { lastStudent, readDraft, rememberStudent, writeDraft, type MemoDraft } from '../store/teacherSession';
 import { REPLY_MAX, makeReply } from '../domain/reply';
 import { packExchange } from '../io/exchange';
 import { downloadFile } from '../io/backup';
@@ -28,7 +30,7 @@ import '../styles/counsel.css';
 const today = () => new Date().toLocaleDateString('sv-SE');
 const short = (u: string) => u;
 const md = (d: string) => d.slice(5);
-type ListFilter = 'all' | 'need';
+type ListFilter = 'all' | 'need' | 'list';
 type HistoryFilter = 'all' | '수시로' | 'waiting';
 type Item = { kind: 'memo'; at: string; memo: Memo } | { kind: 'system'; at: string; card: CardRecord; v: number };
 
@@ -61,11 +63,14 @@ export function Counsel() {
 }
 
 function CounselBody(c: ClassState & { info: NonNullable<ClassState['info']> }) {
-  const { info, students, cards, memos, mocks, school } = c;
+  const { info, students, cards, memos, mocks, school, counselLists } = c;
   const desktop = useDesktop(), sampleMode = useSampleMode();
   const [params, setParams] = useSearchParams();
-  const [area, setArea] = useState<MemoArea>('수시로'), [text, setText] = useState(''), [next, setNext] = useState(''), [error, setError] = useState(''), [message, setMessage] = useState('');
-  const [query, setQuery] = useState(''), [listFilter, setListFilter] = useState<ListFilter>('all'), [pending, setPending] = useState<string | null>(null);
+  const [error, setError] = useState(''), [message, setMessage] = useState('');
+  // 수능 최저 판정에서 저장한 상담 명단(저장한 순서대로). '이 명단으로 상담 시작'(?list=minimum)으로 오면 이 명단부터 보여요.
+  const savedList = (counselLists.find(l => l.key === 'minimum')?.numbers ?? []).map(n => students.find(s => s.number === n)).filter((s): s is Student => !!s);
+  const [fromList] = useState(() => params.get('list') === 'minimum' && savedList.length > 0); // 칩은 명단으로 들어온 동안만(기본 화면은 시안 그대로)
+  const [query, setQuery] = useState(''), [listFilter, setListFilter] = useState<ListFilter>(fromList ? 'list' : 'all'), [pending, setPending] = useState<string | null>(null);
   const [historyFilter, setHistoryFilter] = useState<HistoryFilter>('all'), [picking, setPicking] = useState(false), [expanded, setExpanded] = useState(false);
 
   const now = today();
@@ -74,7 +79,16 @@ function CounselBody(c: ClassState & { info: NonNullable<ClassState['info']> }) 
   /** 다음 상담 = 대기 중인 "다음에 볼 것" 기한 가운데 오늘 이후 가장 이른 날 */
   const upcoming = (n: string) => upcomingCounsel(n, memos, now);
   const first = soonestCounsel(students, memos, now), soonest = first && { s: first, due: upcoming(first.number) };
-  const current = students.find(s => s.number === params.get('n')) ?? first ?? students[0];
+  // 주소 번호 → 학생 기록 · 상담 · 처방전에서 마지막으로 연 학생 → 다음 상담이 가장 이른 학생
+  const byNumber = (n: string | null) => students.find(s => s.number === n);
+  const current = byNumber(params.get('n')) ?? byNumber(lastStudent(info.code)) ?? first ?? students[0];
+  useEffect(() => rememberStudent(info.code, current.number), [info.code, current.number]);
+  // 쓰던 메모는 학생별로 남겨요(처방전 · 학생 기록에 다녀와도 그대로)
+  const [draft, setDraft] = useState<MemoDraft & { n: string }>(() => ({ n: current.number, ...readDraft(info.code, current.number) }));
+  const typed: MemoDraft = draft.n === current.number ? draft : readDraft(info.code, current.number);
+  const { area, text, next } = typed;
+  const edit = (p: Partial<MemoDraft>) => { const v: MemoDraft = { area, text, next, ...p }; setDraft({ n: current.number, ...v }); writeDraft(info.code, current.number, v); };
+  const setArea = (a: MemoArea) => edit({ area: a });
   const myCards = cards.filter(x => x.number === current.number).sort((a, b) => b.created_at.localeCompare(a.created_at)), latest = myCards[0];
   useEffect(() => { if (latest && !latest.seen) teacherDb.cards.update(latest.id!, { seen: true }); }, [latest]);
 
@@ -94,16 +108,17 @@ function CounselBody(c: ClassState & { info: NonNullable<ClassState['info']> }) 
     return parts.length ? parts.join(' · ') : k ? `상담 ${k}회` : '상담 기록 없음';
   };
 
-  const choose = (n: string) => { setParams({ n }); setExpanded(false); setPending(null); setError(''); setMessage(''); setPicking(false); };
+  const choose = (n: string) => { setParams(p => { p.set('n', n); return p; }); setExpanded(false); setPending(null); setError(''); setMessage(''); setPicking(false); };
   const ask = (n: string) => { if (n === current.number) { setPicking(false); return; } if (text.trim()) { setPicking(false); setPending(n); } else choose(n); };
   const save = async () => {
     if (!text.trim()) { setError('메모 내용이 비어 있어요. 한 글자 이상 적고 저장해 주세요.'); return false; }
     await teacherDb.memos.add({ number: current.number, date: today(), area, text: text.trim().slice(0, 2000), next: next.trim().slice(0, 200), next_done: false, created_at: new Date().toISOString() });
-    setText(''); setNext(''); setError(''); setMessage('상담 메모를 저장했어요'); return true;
+    edit({ text: '', next: '' }); setError(''); setMessage('상담 메모를 저장했어요'); return true;
   };
 
   const needCount = students.filter(s => need(s.number)).length;
-  const list = students.filter(s => (!query.trim() || `${Number(s.number)}번 ${s.number} ${s.alias}`.includes(query.trim())) && (listFilter === 'all' || need(s.number)));
+  const list = (listFilter === 'list' ? savedList : students).filter(s => (!query.trim() || `${Number(s.number)}번 ${s.number} ${s.alias}`.includes(query.trim())) && (listFilter !== 'need' || need(s.number)));
+  const filterBy = (f: ListFilter) => { setListFilter(f); setParams(p => { if (f === 'list') p.set('list', 'minimum'); else p.delete('list'); return p; }, { replace: true }); };
   const myMemos = mine(current.number).sort((a, b) => b.created_at.localeCompare(a.created_at));
   const items: Item[] = [
     ...myMemos.map(m => ({ kind: 'memo' as const, at: m.created_at, memo: m })),
@@ -120,11 +135,18 @@ function CounselBody(c: ClassState & { info: NonNullable<ClassState['info']> }) 
   const judgment = (j?: string | null) => isSampleClass && !sampleMode ? null : j;
 
   const headSlot = desktop ? document.querySelector('.topbar__heading') : null;
-  const rxPath = `/teacher/counsel-rx?n=${current.number}`;
+  const keep = new URLSearchParams(params); keep.set('n', current.number);
+  const rxPath = `/teacher/counsel-rx?${keep}`; // 명단(list)도 넘겨 처방전에서 돌아와도 같은 학생 · 같은 명단
   const g = g9Of(current.number), m = minOf(current.number), exam = lastExam(current.number);
   const mock = exam ? mocks.find(x => x.number === current.number && x.exam === exam) : undefined;
   const examName = exam?.replace(/^\d{4}년\s*/, '');
   const slots = latest?.card.slots ?? [];
+  const shared = latest?.card.tasks ?? [];
+  const sharedTasks = shared.length > 0 && <details className="cs-shared" key={latest.id}>
+    <summary className="t-body-sm">{latest.card.scenario} · 학생이 보낸 질문·할 일 {shared.length}개</summary>
+    <ol>{shared.map((task, i) => <li key={i} className="t-body-sm">{task.title}
+      <p className="t-caption text-muted">{cardTaskInfo(task)}</p></li>)}</ol>
+  </details>;
   const counts = (['안정', '적정', '소신', '위험', '경계'] as const).map(v => [v, slots.filter(s => judgment(s.judgment) === v).length] as const).filter(([, n]) => n);
   const warnings = latest?.card.warnings ?? [];
   const meta = (mobile: boolean) => [...(mobile ? [current.major] : [current.track, current.major && `희망 전공 ${current.major}`]), `상담 ${myMemos.length}회`, due ? `다음${mobile ? '' : ' 상담'} ${md(due)}` : myMemos[0] ? `마지막 ${md(myMemos[0].date)}` : ''].filter(Boolean).join(' · ');
@@ -132,8 +154,9 @@ function CounselBody(c: ClassState & { info: NonNullable<ClassState['info']> }) 
   const studentList = <>
     <label className="cs-search text-input"><Icon name="search" size={20} /><input type="search" aria-label="번호·별칭으로 찾기" placeholder="번호·별칭으로 찾기" value={query} onChange={e => setQuery(e.target.value)} /></label>
     <div className="cs-chips" role="group" aria-label="학생 거르기">
-      <button type="button" className="filter-chip" aria-pressed={listFilter === 'all'} onClick={() => setListFilter('all')}>전체 {students.length}</button>
-      <button type="button" className="filter-chip" aria-pressed={listFilter === 'need'} onClick={() => setListFilter('need')}>상담 필요 {needCount}</button></div>
+      <button type="button" className="filter-chip" aria-pressed={listFilter === 'all'} onClick={() => filterBy('all')}>전체 {students.length}</button>
+      <button type="button" className="filter-chip" aria-pressed={listFilter === 'need'} onClick={() => filterBy('need')}>상담 필요 {needCount}</button>
+      {fromList && savedList.length > 0 && <button type="button" className="filter-chip" aria-pressed={listFilter === 'list'} onClick={() => filterBy('list')}>상담 명단 {savedList.length}</button>}</div>
     <ul className="cs-students">{list.map(s => { const r = rowOf(s.number); return <li key={s.number}><button type="button" className={`cs-student${s.number === current.number ? ' is-selected' : ''}`} aria-current={s.number === current.number} onClick={() => ask(s.number)}>
       <span className="cs-student__line1"><span className="cs-student__who"><strong className="num">{Number(s.number)}번</strong> {s.alias}</span>
         <span className="cs-student__badges"><span className="data-status-badge">{r.status}</span>{r.warnings > 0 && <WarningBadge count={r.warnings} />}</span></span>
@@ -157,9 +180,9 @@ function CounselBody(c: ClassState & { info: NonNullable<ClassState['info']> }) 
     <SegmentedControl label="영역" value={area} onChange={setArea} options={MEMO_AREAS.map(a => ({ value: a, label: a }))} />
     <label className="sr-only" htmlFor="memo-text">상담 메모</label>
     <textarea id="memo-text" className="cs-memo" rows={4} autoFocus={desktop} maxLength={2000} value={text} aria-invalid={!!error} placeholder="상담하면서 바로 적어요. 학생이 한 말, 같이 정한 것을 남겨요."
-      onChange={e => { setText(e.target.value); setError(''); }} onKeyDown={e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); save(); } }} />
+      onChange={e => { edit({ text: e.target.value }); setError(''); }} onKeyDown={e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); save(); } }} />
     {error && <p role="alert" className="error-note">{error}</p>}
-    <input className="cs-next" aria-label="다음에 볼 것" maxLength={200} value={next} onChange={e => setNext(e.target.value)} placeholder="다음에 볼 것 (선택) · 예: 11-28까지 탐구 오답 같이 보기" />
+    <input className="cs-next" aria-label="다음에 볼 것" maxLength={200} value={next} onChange={e => edit({ next: e.target.value })} placeholder="다음에 볼 것 (선택) · 예: 11-28까지 탐구 오답 같이 보기" />
     <div className="cs-save"><span className="t-caption text-muted">Ctrl + Enter로 저장</span><ButtonPrimary onClick={save}>메모 저장</ButtonPrimary></div>
     {message && <p role="status" className="toast">{message}</p>}
   </>;
@@ -184,6 +207,7 @@ function CounselBody(c: ClassState & { info: NonNullable<ClassState['info']> }) 
           <td><JudgeMark value={judgment(s.judgment)} /></td></tr>)}</tbody></table>}
       <p className="t-caption text-muted">{[countLine, warnings.length ? `조합 경고 ${warnings.length}개` : '조합 경고 없음'].filter(Boolean).join(' · ')}</p>
       {warnings.map((w, i) => <div key={i} className="warning-callout"><strong>▲ {w.title}</strong><p className="t-body-sm">{w.message}</p></div>)}</>}
+    {sharedTasks}
     {minLine}
     {lockReply}
   </aside> : <section className="cs-card cs-summary" aria-label="학생 요약">
@@ -194,6 +218,7 @@ function CounselBody(c: ClassState & { info: NonNullable<ClassState['info']> }) 
       <div className="cs-summary__side">{latest && <p className="t-body-sm num">수시로 {slots.length}장{countLine ? ` · ${countLine}` : ''}</p>}
         {minLine}
         {trace}</div></div>
+    {sharedTasks}
     <Link className="button-outline cs-rx" to={rxPath}>처방전 만들기</Link>
   </section>;
 
@@ -235,7 +260,7 @@ function CounselBody(c: ClassState & { info: NonNullable<ClassState['info']> }) 
     {pending && <Modal label="저장하지 않은 메모가 있어요" onClose={() => setPending(null)}><h3 className="t-heading-3">저장하지 않은 메모가 있어요</h3>
       <p>{Number(current.number)}번 {current.alias}에게 쓰던 메모를 저장할까요? 저장하지 않으면 지워져요.</p>
       <div className="toolbar"><button className="text-button" onClick={() => setPending(null)}>계속 쓰기</button>
-        <ButtonOutline onClick={() => { setText(''); setNext(''); choose(pending); }}>저장하지 않고 바꾸기</ButtonOutline>
+        <ButtonOutline onClick={() => { edit({ text: '', next: '' }); choose(pending); }}>저장하지 않고 바꾸기</ButtonOutline>
         <ButtonPrimary onClick={async () => { if (await save()) choose(pending); }}>저장하고 바꾸기</ButtonPrimary></div></Modal>}
   </div>;
 }

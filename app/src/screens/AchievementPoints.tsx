@@ -18,12 +18,22 @@ const TYPES = Object.keys(ACHIEVEMENT_TYPE_NAMES) as AchievementType[];
 const byName = (a: AchievementEntry, b: AchievementEntry) => a.university.localeCompare(b.university, 'ko') || a.programs.join().localeCompare(b.programs.join(), 'ko');
 
 export function AchievementPoints() {
+  const desktop = useDesktop();
+  const [head, setHead] = useState<Element | null>(null);
+  useEffect(() => { setHead(desktop ? document.querySelector('.topbar__heading') : null); }, [desktop]);
+  return <section className="student-screen ach-points" data-slug="achievement-points" aria-label="석차·성취도 반영점">
+    {head && createPortal(<p className="t-body-lg ach-points__lead">대학마다 석차등급과 성취도를 몇 점으로 바꾸는지 원문 그대로 모았어요</p>, head)}
+    {desktop && <ScreenActions><span className="data-status-badge ach-points__asof">시행계획 기준 · 데이터 기준일 {dataAsOf}</span></ScreenActions>}
+    <AchievementSearch />
+  </section>;
+}
+
+/** 검수 완료 반영점 전체: 검색 · 방식 칩 · 카드(석차·성취도 반영점 화면과 대학별 환산 '반영점 · 전체'가 같이 써요). */
+export function AchievementSearch() {
   const sample = useSampleMode(), desktop = useDesktop();
   const [query, setQuery] = useSearchParams();
   const [list, setList] = useState<AchievementEntry[] | null>(null);
   const [text, setText] = useState(query.get('q') ?? ''), [sheet, setSheet] = useState(false);
-  const [head, setHead] = useState<Element | null>(null);
-  useEffect(() => { setHead(desktop ? document.querySelector('.topbar__heading') : null); }, [desktop]);
   useEffect(() => {
     let live = true; setList(null);
     // 샘플 모드는 가상 대학 4곳만(전형 상세 시안용 항목은 빼요)
@@ -47,9 +57,7 @@ export function AchievementPoints() {
     : <div className="ach-chips"><button type="button" className="filter-chip ach-type-chip" data-on={type ? true : undefined} aria-haspopup="dialog" onClick={() => setSheet(true)}>{type ? ACHIEVEMENT_TYPE_NAMES[type] : '방식 · 전체'}<Icon name="chevron-down" size={16} /></button></div>;
   const noMatch = `'${q || (type ? ACHIEVEMENT_TYPE_NAMES[type] : '')}'에 맞는 대학이 없어요`;
 
-  return <section className="student-screen ach-points" data-slug="achievement-points" aria-label="석차·성취도 반영점">
-    {head && createPortal(<p className="t-body-lg ach-points__lead">대학마다 석차등급과 성취도를 몇 점으로 바꾸는지 원문 그대로 모았어요</p>, head)}
-    {desktop && <ScreenActions><span className="data-status-badge ach-points__asof">시행계획 기준 · 데이터 기준일 {dataAsOf}</span></ScreenActions>}
+  return <>
     {list && !list.length
       ? <div className="ach-empty-card"><div className="empty-state ach-empty"><Icon name="file-text" size={48} /><h3 className="t-heading-4">원문 대조를 마친 대학이 아직 없어요</h3><p>관리자가 시행계획 원문과 대조하면 여기에 보여요.</p></div></div>
       : <>
@@ -72,5 +80,5 @@ export function AchievementPoints() {
         <ul>{(['', ...TYPES] as const).map(t => <li key={t || 'all'}><button type="button" aria-pressed={type === t} onClick={() => { update({ type: t }); setSheet(false); }}>
           <span>{t ? ACHIEVEMENT_TYPE_NAMES[t] : '전체'}</span>{type === t && <Icon name="check" size={20} />}</button></li>)}</ul></div>
     </Modal>}
-  </section>;
+  </>;
 }

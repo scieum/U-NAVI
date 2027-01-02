@@ -219,13 +219,13 @@ export function UniversityResultOverview({ tabs }: { tabs: ReactNode }) {
           {tabs}
           <div className="ar-univ">
             <UniversityLogo university={university} /><h3>{currentUniversityName(university)}</h3>
-            <button type="button" className="ar-univ__change" aria-label="대학 바꾸기" onClick={openFinder}>바꾸기<span className="ar-desktop"> ▾</span><span className="ar-mobile"> ›</span></button>
             {rows && <p className="ar-univ__meta">학과 {new Set(rows.map(r => r.recruit_unit)).size}개</p>}
           </div>
         </div>
         <div className="ar-controls">
           <div className="ar-type"><SegmentedControl label="전형 유형" value={tab} onChange={value => update({ gt: value, gp: null })} options={TYPE_TABS.map(value => ({ value, label: value }))} /></div>
-          <button type="button" className="ar-find" onClick={openFinder}><Icon name="search" size={16} /><span>학과 이름으로 찾기</span></button>
+          {/* 대학 바꾸기와 학과 찾기는 같은 창이라 입구 하나(2027-01 로드맵 7번, 12-28 요청한 칩 줄 자리 유지) */}
+          <button type="button" className="ar-find" onClick={openFinder}><Icon name="search" size={16} /><span>대학·학과 찾기</span></button>
           <div className="ar-view"><SegmentedControl label="좌표와 표" value={view} onChange={setView} options={[{ value: 'plot', label: '좌표' }, { value: 'table', label: '표' }]} /></div>
           <div className="ar-chips">
             {/* shortcut: 학과별 계열 자료가 아직 없어 '계열 전체'만 있어요. 계열표가 입결에 붙으면 인문·자연·의약·예체능을 더해요. */}

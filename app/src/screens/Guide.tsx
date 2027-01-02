@@ -42,7 +42,7 @@ export function Guide() {
           <h2 className="about__h3s">교사 기능은 Windows PC 프로그램에서만 써요</h2>
           <p className="about__body">웹에서는 공통 기능(학생 화면)만 열려요. 프로그램에는 공통 기능도 모두 들어 있어요.</p>
           <TeacherDownload />
-          <p className="about__caption">Windows 10·11 64비트 · 약 300MB · 무료</p>
+          <p className="about__caption">Windows 10·11 64비트 · 약 300MB · 무료 · v{import.meta.env.VITE_APP_VERSION}</p>
         </div>
       </section>}
 

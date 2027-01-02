@@ -7,6 +7,10 @@ export interface Student { number: string; alias: string; locked?: boolean; trac
 export interface CardSlot { priority?: number; university: string; program?: string; department?: string; exam_kind?: string; exam_date?: string | null; csat?: string; memo?: string; judgment?: string | null }
 /** 상담카드에 실어 보내는 학생의 상담 질문 · 할 일(counsel-tasks, 아직 안 끝난 것만). label = "대학 학과"(공통 상담이면 빈칸). */
 export interface CardTask { kind: 'action' | 'question'; title: string; label: string; session_date: string | null; due_date: string | null }
+export const MAX_CARD_TASKS = 30;
+export const MAX_CARD_TASK_LABEL = 120;
+export const MAX_CARD_UNIVERSITY = 60;
+class CardTaskLimitError extends Error {}
 export interface CounselPayload { scenario: string; slots: CardSlot[]; exempt: CardSlot[]; warnings: { code: string; title: string; message: string }[]; tasks?: CardTask[] }
 export interface CardRecord { id?: number; number: string; created_at: string; received_at: string; seen: boolean; card: CounselPayload }
 
@@ -31,7 +35,7 @@ export function parseRoster(text: string): Student[] {
 const text = (v: unknown, max = 200) => typeof v === 'string' && v.length <= max;
 function parseSlot(v: unknown): CardSlot {
   const s = v as CardSlot;
-  if (!s || !text(s.university, 60) || !s.university) throw new Error();
+  if (!s || !text(s.university, MAX_CARD_UNIVERSITY) || !s.university) throw new Error();
   return { priority: s.priority, university: s.university, program: text(s.program) ? s.program : '', department: text(s.department) ? s.department : '',
     exam_kind: text(s.exam_kind, 10) ? s.exam_kind : '', exam_date: text(s.exam_date, 10) ? s.exam_date : null, csat: text(s.csat, 10) ? s.csat : '', memo: text(s.memo) ? s.memo : '',
     judgment: text(s.judgment, 10) ? s.judgment : null };
@@ -39,12 +43,15 @@ function parseSlot(v: unknown): CardSlot {
 export function parseCounselPayload(v: unknown): CounselPayload {
   const p = v as CounselPayload;
   if (!p || !text(p.scenario, 20) || !Array.isArray(p.slots) || p.slots.length > 6 || !Array.isArray(p.exempt) || p.exempt.length > 20 || !Array.isArray(p.warnings)) throw new Error();
+  const tasks = Array.isArray(p.tasks) ? p.tasks.filter(validTask) : undefined;
+  // 예전 앱에서 한도를 넘겨 보낸 경우에도 일부만 수합한 채 성공으로 표시하지 않는다.
+  if (tasks && tasks.length > MAX_CARD_TASKS) throw new CardTaskLimitError();
   return { scenario: p.scenario, slots: p.slots.map(parseSlot), exempt: p.exempt.map(parseSlot),
     warnings: p.warnings.filter(w => w && text(w.message) && text(w.title, 60)).slice(0, 10).map(w => ({ code: String(w.code), title: w.title, message: w.message })),
-    ...(Array.isArray(p.tasks) ? { tasks: p.tasks.filter(validTask).slice(0, 30).map(t => ({ kind: t.kind, title: t.title, label: t.label, session_date: t.session_date, due_date: t.due_date })) } : {}) };
+    ...(tasks ? { tasks: tasks.map(t => ({ kind: t.kind, title: t.title, label: t.label, session_date: t.session_date, due_date: t.due_date })) } : {}) };
 }
 const day = (v: unknown) => v === null || (typeof v === 'string' && /^\d{4}-\d\d-\d\d$/.test(v));
-const validTask = (t: CardTask) => !!t && (t.kind === 'action' || t.kind === 'question') && !!t.title && text(t.title) && text(t.label, 120) && day(t.session_date) && day(t.due_date);
+const validTask = (t: CardTask) => !!t && (t.kind === 'action' || t.kind === 'question') && !!t.title && text(t.title) && text(t.label, MAX_CARD_TASK_LABEL) && day(t.session_date) && day(t.due_date);
 
 export type ReceiveStatus = 'ok' | 'new' | 'skip' | 'error';
 export interface Received { file: string; number: string | null; status: ReceiveStatus; reason: string; record?: CardRecord }
@@ -57,13 +64,18 @@ export async function receiveCard(file: string, content: string, ctx: ReceiveCon
   const broken = '파일이 깨져서 읽을 수 없어요. 학생에게 다시 저장해서 보내 달라고 해 주세요.';
   let e;
   try { e = await readExchange(content); } catch (x) { return fail(x instanceof ExchangeError && x.code === 'not-jnavi' ? "상담카드 파일(.jnavi)이 아니에요. 학생이 수시로에서 '파일로 저장'한 파일을 넣어 주세요." : broken); }
-  if (e.kind === 'mock_score') return fail('모의고사 파일이에요. 모의고사 수합에서 받아 주세요.', e.number);
+  if (e.kind === 'mock_score') return fail('모의고사 가채점 파일이에요. 학생 가채점 수합에서 받아 주세요.', e.number);
   if (e.kind !== 'counsel_card') return fail("상담카드 파일이 아니에요. 학생이 수시로에서 '파일로 저장'한 파일을 넣어 주세요.");
   if (e.class_code !== ctx.code) return fail(`학급 코드가 우리 반(${ctx.code})과 달라요. 학생에게 ${ctx.code}로 다시 보내 달라고 해 주세요.`, e.number);
   const student = ctx.students.find(s => s.number === e.number);
   if (!student) return fail(`우리 반 명단에 ${e.number}번이 없어요. 우리 반 홈에서 명단을 확인해 주세요.`, e.number);
   let card: CounselPayload;
-  try { card = parseCounselPayload(e.payload); } catch { return fail(broken, e.number); }
+  try { card = parseCounselPayload(e.payload); }
+  catch (error) {
+    return fail(error instanceof CardTaskLimitError
+      ? `질문·할 일이 ${MAX_CARD_TASKS}개를 넘어요. 학생에게 ${MAX_CARD_TASKS}개 이하로 선택해 다시 보내 달라고 해 주세요.`
+      : broken, e.number);
+  }
   if (student.locked) return fail(`${studentLabel(student)} 카드는 확정 잠금이에요. 학생 상담 화면에서 잠금을 풀면 새 버전으로 바꿀 수 있어요.`, e.number);
   const latest = ctx.latest(e.number);
   if (latest && latest.created_at >= e.created_at) return { file, number: e.number, status: 'skip', reason: latest.created_at === e.created_at ? '이미 받은 카드예요. 건너뛸게요.' : '이미 받은 카드보다 예전 버전이에요. 건너뛸게요.' };

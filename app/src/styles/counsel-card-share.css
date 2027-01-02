@@ -1,0 +1,24 @@
+.dialog:has(.card-share) { gap: var(--spacing-sm); }
+.dialog:has(.card-share) .segmented-control__option { flex: 1; }
+.dialog:has(.card-share) .form-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, .75fr) minmax(0, 1fr); gap: var(--spacing-xs); padding: var(--spacing-sm); }
+.dialog:has(.card-share) .form-grid input { width: 100%; padding-inline: var(--spacing-xs); }
+@media (max-width: 767px) {
+  .dialog-backdrop .dialog:has(.card-share) .sheet-actions { margin-inline: calc(-1 * var(--spacing-md)); }
+}
+.card-share { display: grid; gap: var(--spacing-xs); min-width: 0; overflow-wrap: anywhere; }
+.dialog .card-share__board, .card-share__count { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-xs); }
+.card-share__board select { flex: 1; margin-left: var(--spacing-xs); }
+.card-share summary { cursor: pointer; padding-block: var(--spacing-xs); font-weight: 600; }
+.card-share__slot { padding: var(--spacing-xs); background: var(--color-canvas-soft); }
+.card-share small { display: block; margin-top: var(--spacing-xxs); }
+.card-share__count { min-height: 44px; }
+.card-share__list { max-height: clamp(160px, 90dvh - 450px, 320px); overflow-y: auto; border: 1px solid var(--color-hairline); }
+@media (min-width: 768px) {
+  .card-share__list { max-height: clamp(140px, 90dvh - 510px, 320px); }
+  .card-share:has(.error-note) .card-share__list { max-height: clamp(120px, 90dvh - 580px, 320px); }
+}
+.card-share__list h4 { margin: 0; padding: var(--spacing-xs) var(--spacing-sm); background: var(--color-canvas-soft); }
+.dialog .card-share__task { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--spacing-sm); padding: var(--spacing-xs) var(--spacing-sm); cursor: pointer; }
+.card-share__task + .card-share__task { border-top: 1px solid var(--color-hairline); }
+.dialog .card-share__task input { min-height: 0; margin: 0; accent-color: var(--color-accent); cursor: pointer; }
+.card-share__task:focus-within { outline: 2px solid var(--color-accent); outline-offset: -2px; }

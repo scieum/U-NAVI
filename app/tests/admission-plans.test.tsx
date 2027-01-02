@@ -210,13 +210,18 @@ test('하트로 담고 관심만 보기에서 뺄 때는 한 번 묻는다', asy
   expect(await screen.findByText('아직 담은 전형이 없어요')).toBeTruthy();
 });
 
-test('학과까지 담은 다른 화면 관심도 같은 전형 줄에서 채워 보이고, 빼면 그 전형 관심이 모두 빠진다', async () => {
+test('전형계획에서 같은 전형의 두 학과 중 고른 학과만 빼고 하트는 유지한다', async () => {
   await studentDb.setInterest('한림대학교', '학생부교과(지역인재전형)', true, '간호학과');
   await studentDb.setInterest('한림대학교', '학생부교과(지역인재전형)', true, '사회복지학부');
   serve(); at('/admissions-list?q=한림대');
   fireEvent.click((await screen.findAllByRole('button', { name: '한림대학교 학생부교과(지역인재전형) 관심에서 빼기' }))[0]);
-  await waitFor(async () => expect(await studentDb.interests.count()).toBe(0), { timeout: 5000 });
+  const dialog = within(screen.getByRole('dialog', { name: '관심에서 뺄 항목을 골라 주세요' }));
+  expect((dialog.getByRole('button', { name: '빼기' }) as HTMLButtonElement).disabled).toBe(true);
+  fireEvent.click(dialog.getByRole('radio', { name: /사회복지학부/ }));
+  fireEvent.click(dialog.getByRole('button', { name: '빼기' }));
   expect(await screen.findByText('관심 전형에서 뺐어요')).toBeTruthy();
+  expect((await studentDb.interests.toArray()).map(i => i.department)).toEqual(['간호학과']);
+  expect(screen.getAllByRole('button', { name: '한림대학교 학생부교과(지역인재전형) 관심에서 빼기' })[0].getAttribute('aria-pressed')).toBe('true');
 });
 test('직접 연결된 캠퍼스 상세는 목록 필터와 독립적으로 열리고 ZIP 파일명을 안내한다', async () => {
   serve();

@@ -18,6 +18,7 @@ import { CORE, examsByRecent, gradesForMinimum, judgeMinimum, minimumSum, type C
 import type { MockGrades } from '../domain/scoreImport';
 import { passesReview } from '../engine/types';
 import { studentDb, useStudent } from '../store/studentDb';
+import { currentBoard } from '../store/currentBoard';
 import '../styles/mock-score.css';
 
 /* 모의고사(가채점) — work/mock-score/02-spec.md(2026-12-08 개편) · Figma 346:140444(mock-score/390 346:140445 · mock-score/1440 346:140564 + 상태 54장).
@@ -122,6 +123,10 @@ function Note({ children, className = '' }: { children: ReactNode; className?: s
   return <p className={`disclaimer-note ${className}`}><Icon name="info" size={16} /><span>{children}</span></p>;
 }
 
+const EXAM_KEY = 'unavi.mock.exam';
+const sessionExam = () => { try { return sessionStorage.getItem(EXAM_KEY); } catch { return null; } };
+const rememberExam = (e: string) => { try { sessionStorage.setItem(EXAM_KEY, e); } catch { /* 이 화면에서만 */ } };
+
 export function MockScore() {
   const [query] = useSearchParams();
   return <MockScoreForm key={query.get('exam') ?? ''} requestedExam={query.get('exam')} />;
@@ -131,7 +136,8 @@ function MockScoreForm({ requestedExam }: { requestedExam: string | null }) {
   useSampleMode();
   const state = useStudent();
   const desktop = useMedia('(min-width: 1024px)'), wide = useMedia('(min-width: 600px)'); // wide: 태블릿 768 시안도 보내기 버튼이 시험 행 오른쪽
-  const [chosenExam, setExam] = useState<string | null>(null), [drafts, setDrafts] = useState<Partial<Record<Area, string>>>({});
+  // 고른 시험은 이 창에서 기억해요(다른 화면에 다녀와도 다시 고르지 않아요). 주소로 정한 시험(?exam=)이 먼저예요.
+  const [chosenExam, setChosenExam] = useState<string | null>(() => requestedExam ? null : sessionExam()), [drafts, setDrafts] = useState<Partial<Record<Area, string>>>({});
   const [error, setError] = useState(''), [saveFailed, setSaveFailed] = useState<{ area: Area; text: string } | null>(null);
   const [toast, setToast] = useState(''), [sending, setSending] = useState(false), [picking, setPicking] = useState(false), [photo, setPhoto] = useState(false);
   const [confirm, setConfirm] = useState<Area | null>(null), [selected, setSelected] = useState<number | null>(null), [started, setStarted] = useState(false);
@@ -155,7 +161,7 @@ function MockScoreForm({ requestedExam }: { requestedExam: string | null }) {
   const mocks = [...stored, ...(isSampleMode() ? sampleScreenMocks.filter(s => !stored.some(m => m.exam === s.exam)) : [])];
   const exams = examsByRecent([...mockExams, ...mocks.map(m => m.exam)]);
   const latestSaved = exams.find(e => mocks.some(m => m.exam === e && Object.keys(m.raw).length));
-  const exam = chosenExam ?? (requestedExam && exams.includes(requestedExam) ? requestedExam : latestSaved ?? mocks[0]?.exam ?? defaultExam);
+  const exam = (chosenExam && exams.includes(chosenExam) ? chosenExam : null) ?? (requestedExam && exams.includes(requestedExam) ? requestedExam : latestSaved ?? mocks[0]?.exam ?? defaultExam);
   const activeExam = useRef(exam); activeExam.current = exam;
   const lead = head && createPortal(<p className="t-body-lg ms-lead">{LEAD}</p>, head);
 
@@ -190,10 +196,10 @@ function MockScoreForm({ requestedExam }: { requestedExam: string | null }) {
     if (next === saved?.raw[a]) { setDrafts(d => { const { [a]: _, ...rest } = d; return rest; }); return; }
     void save(a, text);
   };
-  const changeExam = (e: string) => { setExam(e); setDrafts({}); setError(''); setSaveFailed(null); setPicking(false); setSelected(null); setOpen([]); };
+  const changeExam = (e: string) => { setChosenExam(e); rememberExam(e); setDrafts({}); setError(''); setSaveFailed(null); setPicking(false); setSelected(null); setOpen([]); };
 
   const entered = required.filter(a => saved?.raw[a.key] !== undefined).length, anyRaw = shown.some(a => saved?.raw[a.key] !== undefined);
-  const apps = state.data.planning?.applications ?? [], board = state.data.boards?.[0];
+  const apps = state.data.planning?.applications ?? [], board = currentBoard(state.data.boards ?? []); // 수시로에서 마지막으로 본 안
   const slots = (board?.slots ?? []).map(s => ({ s, a: apps.find(x => x.id === s.application_id) })).filter(x => x.a)
     .map(({ s, a }) => ({ university: a!.university, department: a!.department, csat: s.csat }));
   const { cards, excluded, grades } = buildCards(saved, table, slots);
@@ -313,9 +319,10 @@ function MockScoreForm({ requestedExam }: { requestedExam: string | null }) {
       {!desktop && <><p className="ms-panel__summary num">{verdictCounts.join(' · ') || '판정한 카드 없음'}</p>
         {pendingCount > 0 && <div className="ms-foot"><span className="t-caption text-muted">검수 전이라 판정하지 않은 전형 {pendingCount}개</span><Badge>준비 중</Badge></div>}</>}
       <ul className="ms-cards">{cards.map(cardItem)}</ul></>;
+  const boardName = (state.data.boards?.length ?? 0) > 1 && board ? `${board.name} ` : ''; // 안이 여럿이면 어느 안인지
   const panelCaption = !board || !cards.length || noCut ? null : desktop
-    ? `수시로 카드 중 최저 있는 ${cards.length}장 · ${[...verdictCounts, ...(pendingCount ? [`검수 전 ${pendingCount}`] : [])].join(' · ')}`
-    : `수시로 카드 ${slots.length}장 중 최저 있는 ${cards.length}장${excluded.length ? ` · 최저 없는 ${excluded.join('·')}번은 뺐어요` : ''}`;
+    ? `수시로 ${boardName}카드 중 최저 있는 ${cards.length}장 · ${[...verdictCounts, ...(pendingCount ? [`검수 전 ${pendingCount}`] : [])].join(' · ')}`
+    : `수시로 ${boardName}카드 ${slots.length}장 중 최저 있는 ${cards.length}장${excluded.length ? ` · 최저 없는 ${excluded.join('·')}번은 뺐어요` : ''}`;
   const panel = <aside className="ms-panel" aria-label="수능 최저 충족 현황">
     <div className="ms-panel__head"><h3 className="ms-panel__title">수능 최저 충족 현황</h3>{panelCaption && <p className="t-caption text-muted">{panelCaption}</p>}</div>
     {panelBody}

@@ -15,7 +15,8 @@ test('/guide: 셸 밖 공개 페이지, 기본은 학생 탭', () => {
   expect(container.querySelector('[data-slug="guide"]')).not.toBeNull();
   expect(container.querySelector('.sidebar, .tabbar')).toBeNull();
   expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('U:NAVI 사용 가이드');
-  expect(screen.getByText('마지막 수정 2026-12-30')).toBeTruthy();
+  expect(screen.getByText('마지막 수정 2027-01-02')).toBeTruthy();
+  expect(screen.getByText(/질문과 할 일을 합쳐 30개까지/)).toBeTruthy();
   expect(screen.getByRole('button', { name: '학생' }).getAttribute('aria-pressed')).toBe('true');
   expect(tasks(container)).toEqual(GUIDE.student.tasks.map(t => t.title));
   expect(screen.getByRole('link', { name: '성적 입력 화면 열기 ›' }).getAttribute('href')).toBe('/grade-input');
@@ -34,7 +35,7 @@ test('?role=teacher: 선생님 탭, PC 프로그램 안내와 메뉴 이름', ()
   expect(tasks(container)).toEqual(GUIDE.teacher.tasks.map(t => t.title));
   // 교사 항목은 웹 링크 대신 프로그램 메뉴
   expect(container.querySelector('.guide__tasks a:not(.guide__shot-link)')).toBeNull();
-  expect(within(container.querySelector('#guide-t-import') as HTMLElement).getByText('프로그램에서 ‘성적 관리 › 성적 불러오기’ 메뉴')).toBeTruthy();
+  expect(within(container.querySelector('#guide-t-import') as HTMLElement).getByText('프로그램에서 ‘성적 관리 › 성적표 불러오기’ 메뉴')).toBeTruthy();
 });
 
 test('탭을 누르면 역할이 바뀐다', () => {

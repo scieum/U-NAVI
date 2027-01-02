@@ -1,6 +1,6 @@
 import { currentUniversityName } from '../domain/universityIdentity';
 import { useState, type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { ButtonOutline, ButtonPrimary } from '../components/Buttons';
 import { ClassGate } from '../components/ClassGate';
 import { Icon } from '../components/Icon';
@@ -55,13 +55,20 @@ const NONE: Verdict[] = ['자료 부족', '판정 불가'];
 const XLSX = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 
 function Board(c: ClassState & { info: NonNullable<ClassState['info']> }) {
-  const { info, students, mocks, cards, counselLists } = c;
+  const { info, students, mocks, cards, counselLists, rawMocks } = c;
   const desktop = useDesktop(), sample = useSampleMode();
   const [filter, setFilter] = useState<Filter>('all'), [desc, setDesc] = useState(false), [showAll, setShowAll] = useState(false), [openUnmet, setOpenUnmet] = useState(false);
-  const [editing, setEditing] = useState<Student | null>(null), [list, setList] = useState<string[] | null>(null), [message, setMessage] = useState('');
+  // 학생 기록 '수능 최저 판정에서 기준 넣기'(?edit=번호)로 오면 그 학생 기준 창을 바로 열고, 닫으면 학생 기록으로 돌아가요
+  const [params] = useSearchParams(), navigate = useNavigate(), location = useLocation(), fromRecord = students.find(s => s.number === params.get('edit'));
+  const [editing, setEditing] = useState<Student | null>(fromRecord ?? null), [list, setList] = useState<string[] | null>(null), [message, setMessage] = useState('');
+  const closeEditor = () => { setEditing(null);
+    if (fromRecord) { if (location.key === 'default') navigate(`/teacher/student-record?n=${fromRecord.number}&tab=minimum`, { replace: true }); else navigate(-1); } };
   const exam = examsByRecent(mocks.map(m => m.exam))[0];
-  if (!exam) return <div className="empty-state"><h3 className="t-heading-3">아직 불러온 모의고사 성적이 없어요</h3><p>성적 불러오기에서 모의고사 등급을 올리면 1순위 목표 기준으로 충족 현황을 볼 수 있어요.</p>
-    <Link className="button-outline" to="/teacher/score-import">성적 불러오기 ›</Link></div>;
+  // 가채점 원점수(학생 가채점 수합)는 판정에 쓰지 않아요: 판정은 성적표 불러오기의 등급으로만 해요
+  const hasRaw = new Set(rawMocks.map(r => r.number));
+  if (!exam) return <div className="empty-state"><h3 className="t-heading-3">아직 불러온 모의고사 성적표가 없어요</h3><p>성적표 불러오기에서 모의고사 등급을 올리면 1순위 목표 기준으로 충족 현황을 볼 수 있어요.</p>
+    {hasRaw.size > 0 && <p className="t-body-sm">학생 가채점 원점수 {hasRaw.size}명분은 받아 두었어요. 원점수는 예상 등급이라 판정에 쓰지 않아요.</p>}
+    <Link className="button-outline" to="/teacher/score-import">성적표 불러오기 ›</Link></div>;
 
   const month = examMonth(exam);
   const rows = students.map(s => {
@@ -74,7 +81,8 @@ function Board(c: ClassState & { info: NonNullable<ClassState['info']> }) {
   const saved = counselLists.find(l => l.key === 'minimum');
   const picked = list ?? saved?.numbers ?? near.map(r => r.s.number);
   const toggle = (n: string) => setList(picked.includes(n) ? picked.filter(x => x !== n) : [...picked, n]);
-  const reason = (r: typeof rows[number]) => r.judged.verdict === '근접' && r.sum !== null ? `합 ${fmt(r.sum)} · 한 과목만 1등급 오르면 충족` : r.judged.reason;
+  const reason = (r: typeof rows[number]) => r.judged.verdict === '근접' && r.sum !== null ? `합 ${fmt(r.sum)} · 한 과목만 1등급 오르면 충족`
+    : NONE.includes(r.judged.verdict) && hasRaw.has(r.s.number) && !mocks.some(m => m.number === r.s.number && m.exam === exam) ? '가채점 원점수만 있어요 · 성적표 등급을 불러오면 판정해요' : r.judged.reason;
   const shown = (desc ? [...rows].reverse() : rows).filter(r => filter === 'all' || (filter === 'unmet' ? r.judged.verdict === '미충족' : filter === 'near' ? r.judged.verdict === '근접' : NONE.includes(r.judged.verdict)));
   const chips: [Filter, string][] = [['all', `전체 ${rows.length}`], ['unmet', `미충족 ${unmet.length}`], ['near', `근접 ${near.length}`], ['none', `자료 부족 ${none.length}`]];
   const anyTeacher = rows.some(r => r.unreviewed);
@@ -83,12 +91,13 @@ function Board(c: ClassState & { info: NonNullable<ClassState['info']> }) {
     rows.map(r => [who(r.s), univOf(r.target)?.short ?? '', univOf(r.target)?.unit ?? '', r.target?.criterion ? describe(r.target.criterion) : '', r.target?.criterion ? (r.unreviewed ? '교사 입력 · 미검수' : '샘플 모집요강(예시)') : '',
       ...CORE.map(a => r.judged.values[a] ?? null), r.judged.verdict, reason(r), picked.includes(r.s.number) ? '예' : ''])),
     `수능최저_${info.name}_${exam}.xlsx`, XLSX);
+  const start = saved && list === null && saved.numbers.length > 0 && <> · <Link className="mb-start" to={`/teacher/counsel?n=${saved.numbers[0]}&list=minimum`} aria-label="이 명단으로 상담 시작">상담 시작 ›</Link></>;
   const saveList = async () => { await teacherDb.counselLists.put({ key: 'minimum', numbers: picked, saved_at: new Date().toISOString() }); setList(null); setMessage(`상담 명단 ${picked.length}명을 저장했어요`); };
   const showTable = (f: Filter) => { setFilter(f); setShowAll(true); document.getElementById('mb-students')?.scrollIntoView({ block: 'start' }); };
   const unreviewedBadge = <span className="tb-badge">{desktop ? '교사 입력 · 미검수' : '미검수'}</span>;
   const note = ["대학 공식 모집요강이 최종 기준이에요", desktop ? "'교사 입력 · 미검수' 기준은 관리자 검수 전이라 참고로만 봐 주세요" : "'미검수'는 교사 입력 기준이라 참고로만 봐 주세요",
     sample && '샘플의 대학·숫자는 예시예요', desktop && `데이터 기준일 ${dataAsOf}`].filter(Boolean).join(' · ');
-  const editor = editing && <CriterionEditor student={editing} target={c.targets.find(t => t.number === editing.number)} onClose={() => setEditing(null)}
+  const editor = editing && <CriterionEditor student={editing} target={c.targets.find(t => t.number === editing.number)} onClose={closeEditor}
     suggested={cards.filter(x => x.number === editing.number).sort((a, b) => b.created_at.localeCompare(a.created_at))[0]?.card.slots[0]?.university ?? ''} />;
 
   if (!desktop) return <div className="tb mb">
@@ -101,7 +110,7 @@ function Board(c: ClassState & { info: NonNullable<ClassState['info']> }) {
       <div className="tb-section__head"><h3 className="tb-section__title">학생별 판정</h3><span className="tb-caption">근접 먼저</span></div>
       <Chips value={filter} options={chips} onChange={setFilter} />
       <div className="tb-list">{(showAll ? shown : shown.slice(0, 4)).map(r => { const u = univOf(r.target);
-        const line2 = [u && `${u.short}${u.unit ? ` ${u.unit}` : ''}`, r.target?.criterion && criterionLines(r.target.criterion).join(' '), r.sum !== null && r.judged.verdict !== '자료 부족' ? `지금 ${fmt(r.sum)}` : r.judged.reason].filter(Boolean).join(' · ');
+        const line2 = [u && `${u.short}${u.unit ? ` ${u.unit}` : ''}`, r.target?.criterion && criterionLines(r.target.criterion).join(' '), r.sum !== null && r.judged.verdict !== '자료 부족' ? `지금 ${fmt(r.sum)}` : reason(r)].filter(Boolean).join(' · ');
         return <Link key={r.s.number} className="tb-rowcard tb-rowcard--two" to={`/teacher/student-record?n=${r.s.number}`}>
           <span className="tb-rowcard__line"><span className="tb-rowcard__num">{Number(r.s.number)}번</span><span className="tb-rowcard__alias">{r.s.alias}</span>
             <span className="tb-rowcard__badges">{r.unreviewed && unreviewedBadge}<Mark v={r.judged.verdict} soft /></span></span>
@@ -162,7 +171,8 @@ function Board(c: ClassState & { info: NonNullable<ClassState['info']> }) {
             : <button type="button" className="button-pill-soft mb-open" onClick={() => setOpenUnmet(true)}>{g.items.length}명 보기 ›</button>}
         </div>)}
         <span className="mb-list__spacer" />
-        {message ? <p role="status" className="tb-caption">{message}</p> : saved && <p className="tb-caption">지난 저장 {saved.saved_at.slice(0, 10)} · {saved.numbers.length}명</p>}
+        {/* 저장한 명단 그대로(고치는 중이 아닐 때) 학생 상담을 명단 첫 학생부터 열어요. 패널 높이를 늘리지 않게 같은 줄에 */}
+        {message ? <p role="status" className="tb-caption">{message}{start}</p> : saved && <p className="tb-caption">지난 저장 {saved.saved_at.slice(0, 10)} · {saved.numbers.length}명{start}</p>}
         <ButtonPrimary onClick={saveList}>명단 저장 ({picked.length}명)</ButtonPrimary>
       </aside>
     </div>

@@ -64,6 +64,7 @@
 .mb-pick > .icon { position: absolute; top: 20px; right: 16px; color: var(--color-ink); }
 .mb .mb-open { justify-self: start; display: inline-flex; align-items: center; height: 44px; padding: 0 16px; border: 0; background: var(--color-canvas-soft); color: var(--color-ink); font: inherit; font-size: 15px; line-height: 22.5px; font-weight: 600; cursor: pointer; }
 .mb-list__spacer { flex: 1 0 1px; }
+.mb-list .mb-start { color: var(--color-accent); font-weight: 600; text-decoration: none; }
 .mb-list .button-primary { width: 100%; height: 52px; font-size: 15px; line-height: 22.5px; }
 /* 앱 글꼴 폭이 시안보다 0.6~0.9px 좁아 숫자 칸이 왼쪽으로 밀려요: 시안 표식 폭(미충족 45 · 근접 35)에 맞춰요 */
 .mb .tb-today__row > .mb-mark--unmet { min-width: 45px; }

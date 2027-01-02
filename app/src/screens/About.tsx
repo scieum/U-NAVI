@@ -148,7 +148,7 @@ export function About() {
           <h2 className="about__h2">선생님은 PC 프로그램으로도{'\n'}쓸 수 있어요.</h2>
           <p className="about__body">학급 자료는 설치한 PC 안에만 저장되고,{'\n'}가입도 서버 저장도 없어요.{'\n'}새 버전은 프로그램을 켜면 알려 드려요.</p>
           <TeacherDownload />
-          <p className="about__caption">Windows 10·11 64비트 · 약 300MB · 무료</p>
+          <p className="about__caption">Windows 10·11 64비트 · 약 300MB · 무료 · v{import.meta.env.VITE_APP_VERSION}</p>
         </div>
         <h3 className="about__h3s about__center">왜 PC 프로그램으로 쓰면 좋을까요?</h3>
         <ul className="about__features">

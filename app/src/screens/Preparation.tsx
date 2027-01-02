@@ -1,7 +1,8 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { createPortal } from 'react-dom';
 import { ButtonOutline, ButtonPrimary } from '../components/Buttons';
+import { CounselCardShare } from '../components/CounselCardShare';
 import { Modal } from '../components/Modal';
 import { studentDb, usePlanner } from '../store/studentDb';
 import { admissionYear } from '../data/catalog';
@@ -12,6 +13,12 @@ import '../styles/preparation.css';
 import '../styles/counsel-tasks.css';
 import { Icon } from '../components/Icon';
 import { PreparationOverview, usePreparationDesktop } from '../components/PreparationOverview';
+import { SegmentedControl } from '../components/SegmentedControl';
+
+// 지원 준비 두 탭(자격 · 원서·서류)이 같이 기억하는 전형. 메뉴로 다시 와도 마지막에 본 전형이 열려요.
+const PLAN_KEY = 'unavi.prep.plan';
+const lastPlan = () => { try { return localStorage.getItem(PLAN_KEY); } catch { return null; } };
+const rememberPlan = (id: string) => { try { localStorage.setItem(PLAN_KEY, id); } catch { /* 이 화면에서만 유지 */ } };
 
 function useActions() {
   const [busy, setBusy] = useState(false), [error, setError] = useState(''), [message, setMessage] = useState('');
@@ -20,7 +27,7 @@ function useActions() {
     try { await action(); setMessage(success); } catch (e) { setError(e instanceof Error ? e.message : '저장하지 못했어요. 다시 시도해 주세요.'); }
     finally { setBusy(false); }
   };
-  return { busy, error, message, run, reset: () => { setError(''); setMessage(''); } };
+  return { busy, error, message, setMessage, run, reset: () => { setError(''); setMessage(''); } };
 }
 function useNow() { const [now, setNow] = useState(new Date()); useEffect(() => { const id = setInterval(() => setNow(new Date()), 60000); return () => clearInterval(id); }, []); return now; }
 const stamp = (iso: string | null) => iso ? new Date(iso).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' }) : '아직 확인하지 않음';
@@ -33,12 +40,15 @@ export function Preparation({ view }: { view: 'checklist' | 'eligibility' }) {
   const state = usePlanner(), actions = useActions(), now = useNow(), desktop = usePreparationDesktop();
   const [headerSlots, setHeaderSlots] = useState<{ heading: Element; actions: Element } | null>(null);
   useEffect(() => { const heading = document.querySelector('.topbar__heading'), actions = document.getElementById('topbar-screen-actions'); if (heading && actions) setHeaderSlots({ heading, actions }); }, []);
-  const [query, setQuery] = useSearchParams();
+  const [query, setQuery] = useSearchParams(), navigate = useNavigate();
   const [planEdit, setPlanEdit] = useState<ApplicationPlan | null>(null), [planDelete, setPlanDelete] = useState<ApplicationPlan | null>(null);
   const [stepEdit, setStepEdit] = useState<ChecklistStep | null>(null), [eligibilityEdit, setEligibilityEdit] = useState<EligibilityItem | null>(null);
   const [itemDelete, setItemDelete] = useState<{ id: string; title: string } | null>(null);
   const applications = state?.data?.applications ?? [];
-  const selected = applications.find(p => p.id === query.get('plan')) ?? applications[0];
+  const selected = applications.find(p => p.id === query.get('plan')) ?? applications.find(p => p.id === lastPlan()) ?? applications[0];
+  useEffect(() => { if (selected) rememberPlan(selected.id); }, [selected?.id]);
+  const tabs = <SegmentedControl label="지원 준비" value={view} onChange={v => v !== view && navigate(`/${v === 'checklist' ? 'application-checklist' : 'eligibility-check'}${selected ? `?plan=${encodeURIComponent(selected.id)}` : ''}`)}
+    options={[{ value: 'eligibility', label: '자격' }, { value: 'checklist', label: '원서·서류' }]} />;
   const title = view === 'checklist' ? '원서·서류 체크리스트' : '지원 자격 확인표';
   const open = (action: () => void) => { actions.reset(); action(); };
   const savePlan = (next: ApplicationPlan) => actions.run(async () => {
@@ -62,6 +72,7 @@ export function Preparation({ view }: { view: 'checklist' | 'eligibility' }) {
   const description = view === 'checklist' ? '접수부터 서류 도착까지, 빠뜨린 단계가 없는지 확인해요.' : '모집요강을 확인하며 내 조건과 필요한 증빙을 정리해요.';
   return <section className={`student-screen preparation preparation--${view}`} data-slug={view === 'checklist' ? 'application-checklist' : 'eligibility-check'}>
     {desktop && headerSlots ? <>{createPortal(<p className="prep-header-description">{description}</p>, headerSlots.heading)}{createPortal(<div className="prep-header-action">{addPlan}</div>, headerSlots.actions)}</> : <div className="screen-heading prep-heading"><div><h2 className="t-heading-1">{title}</h2><p>{description}</p></div>{(desktop || !selected) && addPlan}</div>}
+    <div className="prep-tabs">{tabs}</div>
     {!state ? <p role="status">준비 기록을 읽고 있어요.</p> : !state.data ? <p role="alert">{state.error}</p> : <>
       <Feedback {...actions} />
       {!selected ? <div className="empty-state"><h3 className="t-heading-3">준비할 전형을 먼저 추가해 주세요</h3><p>대학·전형 이름과 모집요강 링크를 직접 등록할 수 있어요. 추가한 전형은 체크리스트와 자격 확인표에서 함께 사용해요.</p></div> : <PreparationOverview view={view} applications={applications} selected={selected} now={now} desktop={desktop} busy={actions.busy} addPlan={addPlan} select={id => setQuery({ plan: id })} editPlan={() => open(() => setPlanEdit(selected))} deletePlan={() => open(() => setPlanDelete(selected))} editStep={item => open(() => setStepEdit(item))} editEligibility={item => open(() => setEligibilityEdit(item))} deleteItem={item => open(() => setItemDelete(item))} />}
@@ -112,7 +123,6 @@ export function CounselTasks() {
   const n = { pending: scope.filter(t => !t.done).length, today: scope.filter(t => deadline(t) === '오늘까지').length, late: scope.filter(t => deadline(t) === '기한 지남').length, done: scope.filter(t => t.done).length, all: scope.length };
   const visible = scope.filter(t => status === 'all' || (status === 'done' ? t.done : status === 'pending' ? !t.done : deadline(t) === status))
     .sort((a, b) => Number(a.done) - Number(b.done) || (a.due_date ?? '9999').localeCompare(b.due_date ?? '9999') || b.updated_at.localeCompare(a.updated_at));
-  const questions = tasks.filter(t => t.kind === 'question' && !t.done);
   const open = (task: CounselTask) => { actions.reset(); setEdit(task); };
   const add = (k?: CounselTask['kind']) => open({ ...newCounselTask(linked ? plan : null), ...(k && { kind: k }) });
   const reset = () => { setStatus('pending'); setKind('all'); setPlan(''); };
@@ -124,13 +134,13 @@ export function CounselTasks() {
   const selectChip = (label: string, name: string, value: string, options: [string, string][], change: (v: string) => void) =>
     <label className={`filter-chip ct-select${value ? ' is-on' : ''}`}><span aria-hidden="true">{value ? options.find(([v]) => v === value)?.[1] : label}</span>
       <select aria-label={name} disabled={actions.busy} value={value} onChange={e => change(e.target.value)}>{options.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select><Icon name="chevron-down" size={16} /></label>;
-  const share = <button type="button" className={desktop ? 'button-outline' : 'button-pill-soft'} disabled={!data || actions.busy} onClick={() => setPicking(true)}>상담카드에 담기</button>;
+  const share = <button type="button" className={desktop ? 'button-outline' : 'button-pill-soft'} disabled={!data || actions.busy} onClick={() => { actions.reset(); setPicking(true); }}>상담카드에 담기</button>;
   const addButton = <ButtonPrimary aria-label="질문·할 일 추가" disabled={!data || actions.busy} onClick={() => add()}><Icon name="plus" size={20} />{desktop ? '질문·할 일 추가' : '추가'}</ButtonPrimary>;
   const description = '상담 전에 궁금한 점을 모으고, 상담 뒤 해야 할 일을 챙겨요.';
   const countLine = <p className="ct-count">진행할 항목 {n.pending}개{n.today > 0 && ` · 오늘까지 ${n.today}개`}{n.late > 0 && <> · <strong>기한 지남 {n.late}개</strong></>}</p>;
   return <section className="student-screen preparation counsel-tasks" data-slug="counsel-tasks">
     {desktop && headerSlots ? <>{createPortal(<p className="prep-header-description">{description}</p>, headerSlots.heading)}{createPortal(<div className="ct-header-actions">{share}{addButton}</div>, headerSlots.actions)}</>
-      : <div className="ct-head">{addButton}<p className="ct-lead">{description}</p>{!desktop && tasks.length > 0 && <div className="ct-count-row">{countLine}{share}</div>}</div>}
+      : <div className="ct-head">{addButton}<p className="ct-lead">{description}</p><div className="ct-count-row">{!desktop && tasks.length > 0 && countLine}{share}</div></div>}
     {!state ? <p role="status">상담 기록을 읽고 있어요.</p> : !data ? <p role="alert">{state.error}</p> : <>
       <Feedback {...actions} />
       {!tasks.length ? <div className="empty-state"><Icon name="message-square" size={24} /><h3 className="t-heading-3">아직 적은 상담 질문이 없어요</h3><p>상담 전에 궁금한 점을 적어 두면 상담 때 놓치지 않아요.</p><ButtonPrimary disabled={actions.busy} onClick={() => add('question')}>+ 첫 질문 적기</ButtonPrimary></div> : <>
@@ -157,11 +167,8 @@ export function CounselTasks() {
     {edit && data && <TaskEditor initial={edit} applications={data.applications} busy={actions.busy} error={actions.error} onClose={() => setEdit(null)} onSave={t => actions.run(async () => { await studentDb.saveTask({ ...t, updated_at: new Date().toISOString() }); setEdit(null); })}
       onDelete={data.tasks.some(t => t.id === edit.id) ? () => { setEdit(null); setDeleting(edit); } : undefined} />}
     {deleting && <DeleteConfirm title="상담 항목을 삭제할까요?" busy={actions.busy} error={actions.error} onClose={() => setDeleting(null)} onDelete={() => void actions.run(async () => { await studentDb.tasks.delete(deleting.id); setDeleting(null); }, '상담 항목을 삭제했어요.')}>{deleting.title}의 메모와 완료 기록도 함께 삭제해요.</DeleteConfirm>}
-    {picking && <Modal label="상담카드에 담을 질문" onClose={() => setPicking(false)}><h3 className="t-heading-3">상담카드에 담을 질문</h3>
-      {questions.length ? <ul className="ct-pick">{questions.map(q => <li key={q.id}><strong>{q.title}</strong><small>{planOf(q)}</small></li>)}</ul> : <p>진행 중인 상담 전 질문이 없어요.</p>}
-      {/* shortcut: 상담카드 형식에 질문 칸이 아직 없어 목록만 보여 줘요. 상담카드 · 카드 수합 형식 변경(K1)이 정해지면 담기를 구현 */}
-      <p className="t-caption text-muted">질문을 상담카드에 함께 담아 보내는 기능은 준비 중이에요. 지금은 수시로에서 상담카드를 보내고, 상담 때 이 목록을 함께 보여 주세요.</p>
-      <div className="toolbar sheet-actions"><ButtonOutline onClick={() => setPicking(false)}>닫기</ButtonOutline><Link className="button-primary" to="/susiro">수시로로 가기</Link></div></Modal>}
+    {picking && data && <CounselCardShare boards={data.boards} initialApplicationId={linked?.id} applications={apps} tasks={tasks}
+      onClose={() => setPicking(false)} onDone={actions.setMessage} />}
   </section>;
 }
 function TaskEditor({ initial, applications, busy, error, onSave, onClose, onDelete }: EditorProps<CounselTask> & { applications: ApplicationPlan[]; onDelete?: () => void }) {

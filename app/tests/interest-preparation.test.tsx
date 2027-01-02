@@ -29,6 +29,23 @@ const save = async (dialog: HTMLElement) => {
 beforeEach(async () => { await studentDb.clearStudentData(); });
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
+test('이전 지원 기록은 처음 한 번만 옮기고 해제한 관심은 내 비교를 열거나 재시작해도 되살리지 않는다', async () => {
+  const key = 'jinhak-navi-app-interest-sync-v1';
+  localStorage.removeItem(key);
+  try {
+    const original = plan(admissionYear, '국어교육과');
+    await studentDb.saveApplication(original);
+    await studentDb.syncApplicationInterests();
+    expect(await studentDb.interests.count()).toBe(1);
+    await studentDb.setInterest(university, program, false, original.department);
+    at('/admission-results?view=interests');
+    await screen.findByText('비교할 학교·학과를 담아 주세요');
+    await studentDb.syncApplicationInterests();
+    expect(await studentDb.interests.count()).toBe(0);
+    expect(await studentDb.applications.get(original.id)).toEqual(original);
+  } finally { localStorage.removeItem(key); }
+});
+
 test('concurrent additions reuse one record without resetting completed checks, notes, tasks or boards', async () => {
   const original = plan();
   original.steps[0] = { ...original.steps[0], status: 'done', checked_at: new Date().toISOString(), note: '보존할 메모', due_at: '2027-09-01T18:00' };

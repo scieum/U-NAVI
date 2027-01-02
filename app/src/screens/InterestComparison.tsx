@@ -48,7 +48,8 @@ export function InterestComparison() {
   }, []);
   const [catalog, setCatalog] = useState<CollectedIndex | null>(null), [catalogError, setCatalogError] = useState('');
   const [packages, setPackages] = useState<Record<string, Package>>({}), [statistics, setStatistics] = useState<Record<string, Statistics>>({});
-  const [attempt, setAttempt] = useState(0), [choosing, setChoosing] = useState(false), [opened, setOpened] = useState<ResultRow | null>(null);
+  // 내 비교 그래프에서 5개 이상 넘어오면(상세 비교표 ›) 비교할 2~4개를 먼저 고르게 해요
+  const [attempt, setAttempt] = useState(0), [choosing, setChoosing] = useState(() => new Set(query.getAll('i')).size > MAX_COMPARISON), [opened, setOpened] = useState<ResultRow | null>(null);
   const [choices, setChoices] = useState<Record<string, number>>({});
   const [head, setHead] = useState<Element | null>(null);
   useEffect(() => { setHead(compact ? null : document.querySelector('.topbar__heading')); }, [compact]);

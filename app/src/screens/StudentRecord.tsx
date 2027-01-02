@@ -14,6 +14,7 @@ import { schoolAverage } from '../domain/scoreImport';
 import { gradeSummary } from '../domain/student';
 import { TOTAL, axis, examMonth, examShort, labelPositions, mockTrend, schoolTrend, semesterSentence, trendSentence, type Series } from '../domain/studentRecord';
 import type { ClassState } from '../store/teacherDb';
+import { lastStudent, rememberStudent } from '../store/teacherSession';
 import { JudgeMark } from './CardCollect';
 import { VerdictBadge, judgeStudent } from './MinimumBoard';
 import { counselPath } from './TeacherDashboard';
@@ -41,14 +42,18 @@ export function StudentRecord() {
 function Record(c: ClassState & { info: NonNullable<ClassState['info']> }) {
   const { info, students, school, mocks, memos, cards } = c;
   const desktop = useDesktop(), sample = useSampleMode();
-  const [params] = useSearchParams();
+  const [params, setParams] = useSearchParams();
   const navigate = useNavigate(), location = useLocation();
   // 앱 안에서 들어왔으면 이전 화면으로, 주소로 바로 열었으면(이력 없음) 우리 반 홈으로
   const back = () => location.key === 'default' ? navigate('/teacher/teacher-dashboard') : navigate(-1);
-  const [tab, setTab] = useState<Tab>('trend');
-  // 주소에 번호가 없으면 상담 화면처럼 다음 상담이 가장 이른 학생, 없으면 성적이 있는 첫 학생(없으면 첫 학생)으로 열어요.
+  // 탭도 주소에 남겨요(수능 최저 기준을 고치러 갔다 돌아오면 같은 탭)
+  const tab: Tab = (['trend', 'minimum', 'counsel', 'susiro'] as const).find(t => t === params.get('tab')) ?? 'trend';
+  const setTab = (t: Tab) => setParams(p => { if (t === 'trend') p.delete('tab'); else p.set('tab', t); return p; }, { replace: true });
+  // 주소에 번호가 없으면 마지막으로 연 학생(학생 상담 · 처방전과 같이 기억), 없으면 상담 화면처럼 다음 상담이 가장 이른 학생, 없으면 성적이 있는 첫 학생(없으면 첫 학생)으로 열어요.
   const scored = (n: string) => school.some(g => g.number === n) || mocks.some(m => m.number === n);
-  const s = students.find(x => x.number === params.get('n')) ?? soonestCounsel(students, memos, new Date().toLocaleDateString('sv-SE')) ?? students.find(x => scored(x.number)) ?? students[0];
+  const byNumber = (n: string | null) => students.find(x => x.number === n);
+  const s = byNumber(params.get('n')) ?? byNumber(lastStudent(info.code)) ?? soonestCounsel(students, memos, new Date().toLocaleDateString('sv-SE')) ?? students.find(x => scored(x.number)) ?? students[0];
+  useEffect(() => rememberStudent(info.code, s.number), [info.code, s.number]);
   const grades = school.find(g => g.number === s.number), myMocks = mocks.filter(m => m.number === s.number);
   const sch = schoolTrend(grades), mk = mockTrend(myMocks), records = grades?.records ?? [];
   const average = records.length ? gradeSummary(records).average : schoolAverage(grades);
@@ -145,7 +150,7 @@ function MinimumTab({ student, c, exams }: { student: Student; c: ClassState; ex
     <p className="t-body">1순위 목표: {target?.university ?? '없음'} {target?.criterion && <><span className="t-caption">· {describe(target.criterion)}</span> <span className="data-status-badge">교사 입력 · 미검수</span></>}</p>
     <table className="data-table"><thead><tr><th>시험</th>{CORE.map(a => <th key={a} className="num">{a[0]}</th>)}<th>판정</th><th>이유</th></tr></thead>
       <tbody>{exams.map(e => { const j = judgeStudent(student.number, e, c).judged; return <tr key={e}><td>{e}</td>{CORE.map(a => <td key={a} className="num">{j.values[a] ?? '–'}</td>)}<td><VerdictBadge v={j.verdict} /></td><td className="t-body-sm">{j.reason}</td></tr>; })}</tbody></table>
-    <Link className="t-link" to="/teacher/minimum-board">수능 최저 판정에서 기준 넣기 ›</Link></>;
+    <Link className="t-link" to={`/teacher/minimum-board?edit=${student.number}`}>수능 최저 판정에서 기준 넣기 ›</Link></>;
 }
 
 /** 내신 · 모의고사 카드(v2 시안): 제목 · 규칙 문장 → 계열 칩(하나만) → 선 차트 → 표. 모의고사는 전체 · 최근 4회. */

@@ -47,7 +47,7 @@ describe('카드 받기 (card-collect ST4)', () => {
     expect(by('성적표.pdf').reason).toContain('.jnavi)이 아니에요');
     expect(by('24.jnavi').reason).toBe('학급 코드가 우리 반(7Q4K)과 달라요. 학생에게 7Q4K로 다시 보내 달라고 해 주세요.');
     expect(by('99.jnavi').reason).toContain('명단에 99번이 없어요');
-    expect(by('모의.jnavi').reason).toContain('모의고사 수합');
+    expect(by('모의.jnavi').reason).toContain('학생 가채점 수합');
     expect(by('깨짐.jnavi').reason).toContain('깨져서');
     expect(r[0].status).toBe('error');
   });

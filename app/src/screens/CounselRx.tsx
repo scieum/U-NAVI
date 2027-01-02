@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { ButtonOutline, ButtonPrimary } from '../components/Buttons';
 import { ClassGate } from '../components/ClassGate';
 import { Icon } from '../components/Icon';
@@ -17,6 +17,7 @@ import { SAMPLE_CLASS, SAMPLE_SLOT_CRITERIA } from '../data/sample/teacher';
 import { downloadFile } from '../io/backup';
 import { loadSender, packExchange, type Exchange } from '../io/exchange';
 import { useClass, type ClassState } from '../store/teacherDb';
+import { lastStudent } from '../store/teacherSession';
 import { JudgeMark } from './CardCollect';
 import { g9Range } from './Counsel';
 import '../styles/counsel-rx.css';
@@ -36,21 +37,22 @@ export function CounselRx() {
 }
 
 /** 화면 머리(PC = 셸 page-header에 리드 · 기준일 · 출력 버튼, 모바일 = 안내 줄 아래 출력 줄)와 종이 자리.
- *  교사 = 학생에게 보낼 파일 · 인쇄 · PDF로 저장, 학생(student) = 인쇄 · PDF로 저장(읽기 전용, 02-spec A2 · A3). */
-function Rx({ lead, who, busy = false, student = false, asOf = dataAsOf, onSend, onPrint, onSave, error, children }: { lead: string; who?: string; busy?: boolean; student?: boolean; asOf?: string;
-  onSend?: () => void; onPrint?: () => void; onSave?: () => void; error?: ReactNode; children: ReactNode }) {
-  const desktop = useDesktop();
+ *  교사 = 학생에게 보낼 파일 · 인쇄·PDF 저장, 학생(student) = 인쇄·PDF 저장(읽기 전용, 02-spec A2 · A3).
+ *  인쇄와 PDF는 같은 브라우저 인쇄 창이라 버튼 하나(2027-01 로드맵 7번). 저장했는지는 알 수 없어 '저장했어요'를 띄우지 않아요. */
+function Rx({ lead, who, busy = false, student = false, asOf = dataAsOf, onSend, onPrint, error, children }: { lead: string; who?: string; busy?: boolean; student?: boolean; asOf?: string;
+  onSend?: () => void; onPrint?: () => void; error?: ReactNode; children: ReactNode }) {
+  const desktop = useDesktop(), { search } = useLocation(); // 학생 상담으로 돌아갈 때 같은 학생(n) · 같은 명단(list)
   const [slots, setSlots] = useState<{ head: Element | null; actions: Element | null }>({ head: null, actions: null });
   // 학생 태블릿(768): 종이가 길어 인쇄 · PDF로 저장을 앱바 오른쪽에 둬요(1440처럼 머리에)
   const tablet = useCompactResults('(min-width: 600px) and (max-width: 1023px)') && student;
   useEffect(() => { setSlots(desktop ? { head: document.querySelector('.topbar__heading'), actions: document.getElementById('topbar-screen-actions') } : { head: null, actions: tablet ? document.getElementById('appbar-actions') : null }); }, [desktop, tablet]);
   const send = !student && <ButtonOutline className="rx-send" disabled={busy} onClick={onSend}>학생에게 보낼 파일</ButtonOutline>;
-  const out = <><ButtonOutline className="rx-out" disabled={busy} onClick={onPrint}>인쇄</ButtonOutline><ButtonPrimary className="rx-out" disabled={busy} onClick={onSave}>PDF로 저장</ButtonPrimary></>;
-  const guide = student ? '이 처방전은 이 기기에 남지 않아요. 다시 보려면 파일을 다시 열거나, PDF로 저장해 두세요.' : '내용은 학생 상담의 상담 메모 · 관심 전형 · 상담카드 질문에서 가져와요. 고치려면 학생 상담에서 고쳐 주세요.';
+  const out = <ButtonPrimary className="rx-out" disabled={busy} onClick={onPrint}>인쇄·PDF 저장</ButtonPrimary>;
+  const guide = student ? '이 처방전은 이 기기에 남지 않아요. 다시 보려면 파일을 다시 열거나, 인쇄 창에서 ‘PDF로 저장’을 골라 두세요.' : '내용은 학생 상담의 상담 메모 · 관심 전형 · 상담카드 질문에서 가져와요. 고치려면 학생 상담에서 고쳐 주세요. PDF는 인쇄 창에서 ‘PDF로 저장’을 골라요.';
   return <div className={`rx ${student ? 'rx--student' : 'rx--teacher'}`}>
     {slots.head && lead && createPortal(<p className="t-body-lg rx-lead">{lead}</p>, slots.head)}
     {slots.actions && createPortal(desktop ? <><span className="data-status-badge rx-asof">데이터 기준일 {asOf}</span>{send}{out}</> : out, slots.actions)}
-    {desktop && (student ? <Link className="rx-back" to="/grade-input">‹ 성적 입력으로</Link> : <Link className="rx-back" to="/teacher/counsel">‹ 학생 상담으로</Link>)}
+    {desktop && (student ? <Link className="rx-back" to="/grade-input">‹ 성적 입력으로</Link> : <Link className="rx-back" to={`/teacher/counsel${search}`}>‹ 학생 상담으로</Link>)}
     {desktop ? (error ?? <p className="t-caption text-muted rx-guide">{guide}</p>)
       : <div className="rx-guide">{who && <p className="t-body-sm">{who}</p>}{student
         ? <p className="t-caption text-muted">이 기기에는 남지 않아요 · 남기려면 PDF로 저장해 주세요</p>
@@ -154,17 +156,16 @@ function RxPaper({ sheet: x }: { sheet: RxSheet }) {
   </article>;
 }
 
-/** 인쇄 · PDF로 저장 · 그 결과 toast · 오류 줄(교사 · 학생 같은 동작). */
-function useOutput(title: string, saved: string) {
+/** 인쇄·PDF 저장 · toast · 오류 줄(교사 · 학생 같은 동작). 인쇄 창을 닫아도(취소해도) 저장 완료라고 하지 않아요. */
+function useOutput(title: string) {
   const [toast, setToast] = useState(''), [failed, setFailed] = useState<'pdf' | 'send' | null>(null);
   useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(''), 3000); return () => clearTimeout(t); }, [toast]);
   const print = () => {
     const old = document.title;
     document.title = title; // 'PDF로 저장' 기본 파일 이름
-    try { window.print(); } finally { document.title = old; }
+    try { window.print(); setFailed(null); } catch { setFailed('pdf'); } finally { document.title = old; }
   };
-  const save = () => { try { print(); setFailed(null); setToast(saved); } catch { setFailed('pdf'); } };
-  return { toast, setToast, failed, setFailed, print, save };
+  return { toast, setToast, failed, setFailed, print };
 }
 const ErrorRow = ({ text, action, onClick }: { text: string; action: string; onClick: () => void }) =>
   <div role="alert" className="rx-error"><Icon name="triangle-alert" size={20} /><p className="t-body">{text}</p><ButtonOutline onClick={onClick}>{action}</ButtonOutline></div>;
@@ -172,10 +173,11 @@ const ErrorRow = ({ text, action, onClick }: { text: string; action: string; onC
 function RxBody(c: Ready) {
   const sampleMode = useSampleMode(), desktop = useDesktop();
   const [params] = useSearchParams();
-  // 주소에 학생이 없으면 학생 상담과 같은 학생(다음 상담이 가장 가까운 학생)
-  const now = today(), s = c.students.find(x => x.number === params.get('n')) ?? soonestCounsel(c.students, c.memos, now) ?? c.students[0];
+  // 주소에 학생이 없으면 학생 상담과 같은 학생(마지막으로 연 학생 → 다음 상담이 가장 가까운 학생)
+  const byNumber = (n: string | null) => c.students.find(x => x.number === n);
+  const now = today(), s = byNumber(params.get('n')) ?? byNumber(lastStudent(c.info.code)) ?? soonestCounsel(c.students, c.memos, now) ?? c.students[0];
   const sheet = buildSheet(c, s, sampleMode, now);
-  const o = useOutput(fileTitle(sheet.who, now), 'PDF로 저장했어요. 학생에게 건네 주세요.');
+  const o = useOutput(fileTitle(sheet.who, now));
   // 학생에게 보낼 파일: 확인 창 없이 바로 저장(design.md 확인 창 예외 '내 기기에 파일로 저장'), 이름표 = 그 학생의 학급 코드 · 번호 · 별칭
   const send = async () => {
     try {
@@ -183,11 +185,11 @@ function RxBody(c: Ready) {
       o.setFailed(null); o.setToast(`학생에게 보낼 파일을 저장했어요. ${sheet.who}에게만 전달해 주세요.`);
     } catch { o.setFailed('send'); }
   };
-  const error = o.failed === 'pdf' ? <ErrorRow text="PDF를 저장하지 못했어요. 다시 저장해 주세요." action="다시 저장" onClick={o.save} />
+  const error = o.failed === 'pdf' ? <ErrorRow text="인쇄 창을 열지 못했어요. 다시 시도해 주세요." action="다시 열기" onClick={o.print} />
     : o.failed === 'send' ? <ErrorRow text="학생에게 보낼 파일을 저장하지 못했어요. 다시 저장해 주세요." action="다시 저장" onClick={() => void send()} /> : null;
 
   return <Rx lead={`${sheet.who} · ${sheet.date ? `${sheet.date} 상담 기록으로` : '상담 기록으로'} 만든 A4 1장이에요.`} who={`${sheet.who}${sheet.date ? ` · ${sheet.date} 상담` : ''}`}
-    onSend={() => void send()} onPrint={o.print} onSave={o.save} error={desktop ? error ?? undefined : undefined}>
+    onSend={() => void send()} onPrint={o.print} error={desktop ? error ?? undefined : undefined}>
     {!desktop && error}
     <div className="rx-sheet"><RxPaper sheet={sheet} /></div>
     {o.toast && <p role="status" className="toast rx-toast">{o.toast}</p>}
@@ -219,10 +221,10 @@ function SampleRx() {
 
 function StudentPaper({ sheet }: { sheet: RxSheet }) {
   const desktop = useDesktop();
-  const o = useOutput(fileTitle(sheet.who, sheet.printed), 'PDF로 저장했어요.');
-  const error = o.failed && <ErrorRow text="PDF를 저장하지 못했어요. 다시 저장해 주세요." action="다시 저장" onClick={o.save} />;
+  const o = useOutput(fileTitle(sheet.who, sheet.printed));
+  const error = o.failed && <ErrorRow text="인쇄 창을 열지 못했어요. 다시 시도해 주세요." action="다시 열기" onClick={o.print} />;
   return <Rx student asOf={sheet.asOf} lead={`담임 선생님이 ${sheet.printed}에 보낸 처방전이에요.`} who={`담임 선생님이 ${sheet.printed}에 보낸 처방전이에요`}
-    onPrint={o.print} onSave={o.save} error={desktop ? error || undefined : undefined}>
+    onPrint={o.print} error={desktop ? error || undefined : undefined}>
     {!desktop && error}
     <div className="rx-sheet"><RxPaper sheet={sheet} /></div>
     {o.toast && <p role="status" className="toast rx-toast">{o.toast}</p>}

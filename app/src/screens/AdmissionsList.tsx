@@ -8,10 +8,11 @@ import { UniversityLogo } from '../components/UniversityLogo';
 import { PromoBanner } from '../components/PromoBanner';
 import { Icon } from '../components/Icon';
 import { Modal } from '../components/Modal';
+import { RemoveInterestDialog } from '../components/RemoveInterestDialog';
 import { SegmentedControl } from '../components/SegmentedControl';
 import { ScreenActions } from '../components/ScreenActions';
 import { PLAN_FIELDS, interviewFact, interviewText, matchedUnits, matchesProgram, planCampusCategory, planFileName, planFileUrl, planPageUrl, programUnits, type AdmissionPlan, type PlanCatalog, type PlanDocument, type PlanProgram } from '../domain/admissionPlans';
-import { interestId } from '../domain/interests';
+import { interestId, type Interest } from '../domain/interests';
 import { studentDb } from '../store/studentDb';
 import '../styles/interests.css';
 import '../styles/admission-plans.css';
@@ -163,7 +164,7 @@ export function AdmissionsList() {
   const [type, setType] = useState(''), [draftType, setDraftType] = useState(''), [filters, setFilters] = useState<Filters>(NO_FILTERS), [draft, setDraft] = useState<Filters>(NO_FILTERS);
   const [sort, setSort] = useState<Sort>('가나다순'), [view, setView] = useState<'list' | 'table'>('table'), [interestOnly, setInterestOnly] = useState(false);
   const [page, setPage] = useState(0), [sheet, setSheet] = useState<'' | 'filter' | 'sort'>(''), [dropdown, setDropdown] = useState(false);
-  const [confirm, setConfirm] = useState<Row | null>(null), [toast, setToast] = useState<{ text: string; sub?: string } | null>(null), [saveError, setSaveError] = useState(false);
+  const [confirm, setConfirm] = useState<Interest[] | null>(null), [toast, setToast] = useState<{ text: string; sub?: string } | null>(null), [saveError, setSaveError] = useState(false);
   const resultRef = useRef<HTMLDivElement>(null);
   useEffect(() => { let active = true; setError(false);
     // 공개 전형계획은 학생 성적의 샘플 모드와 관계없이 전체 실제 자료를 읽는다.
@@ -172,7 +173,17 @@ export function AdmissionsList() {
   }, [attempt]);
   useEffect(() => { setPage(0); }, [query, type, filters, sort, interestOnly]);
   useEffect(() => { if (!toast) return; const t = window.setTimeout(() => setToast(null), 3000); return () => window.clearTimeout(t); }, [toast]);
-  const interests = useLiveQuery(async () => { try { return new Set((await studentDb.interests.toArray()).map(i => interestId(i.university, i.program))); } catch { return null; } }, []);
+  const interests = useLiveQuery(async () => {
+    try {
+      const byProgram = new Map<string, Interest[]>();
+      for (const i of await studentDb.interests.toArray()) {
+        const key = interestId(i.university, i.program);
+        const group = byProgram.get(key);
+        if (group) group.push(i); else byProgram.set(key, [i]);
+      }
+      return byProgram;
+    } catch { return null; }
+  }, []);
   const rows = useMemo(() => catalog ? toRows(catalog) : [], [catalog]);
   const hasFounding = !!catalog?.entries.some(p => p.founding), missingFounding = catalog?.entries.filter(p => !p.founding).length ?? 0;
   // 입력칸은 화면 상태로 두고 주소(q)는 한글 조합이 끝난 뒤에만 바꿔요. 주소 값을 입력칸에 바로 묶으면 맥에서 '한ㅇ대'처럼 자모가 갈라져요.
@@ -207,17 +218,25 @@ export function AdmissionsList() {
   };
   const reset = () => { setType(''); setFilters(NO_FILTERS); setDraft(NO_FILTERS); };
 
-  async function toggle(row: Row, sure = false) {
+  async function remove(id: string) {
+    try {
+      await studentDb.interests.delete(id);
+      setSaveError(false); setToast({ text: '관심 전형에서 뺐어요' });
+    } catch { setSaveError(true); }
+  }
+  async function toggle(row: Row) {
     if (!row.program || interests === undefined) return;
     if (interests === null) { setSaveError(true); return; }
-    const on = saved(row);
-    if (on && interestOnly && !sure) { setConfirm(row); return; }
-    // 전형 한 줄 = 학과 없는 전형 단위: 다른 화면에서 학과까지 담은 관심도 같은 전형이면 채워 보이고, 빼면 그 전형 관심을 모두 빼요(2026-11-25).
+    const items = interests.get(idOf(row));
+    if (items) {
+      if (interestOnly || items.length > 1) setConfirm(items);
+      else await remove(items[0].id);
+      return;
+    }
     try {
-      if (on) { const u = row.plan.university, p = row.program.name; await studentDb.interests.bulkDelete((await studentDb.interests.toArray()).filter(i => i.university === u && i.program === p).map(i => i.id)); }
-      else await studentDb.setInterest(row.plan.university, row.program.name, true);
+      await studentDb.setInterest(row.plan.university, row.program.name, true);
       setSaveError(false);
-      setToast(on ? { text: '관심 전형에서 뺐어요' } : { text: '관심 전형에 담았어요', sub: '이 기기에만 저장돼요' });
+      setToast({ text: '관심 전형에 담았어요', sub: '이 기기에만 저장돼요' });
     } catch { setSaveError(true); }
   }
   const heart = (row: Row) => row.program && <button type="button" className="interest-heart al-heart" aria-pressed={saved(row)}
@@ -330,11 +349,7 @@ export function AdmissionsList() {
       <div className="al-sheet"><div className="al-sheet__head"><h3 className="t-heading-4">정렬</h3><button type="button" className="al-sheet__close" aria-label="닫기" onClick={() => setSheet('')}><Icon name="x" size={24} /></button></div>
         <ul className="al-sort-list" role="listbox" aria-label="정렬">{SORTS.map(s => <li key={s}><button type="button" role="option" aria-selected={s === sort} onClick={() => { setSort(s); setSheet(''); }}>{s}{s === sort && <Icon name="check" size={20} />}</button></li>)}</ul></div>
     </Modal>}
-    {confirm && <Modal label="관심에서 뺄까요?" onClose={() => setConfirm(null)}>
-      <h3 className="t-heading-4">관심에서 뺄까요?</h3>
-      <p>{confirm.plan.university} {confirm.program?.name}가 관심 목록에서 빠져요. 대학 상세 · 될각의 관심 표시도 함께 꺼져요.</p>
-      <div className="al-confirm__actions sheet-actions"><button type="button" className="button-outline" onClick={() => setConfirm(null)}>취소</button><button type="button" className="button-primary" onClick={() => { const row = confirm; setConfirm(null); void toggle(row, true); }}>빼기</button></div>
-    </Modal>}
+    {confirm && <RemoveInterestDialog items={confirm} onClose={() => setConfirm(null)} onRemove={i => void remove(i.id)} />}
     {toast && <p role="status" className="toast al-toast"><strong><Icon name="check" size={20} />{toast.text}</strong>{toast.sub && <span className="t-body-sm">{toast.sub}</span>}</p>}
   </section>;
 }

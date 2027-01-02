@@ -6,9 +6,10 @@ import './styles/base.css';
 import './components/components.css';
 import { App } from './App';
 import { initSample } from './data/sample';
+import { studentDb } from './store/studentDb';
 
-// 처음 연 기기에는 샘플 데이터를 먼저 넣고 그려요(실패해도 앱은 빈 상태로 열려요).
-void initSample().catch(() => { /* 저장소를 못 쓰면 샘플 없이 */ }).finally(() => createRoot(document.getElementById('root')!).render(
+// 사용자가 하트를 해제하기 전에 이전 버전의 지원 기록을 한 번만 옮긴다.
+void initSample().then(() => studentDb.syncApplicationInterests()).catch(() => { /* 저장소 오류에도 앱은 열어요. */ }).finally(() => createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
       <App />

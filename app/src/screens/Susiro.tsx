@@ -8,13 +8,13 @@ import { Modal } from '../components/Modal';
 import { ScreenActions } from '../components/ScreenActions';
 import { SegmentedControl } from '../components/SegmentedControl';
 import { studentDb, useStudent } from '../store/studentDb';
-import { SendToTeacher } from '../components/SendToTeacher';
+import { lastBoardId, rememberBoard } from '../store/currentBoard';
+import { CounselCardShare } from '../components/CounselCardShare';
 import { UniversityLogo } from '../components/UniversityLogo';
 import { BrandLogo } from '../components/BrandLogo';
 import { boardWarnings, csatStates, examKinds, isExempt, LIMIT, newBoard, SCENARIO_NAMES, type Board, type BoardSlot, type CardWarning } from '../domain/board';
-import type { ApplicationPlan, CounselTask } from '../domain/planner';
+import type { ApplicationPlan } from '../domain/planner';
 import { boardChecks, dayText, examSchedule, overlapSlots, planStatus, stepLines } from '../domain/susiroSummary';
-import type { CardTask } from '../domain/classroom';
 import { judgeUniversity } from '../domain/results';
 import { dataAsOf } from '../data/catalog';
 import { isSampleMode, useSampleMode } from '../data/sample/mode';
@@ -29,17 +29,6 @@ import { fiveToNineFor } from '../domain/results';
 import { gradeCut } from '../domain/universityResultPlot';
 import type { ResultRow } from '../domain/resultReview';
 import '../styles/susiro.css';
-
-/** .jnavi counsel_card payload. 판정은 검수된 판정이 생기기 전까지 null(NEVER-1). */
-export const counselCard = (board: Board, apps: readonly ApplicationPlan[], tasks: readonly CounselTask[] = []) => {
-  const app = (s: BoardSlot) => { const a = apps.find(x => x.id === s.application_id)!; return { university: a.university, program: a.program, department: a.department, year: a.year, exam_kind: s.exam_kind, exam_date: s.exam_date, csat: s.csat, memo: s.memo }; };
-  const name = (id: string) => apps.find(x => x.id === id)?.university ?? '지운 전형';
-  const label = (id: string | null) => { const a = apps.find(x => x.id === id); return a ? `${a.university} ${a.department}`.trim() : ''; };
-  return { scenario: board.name, slots: board.slots.map((s, i) => ({ priority: i + 1, ...app(s), judgment: null })), exempt: board.exempt.map(app),
-    warnings: boardWarnings(board, name).map(w => ({ code: w.code, title: w.title, message: w.message })),
-    // 상담 처방전(counsel-rx)의 할 일 · 다음 상담 질문: 아직 안 끝난 상담 질문 · 할 일만
-    tasks: tasks.filter(t => !t.done).map((t): CardTask => ({ kind: t.kind, title: t.title, label: label(t.application_id), session_date: t.session_date, due_date: t.due_date })) };
-};
 
 const JUDGE = { 안정: ['judge-safe', '●'], 적정: ['judge-fit', '◐'], 소신: ['judge-reach', '▲'], 위험: ['judge-risk', '■'] } as const;
 type Verdict = keyof typeof JUDGE | '경계';
@@ -91,8 +80,9 @@ export function Susiro() {
   const [query, setQuery] = useSearchParams();
   // 아직 저장하지 않은 안(탭은 늘 A안 · B안 · C안부터 보여요). 처음 담을 때 그 이름으로 저장돼요.
   const [drafts] = useState(() => Object.fromEntries(SCENARIO_NAMES.map(n => [n, newBoard(n)])) as Record<string, Board>);
-  const [boardId, setBoardId] = useState(''), [sheet, setSheet] = useState<Sheet>(null), [menu, setMenu] = useState(false);
+  const [boardId, setBoardIdState] = useState(lastBoardId), [sheet, setSheet] = useState<Sheet>(null), [menu, setMenu] = useState(false);
   const [editing, setEditing] = useState<{ boardId: string; slot: BoardSlot } | null>(null), [sharing, setSharing] = useState(false);
+  const setBoardId = (id: string) => { setBoardIdState(id); rememberBoard(id); }; // 모의고사 최저 현황도 이 안을 봐요
   const [deleting, setDeleting] = useState<Board | null>(null), [busy, setBusy] = useState(false), lock = useRef(false);
   const [error, setError] = useState(''), [message, setMessage] = useState(''), [focus, setFocus] = useState<string[] | null>(null);
   const [picked, setPicked] = useState<string | null>(null), [dragId, setDragId] = useState<string | null>(null);
@@ -370,8 +360,8 @@ export function Susiro() {
     {deleting && <Modal label="수시로 안 삭제 확인" onClose={() => { if (!busy) setDeleting(null); }}>
       <Confirm title={`${deleting.name}을 삭제할까요?`} body="이 안의 카드 배치·메모·일정을 지워요. 지원 준비 체크리스트, 관심 전형과 다른 안은 유지돼요." action="안 삭제" error={error} busy={busy}
         onCancel={() => setDeleting(null)} onConfirm={() => void run(async () => { await studentDb.deleteBoard(deleting.id); select(''); setDeleting(null); setMessage(`${deleting.name}을 삭제했어요.`); })} /></Modal>}
-    {sharing && (card => <SendToTeacher title="상담카드" kind="counsel_card" payload={card} filename={`상담카드_${board.name}`} onClose={() => setSharing(false)} onDone={setMessage}>
-      {shareNote(board.name, board.slots.length + board.exempt.length, card.tasks.length)}</SendToTeacher>)(counselCard(board, apps, data.planning?.tasks))}
+    {sharing && <CounselCardShare boards={boards} initialBoardId={board.id} applications={apps} tasks={data.planning?.tasks ?? []}
+      onClose={() => setSharing(false)} onDone={setMessage} />}
     {message && <p role="status" className="toast">{message}</p>}
     {printing && filled && <PrintSummary board={board} mine={(c => c.min != null && c.max != null ? [c.min, c.max] as [number, number] : null)(fiveToNineFor(data.grades, '전 교과'))} printed={printDay(now)} types={types} warnings={warnings} schedule={schedule} name={name}
       dist={dist.filter(([, n]) => n)} refs={refs.length} pending={pendingN} badge={badge}
@@ -497,13 +487,6 @@ function PrintSummary({ mine, board, printed, types, checks, warnings, schedule,
       {memos.length ? <ul className="susi-p-box susi-p-memos">{memos.map(([rank, s]) => <li key={s.application_id}><strong className="num">{rank} {name(s.application_id)}</strong> {s.memo}</li>)}</ul> : <p className="susi-p-box">칸에 적은 메모가 없어요.</p>}
       <p className="disclaimer-note"><Icon name="info" size={14} /><span>판정 표시 ● 안정 · ◐ 적정 · ▲ 소신 · ■ 위험 · 경계는 점선 상자 · 대학 공식 자료가 최종 기준이에요 · 6회 제외 기관은 과학기술원·사관학교·경찰대 목록으로 나눠요{isSampleMode() && ' · 샘플의 대학·숫자는 예시예요'}</span></p></>, ' susi-page--last')}
   </article>;
-}
-
-/** 상담카드 보내기 안내문(counsel-rx 02-spec A5): 안 끝난 할 일 · 질문이 있으면 그 수와 고치는 곳을 같이 알려요. */
-export function shareNote(name: string, cards: number, tasks: number) {
-  return tasks ? <><p>{name}의 {cards}장과 순위·메모, 아직 안 끝난 할 일 · 질문 {tasks}개를 상담카드 파일(.jnavi)로 저장해요. 파일을 담임 선생님께 전달해 주세요. 파일에는 내 성적이 들어가지 않아요.</p>
-    <p className="t-caption text-muted">할 일 · 질문은 상담 질문·할 일에서 고치거나 지울 수 있어요.</p></>
-    : <p>{name}의 {cards}장과 순위·메모를 상담카드 파일(.jnavi)로 저장해요. 파일을 담임 선생님께 전달해 주세요. 파일에는 내 성적이 들어가지 않아요.</p>;
 }
 
 function ReorderSheet({ slots, name, busy, error, onClose, onApply }: { slots: BoardSlot[]; name: (id: string) => string; busy: boolean; error: string; onClose: () => void; onApply: (ids: string[]) => void }) {
