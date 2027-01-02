@@ -45,7 +45,7 @@
 ## 개인정보
 
 - 학생 모드의 성적·지원 계획은 **이용하는 기기의 브라우저(IndexedDB)에만** 저장돼요. 성적을 서버로 보내는 기능은 없어요.
-- 교사용 프로그램의 학급 명단·성적·상담 메모는 **설치한 PC 안에만** 저장되고, 선생님이 ‘서버에 저장’을 누를 때만 백업돼요.
+- 교사용 프로그램의 학급 명단·성적·상담 메모는 **설치한 PC 안에만** 저장돼요. 가입·서버 저장은 없어요.
 
 ## 알아 두세요
 
@@ -75,7 +75,7 @@ macOS/Linux에서는 `npm.cmd` 대신 `npm`을 써요. 전형계획·입결 조�
 
 저장소 루트의 디자인 하네스 테스트는 `python -m unittest discover tests`로 돌려요.
 
-**스택** — React · Vite · TypeScript · React Router · Dexie(IndexedDB) · Supabase · Electron · Vitest
+**스택** — React · Vite · TypeScript · React Router · Dexie(IndexedDB) · Electron · Vitest
 
 ### 폴더
 
@@ -84,7 +84,6 @@ app/       웹 앱과 교사용 프로그램 (src/screens, src/engine 계산 엔
 docs/      제품 요구사항(prd.md), 디자인 가이드(design.md), 하네스 문서
 rules/     디자인 규칙 SSOT (design-rules.json)
 scripts/   디자인 게이트·판정 스크립트
-supabase/  교사 계정 백업용 스키마
 work/      화면별 디자인 산출물(조사·설계·Figma 시안 기록)
 ```
 

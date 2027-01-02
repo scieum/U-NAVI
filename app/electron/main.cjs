@@ -1,5 +1,5 @@
 // 교사용 데스크톱 앱(Electron). 웹 빌드(dist)를 app:// 주소로 띄워요.
-// 학급 데이터는 이 PC의 앱 데이터 폴더(IndexedDB)에만 있고, 서버는 '서버에 저장'을 누를 때만 백업으로 써요.
+// 학급 데이터는 이 PC의 앱 데이터 폴더(IndexedDB)에만 있어요. 가입·서버 저장은 없어요(2027-01-02).
 const { app, BrowserWindow, protocol, net, shell, ipcMain } = require('electron');
 const fs = require('node:fs');
 const path = require('node:path');

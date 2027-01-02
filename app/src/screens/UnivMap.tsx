@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
-import { SIDO } from '../domain/auth';
+import { SIDO } from '../domain/sido';
 import {
   applyFilters, clusterPins, clusterPlace, countBySido, filtersOn, FOUNDINGS, NO_FILTERS, searchCampuses, SHORT, sortCampuses,
   type Campus, type Filters, type Kind,

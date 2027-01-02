@@ -4,7 +4,7 @@ import { cleanup, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, expect, test } from 'vitest';
 import { App } from '../App';
-import { DETAILS, OUTSIDE, allItems } from './nav';
+import { DETAILS, allItems } from './nav';
 
 afterEach(cleanup);
 
@@ -56,7 +56,7 @@ test('설계 화면은 실제 앱 경로 또는 명시된 Figma 전용 화면으
   const rules = JSON.parse(
     readFileSync(resolve(process.cwd(), '../rules/design-rules.json'), 'utf8'),
   ) as { screens: Record<string, string> };
-  const all = [...allItems(), ...DETAILS, ...OUTSIDE];
+  const all = [...allItems(), ...DETAILS];
   const delivery = JSON.parse(readFileSync(resolve(process.cwd(), '../work/_data/screen-delivery.json'), 'utf8')) as {
     design_only: string[]; host_routes: Record<string, {slug: string; path: string}>;
   };

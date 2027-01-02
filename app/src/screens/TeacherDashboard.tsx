@@ -18,7 +18,6 @@ import { teacherDb, type ClassState } from '../store/teacherDb';
 import { examsByRecent, type Verdict } from '../domain/minimum';
 import { judgeStudent } from './MinimumBoard';
 import { announceLockChange } from '../components/TeacherLock';
-import { ServerSync } from '../components/ServerSync';
 import { LOCK_MINUTES, clearLock, loadLock, saveLock } from '../domain/teacherLock';
 
 export const counselPath = (number: string) => `/teacher/counsel?n=${number}`;
@@ -153,13 +152,12 @@ function Dashboard(c: ClassState & { info: NonNullable<ClassState['info']> }) {
   </div>;
 }
 
-/** 학급 관리(서버 동기화 · 자동 잠금 · 지우기): 시안 아래, 접어 둬요. */
+/** 학급 관리(자동 잠금 · 지우기): 시안 아래, 접어 둬요. */
 function ClassAdmin({ info }: { info: NonNullable<ClassState['info']> }) {
   const [clearing, setClearing] = useState(false);
   return <>
     <details className="trace-accordion"><summary>학급 관리</summary>
       <p className="t-body-sm">학급 코드 {info.code} · 만든 날 {info.created_at.slice(0, 10)}</p>
-      <ServerSync />
       <LockSettings />
       <ButtonOutline onClick={() => setClearing(true)}>이 기기에서 학급 데이터 지우기</ButtonOutline></details>
     {clearing && <Modal label="학급 데이터 지우기" onClose={() => setClearing(false)}><h3 className="t-heading-3">학급 데이터를 지울까요?</h3>

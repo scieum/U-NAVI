@@ -3,7 +3,7 @@
 //   앱 공개 전에 통계청 SGIS 행정구역 경계(시·도, 사용 허락 확인 뒤)로 바꾼다. 바꾸는 법: SGIS 시·도 경계 GeoJSON(WGS84)을
 //   mapshaper 등으로 단순화 → 시·도마다 [경도, 위도] 고리 배열을 RINGS에 넣는다(구멍 = 같은 배열의 둘째 고리, 그리기는 evenodd).
 //   LABEL · CALLOUT · project()는 그대로 써도 되고, BOUNDARY_SOURCE 문구를 실제 출처로 고친다. 이 파일 밖은 고칠 필요가 없다.
-import { SIDO } from '../../domain/auth';
+import { SIDO } from '../../domain/sido';
 
 export type Sido = typeof SIDO[number];
 export const BOUNDARY_SOURCE = '시안용 근사 경계'; // 실제 행정구역 경계가 아님을 밝힌다(SGIS로 바꾸면 출처로 고친다)

@@ -9,16 +9,13 @@ import { studentDb } from '../store/studentDb';
 import { SampleReshowButton } from '../shell/SampleBanner';
 import { StudentLockButton } from '../components/StudentLock';
 
-// 모바일 "더보기": 모드 전환·로그인 진입·학생 화면 잠금(design.md 탭바 "더보기(교사 모드·설정·잠금)").
+// 모바일 "더보기": 모드 전환·학생 화면 잠금(design.md 탭바 "더보기(교사 모드·설정·잠금)").
 export function More({ mode }: { mode: Mode }) {
   const [confirm, setConfirm] = useState(false), [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
   return (
     <section className="student-screen">
       {mode !== 'admin' && teacherAllowed() && !isDesktop() && <ModeSwitch mode={mode} />}
-      <Link className="t-link more-link" to="/login">
-        교사·관리자 로그인
-      </Link>
       {/* 2026-12-08 사용자 요청: 랜딩(서비스 소개)으로 돌아가는 길을 눈에 보이게 */}
       <Link className="t-link more-link" to="/about">서비스 소개 보기</Link>
       {mode === 'student' && <><StudentLockButton className="button-outline" /><Link to="/grade-input?backup=1" className="button-outline">학생 기록 백업·복원</Link><ButtonOutline onClick={() => setConfirm(true)}>이 기기의 학생 데이터 지우기</ButtonOutline><p role="status">{message}</p></>}

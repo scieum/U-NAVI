@@ -2,7 +2,7 @@
 // 좌표는 시안 예시예요(demo-dataset "지도 위치·지역별 건수는 시안 예시다") — 시·도 경계 안에 고르게 흩어 놓은 가짜 좌표라 실제 캠퍼스 위치가 아니에요.
 // 시안 목록에 그려진 서울 4곳(건국·경희·고려·성균관) · 관심 대학(경희·건국·성균관·동국·한양·중앙)의 캠퍼스만 실제 이름이고 나머지는 "예시대학"이에요.
 // 샘플 띠가 보이는 샘플 모드에서만 쓰고, 샘플을 지우면 public/data/univ-map.json(관리자 2명 검수분)만 보여요.
-import { SIDO } from '../../domain/auth';
+import { SIDO } from '../../domain/sido';
 import type { Campus, Founding, Kind, UnivMapData } from '../../domain/univMap';
 import { RINGS, type Sido } from '../../assets/map/sido';
 

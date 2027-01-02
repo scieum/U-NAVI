@@ -134,12 +134,6 @@ export const DETAILS: DetailScreen[] = [
   { label: '상담 처방전', slug: 'counsel-rx-student', path: '/counsel-rx', mode: 'student', group: '성적', parent: '/grade-input' },
 ];
 
-// 셸 밖(로그인 전) 화면
-export const OUTSIDE = [
-  { label: '로그인', slug: 'login', path: '/login' },
-  { label: '회원가입', slug: 'signup', path: '/signup' },
-];
-
 export const MODE_HOME: Record<Mode, string> = {
   student: '/home',
   teacher: '/teacher/teacher-dashboard',

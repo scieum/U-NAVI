@@ -1,5 +1,5 @@
 // 대학 위치(univ-map) 검수. 캠퍼스 행마다 관리자 2명이 승인한 것만 univ-map.json에 들어간다(NEVER-1: 승인 전 행은 공개 파일에 넣지 않는다).
-import { SIDO } from './auth';
+import { SIDO } from './sido';
 import { REQUIRED_APPROVALS, type Approval } from './resultReview';
 import { FOUNDINGS, KINDS, parseUnivMap } from './univMap';
 import { forbiddenIn } from './univWiki';

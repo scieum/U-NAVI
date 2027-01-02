@@ -2,7 +2,7 @@
 
 Node 24, npm 11, Python 3.12 환경에서 검증합니다.
 
-Windows PowerShell에서는 저장소 루트에서 다음과 같이 실행합니다. 전형계획 조회에는 환경변수나 Supabase 연결이 필요하지 않습니다.
+Windows PowerShell에서는 저장소 루트에서 다음과 같이 실행합니다. 가입·서버가 없어 환경변수가 필요하지 않습니다(2027-01-02).
 
 ```powershell
 cd app

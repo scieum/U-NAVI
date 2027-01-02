@@ -17,8 +17,6 @@
 .class-welcome__steps li { display: grid; gap: var(--spacing-xxs); align-content: start; min-width: 0; min-height: 117px; padding: var(--spacing-card); border: 1px solid var(--color-hairline-soft); }
 .class-welcome__steps h4 { font-size: 24px; line-height: 1.2; font-weight: 700; }
 .class-welcome__steps li > p { font-size: 14px; line-height: 1.5; color: var(--color-text-muted); }
-.class-welcome-restore:empty { display: none; }
-.class-welcome-restore .menu-rows { padding: var(--spacing-lg); border: 1px solid var(--color-hairline); }
 @media (min-width: 1024px) and (max-width: 1199px) {
   .class-welcome__hero { grid-template-columns: minmax(0, 1fr) 280px; gap: var(--spacing-lg); padding: var(--spacing-lg); }
   .class-welcome__steps { gap: var(--spacing-md); }

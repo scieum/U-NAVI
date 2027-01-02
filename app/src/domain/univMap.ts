@@ -1,6 +1,6 @@
 // 대학 지도(work/univ-map/02-spec.md). 공개 파일의 캠퍼스 위치를 거르고 · 세고 · 묶기만 한다.
 // 거리 · 통학 시간 · 순위 · 입결 · 환산 계산 없음(spec 4장, NEVER-1). 화면 숫자는 개수뿐이다.
-import { SIDO } from './auth';
+import { SIDO } from './sido';
 import { forbiddenIn } from './univWiki';
 import type { Sido } from '../assets/map/sido';
 

@@ -7,7 +7,6 @@ import { Modal } from './Modal';
 import { checkClass, newClassCode, parseRoster } from '../domain/classroom';
 import { teacherDb, useClass, type ClassState } from '../store/teacherDb';
 import '../styles/teacher.css';
-import { ServerRestore } from './ServerSync';
 import { ClassWelcome } from './ClassWelcome';
 
 type Ready = ClassState & { info: NonNullable<ClassState['info']> };
@@ -22,7 +21,6 @@ export function ClassGate({ slug, title, children, setup = false, loading }: { s
     <button className="button-primary" onClick={() => setDismissed(false)}>오류 안내 보기</button>
   </> : <SetupPanel mode="error" error={state.error} close={() => setDismissed(true)} retry={() => setAttempt(n => n + 1)} />);
   if ((!state.data.info || !state.data.students.length) && setup) return wrap(<>
-    <div className="class-welcome-restore"><ServerRestore /></div>
     <ClassWelcome onCreate={() => setMaking(true)} />
     {making && <ClassSetup onClose={() => setMaking(false)} />}
   </>);

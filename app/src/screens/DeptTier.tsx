@@ -6,7 +6,7 @@ import { useTierSources } from '../data/deptTier';
 import { indexTierPlans, plansForTier, quotaDelta, resultQuota, unitPlanQuota } from '../domain/deptTierPlans';
 import { planFileName, planFileUrl, planPageUrl } from '../domain/admissionPlans';
 import { buildLayers, DEFAULT_WIDTH, groupsOf, isLocalTalent, localTalentMatch, parseWidth, sameGroup, SPECIAL_KINDS, tierData, tierFields, widthText, WIDTH_PRESETS, type Major, type SpecialKind, type TierCell, type TierGroup, type TierType } from '../domain/deptTier';
-import { SIDO } from '../domain/auth';
+import { SIDO } from '../domain/sido';
 import type { FieldRow } from '../domain/univWiki';
 import { SegmentedControl } from '../components/SegmentedControl';
 import { UniversityLogo, universityLogoFile } from '../components/UniversityLogo';

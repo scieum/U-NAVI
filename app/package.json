@@ -27,7 +27,6 @@
     "electron-updater": "6.8.11"
   },
   "devDependencies": {
-    "@supabase/supabase-js": "2.119.2",
     "@testing-library/react": "16.3.3",
     "@types/node": "24.19.2",
     "@types/react": "19.3.0",
@@ -76,7 +75,9 @@
     "nsis": {
       "installerSidebar": "build/hello.bmp",
       "installerHeader": "build/header.bmp",
-      "installerLanguages": ["ko_KR"],
+      "installerLanguages": [
+        "ko_KR"
+      ],
       "oneClick": false,
       "perMachine": false,
       "allowToChangeInstallationDirectory": true,

@@ -1,6 +1,6 @@
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AppShell } from './shell/AppShell';
-import { DETAILS, MODE_HOME, MORE_PATH, OUTSIDE, allItems, type Mode } from './shell/nav';
+import { DETAILS, MODE_HOME, MORE_PATH, allItems, type Mode } from './shell/nav';
 import { Placeholder } from './screens/Placeholder';
 import { More } from './screens/More';
 import { GradeInput } from './screens/GradeInput';
@@ -41,7 +41,6 @@ import { MinimumSearch } from './screens/MinimumSearch';
 import { StudentRecord } from './screens/StudentRecord';
 import { ResultSummary } from './screens/ResultSummary';
 import { ClassCalendar } from './screens/ClassCalendar';
-import { Login, Signup } from './screens/Auth';
 import { About, PublicNotice, TeacherOnDesktop } from './screens/About';
 import { Guide } from './screens/Guide';
 import { isDesktop, teacherAllowed } from './shell/desktop';
@@ -80,10 +79,6 @@ export function App() {
   const teacher = teacherAllowed();
   return (
     <Routes>
-      {/* 로그인 전 화면에는 탭바·사이드바·sub-nav가 없다 */}
-      {OUTSIDE.map((o) => (
-        <Route key={o.path} path={o.path} element={o.slug === 'login' ? <Login /> : <Signup />} />
-      ))}
       <Route path="/about" element={<About />} />
       <Route path="/privacy" element={<PublicNotice title="개인정보 처리방침" />} />
       <Route path="/guide" element={<Guide />} />

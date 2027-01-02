@@ -1,10 +1,26 @@
 {
   "updated_at": "2026-11-24",
-  "design_only": [],
+  "design_only": [
+    "login",
+    "signup"
+  ],
   "host_routes": {
-    "univ-detail-wiki": {"slug": "univ-detail-wiki", "path": "/univ-detail/wiki"},
-    "admin-fields": {"slug": "admin-rules", "path": "/admin/admin-rules/fields"},
-    "admin-wiki": {"slug": "admin-rules", "path": "/admin/admin-rules/wiki"}
+    "univ-detail-wiki": {
+      "slug": "univ-detail-wiki",
+      "path": "/univ-detail/wiki"
+    },
+    "admin-fields": {
+      "slug": "admin-rules",
+      "path": "/admin/admin-rules/fields"
+    },
+    "admin-wiki": {
+      "slug": "admin-rules",
+      "path": "/admin/admin-rules/wiki"
+    }
   },
-  "note": "design_only는 Figma 시안만 있고 앱 경로는 아직 없는 화면이다. 구현 완료나 출시 가능을 뜻하지 않는다. 구현할 때 목록에서 제거하고 실제 화면 경로 테스트를 통과해야 한다."
+  "note": "design_only는 Figma 시안만 있고 앱 경로는 아직 없는 화면이다. 구현 완료나 출시 가능을 뜻하지 않는다. 구현할 때 목록에서 제거하고 실제 화면 경로 테스트를 통과해야 한다.",
+  "design_only_reason": {
+    "login": "2027-01-02 사용자 요청: 회원가입·로그인을 앱에서 뺐어요(기기 저장만)",
+    "signup": "2027-01-02 사용자 요청: 회원가입·로그인을 앱에서 뺐어요(기기 저장만)"
+  }
 }
