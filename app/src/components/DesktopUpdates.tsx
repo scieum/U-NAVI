@@ -16,7 +16,12 @@ type UpdateBridge = {
 };
 declare global { interface Window { unaviUpdates?: UpdateBridge } }
 
-const changes: Record<string, string[]> = { '0.0.15': ["대학 찾기에서 학과별 수시 입결과 전형계획을 검색해요.","학생 홈에서 길콩과 함께 관심 학과를 바로 찾아보세요.","교사용 앱에서 업데이트 진행률과 변경 내역을 확인해요."] };
+const changes: Record<string, string[]> = { '1.0.0': [
+  '가입·로그인 없이 이 PC에만 저장해요. 다른 PC로 옮길 때는 백업 파일을 써요.',
+  '학생 상담에서 쓰던 메모가 처방전·학생 기록에 다녀와도 남고, 수능 최저 판정의 상담 명단으로 바로 상담을 시작해요.',
+  '상담 처방전은 ‘인쇄·PDF 저장’ 버튼 하나로 출력하고, 학생이 고른 질문·할 일을 모두 펼쳐 봐요.',
+  '메뉴 이름을 정리했어요: 성적표 불러오기 · 학생 가채점 수합 · 수시 결과 집계, 학생 쪽은 지원 준비(자격 · 원서·서류).',
+], '0.0.15': ["대학 찾기에서 학과별 수시 입결과 전형계획을 검색해요.","학생 홈에서 길콩과 함께 관심 학과를 바로 찾아보세요.","교사용 앱에서 업데이트 진행률과 변경 내역을 확인해요."] };
 const downloadUrl = 'https://github.com/scieum/U-NAVI/releases/latest/download/unavi-teacher-setup.exe';
 const seenKey = 'unavi-last-desktop-version';
 
